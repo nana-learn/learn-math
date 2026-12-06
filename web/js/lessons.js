@@ -2376,6 +2376,59 @@ const LESSONS = [
     ],
   },
 
+  {
+    id: "g9-cuoi-ki-1-ha-noi",
+    num: "17A",
+    chapter: 5,
+    title: "Đề luyện cuối học kỳ I Toán 9 – Hà Nội",
+    summary: "5 bài tự luận · 90 phút · 10 điểm. Làm đề trên giấy rồi mở lời giải để tự chấm.",
+    body: String.raw`
+<p>Đây là đề tự biên soạn, không phải đề chính thức của một trường. Đề giữ bố cục của đề THCS Ngô Gia Tự và kết hợp các dạng toán từ bốn đề học kỳ I ở Hà Nội được liệt kê cuối bài. Em nên dành 90 phút làm bài trước khi mở lời giải.</p>
+<h2>Bài I. Đại số (2,5 điểm)</h2>
+<ol type="a">
+  <li>(1 điểm) Giải hệ phương trình \(\begin{cases}2x+y=11\\x-y=1.\end{cases}\)</li>
+  <li>(0,75 điểm) Giải bất phương trình \(\dfrac{2x-1}{3}-\dfrac{x+2}{2}\le 1\).</li>
+  <li>(0,75 điểm) Rút gọn \(A=\sqrt{48}-\sqrt{27}+\sqrt{(1-\sqrt3)^2}\).</li>
+</ol>
+<h2>Bài II. Biểu thức chứa căn (1,5 điểm)</h2>
+<p>Với \(x\ge 0,\ x\ne 4\), cho \(B=\dfrac{\sqrt{x}+1}{\sqrt{x}-2}-\dfrac{5\sqrt{x}+2}{x-4}\).</p>
+<ol type="a"><li>(1 điểm) Chứng minh \(B=\dfrac{\sqrt{x}}{\sqrt{x}+2}\).</li><li>(0,5 điểm) Tìm tất cả giá trị nguyên của \(x\) để \(B&lt;\dfrac12\).</li></ol>
+<h2>Bài III. Lập hệ phương trình (1,5 điểm)</h2>
+<p>Hai tổ dự kiến đóng 420 bộ đồ dùng học tập. Tổ Một vượt kế hoạch 15%, tổ Hai vượt 10%, nên hai tổ đóng được 471 bộ. Hỏi theo kế hoạch mỗi tổ phải đóng bao nhiêu bộ?</p>
+<h2>Bài IV. Lượng giác và đường tròn (4 điểm)</h2>
+<p>1. (1 điểm) Cột cờ thẳng đứng có bóng dài 18 m trên sân phẳng nằm ngang. Tia nắng đi qua đỉnh cột và đầu bóng tạo với mặt sân góc 38°. Tính chiều cao cột cờ, làm tròn đến hàng phần mười của mét.</p>
+<p>2. Từ điểm \(P\) ngoài đường tròn \((O;R)\), kẻ hai tiếp tuyến \(PM,PN\) (tiếp điểm là \(M,N\)). Gọi \(K=OP\cap MN\).</p>
+<svg viewBox="0 0 245 154" width="245" style="max-width:100%" role="img" aria-label="Hai tiếp tuyến từ P chạm đường tròn tại M và N. Dây MN cắt OP tại K.">
+  <g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="90" cy="77" r="56"/><path d="M90 77H202L118 28.5V125.5L202 77 M118 28.5L90 77"/></g>
+  <g fill="currentColor" font-size="14"><text x="75" y="89">O</text><text x="207" y="81">P</text><text x="118" y="23">M</text><text x="118" y="143">N</text><text x="122" y="92">K</text></g>
+</svg>
+<ol type="a"><li>(1 điểm) Chứng minh \(O,M,P,N\) cùng thuộc một đường tròn. Xác định đường kính của đường tròn đó.</li><li>(1 điểm) Chứng minh \(OP\perp MN\) và \(OK\cdot OP=R^2\).</li><li>(1 điểm) Khi \(R=6\) cm và \(OP=10\) cm, tính diện tích tứ giác \(OMPN\).</li></ol>
+<h2>Bài V. Phương trình chứa căn (0,5 điểm)</h2>
+<p>Giải phương trình \(x+1=\sqrt{x+7}\). Giải thích vì sao nghiệm tìm được thỏa mãn phương trình ban đầu.</p>
+<h2>Lời giải và hướng dẫn tự chấm</h2>
+<details class="check"><summary>Bài I · 2,5 điểm</summary>
+<p>a) Cộng hai phương trình: \(3x=12\), nên \(x=4\). Từ \(x-y=1\) suy ra \(y=3\). Hệ có nghiệm duy nhất \((4;3)\).</p>
+<p>b) Nhân hai vế với 6 (số dương), được \(4x-2-3x-6\le6\), tức \(x\le14\).</p>
+<p>c) Vì \(1-\sqrt3&lt;0\), căn cuối bằng \(|1-\sqrt3|=\sqrt3-1\). Do đó \(A=4\sqrt3-3\sqrt3+\sqrt3-1=2\sqrt3-1\).</p></details>
+<details class="check"><summary>Bài II · 1,5 điểm</summary>
+<p>a) Đặt \(t=\sqrt{x}\), khi đó \(t\ge0,\ t\ne2\). Quy đồng theo \(x-4=(t-2)(t+2)\), tử số là \((t+1)(t+2)-(5t+2)=t(t-2)\). Khử thừa số khác 0 là \(t-2\), ta được \(B=t/(t+2)\).</p>
+<p>b) Vì \(t+2>0\), điều kiện là \(2t&lt;t+2\), hay \(t&lt;2\). Vậy \(0\le x&lt;4\); các giá trị nguyên là \(0,1,2,3\).</p></details>
+<details class="check"><summary>Bài III · 1,5 điểm</summary>
+<p>Gọi \(u,v\) là số bộ hai tổ lần lượt dự kiến đóng (số nguyên dương). Ta có \(u+v=420\). Số bộ làm thêm là \(471-420=51\), nên \(0{,}15u+0{,}10v=51\). Trừ đi \(0{,}10(u+v)=42\) được \(0{,}05u=9\). Vậy tổ Một dự kiến đóng 180 bộ, tổ Hai 240 bộ. Kiểm tra: hai tổ làm thêm lần lượt 27 và 24 bộ, đúng 51 bộ.</p></details>
+<details class="check"><summary>Bài IV · 4 điểm</summary>
+<p>1. Với góc 38° ở đầu bóng, chiều cao là cạnh đối, bóng cột là cạnh kề. Do đó \(h=18\tan 38^\circ\approx14{,}1\) m.</p>
+<p>2a) Bán kính vuông góc với tiếp tuyến tại tiếp điểm nên \(\angle OMP=\angle ONP=90^\circ\). Vậy M và N cùng nằm trên đường tròn đường kính OP.</p>
+<p>b) Vì \(PM=PN\) (hai tiếp tuyến xuất phát từ P) và \(OM=ON\), đường thẳng OP là đường trung trực của MN. Trong tam giác OMP vuông tại M, MK là đường cao xuống OP. Hai tam giác OKM và OMP đồng dạng (góc O chung, mỗi tam giác có một góc vuông), do đó \(OK/OM=OM/OP\), hay \(OK\cdot OP=R^2\).</p>
+<p>c) Theo định lý Pythagore, \(PM=\sqrt{10^2-6^2}=8\) cm. OP chia tứ giác thành hai tam giác vuông, mỗi tam giác có hai cạnh góc vuông dài 6 cm và 8 cm. Diện tích tứ giác là \(2\cdot\tfrac12\cdot6\cdot8=48\) cm².</p></details>
+<details class="check"><summary>Bài V · 0,5 điểm</summary>
+<p>Vế phải không âm nên phải có \(x\ge-1\); khi đó căn xác định và hai vế đều không âm. Bình phương hai vế được \(x^2+2x+1=x+7\), tức \((x-2)(x+3)=0\). Loại \(x=-3\) vì vế trái âm. Với \(x=2\), hai vế đều bằng 3. Vậy phương trình có nghiệm duy nhất \(x=2\).</p></details>
+<h2>Nguồn tham khảo</h2>
+<ul><li>THCS Ngô Gia Tự, đề cuối kỳ I 2025–2026: cấu trúc 5 bài, bài toán vượt kế hoạch và hệ thức trong hình hai tiếp tuyến.</li>
+<li>THCS Ái Mộ, mã đề 902, 2025–2026: hệ phương trình, bất phương trình và chứng minh bốn điểm cùng thuộc một đường tròn.</li>
+<li>THCS Ngọc Thụy, mã đề T9-G1-901, 2025–2026: tam giác vuông tạo bởi vật và bóng; phương trình chứa căn cuối đề.</li>
+<li>Hệ thống Giáo dục Newton – Pascal, khảo sát chất lượng học kì I 2026–2027, câu I: xét điều kiện và rút gọn phân thức chứa căn trước khi tìm giá trị.</li></ul>`,
+    exercises: [],
+  },
   // ============ CHƯƠNG VI (Tập 2) ============
   {
     id: "c6-b18",
@@ -10136,6 +10189,7 @@ const COURSES = [
     level: "THCS",
     subtitle: "Tập 1 & Tập 2 · Kết nối tri thức với cuộc sống",
     blurb: "Chương I–X, Bài 1–32 của cả hai tập.",
+    featuredLessonId: "g9-cuoi-ki-1-ha-noi",
     chapters: CHAPTERS,
     lessons: LESSONS,
   },
