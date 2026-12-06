@@ -1,0 +1,39 @@
+// Mỗi mã đề là một bài riêng, kể cả khi nhiều mã dùng chung một PDF.
+{
+  const course = COURSES.find(c => c.id === "9");
+  const chapter = 11;
+  course.chapters.push({ id: chapter, label: "Ôn tập", title: "Đề cuối học kỳ I" });
+  course.examListNote = "Chọn trường và mã đề để xem từng trang đề gốc hoặc mở bản PDF.";
+
+  // Số trang dưới đây là số trang vật lý trong PDF, không phải số trang in trên đề.
+  const papers = [
+    { slug: "ngo-gia-tu", school: "THCS Ngô Gia Tự", code: "01", pages: [5], key: 6 },
+    { slug: "ai-mo", school: "THCS Ái Mộ", code: "902", pages: [1], key: 2 },
+    { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T9-G1-901", pages: [1] },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "901", pages: [1, 2] },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "902", pages: [3, 4] },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "903", pages: [5, 6] },
+    { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "901", pages: [1] },
+    { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "902", pages: [2] },
+    { slug: "trung-vuong", school: "THCS Trưng Vương", pages: [1, 2], key: 3 },
+    { slug: "ha-dong", school: "Phường Hà Đông", pages: [1, 2] },
+    { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1] },
+    { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3 },
+  ];
+  for (const [i, paper] of papers.entries()) {
+    const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;
+    const prefix = `de/hk1-toan9-${year}/${slug}`;
+    const pdf = `${prefix}.pdf`;
+    course.lessons.push({
+      id: `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
+      num: `Đ${i + 1}`, chapter,
+      title: `Đề học kỳ I – ${school}${code ? " · Mã " + code : ""}`,
+      summary: `${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
+      paperNote: `Toán 9 · Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
+      pages: pages.map(n => `${prefix}-${n}.jpg`),
+      files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
+      body: key ? `<details class="check"><summary>Đáp án trong tài liệu</summary><p><a href="${pdf}#page=${key}" target="_blank" rel="noopener">Mở hướng dẫn chấm / lời giải từ trang ${key}</a></p></details>` : "",
+      exercises: [],
+    });
+  }
+}

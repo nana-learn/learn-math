@@ -190,7 +190,7 @@ function paperView(lesson) {
     )
     .join("");
   return `
-    <p class="note">Đề gốc ở ngay dưới. Phần chữ là câu hỏi. Mở “Đáp án” sau khi đã tự làm.</p>
+    <p class="note">${escapeHtml(lesson.paperNote || "Đề gốc ở ngay dưới. Phần chữ là câu hỏi. Mở “Đáp án” sau khi đã tự làm.")}</p>
     ${paperLinks(files)}
     ${imgs ? `<div class="paper-pages">${imgs}</div>` : ""}
   `;
@@ -217,7 +217,7 @@ function examLessonsBlock(course) {
     .join("");
   return `<section>
     <h2>Đề</h2>
-    <p class="note">Bấm tên đề để xem câu hỏi. Đáp án nằm trong bài và đang đóng.</p>
+    <p class="note">${escapeHtml(course.examListNote || "Bấm tên đề để xem câu hỏi. Đáp án nằm trong bài và đang đóng.")}</p>
     <div class="lesson-list">${rows}</div>
   </section>`;
 }

@@ -2383,7 +2383,7 @@ const LESSONS = [
     title: "Đề luyện cuối học kỳ I Toán 9 – Hà Nội",
     summary: "5 bài tự luận · 90 phút · 10 điểm. Làm đề trên giấy rồi mở lời giải để tự chấm.",
     body: String.raw`
-<p>Đây là đề tự biên soạn, không phải đề chính thức của một trường. Đề giữ bố cục của đề THCS Ngô Gia Tự và kết hợp các dạng toán từ các đề học kỳ I ở Hà Nội. Sau khi tự chấm, em có thể làm ba câu luyện thêm hoặc mở năm đề PDF ở cuối bài. Em nên dành 90 phút làm bài trước khi mở lời giải.</p>
+<p>Đây là đề tự biên soạn, không phải đề chính thức của một trường. Đề giữ bố cục của đề THCS Ngô Gia Tự và kết hợp các dạng toán từ các đề học kỳ I ở Hà Nội. Sau khi tự chấm, em có thể làm ba câu luyện thêm hoặc chọn một đề gốc trong mục Đề của Toán 9. Em nên dành 90 phút làm bài trước khi mở lời giải.</p>
 <h2>Bài I. Đại số (2,5 điểm)</h2>
 <ol type="a">
   <li>(1 điểm) Giải hệ phương trình \(\begin{cases}2x+y=11\\x-y=1.\end{cases}\)</li>
@@ -2429,14 +2429,7 @@ const LESSONS = [
 <details class="check"><summary>Đối chiếu câu 2</summary><p>Trước giảm giá, 80 cuốn có tổng giá \(999/0{,}9=1110\) nghìn đồng. Nếu tất cả đều là loại 12 nghìn thì tổng chỉ là 960 nghìn. Mỗi lần thay một cuốn bằng loại 18 nghìn, tổng tăng 6 nghìn, nên có \((1110-960)/6=25\) cuốn loại 18 nghìn và 55 cuốn loại 12 nghìn.</p></details>
 <p><strong>3. Diện tích khăn · Ngọc Lâm và Cầu Diễn.</strong> Mặt bàn tròn có đường kính 100 cm. Một khăn tròn đặt đồng tâm với bàn, rủ đều 15 cm qua mép. Bỏ qua độ dày và nếp gấp. Tính diện tích vải nằm ngoài mặt bàn theo \(\pi\).</p>
 <details class="check"><summary>Đối chiếu câu 3</summary><p>Bán kính bàn là 50 cm, bán kính khăn là 65 cm. Phần vải ngoài mặt bàn có diện tích bằng hiệu hai diện tích hình tròn: \(\pi(65^2-50^2)=1725\pi\) cm². Không lấy \(\pi\cdot15^2\): phần vải cần tính là một vành khuyên, không phải một hình tròn bán kính 15 cm.</p></details>
-<h2>Năm đề PDF để tự luyện · 2025–2026</h2>
-<ul>
-<li><a href="de/hk1-toan9-2025-2026/phuc-dong.pdf">THCS Phúc Đồng (PDF)</a> — lập hệ từ hai mức giảm giá.</li>
-<li><a href="de/hk1-toan9-2025-2026/ngoc-lam.pdf">THCS Ngọc Lâm (PDF)</a> — diện tích bàn và phần khăn rủ ngoài mép.</li>
-<li><a href="de/hk1-toan9-2025-2026/trung-vuong.pdf">THCS Trưng Vương (PDF)</a> — tìm số câu đúng tối thiểu bằng bất phương trình.</li>
-<li><a href="de/hk1-toan9-2025-2026/ha-dong.pdf">Phường Hà Đông (PDF)</a> — lập hệ từ số vé và doanh thu hai loại vé.</li>
-<li><a href="de/hk1-toan9-2025-2026/cau-dien.pdf">THCS Cầu Diễn (PDF)</a> — tính diện tích phần vải từ hai đường kính.</li>
-</ul>
+<p><a href="#/g/9">Chọn đề gốc theo trường và mã đề trong mục Đề của Toán 9 →</a></p>
 <h2>Bốn đề tham khảo ban đầu</h2>
 <ul><li>THCS Ngô Gia Tự, đề cuối kỳ I 2025–2026: cấu trúc 5 bài, bài toán vượt kế hoạch và hệ thức trong hình hai tiếp tuyến.</li>
 <li>THCS Ái Mộ, mã đề 902, 2025–2026: hệ phương trình, bất phương trình và chứng minh bốn điểm cùng thuộc một đường tròn.</li>
