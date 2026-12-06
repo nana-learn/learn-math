@@ -2383,7 +2383,7 @@ const LESSONS = [
     title: "Đề luyện cuối học kỳ I Toán 9 – Hà Nội",
     summary: "5 bài tự luận · 90 phút · 10 điểm. Làm đề trên giấy rồi mở lời giải để tự chấm.",
     body: String.raw`
-<p>Đây là đề tự biên soạn, không phải đề chính thức của một trường. Đề giữ bố cục của đề THCS Ngô Gia Tự và kết hợp các dạng toán từ bốn đề học kỳ I ở Hà Nội được liệt kê cuối bài. Em nên dành 90 phút làm bài trước khi mở lời giải.</p>
+<p>Đây là đề tự biên soạn, không phải đề chính thức của một trường. Đề giữ bố cục của đề THCS Ngô Gia Tự và kết hợp các dạng toán từ các đề học kỳ I ở Hà Nội. Sau khi tự chấm, em có thể làm ba câu luyện thêm hoặc mở năm đề PDF ở cuối bài. Em nên dành 90 phút làm bài trước khi mở lời giải.</p>
 <h2>Bài I. Đại số (2,5 điểm)</h2>
 <ol type="a">
   <li>(1 điểm) Giải hệ phương trình \(\begin{cases}2x+y=11\\x-y=1.\end{cases}\)</li>
@@ -2422,7 +2422,22 @@ const LESSONS = [
 <p>c) Theo định lý Pythagore, \(PM=\sqrt{10^2-6^2}=8\) cm. OP chia tứ giác thành hai tam giác vuông, mỗi tam giác có hai cạnh góc vuông dài 6 cm và 8 cm. Diện tích tứ giác là \(2\cdot\tfrac12\cdot6\cdot8=48\) cm².</p></details>
 <details class="check"><summary>Bài V · 0,5 điểm</summary>
 <p>Vế phải không âm nên phải có \(x\ge-1\); khi đó căn xác định và hai vế đều không âm. Bình phương hai vế được \(x^2+2x+1=x+7\), tức \((x-2)(x+3)=0\). Loại \(x=-3\) vì vế trái âm. Với \(x=2\), hai vế đều bằng 3. Vậy phương trình có nghiệm duy nhất \(x=2\).</p></details>
-<h2>Nguồn tham khảo</h2>
+<h2>Luyện thêm từ năm đề mới (không tính vào 10 điểm)</h2>
+<p><strong>1. Bất phương trình tính điểm · Trưng Vương.</strong> Một vòng thi có 18 câu. Mỗi câu đúng được 4 điểm, mỗi câu còn lại bị trừ 1 điểm. Để đạt ít nhất 53 điểm, em phải trả lời đúng tối thiểu bao nhiêu câu?</p>
+<details class="check"><summary>Đối chiếu câu 1</summary><p>Với \(k\) câu đúng, tổng điểm là \(4k-(18-k)=5k-18\). Từ \(5k-18\ge53\) suy ra \(k\ge14{,}2\). Phải làm đúng ít nhất 15 câu: 14 câu chỉ được 52 điểm, còn 15 câu được 57 điểm.</p></details>
+<p><strong>2. Hai mức giá · Phúc Đồng và Hà Đông.</strong> Một hội sách bán 80 cuốn vở, gồm loại giá 12 nghìn đồng và loại giá 18 nghìn đồng. Cả hai loại đều được giảm 10% và tổng thu là 999 nghìn đồng. Có bao nhiêu cuốn mỗi loại được bán?</p>
+<details class="check"><summary>Đối chiếu câu 2</summary><p>Trước giảm giá, 80 cuốn có tổng giá \(999/0{,}9=1110\) nghìn đồng. Nếu tất cả đều là loại 12 nghìn thì tổng chỉ là 960 nghìn. Mỗi lần thay một cuốn bằng loại 18 nghìn, tổng tăng 6 nghìn, nên có \((1110-960)/6=25\) cuốn loại 18 nghìn và 55 cuốn loại 12 nghìn.</p></details>
+<p><strong>3. Diện tích khăn · Ngọc Lâm và Cầu Diễn.</strong> Mặt bàn tròn có đường kính 100 cm. Một khăn tròn đặt đồng tâm với bàn, rủ đều 15 cm qua mép. Bỏ qua độ dày và nếp gấp. Tính diện tích vải nằm ngoài mặt bàn theo \(\pi\).</p>
+<details class="check"><summary>Đối chiếu câu 3</summary><p>Bán kính bàn là 50 cm, bán kính khăn là 65 cm. Phần vải ngoài mặt bàn có diện tích bằng hiệu hai diện tích hình tròn: \(\pi(65^2-50^2)=1725\pi\) cm². Không lấy \(\pi\cdot15^2\): phần vải cần tính là một vành khuyên, không phải một hình tròn bán kính 15 cm.</p></details>
+<h2>Năm đề PDF để tự luyện · 2025–2026</h2>
+<ul>
+<li><a href="de/hk1-toan9-2025-2026/phuc-dong.pdf">THCS Phúc Đồng (PDF)</a> — lập hệ từ hai mức giảm giá.</li>
+<li><a href="de/hk1-toan9-2025-2026/ngoc-lam.pdf">THCS Ngọc Lâm (PDF)</a> — diện tích bàn và phần khăn rủ ngoài mép.</li>
+<li><a href="de/hk1-toan9-2025-2026/trung-vuong.pdf">THCS Trưng Vương (PDF)</a> — tìm số câu đúng tối thiểu bằng bất phương trình.</li>
+<li><a href="de/hk1-toan9-2025-2026/ha-dong.pdf">Phường Hà Đông (PDF)</a> — lập hệ từ số vé và doanh thu hai loại vé.</li>
+<li><a href="de/hk1-toan9-2025-2026/cau-dien.pdf">THCS Cầu Diễn (PDF)</a> — tính diện tích phần vải từ hai đường kính.</li>
+</ul>
+<h2>Bốn đề tham khảo ban đầu</h2>
 <ul><li>THCS Ngô Gia Tự, đề cuối kỳ I 2025–2026: cấu trúc 5 bài, bài toán vượt kế hoạch và hệ thức trong hình hai tiếp tuyến.</li>
 <li>THCS Ái Mộ, mã đề 902, 2025–2026: hệ phương trình, bất phương trình và chứng minh bốn điểm cùng thuộc một đường tròn.</li>
 <li>THCS Ngọc Thụy, mã đề T9-G1-901, 2025–2026: tam giác vuông tạo bởi vật và bóng; phương trình chứa căn cuối đề.</li>
