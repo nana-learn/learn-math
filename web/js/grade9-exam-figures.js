@@ -1,0 +1,57 @@
+// Coordinates are in the mathematical plane (y upwards). Segments in `guide`
+// highlight the construction used in the proof; they are also dashed for print.
+const g9SolutionFigure = (() => {
+  const r = Math.sqrt(3) / 2;
+  const circle = [[0, 0, 1]];
+  const base = { O:[0,0], A:[2,0], B:[.5,r], C:[.5,-r], H:[.5,0] };
+  const semi = { A:[-1,0], O:[0,0], B:[1,0], M:[-.6,.8], C:[-1,.5], D:[1,2] };
+  const annulus = { points:{O:[0,0], U:[.7,0], V:[1,0]}, circles:[[0,0,1],[0,0,.7]], lines:['O U V'], offsets:{U:[-5,18],V:[10,5]} };
+  const tri = {points:{A:[0,0],H:[2.6,0],B:[2.6,1]}, lines:['A H B A'], right:['A H B']};
+  const lamp = a => [Math.sin(a*Math.PI/180),-Math.cos(a*Math.PI/180)];
+  const layouts = {
+    flight:tri, shadow:{points:{B:[0,0],H:[2,0],A:[2,1.08]},lines:['B H A B'],right:['B H A']}, tree:tri,
+    pasture:{points:{A:[0,1],B:[1,1],C:[1,0],D:[0,0],E:[.3,1],F:[0,.7]},lines:['A B C D A'],arcs:[['E','F',.3,1]],guide:['E A F']},
+    annulus, fan:{extent:[[0,1]],points:{O:[0,0],A:[-Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)],B:[Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)]},lines:['A O B'],arcs:[['A','B',1,1]]},
+    pendulum:{points:{O:[0,0],A:lamp(-15),B:lamp(15),C:lamp(0),D:lamp(9)},lines:['A O B'],guide:['O C','O D'],arcs:[['A','B',1,0]],offsets:{A:[-10,15],B:[12,10],C:[-6,17],D:[0,26]}},
+    ngt:{points:{...base,I:[1,0]},circles:circle,lines:['B A C','B O C','O A'],guide:['B C'],right:['O B A','O H B']},
+    sector:{points:{...base,D:[-.5,-r]},circles:circle,lines:['B A C D B','O A','O C'],guide:['B C','O D'],arcs:[['D','C',1,0]]},
+    midpoint:{points:{...base,M:[1,0],N:[-1,0],D:[-.5,-r],E:[-.25,-r/2],K:[.125,-3*r/4],L:[3.5,-r]},circles:circle,lines:['B L D B','A C','N A','B C'],guide:['A D','C E'],offsets:{D:[-10,12],C:[0,16],K:[5,16],E:[-10,0],O:[-10,-5]}},
+    aimo:{points:{A:[-1,0],B:[1,0],O:[0,0],C:[.6,.8],D:[.6,-.8],F:[5/3,0],H:[.6,0],I:[-.2,.4],M:[-1,2]},circles:circle,lines:['A M F D','A F','A C B','C D','O C'],guide:['M O','O D'],right:['C H B']},
+    orthocenter:{points:{A:[1,0],O:[0,0],C:[-1,0],M:[1,2],B:[-.6,.8],H:[.2,.4],K:[0,2],N:[0,1.25],Q:[-1.5,2]},circles:circle,lines:['C A M B','A B','C K','O M'],guide:['M Q N M','O K','O Q'],offsets:{K:[0,-10],N:[10,5],H:[10,3]}},
+    truong:{points:{A:[-1,0],O:[0,0],B:[1,0],M:[-1,2],C:[.6,.8],E:[0,1],I:[.5,0],D:[1,.5]},circles:circle,lines:['A B M A','M C B','M O','A C','A E'],guide:['O D B','I D'],offsets:{E:[-8,-10],C:[0,-10],D:[12,4]}},
+    caudien:{points:{...semi,H:[-.6,0],E:[-1,1]},circles:circle,lines:['E A B D C','E B','A M'],guide:['O C','M H','C H D'],right:['M H B']},
+    newton:{points:{...semi,P:[-5/3,0],F:[-1,1],E:[1,4]},circles:circle,lines:['P B E A F B','P D'],guide:['P E','M O'],offsets:{P:[-10,10],C:[-10,4],F:[-10,0]}},
+    garden:{points:{M:[0,0],A:[4,0],N:[5,0],B:[0,4],C:[5,1]},lines:['M N C B M','B A C'],right:['B A C']},
+    page:{points:{A:[0,0],B:[20,0],C:[20,30],D:[0,30],E:[2,3],F:[18,3],G:[18,27],H:[2,27]},lines:['A B C D A'],guide:['E F G H E']},
+    expanded:{points:{A:[0,0],B:[3,0],C:[3,2],D:[0,2],E:[4,0],F:[4,2.7],G:[0,2.7]},lines:['A E F G A'],guide:['B C D']},
+    diagonal:{points:{A:[0,0],B:[1.7,0],C:[1.7,1],D:[0,1]},lines:['A B C D A'],guide:['A C'],right:['A B C']},
+    tank:{points:{A:[0,0],B:[3,0],C:[3.7,.6],D:[.7,.6],E:[0,1.2],F:[3,1.2],G:[3.7,1.8],H:[.7,1.8]},lines:['A B C G F B','A E F','E H G'],guide:['A D C','D H']},
+    squares:{points:{A:[0,0],B:[4,0],C:[4,3],D:[0,3],E:[0,2],F:[1,2],G:[1,3],H:[2.5,0],I:[2.5,1.5],J:[4,1.5]},lines:['A B C D A'],guide:['E F G','H I J']},
+  };
+  for (const [id, outer, lower] of [['lam901','S','A'],['lam902','A','C']]) {
+    layouts[id] = {points:{O:[0,0],[outer]:[2,0],B:[.5,r],[lower]:[.5,-r],H:[.5,0],M:[1.25,0],D:[-.5,-r],N:[13/14,3*r/7],J:[-.5,0]}, circles:circle,
+      lines:[`B ${outer} ${lower} D B`,`B ${lower}`,`D N`,`B M`,`J ${outer}`],guide:['D J','O B'],offsets:{N:[10,0],M:[0,17],H:[0,17],J:[-2,17]}};
+  }
+  const b = 2.4, h = Math.sqrt(b*b-1.152**2);
+  layouts.hadong = {points:{A:[0,0],B:[3,0],C:[0,4],O:[1.5,2],H:[1.92,1.44],M:[-1.92,1.44],I:[0,1.44],D:[1.92,-1.44],P:[.6912+.8*h,.9216-.6*h],Q:[.6912-.8*h,.9216+.6*h]},circles:[[0,0,b],[1.5,2,2.5]],lines:['A B C A','C M D B','A H','H M'],guide:['P Q','A O'],offsets:{O:[3,-10],H:[10,5],P:[12,6]}};
+
+  function render(id, caption) {
+    const s = layouts[id];
+    if (!s) throw new Error(`Unknown exam diagram: ${id}`);
+    const bounds = Object.values(s.points).concat(s.extent || []);
+    for (const [x,y,radius] of s.circles || []) bounds.push([x-radius,y-radius],[x+radius,y+radius]);
+    const xs=bounds.map(p=>p[0]), ys=bounds.map(p=>p[1]);
+    const xmin=Math.min(...xs), xmax=Math.max(...xs), ymin=Math.min(...ys), ymax=Math.max(...ys);
+    const scale=Math.min(390/(xmax-xmin),260/(ymax-ymin));
+    const width=Math.ceil((xmax-xmin)*scale)+68, height=Math.ceil((ymax-ymin)*scale)+64;
+    const xy=([x,y])=>[34+(x-xmin)*scale,32+(ymax-y)*scale];
+    const point=name=>xy(s.points[name]);
+    const poly=(path,guide=false)=>`<polyline class="${guide?'guide':'edge'}" points="${path.split(' ').map(point).join(' ')}"/>`;
+    const circles=(s.circles||[]).map(([x,y,r])=>{const [cx,cy]=xy([x,y]);return `<circle class="edge" cx="${cx}" cy="${cy}" r="${scale*r}"/>`;});
+    const marks=(s.right||[]).map(names=>{const [a,v,b]=names.split(' ').map(point);const arm=p=>p.map((x,i)=>7*(x-v[i])/Math.hypot(p[0]-v[0],p[1]-v[1]));const p=arm(a),q=arm(b);return `<polyline class="edge" points="${[p,p.map((x,i)=>x+q[i]),q].map(t=>t.map((x,i)=>x+v[i])).join(' ')}"/>`;});
+    const arcs=(s.arcs||[]).map(([a,b,r,sweep])=>`<path class="edge" d="M ${point(a)} A ${r*scale} ${r*scale} 0 0 ${sweep} ${point(b)}"/>`);
+    const labels=Object.entries(s.points).map(([name,p])=>{const [x,y]=xy(p);const [dx,dy]=s.offsets?.[name]||[8,-7];return `<circle class="dot" cx="${x}" cy="${y}" r="2.3"/><text x="${x+dx}" y="${y+dy}" text-anchor="middle">${name}</text>`;});
+    return `<figure class="exam-diagram"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(caption)}">${[...circles,...s.lines.map(p=>poly(p)),...(s.guide||[]).map(p=>poly(p,true)),...arcs,...marks,...labels].join('')}</svg><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+  }
+  return render;
+})();
