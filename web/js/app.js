@@ -481,6 +481,18 @@ function chapterView(course, chapterId) {
     </section>`;
 }
 
+function examSolutionBlock(lesson) {
+  if (!lesson.solution) return "";
+  const paragraphs = lesson.solution.trim().split("\n").map(line => {
+    const text = line.trim();
+    return text.startsWith("# ") ? `<h3>${escapeHtml(text.slice(2))}</h3>` : `<p>${escapeHtml(text)}</p>`;
+  }).join("\n");
+  return `<details class="check exam-solution"><summary>Xem lời giải</summary>
+    ${paragraphs}
+    ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: "Đối chiếu với đáp án trong PDF" }]) : ""}
+  </details>`;
+}
+
 function lessonView(course, id) {
   const lesson = course.lessons.find((l) => l.id === id);
   if (!lesson) {
@@ -530,7 +542,7 @@ function lessonView(course, id) {
       <h1>${escapeHtml(lesson.title)}</h1>
       <p class="lede">${escapeHtml(ch ? ch.title : "")}</p>
       ${paperView(lesson)}
-      <div class="body">${lesson.body}</div>
+      <div class="body">${lesson.body}${examSolutionBlock(lesson)}</div>
       ${videoBlock(lesson)}
       ${
         lesson.exercises.length

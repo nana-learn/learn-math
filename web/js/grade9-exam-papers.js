@@ -33,7 +33,9 @@
       paperNote: `Toán 9 · Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
-      body: key ? `<details class="check"><summary>Đáp án trong tài liệu</summary><p><a href="${pdf}#page=${key}" target="_blank" rel="noopener">Mở hướng dẫn chấm / lời giải từ trang ${key}</a></p></details>` : "",
+      solution: G9_EXAM_SOLUTIONS[code ? `${slug}-${code.toLowerCase()}` : slug],
+      solutionPDF: key ? `${pdf}#page=${key}` : null,
+      body: "",
       exercises: [],
     });
   }
