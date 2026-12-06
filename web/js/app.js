@@ -315,6 +315,7 @@ function courseView(course) {
       ${
         n
           ? `<div class="actions">
+              ${course.examChapterId ? `<a class="btn" href="#/g/${course.id}/ch/${course.examChapterId}">Đề thi</a>` : ""}
               <a class="btn" href="#/g/${course.id}/lessons">Vào bài học</a>
               ${first ? `<a class="btn ghost" href="#/g/${course.id}/lesson/${first.id}">Bắt đầu từ Bài 1</a>` : ""}
             </div>
@@ -327,7 +328,7 @@ function courseView(course) {
       ${lessonLink(course, featured, progressFor(course.id))}
     </section>` : ""}
     ${parentGuideBlock(course)}
-    ${examLessonsBlock(course)}
+    ${course.examChapterId ? "" : examLessonsBlock(course)}
     ${papersBlock(course)}
     ${
       n
@@ -521,7 +522,9 @@ function lessonView(course, id) {
     })
     .join("");
   return `
-    <p class="back"><a href="#/g/${course.id}/lessons">${kid ? "← Các bài học" : "← Tất cả bài học"}</a></p>
+    <p class="back">${course.examChapterId && course.examChapterId === lesson.chapter
+      ? `<a href="#/g/${course.id}/ch/${course.examChapterId}">← Danh sách đề thi</a>`
+      : `<a href="#/g/${course.id}/lessons">${kid ? "← Các bài học" : "← Tất cả bài học"}</a>`}</p>
     <article class="article${kid ? " grade-2" : ""}">
       <span class="stamp">${escapeHtml(kid ? "Toán lớp 2" : course.title)} · ${kid ? "Chủ đề" : "Chương"} ${lesson.chapter}</span>
       <h1>${escapeHtml(lesson.title)}</h1>

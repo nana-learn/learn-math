@@ -2,8 +2,9 @@
 {
   const course = COURSES.find(c => c.id === "9");
   const chapter = 11;
-  course.chapters.push({ id: chapter, label: "Ôn tập", title: "Đề cuối học kỳ I" });
-  course.examListNote = "Chọn trường và mã đề để xem từng trang đề gốc hoặc mở bản PDF.";
+  course.examChapterId = chapter;
+  course.chapters.push({ id: chapter, label: "Đề thi", title: "Đề cuối học kỳ I Toán 9 – Hà Nội",
+    intro: "Chọn trường và mã đề bên dưới. Mỗi đề có trang riêng để xem đề gốc hoặc mở PDF." });
 
   // Số trang dưới đây là số trang vật lý trong PDF, không phải số trang in trên đề.
   const papers = [
