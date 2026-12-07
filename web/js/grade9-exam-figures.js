@@ -144,6 +144,15 @@ const g9SolutionFigure = (() => {
   layouts.tanTrieuMidline = {points:ttPoints('A','O','B','C','M','H','D'),arcs:[['A','B',1,1]],lines:['A O B D M C A','A M H B'],guide:['O H D','O M'],right:['A M B','O H M','O M D','O B D'],offsets:{A:[-11,16],O:[0,17],B:[10,16],C:[-11,-3],M:[-9,-11],H:[12,10],D:[11,-5]}};
   layouts.tanTrieuPerpendicular = {points:ttPoints('O','M','H','K','E','F'),lines:['O H K E M F O','F K'],guide:['M H E','M K'],right:['K H M','K E M','M F K'],offsets:{O:[-11,15],M:[-11,-8],H:[16,10],K:[13,-1],E:[0,-10],F:[-15,3]}};
 
+  const fanEdge = [Math.cos(Math.PI/12),Math.sin(Math.PI/12)];
+  layouts.nguyenDuFan = {points:{O:[0,0],A:[-fanEdge[0],fanEdge[1]],B:fanEdge,U:[-.4*fanEdge[0],.4*fanEdge[1]],V:fanEdge.map(x=>.4*x)},extent:[[0,1]],lines:['A U O V B'],arcs:[['A','B',1,1],['U','V',.4,1]],offsets:{O:[0,18],A:[-9,11],B:[11,10],U:[-9,17],V:[9,17]}};
+  const nd = {A:[-1,0],O:[0,0],B:[1,0],C:[.6,.8],M:[-1,2],F:[5/3,0],D:[0,2],H:[0,1.25],I:[-.5,1],G:[1.5,2]};
+  const ndPoints = (...names) => Object.fromEntries(names.map(name => [name, nd[name]]));
+  const ndArc = [['A','B',1,1]];
+  layouts.nguyenDuCyclic = {points:ndPoints('A','O','B','C','M'),arcs:ndArc,guideCircles:[[-.5,1,Math.sqrt(5)/2]],lines:['O A M C O','O B'],guide:['O M'],right:['O A M','O C M'],offsets:{A:[-12,15],O:[4,17],B:[13,12],C:[14,-4],M:[-9,-10]}};
+  layouts.nguyenDuTangent = {points:ndPoints('A','O','B','C','M','F'),arcs:ndArc,lines:['M A O B F C M','A C','C B','O C'],guide:['O M'],right:['O C F','A C B'],offsets:{A:[-12,15],O:[-7,18],B:[-3,18],F:[12,13],C:[13,0],M:[-11,-10]}};
+  layouts.nguyenDuCollinear = {points:ndPoints('A','O','B','C','M','D','H','I','G'),arcs:ndArc,lines:['M A O B C D O','M I O C G','M H C'],guide:['M D G','I H G'],right:['O I H','A O D'],offsets:{A:[-12,16],O:[-2,18],B:[12,15],C:[15,-5],M:[-12,-8],D:[-2,-10],H:[13,14],I:[-14,0],G:[12,-9]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);

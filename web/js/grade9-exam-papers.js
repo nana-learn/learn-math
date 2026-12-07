@@ -29,6 +29,7 @@
     { slug: "giang-bien", school: "THCS Giang Biên", code: "02", pages: [13, 14], key: 15, walkthrough: g9GiangBien02Walkthrough },
     { slug: "duc-giang", school: "THCS Đức Giang", pages: [1], key: 2, walkthrough: g9DucGiangWalkthrough },
     { slug: "tan-trieu", school: "THCS Tân Triều", pages: [1], walkthrough: g9TanTrieuWalkthrough },
+    { slug: "nguyen-du", school: "THCS Nguyễn Du", pages: [1], walkthrough: g9NguyenDuWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
     const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;
