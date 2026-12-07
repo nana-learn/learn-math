@@ -19,7 +19,7 @@
     { slug: "giang-bien", school: "THCS Giang Biên", code: "1", pages: [12, 13], key: 14, walkthrough: g7GiangBien1Walkthrough },
     { slug: "giang-bien", school: "THCS Giang Biên", code: "2", pages: [18, 19], key: 20, walkthrough: g7GiangBien2Walkthrough },
     { slug: "do-ngoc-du", school: "THCS Đỗ Ngọc Du", pages: [3, 4], key: 5, walkthrough: g7DoNgocDuWalkthrough },
-    { slug: "duc-giang", school: "THCS Đức Giang", pages: [1], key: 2 },
+    { slug: "duc-giang", school: "THCS Đức Giang", pages: [1], key: 2, walkthrough: g7DucGiangWalkthrough },
     { slug: "ai-mo", school: "THCS Ái Mộ", code: "701", pages: [1, 2], key: 5 },
     { slug: "ai-mo", school: "THCS Ái Mộ", code: "702", pages: [3, 4], key: 8 },
     { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T7-CK1-711", pages: [1] },
