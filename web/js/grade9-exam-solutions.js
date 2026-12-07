@@ -23,48 +23,6 @@ Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
 Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
 ! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'ngoc-thuy-t9-g1-901': `# Bài I · Tính với căn rồi giải phương trình
-## 1a) Gom các căn cùng loại
-Tìm số chính phương trong mỗi số dưới căn: 32 = 16·2, 8 = 4·2, 50 = 25·2. Vì vậy biểu thức thành 4√2 − 3·2√2 + 2·5√2 = (4 − 6 + 10)√2 = 8√2. Chỉ cộng các hệ số, không cộng số dưới dấu căn.
-## 1b) Chú ý dấu bên trong bình phương
-Viết √27 = 3√3. Căn của (√3 − 2)² là |√3 − 2|, không phải luôn bằng √3 − 2. Vì 3 < 4 nên √3 < 2; giá trị tuyệt đối bằng 2 − √3. Kết quả: 5 − 6√3 + (2 − √3) = 7 − 7√3.
-## 1c) Dùng biểu thức liên hợp để bỏ căn ở mẫu
-Mẫu √2 − 1 gợi thừa số √2 + 1 vì tích của chúng là 2 − 1 = 1. Nhân cả tử và mẫu: 2/(√2 − 1) = 2(√2 + 1). Tương tự, 3/√2 = 3√2/2. Biểu thức trở thành 3 − 2√2 − 2 + 3√2/2 = 1 − √2/2.
-## 2a) Đưa cả hai căn về √(x − 2)
-Điều kiện là x ≥ 2 vì cả x − 2 và 9(x − 2) phải không âm. Do √(9x − 18) = 3√(x − 2), vế trái là √(x − 2) + 3·3√(x − 2) = 10√(x − 2). Chia cho 10, được √(x − 2) = 1, hay x − 2 = 1. Nhận x = 3; thử lại vế trái là 1 + 3·3 = 10.
-## 2b) Thế từ phương trình đơn giản hơn
-Từ −x + 2y = 3, chuyển vế được x = 2y − 3. Thay vào phương trình đầu:
-= 2(2y − 3) − 3y = −5 ⇒ y − 6 = −5 ⇒ y = 1.
-Thế ngược lại x = 2·1 − 3 = −1. Kiểm tra: 2(−1) − 3·1 = −5 và −(−1) + 2·1 = 3.
-## 2c) Nhân cả hai vế với 15
-15 chia hết cho 3 và 5 và dương, nên bỏ được mẫu mà không đổi chiều. Ta có 5(x − 1) + 3(3 − x) ≥ 30. Khai triển được 5x − 5 + 9 − 3x ≥ 30; thu gọn 2x + 4 ≥ 30. Chia sau khi chuyển 4 sang phải, được x ≥ 13; lấy cả 13 vì dấu là ≥.
-# Bài II · Phân biệt vốn và tiền lãi
-> Vốn tổng cộng 250 triệu; 15 triệu là lãi. Đừng cộng cả vốn vào phương trình tiền lãi.
-Gọi u (triệu đồng) là tiền gửi ngân hàng, với 0 < u < 250. Tiền mua vàng là 250 − u. Lãi ngân hàng bằng 0,05u; lãi từ vàng bằng 0,07(250 − u). Có 0,05u + 0,07(250 − u) = 15.
-Khai triển: 0,05u + 17,5 − 0,07u = 15. Đưa hằng số sang phải: −0,02u = −2,5, nên u = 125. Phần còn lại là 125 triệu. Kiểm tra: 6,25 triệu tiền lãi ngân hàng cộng 8,75 triệu lãi vàng đúng 15 triệu.
-# Bài III · Đọc hình để chọn định lý
-## 1) Góc của tia nắng
-@figure shadow Với góc ở đầu bóng B, BH = 600 m là cạnh kề, AH = 325 m là cạnh đối.
-Biết cạnh đối và cạnh kề, chọn tan: tan α = AH/BH = 325/600. Muốn tìm góc, dùng tan nghịch đảo ở chế độ độ (DEG), được khoảng 28,44°. Làm tròn đến độ: 28°. Kiểm tra α < 45° vì cạnh đối ngắn hơn cạnh kề.
-@figure midpoint Kéo dài DC gặp AB tại L. H là chân đường vuông góc trên AO; M, N là hai giao điểm của tia AO với đường tròn.
-## 2a) Bốn điểm cùng thuộc một đường tròn
-${circleAO}
-## 2b) Chứng minh vuông góc và so sánh hai tích
-${axisAO} Vậy BH là đường cao của tam giác vuông ABO. Hai tam giác AHB và ABO đồng dạng (góc A chung, góc vuông tương ứng), cho AH/AB = AB/AO. Suy ra AH·AO = AB². Theo Pythagore, AB² = AO² − R².
-Trên tia đi từ A qua O, M nằm trước O và N nằm sau O. Vì OM = ON = R, ta có AM = AO − R, AN = AO + R. Nhân và dùng hiệu hai bình phương: AM·AN = AO² − R². Hai tích bằng nhau vì cùng bằng một biểu thức, không cần tính từng độ dài.
-## 2c) Tìm đường phụ để dùng Ta-lét
-${halfCE}
-# Bài IV · Ghép hai bình phương
-> Đừng vội bình phương hai vế. Hãy hỏi: lấy u = √(x + 1) thì đã có đủ ba hạng tử để ghép (u − 1)² chưa?
-Với x ≥ −1, viết x + 2 = (x + 1) + 1. Khi đó x + 2 − 2√(x + 1) = u² − 2u + 1 = (u − 1)². Vế trái phương trình là x² + (u − 1)².
-Mỗi bình phương không âm. Tổng bằng 0 buộc x = 0 và u = 1. Thử x = 0 cho u = √1 = 1, nên x = 0 là nghiệm duy nhất.
-# Tự luyện · Ngọc Thụy
-? Rút gọn √18 + |1 − √2|.
-? Tháp cao 30 m, bóng dài 30 m. Góc giữa tia nắng và mặt đất bằng bao nhiêu?
-? Trong hình câu III.2, nếu AO = 13 cm và R = 5 cm, tìm AM·AN và AB.
-: √18 = 3√2, |1 − √2| = √2 − 1; tổng là 4√2 − 1.
-: tan α = 30/30 = 1, nên α = 45°.
-: AM·AN = (13 − 5)(13 + 5) = 144 cm²; AB = √144 = 12 cm.`,
     'phuc-dong-901': `# Bài I · Rút gọn rồi mới giải
 ## 1) Đưa mọi căn về √5
 20 = 4·5, 45 = 9·5, 80 = 16·5. Lấy căn từng thừa số chính phương: √20 = 2√5, √45 = 3√5, √80 = 4√5. Thay vào: A = (2 + 3/3 − 0,75·4)√5 = 0. Dấu trừ áp dụng cả cho hệ số 0,75·4.

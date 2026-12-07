@@ -33,6 +33,11 @@ const g9SolutionFigure = (() => {
     tank:{points:{A:[0,0],B:[3,0],C:[3.7,.6],D:[.7,.6],E:[0,1.2],F:[3,1.2],G:[3.7,1.8],H:[.7,1.8]},lines:['A B C G F B','A E F','E H G'],guide:['A D C','D H']},
     squares:{points:{A:[0,0],B:[4,0],C:[4,3],D:[0,3],E:[0,2],F:[1,2],G:[1,3],H:[2.5,0],I:[2.5,1.5],J:[4,1.5]},lines:['A B C D A'],guide:['E F G','H I J']},
   };
+  // Use the same positions across all three views of the Ngọc Thụy proof.
+  const {A,B,C,O,H,M,N,D,E,K,L} = layouts.midpoint.points;
+  layouts.ngocThuyTangents = {points:{A,B,C,O},circles:circle,guideCircles:[[1,0,1]],lines:['O B A C O'],guide:['O A'],right:['A B O','A C O'],offsets:{C:[4,17]}};
+  layouts.ngocThuySecant = {points:{A,B,O,H,M,N},circles:circle,lines:['A N','A B O'],guide:['B H'],right:['A B O','B H A'],offsets:{O:[0,17],H:[0,17],M:[0,17],N:[0,17]}};
+  layouts.ngocThuyTalet = {points:{B,D,L,A,C,E,K},lines:['B D L B','B C'],guide:['D A','C E'],right:['D B A','C E B'],offsets:{D:[-10,15],B:[-4,-9],E:[-8,3],C:[0,17],K:[5,16],L:[10,13]}};
   for (const [id, outer, lower] of [['lam901','S','A'],['lam902','A','C']]) {
     layouts[id] = {points:{O:[0,0],[outer]:[2,0],B:[.5,r],[lower]:[.5,-r],H:[.5,0],M:[1.25,0],D:[-.5,-r],N:[13/14,3*r/7],J:[-.5,0]}, circles:circle,
       lines:[`B ${outer} ${lower} D B`,`B ${lower}`,`D N`,`B M`,`J ${outer}`],guide:['D J','O B'],offsets:{N:[10,0],M:[0,17],H:[0,17],J:[-2,17]}};
