@@ -23,6 +23,9 @@
     { slug: "ai-mo", school: "THCS Ái Mộ", code: "701", pages: [1, 2], key: 5, walkthrough: g7AiMo701Walkthrough },
     { slug: "ai-mo", school: "THCS Ái Mộ", code: "702", pages: [3, 4], key: 8, walkthrough: g7AiMo702Walkthrough },
     { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T7-CK1-711", pages: [1], walkthrough: g7NgocThuyWalkthrough },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "701", pages: [1, 2], walkthrough: g7PhucDong701Walkthrough },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "702", pages: [3, 4], walkthrough: g7PhucDong702Walkthrough },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "703", pages: [5, 6], walkthrough: g7PhucDong703Walkthrough },
   ];
 
   for (const [i, { slug, school, code, pages, key, walkthrough }] of papers.entries()) {
