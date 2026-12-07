@@ -66,6 +66,16 @@ const g9SolutionFigure = (() => {
   layouts.hadongReflect = {points:{A:haA,B:haB,C:haC,H:haH,M:haM,I:haI,D:haD},circles:[[0,0,b]],lines:['A B C A','C M A D B','H I M','A H'],right:['A H C','A M C','A D B'],offsets:{H:[9,9],M:[-11,-4],I:[-8,-8],A:[-9,16],D:[6,17]}};
   layouts.hadongMidline = {points:{A:haA,B:haB,C:haC,O:haO,H:haH,M:haM,"B′":[-3,0]},lines:["B C B′ B","A H","A M"],guide:['A O'],right:['A H C','A M C'],offsets:{A:[5,16],H:[9,9],M:[-16,0],"B′":[-10,14]}};
 
+  // Bài IV.1 uses B = 60°. The proof views use a 3–4–5 triangle so the
+  // parallelogram and the orthocenter have room for separate labels.
+  layouts.trinhFlagpole = {points:{B:[0,0],H:[5,0],A:[5,5*Math.tan(68*Math.PI/180)]},lines:['B H A B'],right:['B H A'],offsets:{B:[-10,15],H:[12,15],A:[10,-8]}};
+  layouts.trinhHeight = {points:{A:[0,0],B:[7/Math.sqrt(3),0],C:[0,7],H:[7*Math.sqrt(3)/4,7/4]},lines:['A B H C A'],guide:['A H'],right:['B A C','B H A'],offsets:{A:[-10,16],B:[11,15],C:[-10,-9],H:[13,-1]}};
+  const trinh = {A:[0,0],B:[3,0],C:[0,4],H:[48/25,36/25],M:[48/25,0],N:[0,36/25],K:[-27/25,36/25],E:[1.5,2],O:[24/25,18/25],F:[432/625,576/625],I:[768/175,-324/175]};
+  const trinhPoints = (...names) => Object.fromEntries(names.map(name => [name, trinh[name]]));
+  layouts.trinhProjections = {points:trinhPoints('A','B','C','H','M','N'),lines:['A M B H C N A','M H N','A H'],right:['A M H','A N H','B H A'],offsets:{A:[-11,16],B:[11,15],C:[-11,-9],H:[13,1],M:[-2,16],N:[-12,4]}};
+  layouts.trinhMidline = {points:trinhPoints('A','B','C','H','M','N','K','E','O'),lines:['A M B H N K A','A N C E H','C K'],guide:['A O H','K O B','O E'],offsets:{A:[-11,16],B:[12,15],C:[-9,-9],H:[12,-1],M:[-1,16],N:[-10,17],K:[-11,-7],E:[10,-6],O:[-3,17]}};
+  layouts.trinhOrthocenter = {points:trinhPoints('A','B','C','H','M','N','E','O','F','I'),lines:['A M B','A N C E H B I A','N F O M I','A F E'],guide:['A O H','E O'],right:['I H A','N F E'],offsets:{A:[-11,15],B:[10,13],C:[-10,-8],H:[12,-3],M:[-4,17],N:[-11,3],E:[10,-4],O:[9,-4],F:[-12,-12],I:[10,14]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
