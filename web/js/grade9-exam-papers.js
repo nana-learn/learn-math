@@ -21,6 +21,7 @@
     { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1], walkthrough: g9CauDienWalkthrough },
     { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3, walkthrough: g9NewtonPascalWalkthrough },
     { slug: "chu-van-an", school: "THCS Chu Văn An", pages: [1], walkthrough: g9ChuVanAnWalkthrough },
+    { slug: "dich-vong", school: "THCS Dịch Vọng", pages: [1, 2], walkthrough: g9DichVongWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
     const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;

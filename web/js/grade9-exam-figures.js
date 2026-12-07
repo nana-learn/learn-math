@@ -84,6 +84,15 @@ const g9SolutionFigure = (() => {
   layouts.chuVanAnSimilar = {points:chuPoints('A','B','C','D','O','T'),circles:[[0,2/3,Math.hypot(3,2/3)]],lines:['A B D C A','A O T C','A D'],guide:['O C'],right:['A D B','A C T'],offsets:{A:[-11,-9],B:[-12,13],C:[13,-9],D:[0,17],O:[10,-8],T:[9,17]}};
   layouts.chuVanAnProjection = {points:chuPoints('A','B','C','F','I','M','T'),guideCircles:[[.5,1.5,Math.sqrt(34)/2]],lines:['A F B M C A','A I T B','C F','C I'],guide:['F M I'],right:['B F C','A B T','A I C'],offsets:{A:[-9,-10],B:[-12,12],C:[14,-8],F:[-12,-4],I:[-5,16],M:[1,17],T:[13,12]}};
 
+  const dv = {A:[-1,0],B:[1,0],O:[0,0],C:[-1,2],M:[.6,.8],K:[0,1],H:[.6,0],I:[.6,.4]};
+  const dvPoints = (...names) => Object.fromEntries(names.map(name => [name, dv[name]]));
+  const dvArc = [['A','B',1,1]];
+  layouts.dichVongPizza = {points:{O:[0,0],A:[1,0],B:[Math.SQRT1_2,Math.SQRT1_2]},circles:circle,lines:['A O B'],sectors:[['O','A','B',1,0]],offsets:{O:[-10,15],A:[12,5],B:[11,-6]}};
+  layouts.dichVongCyclic = {points:dvPoints('A','O','B','C','M'),arcs:dvArc,guideCircles:[[-.5,1,Math.sqrt(5)/2]],lines:['C A O B','C M O'],guide:['O C'],right:['O A C','O M C'],offsets:{A:[-10,16],O:[3,17],B:[12,15],M:[12,-5],C:[-11,-9]}};
+  layouts.dichVongSecant = {points:dvPoints('A','O','B','C','K'),arcs:dvArc,lines:['C A O B K C','A K'],right:['C A B','A K B'],offsets:{A:[-9,17],O:[0,17],B:[13,12],C:[-11,-8],K:[10,-12]}};
+  layouts.dichVongMidpoint = {points:dvPoints('A','O','H','B','C','M','I'),arcs:dvArc,lines:['C A O H B M C','M I H','O M'],guide:['O C','C B'],right:['O A C','O M C','M H B'],offsets:{A:[-10,16],O:[0,17],H:[0,17],B:[13,12],C:[-11,-8],M:[13,-5],I:[-12,9]}};
+  layouts.dichVongGutter = {points:{A:[0,1],B:[0,0],C:[2,0],D:[2,1]},lines:['A B C D'],guide:['A D'],right:['A B C','B C D'],offsets:{A:[-11,-7],B:[-10,16],C:[10,16],D:[11,-7]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
