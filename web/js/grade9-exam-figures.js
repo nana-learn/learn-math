@@ -162,6 +162,14 @@ const g9SolutionFigure = (() => {
   layouts.ngoSiLienAuxiliary = {points:nslPoints('O','M','A','B','D','H','L','N','K'),lines:['L O H M N D K A N H B','D A','D L','O D','O A'],right:['O L D','O H N','O D K','D A K'],offsets:{A:[13,7],B:[0,-9],O:[-4,-9],H:[0,-9],M:[11,10],D:[-12,3],L:[-10,-8],N:[13,0],K:[8,17]}};
   layouts.ngoSiLienPerpendicular = {points:nslPoints('O','H','M','N','K'),lines:['O H M K N H','O N'],right:['O H N'],offsets:{O:[-11,-8],H:[0,-9],M:[12,10],N:[-12,0],K:[7,17]}};
 
+  layouts.hoangLietDive = {points:{A:[0,0],C:[Math.cos(21*Math.PI/180),0],B:[Math.cos(21*Math.PI/180),-Math.sin(21*Math.PI/180)]},lines:['A C B A'],right:['A C B'],offsets:{A:[-10,-8],C:[10,-8],B:[11,15]}};
+  const hl = {O:[0,0],M:[2,0],A:[1.6,.8],B:[.5,r],C:[.5,-r],H:[.5,0],K:[.5,.25]};
+  const hlPoints = (...names) => Object.fromEntries(names.map(name => [name, hl[name]]));
+  layouts.hoangLietCyclic = {points:hlPoints('O','M','A','B'),circles:circle,guideCircles:[[1,0,1]],lines:['O A M B O'],guide:['O M'],right:['O A M','O B M'],offsets:{O:[-10,14],M:[11,13],A:[9,-10],B:[-7,-10]}};
+  layouts.hoangLietTangents = {points:hl,circles:circle,lines:['O K A M B K H C M','O B','O C','O H M'],right:['O A M','O B M','O C M','O H B'],offsets:{O:[-10,15],M:[11,13],A:[10,-5],B:[-7,-10],C:[0,17],K:[-13,-5],H:[9,14]}};
+  // Same parallel-line construction as Ngọc Thụy, with the labels of this paper.
+  layouts.hoangLietMidpoint = {points:{B,C,L,M:A,E:D,G:E,I:K},lines:['B E L B','B C'],guide:['E M','C I G'],right:['E B M','C G B'],offsets:{E:[-10,15],B:[-4,-9],G:[-8,3],C:[0,17],I:[5,16],L:[10,13],M:[5,-9]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
