@@ -16,7 +16,9 @@ const g9SolutionFigure = (() => {
     annulus, fan:{extent:[[0,1]],points:{O:[0,0],A:[-Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)],B:[Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)]},lines:['A O B'],arcs:[['A','B',1,1]]},
     pendulum:{points:{O:[0,0],A:lamp(-15),B:lamp(15),C:lamp(0),D:lamp(9)},lines:['A O B'],guide:['O C','O D'],arcs:[['A','B',1,0]],offsets:{A:[-10,15],B:[12,10],C:[-6,17],D:[0,26]}},
     ngt:{points:{...base,I:[1,0]},circles:circle,lines:['B A C','B O C','O A'],guide:['B C'],right:['O B A','O H B']},
-    sector:{points:{...base,D:[-.5,-r]},circles:circle,lines:['B A C D B','O A','O C'],guide:['B C','O D'],arcs:[['D','C',1,0]]},
+    phucDong901Annulus:{points:{O:[0,0],U:[.25,0],V:[1,0]},circles:[[0,0,1],[0,0,.25]],rings:[[0,0,1,.25]],lines:['O U V'],offsets:{U:[0,18],V:[10,5]}},
+    phucDong901Tangents:{points:{...base,I:[1,0],D:[-.5,-r],E:[13/14,-3*r/7]},circles:circle,guideCircles:[[1,0,1]],lines:['B A C D B','C O A'],guide:['B H C','A E D'],right:['O B A','O C A','B H A'],offsets:{I:[0,-9],E:[0,18],H:[-6,16],D:[-8,16],C:[10,16]}},
+    sector:{points:{...base,D:[-.5,-r]},circles:circle,lines:['B A C','D B','O A','O C'],guide:['B H C'],sectors:[['O','D','C',1,0]],offsets:{D:[-8,15],C:[9,15],H:[0,17]} },
     midpoint:{points:{...base,M:[1,0],N:[-1,0],D:[-.5,-r],E:[-.25,-r/2],K:[.125,-3*r/4],L:[3.5,-r]},circles:circle,lines:['B L D B','A C','N A','B C'],guide:['A D','C E'],offsets:{D:[-10,12],C:[0,16],K:[5,16],E:[-10,0],O:[-10,-5]}},
     aimoCyclic:{points:aimoPoints('A','O','C','M'),circles:circle,guideCircles:[[-.5,1,Math.sqrt(5)/2]],lines:['O A M C O'],guide:['O M'],right:['O A M','O C M'],offsets:{C:[16,-2],O:[10,13]}},
     aimoReflect:{points:aimoPoints('A','B','O','C','D','F','H'),circles:circle,lines:['O C F D O','A F','C D'],guide:['O H F'],right:['O C F','O D F','C H B'],offsets:{C:[10,-9],D:[10,16],H:[-4,17],B:[0,-10]}},
@@ -59,11 +61,12 @@ const g9SolutionFigure = (() => {
     const poly=(path,guide=false)=>`<polyline class="${guide?'guide':'edge'}" points="${path.split(' ').map(point).join(' ')}"/>`;
     const toCircles=(circles,cls)=>(circles||[]).map(([x,y,r])=>{const [cx,cy]=xy([x,y]);return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${scale*r}"/>`;});
     const circles=[...toCircles(s.circles,'edge'),...toCircles(s.guideCircles,'guide')];
+    const rings=(s.rings||[]).map(([x,y,out,inside])=>{const [cx,cy]=xy([x,y]);return `<circle cx="${cx}" cy="${cy}" r="${scale*(out+inside)/2}" fill="none" stroke="#c5e8e4" stroke-width="${scale*(out-inside)}"/>`;});
     const sectors=(s.sectors||[]).map(([c,a,b,r,sweep])=>`<path class="edge" style="fill:#c5e8e4" d="M ${point(c)} L ${point(a)} A ${r*scale} ${r*scale} 0 0 ${sweep} ${point(b)} Z"/>`);
     const marks=(s.right||[]).map(names=>{const [a,v,b]=names.split(' ').map(point);const arm=p=>p.map((x,i)=>7*(x-v[i])/Math.hypot(p[0]-v[0],p[1]-v[1]));const p=arm(a),q=arm(b);return `<polyline class="edge" points="${[p,p.map((x,i)=>x+q[i]),q].map(t=>t.map((x,i)=>x+v[i])).join(' ')}"/>`;});
     const arcs=(s.arcs||[]).map(([a,b,r,sweep])=>`<path class="edge" d="M ${point(a)} A ${r*scale} ${r*scale} 0 0 ${sweep} ${point(b)}"/>`);
     const labels=Object.entries(s.points).map(([name,p])=>{const [x,y]=xy(p);const [dx,dy]=s.offsets?.[name]||[8,-7];return `<circle class="dot" cx="${x}" cy="${y}" r="2.3"/><text x="${x+dx}" y="${y+dy}" text-anchor="middle">${name}</text>`;});
-    return `<figure class="exam-diagram"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(caption)}">${[...sectors,...circles,...s.lines.map(p=>poly(p)),...(s.guide||[]).map(p=>poly(p,true)),...arcs,...marks,...labels].join('')}</svg><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+    return `<figure class="exam-diagram"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(caption)}">${[...rings,...sectors,...circles,...s.lines.map(p=>poly(p)),...(s.guide||[]).map(p=>poly(p,true)),...arcs,...marks,...labels].join('')}</svg><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
   }
   return render;
 })();

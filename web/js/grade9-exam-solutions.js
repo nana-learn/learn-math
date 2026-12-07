@@ -23,49 +23,6 @@ Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
 Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
 ! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'phuc-dong-901': `# Bài I · Rút gọn rồi mới giải
-## 1) Đưa mọi căn về √5
-20 = 4·5, 45 = 9·5, 80 = 16·5. Lấy căn từng thừa số chính phương: √20 = 2√5, √45 = 3√5, √80 = 4√5. Thay vào: A = (2 + 3/3 − 0,75·4)√5 = 0. Dấu trừ áp dụng cả cho hệ số 0,75·4.
-## 2) Đặt u = √(x − 1)
-> Ba biểu thức dưới căn đều chứa x − 1. Điều kiện chung là x ≥ 1; chọn u ≥ 0 để giữ dấu của căn.
-Vì 4x − 4 = 4(x − 1) và 9x − 9 = 9(x − 1), hai căn sau là 2u và 3u. Phương trình thành 2u − 2u/4 + 3u/2 = 3, tức 3u = 3, nên u = 1. Trả lại x: x − 1 = 1, x = 2. Thử lại các căn lần lượt là 1, 2, 3.
-## 3) Bỏ mẫu và cô lập x
-Nhân với 22, là bội chung dương của 2 và 11: 11(2 − x) ≤ 2(5x + 4). Khai triển: 22 − 11x ≤ 10x + 8. Cộng 11x rồi trừ 8 ở hai vế được 14 ≤ 21x. Chia 21 dương được x ≥ 2/3; lấy cả mốc vì đề có dấu ≤.
-# Bài II · Từ phân thức phức tạp đến bất phương trình đơn giản
-${commonFraction}
-## 3) Giải theo t rồi trả về x
-Vì t + 2 > 0, từ (t − 3)/(t + 2) < 1/2 được 2(t − 3) < t + 2. Chuyển vế: t < 8. Kết hợp t ≥ 0 thì 0 ≤ x = t² < 64. Nhớ loại x = 4 và x = 9 theo điều kiện ban đầu.
-# Bài III · Lập phương trình từ chênh lệch
-## 1) Cùng quãng đường, khác thời gian
-Đặt s > 0 là quãng đường một chiều, tính bằng km. Lượt về chậm hơn nên s/12 − s/15 = 45/60 = 3/4 giờ. Nhân với 60, được 5s − 4s = 45. Vậy AB = 45 km. Kiểm tra: lượt đi 3 giờ, lượt về 3 giờ 45 phút.
-## 2) Giá trước và sau giảm
-> Giảm 20% nghĩa là trả 80% giá gốc; giảm 25% nghĩa là trả 75%, không phải trả 25%.
-Gọi u, v là giá tivi và máy giặt tính bằng triệu đồng. Tổng giá gốc: u + v = 28,5. Tổng sau giảm: 0,8u + 0,75v = 22. Nhân phương trình đầu với 0,75 rồi trừ khỏi phương trình sau để khử v: 0,05u = 22 − 0,75·28,5 = 0,625.
-Suy ra u = 12,5 và v = 16. Kiểm tra: thực trả 0,8·12,5 = 10 và 0,75·16 = 12, tổng 22 triệu đồng.
-# Bài IV · Vành khuyên và hình quạt
-## 1) Trừ hai diện tích, không trừ hai bán kính
-@figure annulus OV = 6 cm là bán kính ngoài; OU = 1,5 cm là bán kính lỗ (không theo tỉ lệ).
-Vành khuyên là hình tròn lớn bỏ đi hình tròn nhỏ. Diện tích là π·6² − π·1,5² = 3,14·33,75 = 105,975 cm², làm tròn thành 106 cm². Công thức π(6 − 1,5)² sẽ tính diện tích một hình tròn khác, không phải phần vành.
-@figure sector Khi OA = 2R, hãy tìm góc BOA trước. Tia OD đối với tia OB.
-## 2a) Nhìn hai góc vuông để tìm đường kính
-${circleAO}
-## 2b) Cùng vuông góc với BC
-${axisAO} Mặt khác ∠BCD = 90° vì góc này chắn đường kính BD, nên CD ⟂ BC. Vậy OA ∥ CD.
-## 2c) Từ góc ở tâm đến diện tích
-Trong tam giác OBA vuông tại B, cos ∠BOA = OB/OA = R/(2R) = 1/2 nên ∠BOA = 60°. Hai tam giác OBA, OCA bằng nhau (cạnh huyền OA chung và OB = OC), nên ∠AOC cũng là 60°. Suy ra góc BOC là 120°.
-Vì OB và OD là hai tia đối nhau nên góc nhỏ COD = 180° − 120° = 60°. Hình quạt chiếm 60/360 diện tích cả hình tròn, tức πR²/6.
-# Bài V · Tối ưu kích thước trang giấy
-@figure page Khung trong có diện tích chữ cố định, khung ngoài là trang giấy có lề ở cả hai phía.
-Gọi u, v là chiều ngang và chiều dọc phần chữ; u, v > 0 và uv = 384. Trang giấy rộng u + 4 cm (hai lề 2 cm), dài v + 6 cm (hai lề 3 cm). Khai triển S = (u + 4)(v + 6) = 408 + 6u + 4v.
-> Phần 408 là cố định. Hai số 6u và 4v có tích 24uv cố định. Tổng của chúng nhỏ nhất khi bằng nhau: từ (√(6u) − √(4v))² ≥ 0 suy ra 6u + 4v ≥ 2√(24uv).
-Dấu bằng khi 6u = 4v, tức v = 3u/2. Thế vào uv = 384 được u² = 256, chọn u = 16 vì độ dài dương. Khi ấy v = 24. Cộng lề trở lại: trang giấy ngang 20 cm, dọc 30 cm.
-# Tự luyện · Phúc Đồng 901
-? Rút gọn √45 − √20 và nêu vì sao hai căn cộng trừ được.
-? Một đĩa bán kính 5 cm có lỗ bán kính 2 cm. Diện tích phần đĩa còn lại là bao nhiêu theo π?
-? Khung chữ có diện tích 200 cm²; mỗi lề ngang 1 cm, mỗi lề dọc 2 cm. Nếu khung rộng u, dài v, điều kiện đạt diện tích trang nhỏ nhất là gì?
-: 3√5 − 2√5 = √5 vì sau khi tách số chính phương, cả hai đều chứa √5.
-: π(5² − 2²) = 21π cm².
-: Diện tích trang (u + 2)(v + 4) = 208 + 4u + 2v. Tích (4u)(2v) cố định, nên đạt nhỏ nhất khi 4u = 2v.`,
     'phuc-dong-902': `# Bài I · Cùng một căn và cùng một mẫu
 ## 1) Tách số chính phương
 Các căn √12, √48, √75 lần lượt bằng 2√3, 4√3, 5√3. Giữ nguyên dấu và hệ số ngoài căn: (2 − 2 + 5·4 − 7·5)√3 = −15√3.
