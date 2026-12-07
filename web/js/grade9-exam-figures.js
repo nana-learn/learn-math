@@ -76,6 +76,14 @@ const g9SolutionFigure = (() => {
   layouts.trinhMidline = {points:trinhPoints('A','B','C','H','M','N','K','E','O'),lines:['A M B H N K A','A N C E H','C K'],guide:['A O H','K O B','O E'],offsets:{A:[-11,16],B:[12,15],C:[-9,-9],H:[12,-1],M:[-1,16],N:[-10,17],K:[-11,-7],E:[10,-6],O:[-3,17]}};
   layouts.trinhOrthocenter = {points:trinhPoints('A','B','C','H','M','N','E','O','F','I'),lines:['A M B','A N C E H B I A','N F O M I','A F E'],guide:['A O H','E O'],right:['I H A','N F E'],offsets:{A:[-11,15],B:[10,13],C:[-10,-8],H:[12,-3],M:[-4,17],N:[-11,3],E:[10,-4],O:[9,-4],F:[-12,-12],I:[10,14]}};
 
+  layouts.chuVanAnFan = {points:{A:[-2.2,0],U:[-.6,0],O:[0,0],V:[.6,0],B:[2.2,0]},extent:[[0,2.2]],lines:['A U','V B'],guide:['U O V'],arcs:[['A','B',2.2,1],['U','V',.6,1]],offsets:{A:[-7,17],U:[-4,17],O:[0,17],V:[4,17],B:[8,17]}};
+  // Shared configuration for the three parts of Bài IV.2.
+  const chu = {A:[-2,3],B:[-3,0],C:[3,0],D:[-2,0],E:[-24/17,45/17],F:[-12/5,9/5],H:[-2,5/3],I:[8/5,-6/5],M:[0,0],O:[0,2/3],T:[2,-5/3]};
+  const chuPoints = (...names) => Object.fromEntries(names.map(name => [name, chu[name]]));
+  layouts.chuVanAnCyclic = {points:chuPoints('A','B','C','E','F','H','M'),guideCircles:[[0,0,3]],lines:['A F B M C E A','B H E','C H F','E F'],right:['A E B','A F C'],offsets:{A:[-10,-9],B:[-13,12],C:[13,12],E:[10,-9],F:[-13,0],H:[5,16],M:[0,17]}};
+  layouts.chuVanAnSimilar = {points:chuPoints('A','B','C','D','O','T'),circles:[[0,2/3,Math.hypot(3,2/3)]],lines:['A B D C A','A O T C','A D'],guide:['O C'],right:['A D B','A C T'],offsets:{A:[-11,-9],B:[-12,13],C:[13,-9],D:[0,17],O:[10,-8],T:[9,17]}};
+  layouts.chuVanAnProjection = {points:chuPoints('A','B','C','F','I','M','T'),guideCircles:[[.5,1.5,Math.sqrt(34)/2]],lines:['A F B M C A','A I T B','C F','C I'],guide:['F M I'],right:['B F C','A B T','A I C'],offsets:{A:[-9,-10],B:[-12,12],C:[14,-8],F:[-12,-4],I:[-5,16],M:[1,17],T:[13,12]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
