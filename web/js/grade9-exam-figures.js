@@ -135,6 +135,15 @@ const g9SolutionFigure = (() => {
   layouts.ducGiangArea = {points:dgPoints('H','E','O','I','K','J'),lines:['H E I O J K H','I K'],guide:['I J'],right:['E H O','I J O'],offsets:{H:[-11,16],E:[-8,-9],O:[12,13],K:[-5,17],I:[10,-6],J:[1,17]}};
   layouts.ducGiangBox = {points:{A:[0,1],B:[.7,1.6],C:[2.7,1.6],D:[2,1],M:[0,0],N:[.7,.6],P:[2.7,.6],Q:[2,0]},lines:['A B C D A M Q P C','Q D'],guide:['M N P','N B'],offsets:{A:[-10,-6],B:[-9,-9],C:[10,-9],D:[9,14],M:[-10,16],N:[-10,-8],P:[12,12],Q:[8,17]}};
 
+  const ttInner = 50/55;
+  layouts.tanTrieuPath = {points:{O:[0,0],U:[ttInner,0],V:[1,0]},circles:[[0,0,1],[0,0,ttInner]],rings:[[0,0,1,ttInner]],lines:['O U V'],offsets:{U:[-3,19],V:[10,-8]}};
+  const ttCos = 1/Math.sqrt(5), ttK = [ttCos,2*ttCos];
+  const tt = {...semi,H:[.2,.4],K:ttK,F:semi.M.map(x=>x*ttCos),E:ttK.map((x,i)=>x+(1-ttCos)*semi.M[i])};
+  const ttPoints = (...names) => Object.fromEntries(names.map(name => [name, tt[name]]));
+  layouts.tanTrieuCyclic = {points:ttPoints('A','O','B','C','M'),extent:[[0,1]],arcs:[['A','B',1,1]],guideCircles:[[-.5,.25,Math.sqrt(5)/4]],lines:['C A O B','C M O'],guide:['O C'],right:['O A C','O M C'],offsets:{A:[-10,16],O:[2,17],B:[11,14],C:[-12,0],M:[-7,-11]}};
+  layouts.tanTrieuMidline = {points:ttPoints('A','O','B','C','M','H','D'),arcs:[['A','B',1,1]],lines:['A O B D M C A','A M H B'],guide:['O H D','O M'],right:['A M B','O H M','O M D','O B D'],offsets:{A:[-11,16],O:[0,17],B:[10,16],C:[-11,-3],M:[-9,-11],H:[12,10],D:[11,-5]}};
+  layouts.tanTrieuPerpendicular = {points:ttPoints('O','M','H','K','E','F'),lines:['O H K E M F O','F K'],guide:['M H E','M K'],right:['K H M','K E M','M F K'],offsets:{O:[-11,15],M:[-11,-8],H:[16,10],K:[13,-1],E:[0,-10],F:[-15,3]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
