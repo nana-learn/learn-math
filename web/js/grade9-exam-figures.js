@@ -155,6 +155,13 @@ const g9SolutionFigure = (() => {
 
   layouts.nguyenTruongToGarden = {points:{A:[0,0],B:[16,0],C:[16,9],D:[0,9],E:[18,0],F:[18,12],G:[0,12]},lines:['A B E F G D A'],guide:['B C D'],offsets:{A:[-10,15],B:[-4,17],C:[-10,15],D:[-12,2],E:[12,16],F:[10,-9],G:[-9,-10]}};
 
+  const nsl = {O:[0,0],M:[2,0],A:[.5,-r],B:[.5,r],D:[-.5,-r],H:[.5,0],L:[-.5,0],N:[.5,-3*r/5],K:[.5,-5*r/3]};
+  const nslPoints = (...names) => Object.fromEntries(names.map(name => [name,nsl[name]]));
+  layouts.ngoSiLienCyclic = {points:nslPoints('O','M','A','B'),circles:circle,guideCircles:[[1,0,1]],lines:['O B M A O'],guide:['O M'],right:['O B M','O A M'],offsets:{A:[5,17],B:[4,-10],O:[-10,14],M:[11,13]}};
+  layouts.ngoSiLienProduct = {points:nslPoints('O','M','A','B','D','H'),circles:circle,lines:['M A D O B M','O A','B H A'],guide:['O H M'],right:['M A O','D A B','B H O'],offsets:{A:[11,14],B:[0,-10],O:[-11,-5],M:[11,12],D:[-10,16],H:[7,17]}};
+  layouts.ngoSiLienAuxiliary = {points:nslPoints('O','M','A','B','D','H','L','N','K'),lines:['L O H M N D K A N H B','D A','D L','O D','O A'],right:['O L D','O H N','O D K','D A K'],offsets:{A:[13,7],B:[0,-9],O:[-4,-9],H:[0,-9],M:[11,10],D:[-12,3],L:[-10,-8],N:[13,0],K:[8,17]}};
+  layouts.ngoSiLienPerpendicular = {points:nslPoints('O','H','M','N','K'),lines:['O H M K N H','O N'],right:['O H N'],offsets:{O:[-11,-8],H:[0,-9],M:[12,10],N:[-12,0],K:[7,17]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
