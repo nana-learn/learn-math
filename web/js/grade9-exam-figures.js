@@ -8,15 +8,20 @@ const g9SolutionFigure = (() => {
   const annulus = { points:{O:[0,0], U:[.7,0], V:[1,0]}, circles:[[0,0,1],[0,0,.7]], lines:['O U V'], offsets:{U:[-5,18],V:[10,5]} };
   const tri = {points:{A:[0,0],H:[2.6,0],B:[2.6,1]}, lines:['A H B A'], right:['A H B']};
   const lamp = a => [Math.sin(a*Math.PI/180),-Math.cos(a*Math.PI/180)];
+  const aimo = {A:[-1,0],B:[1,0],O:[0,0],C:[.6,.8],D:[.6,-.8],F:[5/3,0],H:[.6,0],I:[-.2,.4],M:[-1,2]};
+  const aimoPoints = (...names) => Object.fromEntries(names.map(name => [name, aimo[name]]));
   const layouts = {
     flight:tri, shadow:{points:{B:[0,0],H:[2,0],A:[2,1.08]},lines:['B H A B'],right:['B H A']}, tree:tri,
-    pasture:{points:{A:[0,1],B:[1,1],C:[1,0],D:[0,0],E:[.3,1],F:[0,.7]},lines:['A B C D A'],arcs:[['E','F',.3,1]],guide:['E A F']},
+    pasture:{points:{A:[0,1],B:[1,1],C:[1,0],D:[0,0],"B′":[.3,1],"D′":[0,.7]},lines:['A B C D A'],sectors:[['A','B′','D′',.3,1]],offsets:{"D′":[-13,6]} },
     annulus, fan:{extent:[[0,1]],points:{O:[0,0],A:[-Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)],B:[Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)]},lines:['A O B'],arcs:[['A','B',1,1]]},
     pendulum:{points:{O:[0,0],A:lamp(-15),B:lamp(15),C:lamp(0),D:lamp(9)},lines:['A O B'],guide:['O C','O D'],arcs:[['A','B',1,0]],offsets:{A:[-10,15],B:[12,10],C:[-6,17],D:[0,26]}},
     ngt:{points:{...base,I:[1,0]},circles:circle,lines:['B A C','B O C','O A'],guide:['B C'],right:['O B A','O H B']},
     sector:{points:{...base,D:[-.5,-r]},circles:circle,lines:['B A C D B','O A','O C'],guide:['B C','O D'],arcs:[['D','C',1,0]]},
     midpoint:{points:{...base,M:[1,0],N:[-1,0],D:[-.5,-r],E:[-.25,-r/2],K:[.125,-3*r/4],L:[3.5,-r]},circles:circle,lines:['B L D B','A C','N A','B C'],guide:['A D','C E'],offsets:{D:[-10,12],C:[0,16],K:[5,16],E:[-10,0],O:[-10,-5]}},
-    aimo:{points:{A:[-1,0],B:[1,0],O:[0,0],C:[.6,.8],D:[.6,-.8],F:[5/3,0],H:[.6,0],I:[-.2,.4],M:[-1,2]},circles:circle,lines:['A M F D','A F','A C B','C D','O C'],guide:['M O','O D'],right:['C H B']},
+    aimoCyclic:{points:aimoPoints('A','O','C','M'),circles:circle,guideCircles:[[-.5,1,Math.sqrt(5)/2]],lines:['O A M C O'],guide:['O M'],right:['O A M','O C M'],offsets:{C:[16,-2],O:[10,13]}},
+    aimoReflect:{points:aimoPoints('A','B','O','C','D','F','H'),circles:circle,lines:['O C F D O','A F','C D'],guide:['O H F'],right:['O C F','O D F','C H B'],offsets:{C:[10,-9],D:[10,16],H:[-4,17],B:[0,-10]}},
+    aimoMidline:{points:aimoPoints('A','B','C','I','O'),lines:['A B C A'],guide:['O I'],right:['A C B'],offsets:{I:[-12,-4],C:[8,-10],O:[9,17]}},
+    aimoProjection:{points:aimoPoints('A','O','H','B','F','C'),lines:['A F C O'],guide:['C H'],right:['O C F','C H O'],offsets:{H:[-4,17],B:[0,17],C:[8,-10],F:[8,17],O:[0,17]}},
     orthocenter:{points:{A:[1,0],O:[0,0],C:[-1,0],M:[1,2],B:[-.6,.8],H:[.2,.4],K:[0,2],N:[0,1.25],Q:[-1.5,2]},circles:circle,lines:['C A M B','A B','C K','O M'],guide:['M Q N M','O K','O Q'],offsets:{K:[0,-10],N:[10,5],H:[10,3]}},
     truong:{points:{A:[-1,0],O:[0,0],B:[1,0],M:[-1,2],C:[.6,.8],E:[0,1],I:[.5,0],D:[1,.5]},circles:circle,lines:['A B M A','M C B','M O','A C','A E'],guide:['O D B','I D'],offsets:{E:[-8,-10],C:[0,-10],D:[12,4]}},
     caudien:{points:{...semi,H:[-.6,0],E:[-1,1]},circles:circle,lines:['E A B D C','E B','A M'],guide:['O C','M H','C H D'],right:['M H B']},
@@ -39,7 +44,7 @@ const g9SolutionFigure = (() => {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
     const bounds = Object.values(s.points).concat(s.extent || []);
-    for (const [x,y,radius] of s.circles || []) bounds.push([x-radius,y-radius],[x+radius,y+radius]);
+    for (const [x,y,radius] of [...(s.circles || []), ...(s.guideCircles || [])]) bounds.push([x-radius,y-radius],[x+radius,y+radius]);
     const xs=bounds.map(p=>p[0]), ys=bounds.map(p=>p[1]);
     const xmin=Math.min(...xs), xmax=Math.max(...xs), ymin=Math.min(...ys), ymax=Math.max(...ys);
     const scale=Math.min(390/(xmax-xmin),260/(ymax-ymin));
@@ -47,11 +52,13 @@ const g9SolutionFigure = (() => {
     const xy=([x,y])=>[34+(x-xmin)*scale,32+(ymax-y)*scale];
     const point=name=>xy(s.points[name]);
     const poly=(path,guide=false)=>`<polyline class="${guide?'guide':'edge'}" points="${path.split(' ').map(point).join(' ')}"/>`;
-    const circles=(s.circles||[]).map(([x,y,r])=>{const [cx,cy]=xy([x,y]);return `<circle class="edge" cx="${cx}" cy="${cy}" r="${scale*r}"/>`;});
+    const toCircles=(circles,cls)=>(circles||[]).map(([x,y,r])=>{const [cx,cy]=xy([x,y]);return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${scale*r}"/>`;});
+    const circles=[...toCircles(s.circles,'edge'),...toCircles(s.guideCircles,'guide')];
+    const sectors=(s.sectors||[]).map(([c,a,b,r,sweep])=>`<path class="edge" style="fill:#c5e8e4" d="M ${point(c)} L ${point(a)} A ${r*scale} ${r*scale} 0 0 ${sweep} ${point(b)} Z"/>`);
     const marks=(s.right||[]).map(names=>{const [a,v,b]=names.split(' ').map(point);const arm=p=>p.map((x,i)=>7*(x-v[i])/Math.hypot(p[0]-v[0],p[1]-v[1]));const p=arm(a),q=arm(b);return `<polyline class="edge" points="${[p,p.map((x,i)=>x+q[i]),q].map(t=>t.map((x,i)=>x+v[i])).join(' ')}"/>`;});
     const arcs=(s.arcs||[]).map(([a,b,r,sweep])=>`<path class="edge" d="M ${point(a)} A ${r*scale} ${r*scale} 0 0 ${sweep} ${point(b)}"/>`);
     const labels=Object.entries(s.points).map(([name,p])=>{const [x,y]=xy(p);const [dx,dy]=s.offsets?.[name]||[8,-7];return `<circle class="dot" cx="${x}" cy="${y}" r="2.3"/><text x="${x+dx}" y="${y+dy}" text-anchor="middle">${name}</text>`;});
-    return `<figure class="exam-diagram"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(caption)}">${[...circles,...s.lines.map(p=>poly(p)),...(s.guide||[]).map(p=>poly(p,true)),...arcs,...marks,...labels].join('')}</svg><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
+    return `<figure class="exam-diagram"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(caption)}">${[...sectors,...circles,...s.lines.map(p=>poly(p)),...(s.guide||[]).map(p=>poly(p,true)),...arcs,...marks,...labels].join('')}</svg><figcaption>${escapeHtml(caption)}</figcaption></figure>`;
   }
   return render;
 })();

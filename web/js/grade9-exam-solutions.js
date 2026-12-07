@@ -23,51 +23,6 @@ Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
 Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
 ! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'ai-mo-902': `# Bài I · Giải phương trình
-## 1) Dùng tính chất tích bằng 0
-> Vế trái đã là tích, vế phải bằng 0. Giữ nguyên dạng tích, đừng khai triển rồi phải phân tích lại.
-Từ (−x + 5)(x − 7) = 0 suy ra −x + 5 = 0 hoặc x − 7 = 0. Phương trình thứ nhất cho x = 5, phương trình thứ hai cho x = 7. Với mỗi giá trị, một thừa số bằng 0 nên tích đúng bằng 0.
-## 2) Bỏ mẫu sau khi ghi điều kiện
-Mẫu x và x + 20 không được bằng 0: loại x = 0, −20. Bây giờ mới nhân hai vế với x(x + 20), được 60(x + 20) = 90x. Khai triển: 60x + 1200 = 90x. Chuyển 60x sang phải rồi chia 30: x = 40.
-! Thử lại: 60/40 = 90/60 = 1,5. Không nhận một giá trị chỉ vì nó thỏa phương trình đã nhân bỏ mẫu.
-# Bài II · Hệ và bất phương trình
-## 1) Nhận ra hai tích xy triệt tiêu
-> Nhìn vế phải có 6xy và 4xy. Hãy xem khi nhân ngoặc, vế trái có đúng những tích ấy không.
-= (3x + 2)(2y − 3) = 6xy − 9x + 4y − 6.
-= (4x + 5)(y − 5) = 4xy − 20x + 5y − 25.
-Trừ tích xy tương ứng ở hai vế. Ta còn hệ −9x + 4y = 6 và −20x + 5y = 25. Chia phương trình sau cho 5 để có y = 4x + 5. Thế vào phương trình đầu: −9x + 4(4x + 5) = 6. Do đó 7x + 20 = 6, x = −2. Thế lại được y = −3.
-## 2) Đổi chiều ở đúng bước
-Nhân với 2 (số dương): 8 − 3x − 2x < 10. Trừ 8 ở cả hai vế, ta được −5x < 2. Bây giờ chia cho −5, số âm, nên phải đổi chiều: x > −2/5.
-! Thử x = 0: vế trái đề gốc bằng 4, đúng là nhỏ hơn 5. Mốc x = −2/5 cho dấu bằng nên không lấy.
-# Bài III · Lập phương trình từ đại lượng có thể cộng
-## 1) Hai người sơn nhà
-> Không cộng số ngày làm riêng. Ta cộng phần công việc mỗi người làm được trong cùng một khoảng thời gian.
-Quy ước cả ngôi nhà là 1 công việc. Gọi u, v là phần nhà từng người sơn trong một ngày. Cùng làm 6 ngày xong nghĩa là u + v = 1/6. Làm riêng lần lượt 5 ngày và 4 ngày được 5u + 4v = 7/9.
-Nhân phương trình thứ nhất với 4 và trừ khỏi phương trình thứ hai. Số hạng 4v mất đi; còn u = 7/9 − 2/3 = 1/9. Sau đó v = 1/6 − 1/9 = 1/18. Người thứ nhất làm 1/9 nhà mỗi ngày nên cần 9 ngày; người thứ hai cần 18 ngày. Kiểm tra: 5/9 + 4/18 đúng bằng 7/9.
-## 2) Hai lượt đi và về
-Đặt s > 0 là quãng đường (km). Cả hai lượt dài s km, nhưng tốc độ về 30 km/h thấp hơn tốc độ đi 40 km/h. Thời gian về trừ thời gian đi là 45 phút, tức 3/4 giờ:
-= s/30 − s/40 = 3/4.
-Nhân với 120: 4s − 3s = 90. Vậy AB = 90 km. Kiểm tra: về hết 3 giờ, đi hết 2,25 giờ, chênh đúng 45 phút.
-# Bài IV · Quan sát hình trước khi tính hoặc chứng minh
-## 1) Diện tích cỏ
-@figure pasture A là cột buộc dây. Cung EF nối hai vị trí xa nhất trên hai cạnh vườn.
-Dây dài 1,5 m và vườn có cạnh 5 m, nên biên xa của vùng bò tới được là cung tròn bán kính 1,5 m; hai cạnh vườn giới hạn góc 90°. Vùng bò ăn là 90/360 = 1/4 hình tròn. Phần cỏ còn lại: 5² − 3,14·1,5²/4 = 23,23375 m².
-@figure aimo CD vuông góc AB tại H, C và D đối xứng qua AB. F nằm ngay trên trục đối xứng.
-## 2a) Tìm đường kính của đường tròn mới
-MA ⟂ OA và MC ⟂ OC vì bán kính vuông góc tiếp tuyến. Hai góc vuông tại A, C cùng nhìn đoạn OM. Vì vậy A, C nằm trên đường tròn đường kính OM, và bốn điểm A, C, M, O đồng viên.
-## 2b) Dùng đối xứng để nhận ra tiếp tuyến
-AB qua tâm O và vuông góc CD nên đi qua trung điểm CD. Phản chiếu qua AB đổi C thành D, giữ nguyên O và F. Đường FC vuông góc OC, nên ảnh của nó, FD, vuông góc OD. Vì D thuộc đường tròn, FD là tiếp tuyến tại D.
-## 2c) Một hệ thức đường trung bình, một hệ thức tích
-MA = MC và OA = OC nên OM là đường trung trực AC. Vậy I là trung điểm AC, còn O là trung điểm AB. Đường OI nối hai trung điểm trong tam giác ABC, nên BC = 2OI.
-Muốn chứng minh AF·BH = BF·AH, viết thành AF/BF = AH/BH. Vì AB là đường kính, tam giác ABC vuông tại C. Hệ thức hình chiếu cho AC² = AB·AH và BC² = AB·BH. Do AC > BC, ta có AH > BH, nên H nằm giữa O và B. Tam giác OCF cũng vuông tại C; chân đường cao H nằm giữa O và F. Vậy F thuộc tia OB, và OF·OH = OC². Vì OH < R nên OF > R: F nằm ngoài đường tròn về phía B.
-Đặt h = OH và d = OF. Theo thứ tự A, O, H, B, F, ta có AF = d + R, BF = d − R, AH = R + h, BH = R − h. Thay d = R²/h vào (d + R)/(d − R) và chia tử, mẫu cho R/h, được (R + h)/(R − h), đúng bằng AH/BH. Nhân chéo là điều phải chứng minh.
-# Tự luyện · Ái Mộ
-? Giải (2x − 4)(x + 1) = 0 mà không khai triển.
-? Cùng làm 8 ngày xong; người thứ nhất làm 1/12 công việc mỗi ngày. Người thứ hai làm riêng mất bao lâu?
-? Muốn chứng minh hai tiếp điểm X, Y của các tiếp tuyến từ P cùng nằm trên một đường tròn với tâm O của đường tròn gốc và điểm P, chọn đường kính nào?
-: x = 2 hoặc x = −1; cho từng thừa số bằng 0.
-: Năng suất người thứ hai là 1/8 − 1/12 = 1/24 công việc/ngày; cần 24 ngày.
-: Chọn OP. Hai góc ∠OXP và ∠OYP đều vuông.`,
     'ngoc-thuy-t9-g1-901': `# Bài I · Tính với căn rồi giải phương trình
 ## 1a) Gom các căn cùng loại
 Tìm số chính phương trong mỗi số dưới căn: 32 = 16·2, 8 = 4·2, 50 = 25·2. Vì vậy biểu thức thành 4√2 − 3·2√2 + 2·5√2 = (4 − 6 + 10)√2 = 8√2. Chỉ cộng các hệ số, không cộng số dưới dấu căn.

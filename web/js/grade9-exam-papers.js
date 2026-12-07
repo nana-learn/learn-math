@@ -9,7 +9,7 @@
   // Số trang dưới đây là số trang vật lý trong PDF, không phải số trang in trên đề.
   const papers = [
     { slug: "ngo-gia-tu", school: "THCS Ngô Gia Tự", code: "01", pages: [5], key: 6, walkthrough: g9NgoGiaTuWalkthrough },
-    { slug: "ai-mo", school: "THCS Ái Mộ", code: "902", pages: [1], key: 2 },
+    { slug: "ai-mo", school: "THCS Ái Mộ", code: "902", pages: [1], key: 2, walkthrough: g9AiMoWalkthrough },
     { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T9-G1-901", pages: [1] },
     { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "901", pages: [1, 2] },
     { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "902", pages: [3, 4] },
