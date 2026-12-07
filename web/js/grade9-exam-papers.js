@@ -3,8 +3,8 @@
   const course = COURSES.find(c => c.id === "9");
   const chapter = 11;
   course.examChapterId = chapter;
-  course.chapters.push({ id: chapter, label: "Đề thi", title: "Đề giữa kỳ I và cuối kỳ I Toán 9 – Hà Nội",
-    intro: "Chọn đề giữa kỳ I hoặc cuối kỳ I theo trường và mã đề. Mỗi đề có trang riêng để xem đề gốc và lời giải từng bước." });
+  course.chapters.push({ id: chapter, label: "Đề thi", title: "Đề cuối học kỳ I Toán 9 – Hà Nội",
+    intro: "Chọn trường và mã đề. Mỗi đề có trang riêng để xem đề gốc và lời giải từng bước." });
 
   // Số trang dưới đây là số trang vật lý trong PDF, không phải số trang in trên đề.
   const papers = [
@@ -20,17 +20,15 @@
     { slug: "ha-dong", school: "Phường Hà Đông", pages: [1, 2], walkthrough: g9HaDongWalkthrough },
     { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1], walkthrough: g9CauDienWalkthrough },
     { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3, walkthrough: g9NewtonPascalWalkthrough },
-    { slug: "trinh-the-xuong", school: "THCS Trịnh Thế Xương", term: "gk1", year: "2026-2027", pages: [1, 2], key: 3, walkthrough: g9TrinhTheXuongWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
-    const { slug, school, code, term = "hk1", year = "2025-2026", minutes = 90, pages, key } = paper;
-    const termLabel = term === "gk1" ? "giữa kỳ I" : "cuối kỳ I";
-    const prefix = `de/${term}-toan9-${year}/${slug}`;
+    const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;
+    const prefix = `de/hk1-toan9-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
     course.lessons.push({
-      id: `g9-${term}-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
+      id: `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
       num: `Đ${i + 1}`, chapter,
-      title: `Đề ${termLabel} – ${school}${code ? " · Mã " + code : ""}`,
+      title: `Đề cuối kỳ I – ${school}${code ? " · Mã " + code : ""}`,
       summary: `${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
       paperNote: `Toán 9 · Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
