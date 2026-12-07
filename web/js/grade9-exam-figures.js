@@ -170,6 +170,10 @@ const g9SolutionFigure = (() => {
   // Same parallel-line construction as Ngọc Thụy, with the labels of this paper.
   layouts.hoangLietMidpoint = {points:{B,C,L,M:A,E:D,G:E,I:K},lines:['B E L B','B C'],guide:['E M','C I G'],right:['E B M','C G B'],offsets:{E:[-10,15],B:[-4,-9],G:[-8,3],C:[0,17],I:[5,16],L:[10,13],M:[5,-9]}};
 
+  layouts.nhatTanPizza = {points:{O:[0,0],A:[1,0],B:[.5,r]},circles:circle,sectors:[['O','A','B',1,0]],lines:['A O B'],offsets:{O:[-10,15],A:[12,4],B:[10,-7]}};
+  const {B:ntC,...ntProjection} = layouts.ngocLamProjection.points;
+  layouts.nhatTanProjection = {...layouts.ngocLamProjection,points:{...ntProjection,C:ntC},lines:['C H M C','D H J'],right:['M H C','H J D'],offsets:{...layouts.ngocLamProjection.offsets,C:[9,-8]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
