@@ -93,6 +93,16 @@ const g9SolutionFigure = (() => {
   layouts.dichVongMidpoint = {points:dvPoints('A','O','H','B','C','M','I'),arcs:dvArc,lines:['C A O H B M C','M I H','O M'],guide:['O C','C B'],right:['O A C','O M C','M H B'],offsets:{A:[-10,16],O:[0,17],H:[0,17],B:[13,12],C:[-11,-8],M:[13,-5],I:[-12,9]}};
   layouts.dichVongGutter = {points:{A:[0,1],B:[0,0],C:[2,0],D:[2,1]},lines:['A B C D'],guide:['A D'],right:['A B C','B C D'],offsets:{A:[-11,-7],B:[-10,16],C:[10,16],D:[11,-7]}};
 
+  layouts.lySonDive = {points:{C:[0,0],A:[Math.sqrt(3),0],B:[Math.sqrt(3),-1]},lines:['C A B C'],right:['C A B'],offsets:{C:[-11,-9],A:[12,-9],B:[11,15]}};
+  // B, H, C are horizontal so the 90° turn at B can be read from the diagram.
+  const ly = {A:[2,12/5],B:[-2,0],C:[2,0],O:[0,6/5],H:[0,0],K:[0,-10/3],I:[0,-5/3],M:[68/25,6/5],N:[-50/61,-60/61]};
+  const lyPoints = (...names) => Object.fromEntries(names.map(name => [name, ly[name]]));
+  const lyCircle = [[0,6/5,Math.hypot(2,6/5)]];
+  layouts.lySonCyclic = {points:lyPoints('A','C','O','M'),circles:lyCircle,guideCircles:[[34/25,6/5,34/25]],lines:['O A M C O'],guide:['O M'],right:['O A M','O C M'],offsets:{A:[8,-10],C:[10,16],O:[-10,-9],M:[12,-8]}};
+  layouts.lySonAngles = {points:lyPoints('A','B','C','O','H','K','I','N'),circles:lyCircle,lines:['A O B H C','C K B N I','A H N','O H I K'],right:['A B K','B H O','A N B'],offsets:{A:[11,-8],B:[-12,-8],C:[12,12],O:[-10,-9],H:[11,15],K:[10,16],I:[13,1],N:[-7,18]}};
+  layouts.lySonMidpoint = {points:lyPoints('A','B','C','H','I','K'),lines:['A C H B I K B A','A H','H I'],right:['A C H','B H I'],offsets:{A:[11,-7],B:[-13,-6],C:[12,8],H:[11,-7],I:[15,0],K:[12,15]}};
+  layouts.lySonGate = {points:{A:[0,3*Math.sqrt(3)],B:[-3,0],C:[3,0],M:[-1.5,0],N:[1.5,0],P:[1.5,1.5*Math.sqrt(3)],Q:[-1.5,1.5*Math.sqrt(3)],D:[0,0],E:[0,1.5*Math.sqrt(3)]},lines:['A Q B M D N C P A','M Q E P N'],guide:['A E D'],right:['Q M N','P N M'],offsets:{A:[0,-10],B:[-10,15],C:[11,15],M:[-2,18],N:[2,18],P:[12,-4],Q:[-13,-4],D:[0,18],E:[11,-8]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
