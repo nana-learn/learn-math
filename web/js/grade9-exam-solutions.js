@@ -3,9 +3,6 @@
 const G9_EXAM_SOLUTIONS = (() => {
   const circleAO = `Ở B và C, bán kính vuông góc tiếp tuyến, nên ∠ABO = ∠ACO = 90°. Hai góc vuông này nhìn cùng đoạn AO: B và C cùng nằm trên đường tròn đường kính AO. Tâm của đường tròn mới là trung điểm AO, bán kính AO/2; đừng nhầm với đường tròn tâm O ban đầu.`;
   const axisAO = `Hai tiếp tuyến từ A cho AB = AC. Hai bán kính cho OB = OC. Vậy A và O đều cách đều B, C nên cùng thuộc đường trung trực của BC. Đường AO chính là đường trung trực ấy, do đó AO ⟂ BC tại H.`;
-  const halfCE = `> Muốn chứng minh K chia đôi CE, hãy tìm một đoạn song song với CE đã biết trung điểm.
-Kéo dài DC cắt tiếp tuyến BA tại L. Vì BD là đường kính nên ∠BCD = 90°, tức tam giác BCL vuông tại C. Trung điểm cạnh huyền BL cách đều B và C. Mặt khác A thuộc BL và AB = AC (hai tiếp tuyến), nên chính A là trung điểm BL: đường trung trực BC chỉ cắt BL ở một điểm.
-Xét tam giác DBL: CE ∥ BL vì cả hai vuông góc với BD. Trong tam giác DBA, hai tam giác DEK và DBA đồng dạng, cho EK/BA = DK/DA. Trong tam giác DLA, hai tam giác DCK và DLA đồng dạng, cho KC/AL = DK/DA. Vì BA = AL, hai đoạn EK và KC bằng nhau. Vậy K là trung điểm CE.`;
   const collinear = `> Góc nội tiếp chắn đường kính BD cho DN ⟂ BN. Vì B, M, N thẳng hàng, ta chỉ cần chỉ ra DH ⟂ BM: qua D chỉ có một đường vuông góc với BM.
 Kẻ DJ ⟂ OH tại J (nét đứt trên hình). B và D đối xứng qua O nên J là ảnh của H qua O: HJ = 2OH, JD = HB. Trong tam giác vuông tạo bởi O, B và điểm ngoài, BH là đường cao xuống cạnh huyền. Suy ra HB² bằng OH nhân khoảng cách từ H đến điểm ngoài. Vì M là trung điểm của đoạn từ H đến điểm ngoài, khoảng cách ấy bằng 2HM.
 Chia hệ thức HB² = 2OH·HM cho HB·HM: HB/HM = 2OH/HB = HJ/JD. Đây là hai tỉ số tang của ∠BMH và ∠HDJ trong hai tam giác vuông BHM và HJD. Hai góc nhọn bằng nhau. Vì HM ⟂ JD, suy ra BM ⟂ DH. Vậy DH trùng DN, tức D, H, N thẳng hàng.`;
@@ -23,49 +20,6 @@ Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
 Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
 ! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'phuc-dong-902': `# Bài I · Cùng một căn và cùng một mẫu
-## 1) Tách số chính phương
-Các căn √12, √48, √75 lần lượt bằng 2√3, 4√3, 5√3. Giữ nguyên dấu và hệ số ngoài căn: (2 − 2 + 5·4 − 7·5)√3 = −15√3.
-## 2) Cô lập căn trước khi bình phương
-Với x ≥ −3, đặt u = √(x + 3) ≥ 0. Hai căn √(4x + 12), √(9x + 27) là 2u, 3u. Vế trái thành u + 2u − 4·3u = −9u. Từ −9u = −18 được u = 2, hợp lệ. Do đó x + 3 = 4 và x = 1. Thử lại: 2 + 4 − 4·6 = −18.
-## 3) Giải bất phương trình
-Nhân với 21 dương, được 7(5 − x) ≤ 3(4x + 9), tức 35 − 7x ≤ 12x + 27. Cộng 7x và trừ 27, ta có 8 ≤ 19x. Vậy x ≥ 8/19.
-# Bài II · Làm trong ngoặc trước, rồi mới chia
-## 1) Tính A tại x = 36
-Vì √36 = 6 và giá trị 36 hợp lệ, thay vào A được (3 + 6)/6 = 3/2.
-## 2) Rút gọn B
-Đặt t = √x > 0, t ≠ 3. Mẫu x − 9 đổi thành (t − 3)(t + 3). Để cộng trong ngoặc, nhân cả tử và mẫu của 1/(t + 3) với t − 3, nên tử chung là (t² + 3) + (t − 3) = t(t + 1).
-Sau đó chia cho t/(t − 3), tức nhân với (t − 3)/t. Chỉ lúc này mới khử t và t − 3; cả hai khác 0 theo điều kiện. Còn lại B = (t + 1)/(t + 3).
-## 3) Dùng kết quả rút gọn, không giải theo x ngay
-Nhân A và B, khử t + 3 được AB = (t + 1)/t. Điều kiện AB > 3/2 tương đương 2(t + 1) > 3t vì 2t dương. Suy ra 0 < t < 2, tức 0 < x < 4. Các số nguyên cần tìm là 1, 2, 3; cả ba đều khác 9.
-# Bài III · Chia đều 60 tấn và chia vốn 800 triệu
-## 1) So sánh tải trên mỗi xe
-Gọi n là số xe dự kiến, nguyên và n > 3. Mỗi xe ban đầu chở 60/n tấn; khi bớt 3 xe phải chở 60/(n − 3) tấn. Tải mới nhiều hơn tải cũ 1 tấn, nên 60/(n − 3) − 60/n = 1.
-Quy đồng vế trái: tử là 60n − 60(n − 3) = 180. Nhân với n(n − 3), được n² − 3n − 180 = 0. Hai số −15 và 12 có tổng −3, tích −180, nên (n − 15)(n + 12) = 0. Nhận n = 15 theo điều kiện. Kiểm tra: 60/12 = 5 tấn, nhiều hơn 60/15 = 4 tấn đúng 1 tấn.
-## 2) Tiền lãi, không phải số tiền sau một năm
-Gọi u triệu là khoản lãi 6%, thì 800 − u triệu là khoản lãi suất 8%. Tổng lãi: 0,06u + 0,08(800 − u) = 54. Khai triển: 64 − 0,02u = 54. Suy ra u = 500, phần còn lại 300. Kiểm tra lãi: 30 + 24 = 54 triệu.
-# Bài IV · Hình quạt và chứng minh trung điểm
-## 1) Diện tích quạt
-@figure fan Hai nan biên OA, OB dài 25 cm và tạo với nhau góc 130°.
-Quạt chiếm 130/360 hình tròn bán kính 25 cm. Vì đề cho π ≈ 3,14, diện tích là 3,14·25²·130/360 ≈ 708,68 cm². Không lấy 130 làm phần trăm và không làm tròn giữa chừng.
-@figure midpoint Kéo dài DC đến L để thấy CE song song với BL, còn A là trung điểm BL.
-## 2a) Tìm đường kính
-${circleAO}
-## 2b) Nhìn cặp tam giác đồng dạng
-${axisAO} Vậy BH là đường cao của tam giác vuông ABO. Hai tam giác AHB và ABO có chung góc A và mỗi tam giác có một góc vuông nên đồng dạng. Từ AH/AB = AB/AO, nhân chéo được AH·AO = AB².
-## 2c) Dùng trung điểm của cạnh lớn
-${halfCE}
-# Bài V · Xét số xe nguyên và chi phí
-Gọi a, b là số xe 35 và 50 chỗ (nguyên không âm). “Vừa đủ” nghĩa là 35a + 50b = 645, không phải ≥. Chia 5: 7a + 10b = 129. Tích 7a có tận cùng 9 nên a có tận cùng 7. Vì a ≤ 18, chỉ có a = 7 hoặc 17. Thế lại được (a;b) = (7;8) hoặc (17;1).
-! Bản in ghi giá xe 50 chỗ là “5 200 00”, thiếu hoặc lệch một chữ số. Cần nêu cách đọc giá trước khi chốt phương án.
-Nếu hiểu là 5 200 000 đồng/xe: hai chi phí là 7·3,5 + 8·5,2 = 66,1 và 17·3,5 + 5,2 = 64,7 triệu. Chọn 17 xe nhỏ, 1 xe lớn. Nếu đọc theo sáu chữ số là 520 000 đồng/xe: hai giá là 28,66 và 60,02 triệu; lúc đó chọn 7 xe nhỏ, 8 xe lớn.
-# Tự luyện · Phúc Đồng 902
-? Vì sao phép chia cho t/(t − 3) cần cả t ≠ 0 và t ≠ 3?
-? Có 40 tấn hàng, 10 xe chia đều. Nếu bớt 2 xe, mỗi xe chở thêm bao nhiêu?
-? Hình quạt 90° bán kính 8 cm chiếm bao nhiêu diện tích theo π?
-: t ≠ 3 để số chia xác định; t ≠ 0 để số chia không bằng 0.
-: 40/8 − 40/10 = 1 tấn mỗi xe.
-: 90/360 · π·8² = 16π cm².`,
     'phuc-dong-903': `# Bài I · Rút gọn trước khi biến đổi
 ## 1) Nhận ra cùng căn √5
 √20 = 2√5, √45 = 3√5, √80 = 4√5. Thay vào rồi cộng các hệ số: (3 − 2 + 4·3 − 3·4)√5 = √5.

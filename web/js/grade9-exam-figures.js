@@ -13,7 +13,7 @@ const g9SolutionFigure = (() => {
   const layouts = {
     flight:tri, shadow:{points:{B:[0,0],H:[2,0],A:[2,1.08]},lines:['B H A B'],right:['B H A']}, tree:tri,
     pasture:{points:{A:[0,1],B:[1,1],C:[1,0],D:[0,0],"B′":[.3,1],"D′":[0,.7]},lines:['A B C D A'],sectors:[['A','B′','D′',.3,1]],offsets:{"D′":[-13,6]} },
-    annulus, fan:{extent:[[0,1]],points:{O:[0,0],A:[-Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)],B:[Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)]},lines:['A O B'],arcs:[['A','B',1,1]]},
+    annulus, fan:{extent:[[0,1]],points:{O:[0,0],A:[-Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)],B:[Math.sin(65*Math.PI/180),Math.cos(65*Math.PI/180)]},lines:['A O B'],sectors:[['O','A','B',1,1]]},
     pendulum:{points:{O:[0,0],A:lamp(-15),B:lamp(15),C:lamp(0),D:lamp(9)},lines:['A O B'],guide:['O C','O D'],arcs:[['A','B',1,0]],offsets:{A:[-10,15],B:[12,10],C:[-6,17],D:[0,26]}},
     ngt:{points:{...base,I:[1,0]},circles:circle,lines:['B A C','B O C','O A'],guide:['B C'],right:['O B A','O H B']},
     phucDong901Annulus:{points:{O:[0,0],U:[.25,0],V:[1,0]},circles:[[0,0,1],[0,0,.25]],rings:[[0,0,1,.25]],lines:['O U V'],offsets:{U:[0,18],V:[10,5]}},
