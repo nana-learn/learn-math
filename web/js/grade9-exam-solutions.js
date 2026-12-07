@@ -106,54 +106,6 @@ Chọn y = 1,1 và x = 0,3. Lượng protein là 240 + 660 = 900; lipit là 60 +
 : 3t/(t + 1) = 3 − 3/(t + 1), số bị trừ dương.
 : Năng suất chung 1/8 + 1/24 = 1/6, nên cần 6 giờ.
 : CM = CA = 5 cm vì hai tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.`,
-    'trung-vuong': `# Bài I · Rút gọn rồi xét dấu
-## 1) Tính A tại x = 16
-√16 = 4, mẫu 4 − 2 khác 0. Thay vào A được (4 − 1)/(4 − 2) = 3/2.
-## 2) Quy đồng B theo hiệu hai bình phương
-Đặt t = √x ≥ 0, t ≠ 1, 2. Vì x − 1 = (t − 1)(t + 1), nhân cả tử và mẫu của phân thức thứ hai với t − 1; của phân thức cuối với t + 1. Giữ dấu trừ trước cả hai tử:
-= 3t² + 1 − 2t(t − 1) − (t + 1) = t² + t = t(t + 1).
-Khử t + 1, được B = t/(t − 1). Giữ điều kiện t ≠ 1, 2.
-## 3) Dùng định nghĩa giá trị tuyệt đối
-P = AB = t/(t − 2). Khi P ≥ 0, |P| − P = P − P = 0. Khi P < 0, |P| − P = −2P > 0. Vậy chỉ cần tìm P ≥ 0.
-Nếu t = 0 thì P = 0. Nếu t > 0 thì tử dương, nên mẫu phải dương, tức t > 2. Kết luận x = 0 hoặc x > 4. Đừng bỏ trường hợp tử bằng 0.
-# Bài II · Biểu diễn dữ kiện bằng ẩn phù hợp
-## 1) Điểm cộng trừ sau 20 câu
-Gọi k là số câu đúng, nguyên từ 0 đến 20. Có 20 − k câu sai hoặc bỏ trống, mỗi câu bị trừ 2. Tổng điểm là 5k − 2(20 − k) = 7k − 40. Để đạt ít nhất 74 điểm, cần 7k ≥ 114.
-114/7 nằm giữa 16 và 17. Phải làm tròn lên vì số câu nguyên và đề hỏi ít nhất. Thử: 16 câu được 72 điểm; 17 câu được 79 điểm. Đáp số 17 câu.
-## 2) Từ thời gian mỗi ki-lô-mét đến vận tốc dòng nước
-> Nếu gọi tốc độ là ẩn ngay, chúng sẽ nằm ở mẫu của nhiều phân thức. Gọi u, v là số giờ đi 1 km xuôi dòng và ngược dòng sẽ cho một hệ bậc nhất.
-Tuyến đầu: 25u + 15v = 11/4 vì 2 giờ 45 phút là 11/4 giờ. Tuyến hai: 30u + 20v = 7/2. Nhân phương trình đầu với 4, phương trình sau với 3: 100u + 60v = 11 và 90u + 60v = 10,5. Trừ hai phương trình cho 10u = 0,5 nên u = 1/20. Thế vào phương trình đầu được 15v = 11/4 − 25/20 = 1,5, nên v = 1/10.
-Lấy nghịch đảo để đổi giờ/km thành km/giờ: xuôi dòng 20 km/h, ngược dòng 10 km/h. Một tốc độ bằng vận tốc riêng cộng vận tốc nước, tốc độ kia bằng hiệu. Trung bình hai số là 15 km/h; nửa hiệu là 5 km/h, tốc độ nước.
-# Bài III · Tách quãng đường thành lượt đi-về và đoạn dư
-@figure pendulum Đầu con lắc đi dọc cung AB. OC thẳng đứng chia góc 30° thành hai phần 15°. D là nơi con lắc dừng.
-## 1) Tìm độ dài một cung
-Góc AOB là 30°, chiếm 30/360 đường tròn. Với bán kính 60 cm, cung AB dài 2·3,14·60·30/360 = 31,4 cm.
-## 2) Xác định điểm đầu khi còn đoạn dư
-Một lượt A → B → A dài 2·31,4 = 62,8 cm. Năm lượt dài 314 cm; sáu lượt dài 376,8 cm, vượt quãng đường đã đi 339,12 cm. Vậy sau năm lượt, con lắc xuất phát tiếp từ A, đi thêm 339,12 − 314 = 25,12 cm về phía B.
-Cùng bán kính, độ dài cung tỉ lệ góc ở tâm. Góc AOD bằng 30°·25,12/31,4 = 24°. Đề hỏi so với phương thẳng đứng OC chứ không phải OA, nên góc cần tìm là 24° − 15° = 9°.
-# Bài IV · Dùng vuông góc để tìm song song và góc bằng nhau
-@figure truong OM là đường trung trực của AC; BC cũng vuông góc AC. D nằm trên tiếp tuyến tại B, I là trung điểm OB.
-## 1) Tìm đường kính của đường tròn qua A, C
-OA ⟂ AM và OC ⟂ CM. Vậy A và C cùng nhìn đoạn OM dưới góc vuông, nên A, C, O, M nằm trên đường tròn đường kính OM.
-## 2) Tìm cặp góc qua đường song song và cung CE
-MA = MC, OA = OC, nên OM là trung trực AC. Mặt khác ∠ACB = 90° vì AB là đường kính. OM và BC cùng vuông góc AC nên song song. Vì B, E, M thẳng hàng và OM ∥ BC, suy ra ∠BMO = ∠CBE (hai cặp tia tương ứng ngược chiều nhau). Hai góc CBE và CAE là góc nội tiếp của đường tròn (O) cùng chắn cung CE, nên bằng nhau.
-## 3) Tọa độ giúp kiểm tra hai phương vuông góc
-Chọn AB làm trục ngang và AM làm phương đứng: A(0;0), O(R;0), B(2R;0), M(0;m). Vì OD ∥ AC và AC ⟂ OM, hệ số góc OD là R/m, nghịch đảo đối dấu của hệ số góc OM là −m/R.
-D nằm trên tiếp tuyến đứng tại B, hoành độ 2R. Từ O đến D tăng hoành độ R, nên độ cao D là R·R/m = R²/m. I là trung điểm OB nên hoành độ 3R/2. Từ I đến D, bước ngang là R/2, bước đứng là R²/m, nên hệ số góc ID = 2R/m. Hệ số góc MB = −m/(2R). Tích bằng −1, do đó MB ⟂ ID.
-# Bài V · Chứng minh cả giá thấp nhất và cao nhất
-@figure squares Hai khu ở hai góc đối diện là hình vuông. Diện tích dùng bình phương cạnh, còn tiền hoa tính theo bốn cạnh.
-Gọi x, y là hai cạnh. Điều kiện diện tích cho x² + y² = 5, x ≥ 1, y ≥ 1. Vì mỗi bình phương ít nhất 1, bình phương kia không quá 4, nên x, y ∈ [1;2]. Tiền hoa là 120 000x + 280 000y = 40 000(3x + 7y) đồng. Ta cần chặn 3x + 7y theo hai chiều và kiểm tra dấu bằng.
-## Cận dưới
-Với 1 ≤ t ≤ 2, tích (t − 1)(t − 2) không dương. Khai triển cho t² + 2 ≤ 3t. Áp dụng cho x, y rồi cộng: 5 + 4 ≤ 3(x + y), nên x + y ≥ 3. Do đó 3x + 7y = 3(x + y) + 4y ≥ 9 + 4 = 13. Cặp (2;1) thỏa điều kiện và đạt đúng 13.
-## Cận trên
-Vì (x − 1)² + (y − 2)² ≥ 0, khai triển và thay x² + y² = 5 được 10 − 2x − 4y ≥ 0, tức x + 2y ≤ 5. Vậy 3x + 7y = 3(x + 2y) + y ≤ 15 + 2 = 17. Cặp (1;2) đạt đúng 17. Nhân lại với 40 000: từ 520 000 đến 680 000 đồng.
-# Tự luyện · Trưng Vương
-? Giải |u| − u = 0 theo u. Vì sao không phải chỉ có u = 0?
-? Vận tốc xuôi 18 và ngược 12 km/h. Tìm tốc độ riêng và tốc độ dòng nước.
-? Một cung 40° dài 12 cm. Một cung 10° trên cùng đường tròn dài bao nhiêu?
-: Mọi u ≥ 0 đều thỏa vì khi đó |u| = u.
-: Lấy nửa tổng và nửa hiệu: 15 km/h và 3 km/h.
-: Góc còn một phần tư, nên cung dài 3 cm.`,
     'newton-pascal': `# Câu I · Rút gọn để thấy giá trị lớn nhất
 ## a) Thay số
 √25 = 5, nên Q = (5 − 3)/2 = 1.
