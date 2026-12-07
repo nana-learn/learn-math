@@ -2,6 +2,7 @@
 
 ## Đề học kỳ theo lớp
 
+- [Lớp 7 · Học kỳ I](grade-7/semester-1/): các PDF gốc dùng cho [danh mục đề cuối học kỳ I Toán 7](https://nana-learn.github.io/learn-math/#/g/7/ch/11).
 - [Lớp 9 · Học kỳ I](grade-9/semester-1/): các PDF gốc dùng cho [danh mục đề cuối học kỳ I](https://nana-learn.github.io/learn-math/#/g/9/ch/11).
 
 Khi bổ sung đề, lưu PDF gốc vào `exam-docs/grade-<lớp>/semester-<kỳ>/` thay vì thư mục gốc. Các bản phục vụ trang web vẫn nằm trong `web/de/`; không đổi đường dẫn ở đó khi sắp xếp kho PDF gốc.

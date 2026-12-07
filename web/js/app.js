@@ -510,9 +510,11 @@ function examSolutionGuide(solution) {
 }
 
 function examSolutionBlock(lesson) {
-  if (!lesson.walkthrough && !lesson.solution) return "";
-  const content = lesson.walkthrough ? lesson.walkthrough() : examSolutionGuide(lesson.solution);
-  return `<details class="check exam-solution"><summary>Xem lời giải từng bước</summary>
+  const hasWalkthrough = Boolean(lesson.walkthrough || lesson.solution);
+  if (!hasWalkthrough && !lesson.solutionPDF) return "";
+  const content = lesson.walkthrough ? lesson.walkthrough() : lesson.solution ? examSolutionGuide(lesson.solution) : "";
+  const heading = hasWalkthrough ? "Xem lời giải từng bước" : "Xem hướng dẫn chấm";
+  return `<details class="check exam-solution"><summary>${heading}</summary>
     ${content}
     ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: "Đối chiếu với đáp án trong PDF" }]) : ""}
   </details>`;
