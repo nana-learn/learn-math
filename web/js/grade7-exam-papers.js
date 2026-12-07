@@ -17,7 +17,7 @@
     { slug: "hat-mon", school: "THCS Hát Môn", pages: [8, 9, 10], key: 11, walkthrough: g7HatMonWalkthrough },
     { slug: "nguyen-binh-khiem", school: "THCS Nguyễn Bỉnh Khiêm", code: "701", pages: [1, 2], walkthrough: g7NguyenBinhKhiemWalkthrough },
     { slug: "giang-bien", school: "THCS Giang Biên", code: "1", pages: [12, 13], key: 14, walkthrough: g7GiangBien1Walkthrough },
-    { slug: "giang-bien", school: "THCS Giang Biên", code: "2", pages: [18, 19], key: 20 },
+    { slug: "giang-bien", school: "THCS Giang Biên", code: "2", pages: [18, 19], key: 20, walkthrough: g7GiangBien2Walkthrough },
     { slug: "do-ngoc-du", school: "THCS Đỗ Ngọc Du", pages: [3, 4], key: 5 },
     { slug: "duc-giang", school: "THCS Đức Giang", pages: [1], key: 2 },
     { slug: "ai-mo", school: "THCS Ái Mộ", code: "701", pages: [1, 2], key: 5 },
