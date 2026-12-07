@@ -3,9 +3,6 @@
 const G9_EXAM_SOLUTIONS = (() => {
   const circleAO = `Ở B và C, bán kính vuông góc tiếp tuyến, nên ∠ABO = ∠ACO = 90°. Hai góc vuông này nhìn cùng đoạn AO: B và C cùng nằm trên đường tròn đường kính AO. Tâm của đường tròn mới là trung điểm AO, bán kính AO/2; đừng nhầm với đường tròn tâm O ban đầu.`;
   const axisAO = `Hai tiếp tuyến từ A cho AB = AC. Hai bán kính cho OB = OC. Vậy A và O đều cách đều B, C nên cùng thuộc đường trung trực của BC. Đường AO chính là đường trung trực ấy, do đó AO ⟂ BC tại H.`;
-  const collinear = `> Góc nội tiếp chắn đường kính BD cho DN ⟂ BN. Vì B, M, N thẳng hàng, ta chỉ cần chỉ ra DH ⟂ BM: qua D chỉ có một đường vuông góc với BM.
-Kẻ DJ ⟂ OH tại J (nét đứt trên hình). B và D đối xứng qua O nên J là ảnh của H qua O: HJ = 2OH, JD = HB. Trong tam giác vuông tạo bởi O, B và điểm ngoài, BH là đường cao xuống cạnh huyền. Suy ra HB² bằng OH nhân khoảng cách từ H đến điểm ngoài. Vì M là trung điểm của đoạn từ H đến điểm ngoài, khoảng cách ấy bằng 2HM.
-Chia hệ thức HB² = 2OH·HM cho HB·HM: HB/HM = 2OH/HB = HJ/JD. Đây là hai tỉ số tang của ∠BMH và ∠HDJ trong hai tam giác vuông BHM và HJD. Hai góc nhọn bằng nhau. Vì HM ⟂ JD, suy ra BM ⟂ DH. Vậy DH trùng DN, tức D, H, N thẳng hàng.`;
   const commonFraction = `## 1) Thay số vào A
 Với x = 16, căn bậc hai số học là 4. Thay 4 vào chỗ √x ở cả tử và mẫu: A = (4 − 2)/(4 − 3) = 2.
 ## 2) Quy đồng để rút gọn B
@@ -14,61 +11,7 @@ Phân thức với mẫu t − 2 cần nhân cả tử lẫn mẫu với t + 2; 
 = t(t + 2) + 3(t − 2) − (9t − 10) = t² − 4t + 4 = (t − 2)².
 Chia cả tử và mẫu cho nhân tử t − 2 (khác 0), được B = (t − 2)/(t + 2). Vì A cũng khác 0, phép chia B : A là nhân với nghịch đảo của A. Hai nhân tử t − 2 khử được và P = (t − 3)/(t + 2).
 ! Không khử một số hạng trong tổng. Dù phép rút gọn làm mất mẫu t − 2, vẫn phải loại t = 2 theo đề gốc.`;
-  const ngocLamEq = `> Ba mẫu đã có chung các nhân tử 2x − 1 và x + 2. Ghi điều kiện x ≠ 1/2, −2 trước khi nhân để bỏ mẫu.
-Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
-= 2x(x + 2) − (3 − x) − 3(2x − 1) = 0.
-Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
-! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'ngoc-lam-902': `# Bài I · Cẩn thận với hệ số và điều kiện
-## 1) Rút về cùng căn √2
-18 = 9·2 và 32 = 16·2, nên √18 = 3√2, √32 = 4√2. Vì √(2/9) = √2/3, hạng giữa là −36√2/3 = −12√2. Tổng là (3 − 12 + 4)√2 = −5√2.
-## 2) Bỏ mẫu bằng bội chung dương
-Nhân với 20, được 4(2x − 1) − 20x + 60 ≤ 10(x + 4) + 5(x − 3). Thu gọn vế trái là −12x + 56; vế phải là 15x + 25. Thêm 12x rồi trừ 25 hai vế được 31 ≤ 27x. Vậy x ≥ 31/27, lấy cả mốc bằng.
-## 3) Giải phương trình có mẫu
-${ngocLamEq}
-# Bài II · Hai mẫu tưởng khác nhưng chỉ lệch dấu
-## 1) Thay số đúng vị trí
-Tại x = 36, √x = 6. Vậy A = (6 + 2)/6 = 4/3.
-## 2) Rút gọn B
-> Nhìn 3 − √x và x − 3√x. Đặt t = √x > 0, t ≠ 3, để thấy 3 − t = −(t − 3) và x − 3√x = t(t − 3).
-Dấu trừ trước 7/(3 − t) đổi thành dấu cộng trước 7/(t − 3). Quy đồng theo t(t − 3):
-= Tử chung: (t + 3)(t − 3) + 7t − (5t − 9) = t² + 2t = t(t + 2).
-Khử t vì t > 0. Vậy B = (t + 2)/(t − 3), vẫn giữ điều kiện ban đầu.
-## 3) Chia hai phân thức, rồi giải
-Tử t + 2 của B dương nên B khác 0. Nhân A với nghịch đảo của B:
-= P = [(t + 2)/t] · [(t − 3)/(t + 2)] = (t − 3)/t.
-Từ P = 1/4, nhân chéo được 4(t − 3) = t. Do đó 3t = 12, t = 4 hợp lệ, nên x = 16. Kiểm tra (4 − 3)/4 = 1/4.
-# Bài III · Hai tích có thừa số chung
-@figure expanded ABCD là hình cũ, AEFG là hình mới. Dài tăng 2 m, rộng tăng 3 m.
-Chiều rộng cũ là w > 0 mét, chiều dài cũ là w + 3. Sau khi tăng, chiều dài w + 5 và chiều rộng w + 3. Hai diện tích đều chứa thừa số w + 3, nên có thể đặt chung thay vì khai triển:
-= (w + 5)(w + 3) − w(w + 3) = 5(w + 3) = 100.
-Vậy dài 20 m, rộng 17 m. Thử lại: 22·20 − 20·17 = 100 m².
-# Bài IV · Đọc hình và tìm hai đường cùng phương
-## 1a) Từ đường kính ra bán kính
-@figure annulus OU = 80 cm; UV = 15 cm là phần khăn thêm ngoài mép bàn.
-Đường kính bàn 160 cm, bán kính bằng một nửa là 80 cm. Diện tích bàn: 3,14·80² = 20 096 cm².
-## 1b) Trừ hai diện tích
-Bán kính khăn là 80 + 15 = 95 cm. Vành khuyên có diện tích 3,14(95² − 80²) = 8 242,5 cm², làm tròn thành 8 243 cm². Độ dài 15 chỉ là bề rộng vành, không phải bán kính hình tròn cần tính.
-@figure lam902 A là điểm ngoài, C là tiếp điểm bên dưới. DJ là đoạn kẻ thêm, song song BH.
-## 2a) Nhận ra đường tròn đường kính AO
-${circleAO}
-## 2b) Cùng vuông góc với BC
-${axisAO} Vì ∠BCD chắn đường kính BD nên ∠BCD = 90°, hay CD ⟂ BC. Vậy CD ∥ AO.
-## 2c) Đổi mục tiêu thẳng hàng thành vuông góc
-${collinear}
-# Bài V · Chọn hình có diện tích lớn nhất
-@figure diagonal Đường chéo AC dài 40 m cố định. Hai cạnh góc vuông có thể thay đổi nhưng tổng bình phương không đổi.
-Gọi a, b > 0 là hai cạnh. Theo Pythagore, a² + b² = 40². Mục tiêu là làm ab lớn nhất, nên hãy dùng (a − b)² ≥ 0 để đưa ab về biểu thức có a² + b²:
-= 2ab ≤ a² + b² = 1600 ⇒ ab ≤ 800 m².
-Dấu bằng chỉ khi a = b. Khi đó 2a² = 1600, cạnh chính xác là 20√2 m. Mỗi cạnh khoảng 28 m khi làm tròn theo yêu cầu; không dùng 28 m để suy ngược đường chéo chính xác.
-# Tự luyện · Ngọc Lâm 902
-? Viết −4/(3 − t) thành phân thức có mẫu t − 3.
-? Một khăn bán kính 65 cm phủ bàn bán kính 50 cm. Tính phần rủ theo π.
-? Hình chữ nhật đường chéo 10 m có diện tích tối đa bao nhiêu?
-: 4/(t − 3), vì mẫu đổi dấu thì dấu trừ bên ngoài đổi thành cộng.
-: π(65² − 50²) = 1725π cm².
-: Theo 2ab ≤ a² + b² = 100, tối đa 50 m² khi a = b = 5√2 m.`,
     'ha-dong': `# Bài 1 · Liên hợp, hiệu hai bình phương và căn chung
 ## 1a) Gom về √5
 √20 = 2√5, √45 = 3√5 và √80 = 4√5. Thay vào biểu thức: (2 + 3/3 − 0,75·4)√5 = 0.

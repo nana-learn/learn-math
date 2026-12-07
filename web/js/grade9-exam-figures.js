@@ -46,10 +46,14 @@ const g9SolutionFigure = (() => {
     layouts[id] = {points:{O:[0,0],[outer]:[2,0],B:[.5,r],[lower]:[.5,-r],H:[.5,0],M:[1.25,0],D:[-.5,-r],N:[13/14,3*r/7],J:[-.5,0]}, circles:circle,
       lines:[`B ${outer} ${lower} D B`,`B ${lower}`,`D N`,`B M`,`J ${outer}`],guide:['D J','O B'],offsets:{N:[10,0],M:[0,17],H:[0,17],J:[-2,17]}};
   }
-  const innerClothRadius = 75/95;
-  layouts.ngocLam901Tablecloth = {points:{O:[0,0],U:[innerClothRadius,0],V:[1,0]},circles:[[0,0,1],[0,0,innerClothRadius]],rings:[[0,0,1,innerClothRadius]],lines:['O U V'],offsets:{U:[0,19],V:[11,-7]}};
+  for (const [id, tableRadius] of [['ngocLam901Tablecloth',75],['ngocLam902Tablecloth',80]]) {
+    const inner = tableRadius/95;
+    layouts[id] = {points:{O:[0,0],U:[inner,0],V:[1,0]},circles:[[0,0,1],[0,0,inner]],rings:[[0,0,1,inner]],lines:['O U V'],offsets:{U:[0,19],V:[11,-7]}};
+  }
+  layouts.ngocLam902Expansion = {points:{A:[0,0],B:[20,0],C:[20,17],D:[0,17],E:[22,0],F:[22,20],G:[0,20]},lines:['A E F G A'],guide:['B C D'],offsets:{A:[-7,14],B:[-5,17],E:[8,17],C:[-7,15],F:[9,-9]}};
   const {B:lamB,H:lamH,M:lamM,O:lamO,J:lamJ,D:lamD} = layouts.lam901.points;
-  layouts.ngocLam901Projection = {points:{B:lamB,H:lamH,M:lamM,O:lamO,J:lamJ,D:lamD,X:[-.25,r]},lines:['B H M B','D H J'],guide:['D J','H X'],right:['M H B','H J D'],offsets:{H:[10,16],O:[-4,-9],J:[-10,-9],D:[-11,12]}};
+  // The proof diagram is identical for both versions; the external point is not shown.
+  layouts.ngocLamProjection = layouts.ngocLam901Projection = {points:{B:lamB,H:lamH,M:lamM,O:lamO,J:lamJ,D:lamD,X:[-.25,r]},lines:['B H M B','D H J'],guide:['D J','H X'],right:['M H B','H J D'],offsets:{H:[10,16],O:[-4,-9],J:[-10,-9],D:[-11,12]}};
   const b = 2.4, h = Math.sqrt(b*b-1.152**2);
   layouts.hadong = {points:{A:[0,0],B:[3,0],C:[0,4],O:[1.5,2],H:[1.92,1.44],M:[-1.92,1.44],I:[0,1.44],D:[1.92,-1.44],P:[.6912+.8*h,.9216-.6*h],Q:[.6912-.8*h,.9216+.6*h]},circles:[[0,0,b],[1.5,2,2.5]],lines:['A B C A','C M D B','A H','H M'],guide:['P Q','A O'],offsets:{O:[3,-10],H:[10,5],P:[12,6]}};
 
