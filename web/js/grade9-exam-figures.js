@@ -153,6 +153,8 @@ const g9SolutionFigure = (() => {
   layouts.nguyenDuTangent = {points:ndPoints('A','O','B','C','M','F'),arcs:ndArc,lines:['M A O B F C M','A C','C B','O C'],guide:['O M'],right:['O C F','A C B'],offsets:{A:[-12,15],O:[-7,18],B:[-3,18],F:[12,13],C:[13,0],M:[-11,-10]}};
   layouts.nguyenDuCollinear = {points:ndPoints('A','O','B','C','M','D','H','I','G'),arcs:ndArc,lines:['M A O B C D O','M I O C G','M H C'],guide:['M D G','I H G'],right:['O I H','A O D'],offsets:{A:[-12,16],O:[-2,18],B:[12,15],C:[15,-5],M:[-12,-8],D:[-2,-10],H:[13,14],I:[-14,0],G:[12,-9]}};
 
+  layouts.nguyenTruongToGarden = {points:{A:[0,0],B:[16,0],C:[16,9],D:[0,9],E:[18,0],F:[18,12],G:[0,12]},lines:['A B E F G D A'],guide:['B C D'],offsets:{A:[-10,15],B:[-4,17],C:[-10,15],D:[-12,2],E:[12,16],F:[10,-9],G:[-9,-10]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
