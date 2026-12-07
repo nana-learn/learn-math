@@ -1,59 +1,7 @@
 // Mỗi mã đề là một bài chữa. # là bài lớn, ## là ý nhỏ, > là gợi ý
 // chọn cách làm, = là dòng tính, ! là điểm cần nhớ, ? và : là câu tự luyện và đáp án.
 const G9_EXAM_SOLUTIONS = (() => {
-  const circleAO = `Ở B và C, bán kính vuông góc tiếp tuyến, nên ∠ABO = ∠ACO = 90°. Hai góc vuông này nhìn cùng đoạn AO: B và C cùng nằm trên đường tròn đường kính AO. Tâm của đường tròn mới là trung điểm AO, bán kính AO/2; đừng nhầm với đường tròn tâm O ban đầu.`;
-  const axisAO = `Hai tiếp tuyến từ A cho AB = AC. Hai bán kính cho OB = OC. Vậy A và O đều cách đều B, C nên cùng thuộc đường trung trực của BC. Đường AO chính là đường trung trực ấy, do đó AO ⟂ BC tại H.`;
-  const commonFraction = `## 1) Thay số vào A
-Với x = 16, căn bậc hai số học là 4. Thay 4 vào chỗ √x ở cả tử và mẫu: A = (4 − 2)/(4 − 3) = 2.
-## 2) Quy đồng để rút gọn B
-> Nhìn hai mẫu √x − 2, √x + 2. Tích của chúng là x − 4, đúng bằng mẫu còn lại. Đặt t = √x để thấy rõ các nhân tử; t ≥ 0, t ≠ 2, 3.
-Phân thức với mẫu t − 2 cần nhân cả tử lẫn mẫu với t + 2; phân thức với mẫu t + 2 thì nhân với t − 2. Tử chung của B là:
-= t(t + 2) + 3(t − 2) − (9t − 10) = t² − 4t + 4 = (t − 2)².
-Chia cả tử và mẫu cho nhân tử t − 2 (khác 0), được B = (t − 2)/(t + 2). Vì A cũng khác 0, phép chia B : A là nhân với nghịch đảo của A. Hai nhân tử t − 2 khử được và P = (t − 3)/(t + 2).
-! Không khử một số hạng trong tổng. Dù phép rút gọn làm mất mẫu t − 2, vẫn phải loại t = 2 theo đề gốc.`;
   return {
-    'ha-dong': `# Bài 1 · Liên hợp, hiệu hai bình phương và căn chung
-## 1a) Gom về √5
-√20 = 2√5, √45 = 3√5 và √80 = 4√5. Thay vào biểu thức: (2 + 3/3 − 0,75·4)√5 = 0.
-## 1b) Làm gọn từng phân thức trước
-Phân thức đầu có tử √2(√3 + 1), nên bằng √2. Phân thức sau có mẫu √5 − √2: nhân cả tử và mẫu với liên hợp √5 + √2 được 3(√5 + √2)/(5 − 2) = √5 + √2. Cả ngoặc vì vậy là √5 + 2√2.
-Nhìn thừa số ngoài: √5 − √8 = √5 − 2√2. Hai thừa số là một tổng và một hiệu của đúng hai số ấy. Dùng hiệu hai bình phương: B = 5 − (2√2)² = −3.
-## 2) Đặt căn chung u
-Điều kiện x ≥ 1. Với u = √(x − 1), ta có √(4x − 4) = 2u, √(9x − 9) = 3u. Phương trình thành 2u − 2u/4 + 3u/2 = 3, tức 3u = 3. Vì u = 1 không âm, bình phương để tìm x − 1 = 1, cho x = 2. Thử lại: 2 − 2/4 + 3/2 = 3.
-# Bài 2 · Giữ điều kiện sau khi rút gọn
-${commonFraction}
-## 3) Tìm số nguyên tố, không chỉ giải bất phương trình
-Vì t + 2 > 0, nhân hai vế P ≤ −1/4 với 4(t + 2), không đổi chiều: 4(t − 3) ≤ −(t + 2). Thu gọn 5t ≤ 10 nên t ≤ 2. Kết hợp t ≥ 0, suy ra 0 ≤ x ≤ 4; x ≠ 4, 9. Trong các số còn lại, 0 và 1 không là số nguyên tố, chỉ nhận x = 2 hoặc x = 3.
-# Bài 3 · Phân tích tổng tiền theo hai loại vé
-Gọi n là số vé loại I, nguyên và 0 ≤ n ≤ 575. Số vé loại II là 575 − n. Đổi mọi giá về nghìn đồng để tránh nhiều chữ số 0:
-= 100n + 70(575 − n) = 47 750.
-Khai triển: 30n + 40 250 = 47 750. Có thể hiểu: nếu tất cả là vé loại II thì thu 40 250; mỗi lần thay một vé bằng loại I, tiền tăng 30 nghìn. Chênh 7 500 nghìn nên n = 7 500/30 = 250. Vậy có 250 vé loại I và 325 vé loại II. Nhân lại hai mức giá để kiểm tra tổng 47 750 nghìn.
-# Bài 4 · Tỉ số lượng giác và phép đối xứng
-## 1) Chiều cao cây là hai đoạn cộng lại
-@figure tree A là chỗ ngọn chạm đất; H là gốc; B là chỗ gãy. AH = 7,5 m, góc A là 20°.
-Ban đầu thân dài HB + BA. Trong tam giác vuông ABH, AH là cạnh kề góc 20°, BH là đối và AB là huyền. Cho BH dùng tan; cho AB dùng cos:
-= BH = 7,5 tan 20°; AB = 7,5/cos 20°.
-Tính tổng với máy ở chế độ DEG, được khoảng 10,7111 m; làm tròn cuối cùng thành 10,71 m. Không dùng 7,5 m làm độ dài phần thân gãy vì đó là khoảng cách trên đất.
-@figure hadong H và M đối xứng qua AC, H và D đối xứng qua AB. Đường nét đứt PQ là dây chung.
-## 2a) Hai góc vuông nhìn AC
-CM là tiếp tuyến nên AM ⟂ CM. AH là đường cao nên AH ⟂ HC. Do đó ∠AMC = ∠AHC = 90°. M và H cùng nằm trên đường tròn đường kính AC, cùng với A, C.
-## 2b) Phản chiếu tiếp tuyến; tìm đại lượng trung gian AH²
-CM và CH là hai tiếp tuyến kẻ từ C vì AH ⟂ CH. Hai cặp độ dài AM = AH và CM = CH cho AC là trung trực MH, nên M là ảnh của H qua AC. Lại có D đối xứng M qua tâm A và AB ⟂ AC, nên D là ảnh của H qua AB. Vì B nằm trên AB, phép đối xứng này biến BH thành BD. Từ BH ⟂ AH suy ra BD ⟂ AD. D nằm trên đường tròn, vậy BD là tiếp tuyến.
-Về hệ thức, I là hình chiếu H lên AC. Trong tam giác AHC vuông tại H, hệ thức hình chiếu cho AI·AC = AH². Trong tam giác ABC vuông tại A, hệ thức đường cao cho BH·HC = AH². Hai tích cần chứng minh bằng nhau vì cùng bằng AH².
-## 2c) Hai đường cùng vuông góc AO
-A và O đều cách đều P, Q vì là tâm hai đường tròn đi qua P, Q. Vậy AO là đường trung trực PQ. Để chứng minh DM ∥ PQ, chỉ cần chỉ ra DM ⟂ AO.
-Gọi B′ đối xứng B qua AC. A là trung điểm BB′ và O là trung điểm BC; do đó AO ∥ B′C (đường trung bình tam giác BB′C). Qua đối xứng trục AC, đường AH biến thành AM và BC biến thành B′C. Vì AH ⟂ BC, có AM ⟂ B′C, suy ra DM ⟂ AO. Vậy DM ∥ PQ.
-# Bài 5 · Tìm diện tích nhỏ nhất
-@figure garden Phần cần giữ là tam giác BAC. Lấy hình thang MBCN trừ hai tam giác vuông ở M và N.
-Đặt x = MB > 0, y = NC > 0. Vì AB ⟂ AC và AM thẳng hàng AN, góc BAM và ACN đều phụ với góc CAN nên bằng nhau. Hai tam giác vuông AMB và CNA đồng dạng, cho MB/AN = AM/NC, tức xy = 4.
-Hình thang có hai cạnh song song dài x và y, cách nhau 5. Trừ hai tam giác ở hai góc: S = [5(x + y) − 4x − y]/2 = (x + 4y)/2. Tích x·4y = 16 cố định, nên x + 4y ≥ 2√16 = 8, bằng khi x = 4y. Kết hợp xy = 4, được MB = 4 m và NC = 1 m; diện tích nhỏ nhất 4 m². Hình cần có hai cạnh đứng đủ dài để đặt được hai điểm này.
-# Tự luyện · Hà Đông
-? Rút gọn 3/(√5 + √2) bằng biểu thức liên hợp.
-? 100 vé gồm vé 20 nghìn và vé 30 nghìn, thu 2 400 nghìn. Có bao nhiêu vé 30 nghìn?
-? Trong tam giác vuông, đường cao chia cạnh huyền thành hai đoạn 4 cm và 9 cm. Tính đường cao.
-: 3(√5 − √2)/(5 − 2) = √5 − √2.
-: Nếu đều là vé 20 nghìn thì thu 2 000 nghìn. Cần tăng 400 nghìn, mỗi vé loại đắt tăng 10 nghìn, nên có 40 vé loại đắt.
-: h² = 4·9 = 36, vậy h = 6 cm.`,
     'cau-dien': `# Bài 1 · Tìm phần chung trước khi cộng trừ
 ## a) Đưa mọi căn về √3
 √48 = 4√3, √75 = 5√3, √27 = 3√3. Giữ nguyên các hệ số và dấu ngoài căn: 2·4√3 − 3·5√3 + 3√3 = (8 − 15 + 3)√3 = −4√3.

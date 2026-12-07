@@ -31,7 +31,7 @@ const g9SolutionFigure = (() => {
     truongPerpendicular:{points:{A:[-1,0],O:[0,0],I:[.5,0],B:[1,0],M:[-1,2],D:[1,.5],T:[.75,.25]},lines:['M A O I B T M','O D B','I T D'],guide:['O M'],right:['M A O','O B D'],offsets:{O:[0,16],I:[-3,17],B:[10,14],D:[13,-2],T:[-2,-10]}},
     caudien:{points:{...semi,H:[-.6,0],E:[-1,1]},circles:circle,lines:['E A B D C','E B','A M'],guide:['O C','M H','C H D'],right:['M H B']},
     newton:{points:{...semi,P:[-5/3,0],F:[-1,1],E:[1,4]},circles:circle,lines:['P B E A F B','P D'],guide:['P E','M O'],offsets:{P:[-10,10],C:[-10,4],F:[-10,0]}},
-    garden:{points:{M:[0,0],A:[4,0],N:[5,0],B:[0,4],C:[5,1]},lines:['M N C B M','B A C'],right:['B A C']},
+    garden:{points:{M:[0,0],A:[4,0],N:[5,0],B:[0,4],C:[5,1],P:[0,4.8],Q:[5,4.8]},lines:['P B M A N C Q','B C','B A C'],right:['B A C','B M A','A N C'],offsets:{P:[-9,-5],B:[-10,5],M:[-10,14],A:[0,16],N:[10,15],C:[11,0],Q:[10,-6]}},
     page:{points:{A:[0,0],B:[20,0],C:[20,30],D:[0,30],E:[2,3],F:[18,3],G:[18,27],H:[2,27]},lines:['A B C D A'],guide:['E F G H E']},
     expanded:{points:{A:[0,0],B:[3,0],C:[3,2],D:[0,2],E:[4,0],F:[4,2.7],G:[0,2.7]},lines:['A E F G A'],guide:['B C D']},
     diagonal:{points:{A:[0,0],B:[1.7,0],C:[1.7,1],D:[0,1]},lines:['A B C D A'],guide:['A C'],right:['A B C']},
@@ -57,6 +57,10 @@ const g9SolutionFigure = (() => {
   layouts.ngocLamProjection = layouts.ngocLam901Projection = {points:{B:lamB,H:lamH,M:lamM,O:lamO,J:lamJ,D:lamD,X:[-.25,r]},lines:['B H M B','D H J'],guide:['D J','H X'],right:['M H B','H J D'],offsets:{H:[10,16],O:[-4,-9],J:[-10,-9],D:[-11,12]}};
   const b = 2.4, h = Math.sqrt(b*b-1.152**2);
   layouts.hadong = {points:{A:[0,0],B:[3,0],C:[0,4],O:[1.5,2],H:[1.92,1.44],M:[-1.92,1.44],I:[0,1.44],D:[1.92,-1.44],P:[.6912+.8*h,.9216-.6*h],Q:[.6912-.8*h,.9216+.6*h]},circles:[[0,0,b],[1.5,2,2.5]],lines:['A B C A','C M D B','A H','H M'],guide:['P Q','A O'],offsets:{O:[3,-10],H:[10,5],P:[12,6]}};
+
+  const {A:haA,B:haB,C:haC,O:haO,H:haH,M:haM,I:haI,D:haD} = layouts.hadong.points;
+  layouts.hadongReflect = {points:{A:haA,B:haB,C:haC,H:haH,M:haM,I:haI,D:haD},circles:[[0,0,b]],lines:['A B C A','C M A D B','H I M','A H'],right:['A H C','A M C','A D B'],offsets:{H:[9,9],M:[-11,-4],I:[-8,-8],A:[-9,16],D:[6,17]}};
+  layouts.hadongMidline = {points:{A:haA,B:haB,C:haC,O:haO,H:haH,M:haM,"B′":[-3,0]},lines:["B C B′ B","A H","A M"],guide:['A O'],right:['A H C','A M C'],offsets:{A:[5,16],H:[9,9],M:[-16,0],"B′":[-10,14]}};
 
   function render(id, caption) {
     const s = layouts[id];
