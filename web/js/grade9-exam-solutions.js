@@ -20,52 +20,6 @@ Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
 Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
 ! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'ngoc-lam-901': `# Bài I · Giải từng dạng, giữ điều kiện
-## 1) Căn của tích và căn của thương
-√12 = 2√3, √(3/25) = √3/5 vì √25 = 5, và √75 = 5√3. Thay vào: (2 − 10/5 + 5)√3 = 5√3. Đừng lấy 25 ra nguyên vẹn khỏi căn.
-## 2) Nhân cả hai vế với 12
-Nhân từng phân thức và cả hai số hạng −x, 5: 4(x − 2) − 12x + 60 ≤ 3(x + 4) + 4(2x − 5). Thu gọn hai vế: −8x + 52 ≤ 11x − 8. Cộng 8x và 8 ở hai vế, được 60 ≤ 19x. Vậy x ≥ 60/19.
-## 3) Giải phương trình có mẫu
-${ngocLamEq}
-# Bài II · Để kết quả ý trước làm ngắn ý sau
-## 1) Thay số
-√25 = 5, nên A(25) = (5 + 3)/(5 + 1) = 8/6 = 4/3.
-## 2) Rút gọn B
-Đặt t = √x ≥ 0, t ≠ 3. Mẫu chung là t² − 9 = (t − 3)(t + 3). Hạng tử có mẫu t + 3 phải nhân với t − 3; hạng tử có mẫu t − 3 phải nhân với t + 3. Giữ dấu trừ trước hạng cuối:
-= Tử chung: t² + 15 + (t − 3) − 4(t + 3) = t² − 3t = t(t − 3).
-Khử t − 3 (khác 0), được B = t/(t + 3). Điều kiện x ≠ 9 không mất đi sau phép rút gọn.
-## 3) Dùng cấu trúc tích P
-A = (t + 3)/(t + 1) còn B = t/(t + 3), nên P = AB = t/(t + 1). Từ P = 1/3 được 3t = t + 1, rồi t = 1/2. Đây là giá trị của √x, nên x = (1/2)² = 1/4. Thử lại P = (1/2)/(3/2) = 1/3.
-# Bài III · Diện tích tăng là diện tích mới trừ cũ
-@figure expanded ABCD là mảnh đất cũ, AEFG là mảnh đất mới. Phần tăng gồm hai dải và một góc nhỏ.
-Gọi chiều rộng là w mét, w > 0. Chiều dài là w + 5. Kích thước mới là w + 2 và w + 8. Do đó (w + 8)(w + 2) − w(w + 5) = 91.
-Khai triển: w² + 10w + 16 − w² − 5w = 91. Hạng w² mất đi, còn 5w = 75. Vậy ban đầu rộng 15 m, dài 20 m. Kiểm tra: 23·17 − 20·15 = 391 − 300 = 91 m².
-# Bài IV · Vành khuyên và hình hai tiếp tuyến
-## 1a) Diện tích mặt bàn
-@figure annulus Khi trải phẳng khăn, OU = 75 cm đến mép bàn; UV = 20 cm là phần khăn dư ra ngoài.
-Đường kính bàn 150 cm, nên bán kính 75 cm. Diện tích bàn là 3,14·75² = 17 662,5 cm², làm tròn thành 17 663 cm².
-## 1b) Diện tích phần rủ
-Bán kính khăn là 75 + 20 = 95 cm. Phần mặt bàn chính là hình tròn bên trong, nên phần rủ là hiệu 3,14(95² − 75²) = 10 676 cm². Dùng số chưa làm tròn của phần a hoặc tính hiệu hai bình phương trực tiếp.
-@figure lam901 S là điểm ngoài. Đường phụ DJ giúp so sánh hai tam giác vuông để chứng minh DN và DH trùng nhau.
-## 2a) Nhìn đoạn SO dưới góc vuông
-SA ⟂ OA, SB ⟂ OB vì là hai tiếp tuyến. Do đó A, B đều nhìn SO dưới góc vuông và thuộc đường tròn đường kính SO. Hai đầu S, O cũng nằm trên đường tròn ấy.
-## 2b) Cùng vuông góc AB
-SA = SB và OA = OB, nên cả S và O nằm trên trung trực AB. Vậy SO ⟂ AB tại H. Mặt khác ∠BAD = 90° vì BD là đường kính, nên AD ⟂ AB. Suy ra AD ∥ SO.
-## 2c) Dùng đường vuông góc duy nhất qua D
-${collinear}
-# Bài V · Bể không nắp
-@figure tank Một đáy ABCD và bốn mặt bên cần xây; EFGH là miệng bể nên không cộng thêm mặt trên.
-Gọi w > 0 là chiều rộng, chiều dài 4w, chiều cao h. Thể tích cho 4w²h = 400, suy ra h = 100/w². Diện tích cần xây bằng diện tích đáy cộng hai mặt rộng và hai mặt dài:
-= S = 4w² + 2wh + 2·4wh = 4w² + 1000/w.
-> Muốn dùng trung bình cộng – trung bình nhân, hãy tách 1000/w thành hai số bằng nhau để tích ba số hạng không còn w.
-Tích của 4w², 500/w, 500/w bằng 1 000 000, không đổi. Tổng nhỏ nhất khi cả ba bằng nhau, tức 4w² = 500/w. Suy ra w³ = 125, w = 5 m. Kiểm tra được dài 20 m và cao 4 m, thể tích đúng 400 m³.
-# Tự luyện · Ngọc Lâm 901
-? Rút gọn (2x − 1)/[(2x − 1)(x + 2)]. Sau rút gọn có được dùng x = 1/2 không?
-? Hình chữ nhật 12 m × 8 m, tăng mỗi cạnh 1 m. Diện tích tăng bao nhiêu?
-? Trong hình câu IV.2, vì sao không cần tìm tọa độ N để chứng minh D, H, N thẳng hàng?
-: Còn 1/(x + 2); vẫn loại x = 1/2 và x = −2 theo đề gốc.
-: 13·9 − 12·8 = 21 m².
-: Đã biết DN ⟂ BM. Nếu DH ⟂ BM thì hai đường cùng qua D và cùng vuông góc BM nên trùng nhau.`,
     'ngoc-lam-902': `# Bài I · Cẩn thận với hệ số và điều kiện
 ## 1) Rút về cùng căn √2
 18 = 9·2 và 32 = 16·2, nên √18 = 3√2, √32 = 4√2. Vì √(2/9) = √2/3, hạng giữa là −36√2/3 = −12√2. Tổng là (3 − 12 + 4)√2 = −5√2.
