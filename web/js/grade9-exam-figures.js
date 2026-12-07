@@ -125,6 +125,16 @@ const g9SolutionFigure = (() => {
     layouts[id+'Concurrency'] = {points,circles:circle,lines:[`B ${S} ${E} ${V} ${D} B`,`B ${H} ${V}`],guide:[`O ${H} ${S}`,`O B`,`${D} ${H} ${E}`],right:[`O B ${E}`],offsets:{O:[-4,16],[S]:[12,-9],B:[-1,-11],[V]:[12,15],[H]:[12,11],[D]:[-11,-6],[E]:[11,14]}};
   }
 
+  layouts.ducGiangSegments = {points:{A:[-1,0],O:[0,0],B:[1,0],C:[0,1]},arcs:[['A','C',1,1],['C','B',1,1]],lines:['A O B C A'],guide:['O C'],right:['B O C'],offsets:{A:[-11,13],B:[12,13],O:[0,17],C:[0,-10]}};
+  const dgTangent = Math.sqrt(7)/4;
+  const dg = {H:[-2,0],E:[-2,2],O:[0,0],A:[-1,0],B:[1,0],I:[-.25,.25],K:[-.5,0],J:[-.25,0],M:[-.25+dgTangent,.25+dgTangent],N:[-.25-dgTangent,.25-dgTangent]};
+  const dgPoints = (...names) => Object.fromEntries(names.map(name => [name, dg[name]]));
+  layouts.ducGiangCyclic = {points:dgPoints('H','E','O','M','N'),circles:circle,guideCircles:[[-1,1,Math.SQRT2]],lines:['H E M O N E','H O'],guide:['E O'],right:['E H O','E M O','E N O'],offsets:{H:[-12,14],E:[-11,-8],O:[11,12],M:[10,-10],N:[-8,16]}};
+  layouts.ducGiangProjection = {points:dgPoints('H','E','O','I','K'),lines:['H E I O K H','I K'],right:['E H O','O I K'],offsets:{H:[-11,16],E:[-8,-9],O:[12,13],K:[-7,18],I:[12,-6]}};
+  layouts.ducGiangChord = {points:dgPoints('E','O','M','N','I'),circles:circle,lines:['E I O M E','N I M'],right:['O M E','M I O'],offsets:{E:[-11,-8],O:[10,13],M:[10,-9],N:[-10,14],I:[-10,14]}};
+  layouts.ducGiangArea = {points:dgPoints('H','E','O','I','K','J'),lines:['H E I O J K H','I K'],guide:['I J'],right:['E H O','I J O'],offsets:{H:[-11,16],E:[-8,-9],O:[12,13],K:[-5,17],I:[10,-6],J:[1,17]}};
+  layouts.ducGiangBox = {points:{A:[0,1],B:[.7,1.6],C:[2.7,1.6],D:[2,1],M:[0,0],N:[.7,.6],P:[2.7,.6],Q:[2,0]},lines:['A B C D A M Q P C','Q D'],guide:['M N P','N B'],offsets:{A:[-10,-6],B:[-9,-9],C:[10,-9],D:[9,14],M:[-10,16],N:[-10,-8],P:[12,12],Q:[8,17]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
