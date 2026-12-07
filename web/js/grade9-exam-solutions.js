@@ -20,52 +20,6 @@ Nhân với (2x − 1)(x + 2), rồi chuyển mọi hạng tử sang trái:
 Khai triển: 2x² + 4x − 3 + x − 6x + 3 = 0, tức 2x² − x = 0. Tách x: x(2x − 1) = 0, cho x = 0 hoặc x = 1/2.
 ! Chỉ nhận x = 0. Giá trị x = 1/2 làm mẫu trong đề gốc bằng 0, dù thỏa phương trình sau khi bỏ mẫu.`;
   return {
-    'phuc-dong-903': `# Bài I · Rút gọn trước khi biến đổi
-## 1) Nhận ra cùng căn √5
-√20 = 2√5, √45 = 3√5, √80 = 4√5. Thay vào rồi cộng các hệ số: (3 − 2 + 4·3 − 3·4)√5 = √5.
-## 2) Tìm căn chung
-Điều kiện x ≥ 2. Viết 4x − 8 = 4(x − 2) và 9x − 18 = 9(x − 2). Nếu u = √(x − 2), phương trình là u + 3·2u − 3u = 12 nên 4u = 12. Vì u = 3 ≥ 0 nên bình phương được x − 2 = 9, tức x = 11.
-## 3) Nhân với bội chung dương
-Nhân hai vế với 45: 9(7 − 2x) ≤ 5(2x + 5). Khai triển: 63 − 18x ≤ 10x + 25. Chuyển vế được 38 ≤ 28x, vậy x ≥ 19/14. Dấu không đổi vì nhân 45 và chia 28 đều dương.
-# Bài II · Tìm bình phương ẩn trong phân thức
-## 1) Thay x = 4
-√4 = 2 nên A = 5/[2(2 + 3)] = 1/2. Phải nhân t với cả t + 3 ở mẫu.
-## 2) Quy đồng
-Đặt t = √x > 0, t ≠ 3. Mẫu chung là t² − 9 = (t − 3)(t + 3). Lần lượt nhân cả tử và mẫu của phân thức đầu với t + 3 và của phân thức cuối với t − 3.
-= Tử chung: t(t + 3) − 6t − 3(t − 3) = t² − 6t + 9 = (t − 3)².
-Khử t − 3, được B = (t − 3)/(t + 3). Không nhận lại t = 3 sau khi khử.
-## 3) Bình phương không âm
-P = B/A = t(t − 3)/5. Nhân bất phương trình với 5 dương, được t² − 3t ≤ 5t − 16. Chuyển sang trái: t² − 8t + 16 = (t − 4)² ≤ 0. Vì bình phương luôn không âm, chỉ có thể bằng 0. Vậy t = 4 và x = 16 (không phải x = 4).
-# Bài III · Dùng thời gian và tiền lãi
-## 1) Dùng thời gian = sản lượng / năng suất
-Gọi n là số sản phẩm dự định mỗi ngày, n > 0. Số ngày theo kế hoạch là 400/n; số ngày thực tế là 400/(n + 20). Thực tế xong sớm 1 ngày nên 400/n − 400/(n + 20) = 1.
-Quy đồng, tử số chênh 400·20 = 8000, nên n(n + 20) = 8000. Đưa về tích: (n − 80)(n + 100) = 0. Chỉ nhận n = 80. Kiểm tra: kế hoạch 400/80 = 5 ngày; thực tế 400/100 = 4 ngày.
-## 2) Phân biệt nợ gốc với tiền lãi
-Gọi u triệu là tiền vay ngân hàng A, 600 − u triệu vay ngân hàng B. Lãi năm đầu là 0,08u + 0,09(600 − u) = 50. Khai triển cho 54 − 0,01u = 50, tức u = 400. Vay B 200 triệu. Lãi tương ứng 32 và 18 triệu, đúng tổng 50.
-# Bài IV · Nhìn đường phụ để thấy trực tâm
-## 1) Thành giếng là vành khuyên
-@figure annulus OU là bán kính miệng; OV là bán kính ngoài. Độ dày thành UV chỉ là hiệu hai bán kính.
-Bán kính ngoài = 0,7 + 0,3 = 1 m. Lấy hình tròn ngoài trừ miệng: 3,14(1² − 0,7²) = 1,6014 m². Làm tròn đến hàng phần mười: 1,6 m².
-@figure orthocenter Trong tam giác MQN, lần theo hai đường cao: đường qua N và đường qua Q cùng đi qua O.
-## 2a) Đường tròn đường kính OM
-OA ⟂ MA, OB ⟂ MB vì bán kính vuông góc tiếp tuyến. Các góc OAM và OBM cùng vuông nên A, B đều nằm trên đường tròn đường kính OM. Tâm là trung điểm OM, bán kính OM/2.
-## 2b) Trung trực và đường cao
-MA = MB, OA = OB nên M và O cùng thuộc trung trực của AB. Vậy OM ⟂ AB tại H, và AH là đường cao trong tam giác OAM vuông tại A. Hai tam giác OHA và OAM đồng dạng (góc O chung), cho OH/OA = OA/OM. Nhân chéo: OH·OM = OA² = R².
-## 2c) Tìm hai đường cao có sẵn
-> Muốn MO ⟂ QN, hãy coi MO là đường cao từ M của tam giác MQN. Nếu chứng minh O nằm trên hai đường cao còn lại, không cần tính góc QN.
-Trước hết cần chứng minh MQ ∥ OA. Vì AC là đường kính, BC ⟂ AB; vì OM ⟂ AB, suy ra CK ∥ OM. Lại có OK ∥ AM (cùng vuông góc AC). Hai tam giác COK và OAM đồng dạng do các cạnh tương ứng song song. Vì CO = OA, tỉ số đồng dạng bằng 1, cho OK = AM. Tứ giác OAMK là hình bình hành vì có cặp cạnh đối OK và AM song song, bằng nhau. Vậy MQ cùng phương với MK, song song OA.
-Bây giờ ON ⟂ MQ vì ON ⟂ OA, còn OQ ⟂ MN vì OQ nằm trên OB và MN nằm trên tiếp tuyến MB. Vậy O là trực tâm của tam giác MQN; đường MO vuông góc QN. Nếu AM = R thì các điểm B, K, N, Q trùng nhau và đường QN không xác định; chứng minh xét cấu hình không suy biến.
-# Bài V · Tìm giá làm doanh thu lớn nhất
-Gọi k là số lần giảm 100 nghìn đồng. Giá (triệu đồng) là 2 − 0,1k, số khách là 200 + 20k. Doanh thu bằng giá mỗi người nhân số người, không phải chỉ là giá hay số khách.
-= (2 − 0,1k)(200 + 20k) = 400 + 20k − 2k² = 450 − 2(k − 5)².
-Vì bị trừ một bình phương không âm, doanh thu không quá 450 triệu. k = 5 là số nguyên hợp lệ và làm phần bị trừ bằng 0. Giá mới là 2 − 0,1·5 = 1,5 triệu/người; 300 người cho đúng 450 triệu.
-# Tự luyện · Phúc Đồng 903
-? Từ (t − 6)² ≤ 0 và t = √x, tìm x.
-? Miệng giếng bán kính 1 m, thành rộng 0,2 m. Viết diện tích thành theo π.
-? Doanh thu viết được thành 320 − 5(k − 4)², với k là số nguyên từ 0 đến 10. Chọn k nào và vì sao?
-: Bình phương phải bằng 0, t = 6; x = 36.
-: π(1,2² − 1²) = 0,44π m².
-: k = 4 làm phần bị trừ bằng 0; doanh thu đạt 320.`,
     'ngoc-lam-901': `# Bài I · Giải từng dạng, giữ điều kiện
 ## 1) Căn của tích và căn của thương
 √12 = 2√3, √(3/25) = √3/5 vì √25 = 5, và √75 = 5√3. Thay vào: (2 − 10/5 + 5)√3 = 5√3. Đừng lấy 25 ra nguyên vẹn khỏi căn.

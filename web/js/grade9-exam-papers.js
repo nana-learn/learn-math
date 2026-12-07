@@ -13,7 +13,7 @@
     { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T9-G1-901", pages: [1], walkthrough: g9NgocThuyWalkthrough },
     { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "901", pages: [1, 2], walkthrough: g9PhucDong901Walkthrough },
     { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "902", pages: [3, 4], walkthrough: g9PhucDong902Walkthrough },
-    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "903", pages: [5, 6] },
+    { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "903", pages: [5, 6], walkthrough: g9PhucDong903Walkthrough },
     { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "901", pages: [1] },
     { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "902", pages: [2] },
     { slug: "trung-vuong", school: "THCS Trưng Vương", pages: [1, 2], key: 3 },
