@@ -103,6 +103,10 @@ const g9SolutionFigure = (() => {
   layouts.lySonMidpoint = {points:lyPoints('A','B','C','H','I','K'),lines:['A C H B I K B A','A H','H I'],right:['A C H','B H I'],offsets:{A:[11,-7],B:[-13,-6],C:[12,8],H:[11,-7],I:[15,0],K:[12,15]}};
   layouts.lySonGate = {points:{A:[0,3*Math.sqrt(3)],B:[-3,0],C:[3,0],M:[-1.5,0],N:[1.5,0],P:[1.5,1.5*Math.sqrt(3)],Q:[-1.5,1.5*Math.sqrt(3)],D:[0,0],E:[0,1.5*Math.sqrt(3)]},lines:['A Q B M D N C P A','M Q E P N'],guide:['A E D'],right:['Q M N','P N M'],offsets:{A:[0,-10],B:[-10,15],C:[11,15],M:[-2,18],N:[2,18],P:[12,-4],Q:[-13,-4],D:[0,18],E:[11,-8]}};
 
+  layouts.hatMonTower = {points:{B:[0,0],H:[8.6,0],A:[8.6,8.6*Math.tan(34*Math.PI/180)]},lines:['B H A B'],right:['B H A'],offsets:{B:[-10,15],H:[12,15],A:[10,-9]}};
+  // The tangent construction is the same as Ái Mộ; this view isolates the bisectors.
+  layouts.hatMonBisectors = {points:aimoPoints('A','O','H','B','F','C'),lines:['A O H B F C H','A C','B C'],guide:['O C'],right:['O C F','A C B','C H B'],offsets:{A:[-11,13],O:[0,17],H:[-5,17],B:[3,17],F:[12,13],C:[10,-11]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
