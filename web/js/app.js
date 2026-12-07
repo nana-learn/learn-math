@@ -481,15 +481,38 @@ function chapterView(course, chapterId) {
     </section>`;
 }
 
+function examSolutionGuide(solution) {
+  const asList = items => `<ol>${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
+  const sections = solution.trim().split(/^# /m).filter(Boolean).map(section => {
+    const [heading, ...lines] = section.trim().split("\n");
+    const questions = [], answers = [];
+    const explanation = lines.map(line => {
+      const text = line.trim();
+      if (!text) return "";
+      const diagram = /^@figure ([a-z0-9]+) (.+)$/.exec(text);
+      if (diagram) return g9SolutionFigure(diagram[1], diagram[2]);
+      if (text.startsWith("## ")) return `<h4>${escapeHtml(text.slice(3))}</h4>`;
+      if (text.startsWith("> ")) return `<div class="idea"><p><strong>Bắt đầu từ đâu?</strong> ${escapeHtml(text.slice(2))}</p></div>`;
+      if (text.startsWith("! ")) return `<div class="memory"><p>${escapeHtml(text.slice(2))}</p></div>`;
+      if (text.startsWith("= ")) return `<p class="exam-calculation">${escapeHtml(text.slice(2))}</p>`;
+      if (text.startsWith("? ")) { questions.push(text.slice(2)); return ""; }
+      if (text.startsWith(": ")) { answers.push(text.slice(2)); return ""; }
+      return `<p>${escapeHtml(text)}</p>`;
+    }).join("\n");
+    const practice = questions.length ? `<p>Che lời giải ở trên, thử từng câu trên giấy rồi kiểm tra.</p>
+      ${asList(questions)}
+      <details class="check"><summary>Đối chiếu 3 câu tự luyện</summary>${asList(answers)}</details>` : "";
+    return `<section><h3>${escapeHtml(heading)}</h3>${explanation}${practice}</section>`;
+  }).join("\n");
+  return `<h2>Chữa đề từng bước</h2>
+    <p>Đặt bài làm của em cạnh lời giải. Trước khi đọc các phép tính, hãy thử viết bước đầu trên giấy. Nếu kết quả khác, tìm dòng đầu tiên em làm khác và tự giải thích vì sao.</p>
+    ${sections}`;
+}
+
 function examSolutionBlock(lesson) {
   if (!lesson.walkthrough && !lesson.solution) return "";
-  const content = lesson.walkthrough ? lesson.walkthrough() : lesson.solution.trim().split("\n").map(line => {
-    const text = line.trim();
-    const diagram = /^@figure ([a-z0-9]+) (.+)$/.exec(text);
-    if (diagram) return g9SolutionFigure(diagram[1], diagram[2]);
-    return text.startsWith("# ") ? `<h3>${escapeHtml(text.slice(2))}</h3>` : `<p>${escapeHtml(text)}</p>`;
-  }).join("\n");
-  return `<details class="check exam-solution"><summary>${lesson.walkthrough ? "Xem lời giải từng bước" : "Xem lời giải"}</summary>
+  const content = lesson.walkthrough ? lesson.walkthrough() : examSolutionGuide(lesson.solution);
+  return `<details class="check exam-solution"><summary>Xem lời giải từng bước</summary>
     ${content}
     ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: "Đối chiếu với đáp án trong PDF" }]) : ""}
   </details>`;

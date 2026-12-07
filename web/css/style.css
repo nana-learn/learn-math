@@ -351,6 +351,9 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
 
 /* Gợi ý trong bài tập + tự kiểm tra trong bài học */
 details.hint, details.check { margin: 0.5rem 0; }
+.exam-solution > section + section { margin-top: 1.75rem; padding-top: .5rem; border-top: 1px solid #ccd9dc; }
+.exam-solution h4 { margin: 1rem 0 .4rem; }
+.exam-solution .exam-calculation { margin-inline-start: .4rem; padding: .3rem .6rem; border-inline-start: 3px solid #096f70; font-variant-numeric: tabular-nums; }
 .exam-diagram { margin: 1rem 0; padding: .6rem; border: 1px solid #ccd9dc; border-radius: .5rem; background: #fff; color: #183541; }
 .exam-diagram svg { display: block; width: min(100%, 28rem); max-height: 20rem; margin: auto; }
 .exam-diagram .edge, .exam-diagram .guide { fill: none; stroke: #334d5b; stroke-width: 1.7; }
