@@ -115,6 +115,16 @@ const g9SolutionFigure = (() => {
   layouts.nbkSecant = {points:nbkPoints('B','O','C','A','D','E','K'),arcs:nbkArc,extent:[[0,1]],lines:['E D B O C A E','B A D'],guide:['O K D'],right:['C B E','B A C','B K O'],offsets:{B:[-11,16],O:[0,17],C:[12,13],A:[12,-9],D:[-12,-4],E:[-10,-9],K:[-1,19]}};
   layouts.nbkMidpoints = {points:nbkPoints('B','C','A','D','E','K','I','H','M'),lines:['E D B H C I A E','B K A','A M H'],guide:['D M C','K M I'],right:['B A C','A H C'],offsets:{B:[-11,15],C:[12,13],A:[7,-14],D:[-12,-5],E:[-10,-9],K:[-10,-8],I:[10,-9],H:[0,17],M:[12,18]}};
 
+  layouts.giangBienTower = {points:{C:[0,0],A:[8.6,0],B:[8.6,8.6*Math.tan(34*Math.PI/180)]},lines:['C A B C'],right:['C A B'],offsets:{C:[-10,15],A:[12,15],B:[10,-9]}};
+  // Both Giang Biên versions use the same geometry under different labels.
+  for (const [id, S, V, H, D, E] of [['giang01','A','C','H','D','E'],['giang02','M','A','I','N','P']]) {
+    const points = {O:[0,0],[S]:[5/3,0],B:[.6,.8],[V]:[.6,-.8],[H]:[.6,0],[D]:[-.936,.352],[E]:[2.136,-.352]};
+    const pick = (...names) => Object.fromEntries(names.map(name => [name, points[name]]));
+    layouts[id+'Cyclic'] = {points:pick('O',S,'B',V),circles:circle,guideCircles:[[5/6,0,5/6]],lines:[`O B ${S} ${V} O`],guide:[`O ${S}`],right:[`O B ${S}`,`O ${V} ${S}`],offsets:{O:[-9,15],[S]:[10,-9],B:[5,-10],[V]:[8,17]}};
+    layouts[id+'Projection'] = {points:pick('O',S,'B',V,H),circles:circle,lines:[`O B ${S} ${V} O`,`O ${H} ${S}`,`B ${H} ${V}`],right:[`O B ${S}`,`O ${H} B`],offsets:{O:[-11,12],[S]:[11,13],[H]:[10,8],B:[8,-9],[V]:[8,17]}};
+    layouts[id+'Concurrency'] = {points,circles:circle,lines:[`B ${S} ${E} ${V} ${D} B`,`B ${H} ${V}`],guide:[`O ${H} ${S}`,`O B`,`${D} ${H} ${E}`],right:[`O B ${E}`],offsets:{O:[-4,16],[S]:[12,-9],B:[-1,-11],[V]:[12,15],[H]:[12,11],[D]:[-11,-6],[E]:[11,14]}};
+  }
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);
