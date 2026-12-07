@@ -482,15 +482,15 @@ function chapterView(course, chapterId) {
 }
 
 function examSolutionBlock(lesson) {
-  if (!lesson.solution) return "";
-  const paragraphs = lesson.solution.trim().split("\n").map(line => {
+  if (!lesson.walkthrough && !lesson.solution) return "";
+  const content = lesson.walkthrough ? lesson.walkthrough() : lesson.solution.trim().split("\n").map(line => {
     const text = line.trim();
     const diagram = /^@figure ([a-z0-9]+) (.+)$/.exec(text);
     if (diagram) return g9SolutionFigure(diagram[1], diagram[2]);
     return text.startsWith("# ") ? `<h3>${escapeHtml(text.slice(2))}</h3>` : `<p>${escapeHtml(text)}</p>`;
   }).join("\n");
-  return `<details class="check exam-solution"><summary>Xem lời giải</summary>
-    ${paragraphs}
+  return `<details class="check exam-solution"><summary>${lesson.walkthrough ? "Xem lời giải từng bước" : "Xem lời giải"}</summary>
+    ${content}
     ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: "Đối chiếu với đáp án trong PDF" }]) : ""}
   </details>`;
 }

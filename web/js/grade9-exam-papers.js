@@ -8,7 +8,7 @@
 
   // Số trang dưới đây là số trang vật lý trong PDF, không phải số trang in trên đề.
   const papers = [
-    { slug: "ngo-gia-tu", school: "THCS Ngô Gia Tự", code: "01", pages: [5], key: 6 },
+    { slug: "ngo-gia-tu", school: "THCS Ngô Gia Tự", code: "01", pages: [5], key: 6, walkthrough: g9NgoGiaTuWalkthrough },
     { slug: "ai-mo", school: "THCS Ái Mộ", code: "902", pages: [1], key: 2 },
     { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T9-G1-901", pages: [1] },
     { slug: "phuc-dong", school: "THCS Phúc Đồng", code: "901", pages: [1, 2] },
@@ -34,6 +34,7 @@
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
       solution: G9_EXAM_SOLUTIONS[code ? `${slug}-${code.toLowerCase()}` : slug],
+      walkthrough: paper.walkthrough,
       solutionPDF: key ? `${pdf}#page=${key}` : null,
       body: "",
       exercises: [],

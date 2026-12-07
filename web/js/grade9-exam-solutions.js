@@ -13,24 +13,6 @@ Chọn mẫu chung t² − 4 = (t − 2)(t + 2). Phân thức có mẫu t − 2 
 Khử một nhân tử t − 2 (đã biết khác 0) được B = (t − 2)/(t + 2). Chia cho A là nhân với nghịch đảo: P = [(t − 2)/(t + 2)]·[(t − 3)/(t − 2)] = (t − 3)/(t + 2). Vẫn phải giữ hai giá trị bị loại dù chúng không còn làm mẫu của P bằng 0.`;
   const ngocLamEq = 'Điều kiện x ≠ 1/2, −2. Quy đồng và chuyển vế được 2x(x + 2) − (3 − x) − 3(2x − 1) = 0, tức x(2x − 1) = 0. Loại x = 1/2 do mẫu bằng 0; chỉ còn x = 0.';
   return {
-    'ngo-gia-tu-01': `# Câu I
-1. Chọn phép thế vì phương trình thứ hai đã cho y theo x. Thay cả cụm 6 − 5x vào chỗ y: x = 2(6 − 5x) − 1 = 11 − 10x. Cộng 10x vào hai vế được 11x = 11 nên x = 1. Thế ngược lại y = 6 − 5·1 = 1; cặp (1;1) thỏa cả hai phương trình.
-2. Nhân cả hai vế với 12: 3(x + 3) − 2x < 12, suy ra x < 3.
-3. Vì √5 > 1 nên √((1 − √5)²) = √5 − 1. Do đó A = 2√5 − √5 + 2(√5 − 1) = 3√5 − 2.
-# Câu II
-1. Tại x = 4: A = (4 + 7)/(3·2) = 11/6.
-2. Đặt t = √x > 0, t ≠ 3. Mẫu chung là (t − 3)(t + 3). Chú ý 9 − x = −(x − 9): tử số là (t + 1)(t + 3) + 2t(t − 3) − (7t + 3) = 3t(t − 3). Rút gọn được B = 3√x/(√x + 3).
-# Câu III
-Gọi u, v lần lượt là số dụng cụ theo kế hoạch (không phải số làm được thực tế). Tổng kế hoạch cho u + v = 350. Phần làm thêm của xí nghiệp I là 20% của u, của xí nghiệp II là 10% của v; vì 50 là số làm thêm nên phương trình thứ hai là 0,2u + 0,1v = 50. Trừ 0,1(u + v) = 35 khỏi phương trình thứ hai được 0,1u = 15. Vậy xí nghiệp I làm 150, xí nghiệp II làm 200 dụng cụ theo kế hoạch.
-# Câu IV
-@figure flight AB là đường bay nghiêng; BH là độ cao 2 000 m, đối diện góc 20° ở A.
-1. Ta biết cạnh đối BH và cần cạnh huyền AB, nên dùng sin chứ không dùng tan: sin 20° = BH/AB. Quãng đường bay AB = 2 000/sin 20° ≈ 5 847,6 m.
-@figure ngt Nối OB và hạ BH xuống OA. Trên đường nằm ngang, thứ tự các điểm là O, H, I, A.
-2a. ${circleAO}
-b. ${axisAO} Trong tam giác ABO vuông tại B, BH là đường cao. Hai tam giác OHB và OBA đồng dạng (cùng góc O và mỗi tam giác có một góc vuông). Lập tỉ số OH/OB = OB/OA, rồi nhân chéo: OH·OA = OB² = R².
-c. Đặt d = OA > R. Khi đó OH = R²/d < R = OI nên H nằm giữa O và I. Do đó OA·IH = d(R − R²/d) = R(d − R) = OB·IA.
-# Câu V
-Điều kiện x ≥ −10/3. Chuyển căn sang trái. Để ghép với −2√(3x + 10), ta cần (3x + 10) + 1: đó chính là hai hạng còn thiếu của bình phương (√(3x + 10) − 1)². Tách x² + 9x + 20 = (x² + 6x + 9) + (3x + 10) + 1. Phương trình trở thành (x + 3)² + (√(3x + 10) − 1)² = 0. Cả hai số hạng phải bằng 0; x = −3 thỏa mãn cả hai. Đây là nghiệm duy nhất.`,
     'ai-mo-902': `# Bài I
 1. Một tích bằng 0 khi ít nhất một thừa số bằng 0: x = 5 hoặc x = 7.
 2. Điều kiện x ≠ 0, −20. Nhân chéo: 60(x + 20) = 90x, suy ra x = 40 (thỏa mãn).
