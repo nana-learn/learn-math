@@ -19,7 +19,7 @@
     { slug: "trung-vuong", school: "THCS Trưng Vương", pages: [1, 2], key: 3, walkthrough: g9TrungVuongWalkthrough },
     { slug: "ha-dong", school: "Phường Hà Đông", pages: [1, 2], walkthrough: g9HaDongWalkthrough },
     { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1], walkthrough: g9CauDienWalkthrough },
-    { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3 },
+    { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3, walkthrough: g9NewtonPascalWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
     const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;
@@ -33,7 +33,6 @@
       paperNote: `Toán 9 · Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
-      solution: G9_EXAM_SOLUTIONS[code ? `${slug}-${code.toLowerCase()}` : slug],
       walkthrough: paper.walkthrough,
       solutionPDF: key ? `${pdf}#page=${key}` : null,
       body: "",
