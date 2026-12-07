@@ -8,11 +8,11 @@
     id: chapter,
     label: "Đề thi",
     title: "Đề cuối học kỳ I Toán 7 – Hà Nội",
-    intro: "Chọn trường và mã đề để xem đề gốc. Nếu có hướng dẫn chấm, hãy làm đề trước khi mở phần đáp án.",
+    intro: "Chọn trường và mã đề để xem đề gốc. Hãy làm đề trước khi mở lời giải hoặc hướng dẫn chấm nếu có.",
   });
 
   const papers = [
-    { slug: "ly-son", school: "THCS Lý Sơn", code: "T701", pages: [1, 2] },
+    { slug: "ly-son", school: "THCS Lý Sơn", code: "T701", pages: [1, 2], walkthrough: g7LySonWalkthrough },
     { slug: "ngo-gia-tu", school: "THCS Ngô Gia Tự", code: "01", pages: [1, 2], key: 3 },
     { slug: "hat-mon", school: "THCS Hát Môn", pages: [8, 9, 10], key: 11 },
     { slug: "nguyen-binh-khiem", school: "THCS Nguyễn Bỉnh Khiêm", code: "701", pages: [1, 2] },
@@ -25,18 +25,19 @@
     { slug: "ngoc-thuy", school: "THCS Ngọc Thụy", code: "T7-CK1-711", pages: [1] },
   ];
 
-  for (const [i, { slug, school, code, pages, key }] of papers.entries()) {
+  for (const [i, { slug, school, code, pages, key, walkthrough }] of papers.entries()) {
     const prefix = `de/hk1-toan7-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
     course.lessons.push({
       id: `g7-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
       num: `Đ${i + 1}`, chapter,
       title: `Đề cuối kỳ I – ${school}${code ? " · Mã " + code : ""}`,
-      summary: `2025–2026 · 90 phút · ${pages.length} trang đề`,
+      summary: `2025–2026 · 90 phút · ${pages.length} trang đề${walkthrough ? " · Có lời giải từng bước" : ""}`,
       paperNote: "Toán 7 · Năm học 2025–2026 · 90 phút. Bấm vào ảnh để xem lớn.",
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
       solutionPDF: key ? `${pdf}#page=${key}` : null,
+      walkthrough,
       body: "",
       exercises: [],
     });
