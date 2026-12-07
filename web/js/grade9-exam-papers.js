@@ -18,7 +18,7 @@
     { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "902", pages: [2], walkthrough: g9NgocLam902Walkthrough },
     { slug: "trung-vuong", school: "THCS Trưng Vương", pages: [1, 2], key: 3, walkthrough: g9TrungVuongWalkthrough },
     { slug: "ha-dong", school: "Phường Hà Đông", pages: [1, 2], walkthrough: g9HaDongWalkthrough },
-    { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1] },
+    { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1], walkthrough: g9CauDienWalkthrough },
     { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3 },
   ];
   for (const [i, paper] of papers.entries()) {

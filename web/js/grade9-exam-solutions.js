@@ -2,58 +2,6 @@
 // chọn cách làm, = là dòng tính, ! là điểm cần nhớ, ? và : là câu tự luyện và đáp án.
 const G9_EXAM_SOLUTIONS = (() => {
   return {
-    'cau-dien': `# Bài 1 · Tìm phần chung trước khi cộng trừ
-## a) Đưa mọi căn về √3
-√48 = 4√3, √75 = 5√3, √27 = 3√3. Giữ nguyên các hệ số và dấu ngoài căn: 2·4√3 − 3·5√3 + 3√3 = (8 − 15 + 3)√3 = −4√3.
-## b) Nhận ra tử là tích
-Vì √21 = √3·√7, tử của phân thức cuối là √3(2 + √7). Chia cho 2 + √7 được √3. Mặt khác 6√(1/3) = 6√3/3 = 2√3. Vì thế biểu thức bằng 8√3 − 2√3 − √3 = 5√3.
-# Bài 2 · Giải phương trình và bất phương trình
-## a) Đặt căn chung
-Điều kiện x ≥ −1. Đặt u = √(x + 1). Hai căn bên trái tương ứng là 2u và 3u. Phương trình thành 2u − 2·3u = u − 15. Chuyển vế: −5u = −15, cho u = 3. Vì u ≥ 0, bình phương được x + 1 = 9, tức x = 8. Thử lại: 6 − 18 = 3 − 15.
-## b) Nhân cả hai vế với 15
-15 là bội chung dương của các mẫu. Ta có 15 + 3(x + 4) < 15x − 5(x + 3). Khai triển: 27 + 3x < 10x − 15, tức 42 < 7x. Vậy x > 6, không lấy 6.
-# Bài 3 · Phân thức và số nguyên tố
-## a) Thay số
-Tại x = 25, √x = 5, nên A = (5 + 2)/(5 − 1) = 7/4.
-## b) Quy đồng rồi đưa tử thành tích
-Đặt t = √x ≥ 0, t ≠ 1. Mẫu x − 1 = (t − 1)(t + 1). Phân thức 4/(t − 1) cần nhân cả tử và mẫu với t + 1. Tử số mới của B là:
-= t² − 3t − 4 + 4(t + 1) = t² + t = t(t + 1).
-Vì t + 1 > 0, rút được B = t/(t − 1).
-## c) So sánh với số nguyên tố nhỏ nhất
-A khác 0 vì t + 2 > 0 và t ≠ 1. Khi lấy 2B/A, hai mẫu t − 1 khử nhau, còn Q = 2t/(t + 2). Viết tử 2t = 2(t + 2) − 4: Q = 2 − 4/(t + 2). Vì t + 2 dương, Q luôn nhỏ hơn 2; vì t ≥ 0 nên Q ≥ 0. Số nguyên tố nhỏ nhất là 2, nên không có x thỏa mãn. Không cần thử từng số nguyên x.
-# Bài 3 · Hai đội cùng làm
-> Tổng thời gian của hai đội không bằng 4 giờ. Điều cộng được là phần công việc mỗi đội làm trong một giờ.
-Gọi t > 0 là số giờ đội thứ nhất làm riêng. Đội thứ hai cần t + 6 giờ. Một giờ hai đội làm được 1/t + 1/(t + 6) công việc, và cùng làm 4 giờ xong nên tổng này bằng 1/4.
-Nhân với 4t(t + 6): 4(t + 6) + 4t = t(t + 6). Chuyển vế được t² − 2t − 24 = (t − 6)(t + 4) = 0. Loại t = −4; đội thứ nhất cần 6 giờ, đội thứ hai 12 giờ. Kiểm tra: 1/6 + 1/12 = 1/4.
-# Bài 4 · Từ diện tích tròn đến chứng minh phân giác
-## 1a) Đổi đường kính ra bán kính
-@figure annulus OU là bán kính bàn, OV là bán kính khăn.
-Khăn có bán kính 160/2 = 80 cm; bàn có bán kính 108/2 = 54 cm. Bán kính đo từ tâm đến mép chứ không đo ngang cả hình.
-## 1b) Lấy hình tròn lớn trừ nhỏ
-Diện tích phần rủ là 3,14(80² − 54²) = 10 939,76 cm². Làm tròn đến hàng phần mười: 10 939,8 cm².
-@figure caudien M nằm giữa C và D. Nối H với C và D để thấy hai góc mà HM cần chia đôi.
-## 2a) Đổi các đoạn tiếp tuyến về đoạn cần dùng
-Từ C, hai tiếp tuyến CA, CM bằng nhau. Từ D, DB = DM. Vì M nằm giữa C và D, CD = CM + MD = AC + BD.
-## 2b) Cùng vuông góc AM; hai tích cùng bằng AM²
-Từ CA = CM và OA = OM, cả C và O thuộc trung trực AM, nên CO ⟂ AM. Vì AB là đường kính, ∠AMB vuông nên MB ⟂ AM. Do đó OC ∥ MB.
-Trong tam giác EAB vuông ở A, AM là đường cao xuống EB, cho ME·MB = AM². Trong tam giác AMB vuông ở M, MH là đường cao xuống AB, cho AH·AB = AM² (định lý hình chiếu đối với cạnh AM). Vậy ME·MB = AH·AB.
-## 2c) Dùng hai góc phụ để chứng minh phân giác
-> HM vuông góc với AB. Nếu ∠CHA = ∠DHB, trừ từng góc ấy khỏi 90° sẽ được ∠CHM = ∠MHD. Vậy hãy so sánh hai tỉ số tang AC/AH và BD/HB.
-Vì O là trung điểm AB, OC ∥ BE nên C là trung điểm AE theo định lý đường trung bình đảo. Hai tam giác vuông EAB và AMB có chung góc B (BE cùng tia BM), nên AE/AM = AB/BM. Suy ra AC = AE/2 = AB·AM/(2BM).
-Đổi vai A và B: đường AM cắt tiếp tuyến tại B ở một điểm mới; OD ∥ AM vì OD là trung trực BM. Lập luận trung điểm và đồng dạng tương tự cho BD = AB·BM/(2AM). Vậy AC/BD = AM²/BM². Do AM² = AH·AB và BM² = BH·AB, tỉ số bằng AH/BH.
-Nhân chéo rồi đổi mẫu cho AC/AH = BD/BH. Hai góc nhọn ∠CHA và ∠DHB có tang bằng nhau nên bằng nhau. Lấy hai góc phụ cho ∠CHM = ∠MHD, tức HM là tia phân giác.
-# Bài 5 · Tìm cận dưới của chi phí rồi kiểm tra có đạt được không
-Gọi x, y lần lượt là kg thịt bò và thịt lợn; 0 ≤ x ≤ 1,6 và 0 ≤ y ≤ 1,1. Điều kiện protein là 800x + 600y ≥ 900; điều kiện lipit là 200x + 400y ≥ 400. Chi phí (nghìn đồng) là C = 250x + 160y.
-> Trước hết dùng một điều kiện để chặn chi phí. Sau khi tìm được phương án đạt cận, phải thử cả điều kiện còn lại.
-Từ điều kiện protein, x ≥ (900 − 600y)/800. Nhân với 250 dương rồi cộng 160y, được C ≥ 281,25 − 27,5y. Vì hệ số trước y âm, y càng lớn thì cận càng nhỏ. Với y ≤ 1,1, ta có C ≥ 281,25 − 27,5·1,1 = 251.
-Chọn y = 1,1 và x = 0,3. Lượng protein là 240 + 660 = 900; lipit là 60 + 440 = 500 ≥ 400. Các giới hạn khối lượng đều đúng. Chi phí đạt 251 nghìn đồng nên thực sự là nhỏ nhất, không chỉ là một cận dưới.
-# Tự luyện · Cầu Diễn
-? Tại sao 3t/(t + 1) < 3 với mọi t ≥ 0?
-? Hai đội có năng suất 1/8 và 1/24 công việc mỗi giờ. Cùng làm thì xong trong bao lâu?
-? Từ một điểm C ngoài đường tròn, biết một tiếp tuyến CA = 5 cm. Độ dài tiếp tuyến còn lại CM là bao nhiêu?
-: 3t/(t + 1) = 3 − 3/(t + 1), số bị trừ dương.
-: Năng suất chung 1/8 + 1/24 = 1/6, nên cần 6 giờ.
-: CM = CA = 5 cm vì hai tiếp tuyến kẻ từ cùng một điểm có độ dài bằng nhau.`,
     'newton-pascal': `# Câu I · Rút gọn để thấy giá trị lớn nhất
 ## a) Thay số
 √25 = 5, nên Q = (5 − 3)/2 = 1.

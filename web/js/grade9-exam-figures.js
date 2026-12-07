@@ -29,7 +29,8 @@ const g9SolutionFigure = (() => {
     orthocenter:{points:{A:[1,0],O:[0,0],C:[-1,0],M:[1,2],B:[-.6,.8],H:[.2,.4],K:[0,2],N:[0,1.25],Q:[-1.5,2]},circles:circle,lines:['C A M B','A B','C K','O M'],guide:['M Q N M','O K','O Q'],right:['N K M','Q B M'],offsets:{K:[0,-10],N:[10,5],H:[10,3]}},
     truong:{points:{A:[-1,0],O:[0,0],B:[1,0],M:[-1,2],C:[.6,.8],E:[0,1]},circles:circle,guideCircles:[[-.5,1,Math.sqrt(5)/2]],lines:['A B M A','M C B','A C','A E','C O'],guide:['M O'],right:['M A O','M C O','A C B'],offsets:{E:[-7,-10],C:[14,-5],O:[0,15]}},
     truongPerpendicular:{points:{A:[-1,0],O:[0,0],I:[.5,0],B:[1,0],M:[-1,2],D:[1,.5],T:[.75,.25]},lines:['M A O I B T M','O D B','I T D'],guide:['O M'],right:['M A O','O B D'],offsets:{O:[0,16],I:[-3,17],B:[10,14],D:[13,-2],T:[-2,-10]}},
-    caudien:{points:{...semi,H:[-.6,0],E:[-1,1]},circles:circle,lines:['E A B D C','E B','A M'],guide:['O C','M H','C H D'],right:['M H B']},
+    caudien:{points:{...semi,H:[-.6,0],E:[-1,1]},circles:circle,lines:['E A B D C','E B','A M'],guide:['O C','M H'],right:['M H B','A M B'],offsets:{A:[-12,14],H:[-3,17],E:[-10,-8],C:[-12,3]}},
+    cauDienBisector:{points:{...semi,H:[-.6,0]},lines:['C A H O B D M C','A M B','C H D'],guide:['M H','C O D'],right:['M H B','C A H','H B D'],offsets:{C:[-12,-4],D:[10,-5],M:[0,-11],A:[-10,13],H:[-3,17],O:[5,17],B:[10,13]}},
     newton:{points:{...semi,P:[-5/3,0],F:[-1,1],E:[1,4]},circles:circle,lines:['P B E A F B','P D'],guide:['P E','M O'],offsets:{P:[-10,10],C:[-10,4],F:[-10,0]}},
     garden:{points:{M:[0,0],A:[4,0],N:[5,0],B:[0,4],C:[5,1],P:[0,4.8],Q:[5,4.8]},lines:['P B M A N C Q','B C','B A C'],right:['B A C','B M A','A N C'],offsets:{P:[-9,-5],B:[-10,5],M:[-10,14],A:[0,16],N:[10,15],C:[11,0],Q:[10,-6]}},
     page:{points:{A:[0,0],B:[20,0],C:[20,30],D:[0,30],E:[2,3],F:[18,3],G:[18,27],H:[2,27]},lines:['A B C D A'],guide:['E F G H E']},
@@ -47,8 +48,8 @@ const g9SolutionFigure = (() => {
     layouts[id] = {points:{O:[0,0],[outer]:[2,0],B:[.5,r],[lower]:[.5,-r],H:[.5,0],M:[1.25,0],D:[-.5,-r],N:[13/14,3*r/7],J:[-.5,0]}, circles:circle,
       lines:[`B ${outer} ${lower} D B`,`B ${lower}`,`D N`,`B M`,`J ${outer}`],guide:['D J','O B'],offsets:{N:[10,0],M:[0,17],H:[0,17],J:[-2,17]}};
   }
-  for (const [id, tableRadius] of [['ngocLam901Tablecloth',75],['ngocLam902Tablecloth',80]]) {
-    const inner = tableRadius/95;
+  for (const [id, tableRadius, clothRadius] of [['ngocLam901Tablecloth',75,95],['ngocLam902Tablecloth',80,95],['cauDienTablecloth',54,80]]) {
+    const inner = tableRadius/clothRadius;
     layouts[id] = {points:{O:[0,0],U:[inner,0],V:[1,0]},circles:[[0,0,1],[0,0,inner]],rings:[[0,0,1,inner]],lines:['O U V'],offsets:{U:[0,19],V:[11,-7]}};
   }
   layouts.ngocLam902Expansion = {points:{A:[0,0],B:[20,0],C:[20,17],D:[0,17],E:[22,0],F:[22,20],G:[0,20]},lines:['A E F G A'],guide:['B C D'],offsets:{A:[-7,14],B:[-5,17],E:[8,17],C:[-7,15],F:[9,-9]}};
