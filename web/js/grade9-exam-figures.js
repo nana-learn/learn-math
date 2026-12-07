@@ -107,6 +107,14 @@ const g9SolutionFigure = (() => {
   // The tangent construction is the same as Ái Mộ; this view isolates the bisectors.
   layouts.hatMonBisectors = {points:aimoPoints('A','O','H','B','F','C'),lines:['A O H B F C H','A C','B C'],guide:['O C'],right:['O C F','A C B','C H B'],offsets:{A:[-11,13],O:[0,17],H:[-5,17],B:[3,17],F:[12,13],C:[10,-11]}};
 
+  layouts.nbkCable = {points:{A:[0,0],B:[Math.cos(42*Math.PI/180),Math.sin(42*Math.PI/180)],C:[Math.cos(42*Math.PI/180),0]},lines:['A C B A'],right:['A C B'],offsets:{A:[-10,14],C:[11,15],B:[11,-9]}};
+  const nbk = {B:[-1,0],O:[0,0],C:[1,0],A:[-.6,.8],D:[-1,.5],E:[-1,1],K:[-.8,.4],I:[.2,.4],H:[-.6,0],M:[-.6,.4]};
+  const nbkPoints = (...names) => Object.fromEntries(names.map(name => [name, nbk[name]]));
+  const nbkArc = [['B','C',1,1]];
+  layouts.nbkCyclic = {points:nbkPoints('B','O','C','A','D'),arcs:nbkArc,extent:[[0,1]],guideCircles:[[-.5,.25,Math.sqrt(5)/4]],lines:['O B D A O','O C'],guide:['O D'],right:['O B D','O A D'],offsets:{B:[-11,16],O:[6,17],D:[-13,-5],A:[4,-11],C:[12,13]}};
+  layouts.nbkSecant = {points:nbkPoints('B','O','C','A','D','E','K'),arcs:nbkArc,extent:[[0,1]],lines:['E D B O C A E','B A D'],guide:['O K D'],right:['C B E','B A C','B K O'],offsets:{B:[-11,16],O:[0,17],C:[12,13],A:[12,-9],D:[-12,-4],E:[-10,-9],K:[-1,19]}};
+  layouts.nbkMidpoints = {points:nbkPoints('B','C','A','D','E','K','I','H','M'),lines:['E D B H C I A E','B K A','A M H'],guide:['D M C','K M I'],right:['B A C','A H C'],offsets:{B:[-11,15],C:[12,13],A:[7,-14],D:[-12,-5],E:[-10,-9],K:[-10,-8],I:[10,-9],H:[0,17],M:[12,18]}};
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);

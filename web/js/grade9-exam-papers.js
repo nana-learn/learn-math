@@ -24,6 +24,7 @@
     { slug: "dich-vong", school: "THCS Dịch Vọng", pages: [1, 2], walkthrough: g9DichVongWalkthrough },
     { slug: "ly-son", school: "THCS Lý Sơn", code: "901", pages: [1, 2], walkthrough: g9LySonWalkthrough },
     { slug: "hat-mon", school: "THCS Hát Môn", pages: [5], key: 6, walkthrough: g9HatMonWalkthrough },
+    { slug: "nguyen-binh-khiem", school: "THCS Nguyễn Bỉnh Khiêm", code: "901", pages: [1, 2], walkthrough: g9NguyenBinhKhiemWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
     const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;
