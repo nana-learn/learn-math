@@ -48,7 +48,10 @@
       { code: "1", pages: [1, 2], key: 3, walkthrough: g8PhuocBuu1Walkthrough },
       { code: "2", pages: [6, 7], key: 8, walkthrough: g8PhuocBuu2Walkthrough },
     ] },
-    { slug: "tan-binh", school: "THCS Tân Bình", place: "Hải Phòng", variants: [{ code: "01", pages: [1], key: 2 }, { code: "02", pages: [5], key: 6 }] },
+    { slug: "tan-binh", school: "THCS Tân Bình", place: "Hải Phòng", variants: [
+      { code: "01", pages: [1], key: 2, walkthrough: g8TanBinh01Walkthrough },
+      { code: "02", pages: [5], key: 6, walkthrough: g8TanBinh02Walkthrough },
+    ] },
     { slug: "tien-du-1", school: "THCS Tiên Du 1", place: "Bắc Ninh", variants: [{ pages: [1, 2], key: 3 }] },
     { slug: "long-xuyen", school: "THCS Long Xuyên", place: "Hải Phòng", variants: [{ code: "1", pages: [1], key: 2 }] },
   ];
