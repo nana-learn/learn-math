@@ -35,7 +35,7 @@
       { code: "827", pages: [3, 4], key: 6, walkthrough: g8LamSon827Walkthrough },
     ] },
     { slug: "dinh-tien-hoang", school: "THCS Đinh Tiên Hoàng", place: "Ninh Bình", variants: [{ pages: [4, 5], key: 6, walkthrough: g8DinhTienHoangWalkthrough }] },
-    { slug: "doi-ngo", school: "THCS Đồi Ngô", place: "Bắc Ninh", variants: [{ pages: [1, 2], key: 3 }] },
+    { slug: "doi-ngo", school: "THCS Đồi Ngô", place: "Bắc Ninh", variants: [{ pages: [1, 2], key: 3, walkthrough: g8DoiNgoWalkthrough }] },
     { slug: "tien-duong", school: "TH&THCS Tiên Dương", place: "Hà Nội", variants: [{ code: "02", pages: [1], key: 2 }] },
     { slug: "le-quy-don", school: "THCS Lê Quý Đôn", place: "Bắc Ninh", variants: [{ code: "801", pages: [1, 2], key: 5 }, { code: "802", pages: [3, 4], key: 5 }] },
     { slug: "da-phuoc", school: "THCS Đa Phước", place: "TP. Hồ Chí Minh", variants: [{ pages: [5, 6], key: 7 }] },
