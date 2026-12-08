@@ -53,7 +53,7 @@
       { code: "02", pages: [5], key: 6, walkthrough: g8TanBinh02Walkthrough },
     ] },
     { slug: "tien-du-1", school: "THCS Tiên Du 1", place: "Bắc Ninh", variants: [{ pages: [1, 2], key: 3, walkthrough: g8TienDu1Walkthrough }] },
-    { slug: "long-xuyen", school: "THCS Long Xuyên", place: "Hải Phòng", variants: [{ code: "1", pages: [1], key: 2 }] },
+    { slug: "long-xuyen", school: "THCS Long Xuyên", place: "Hải Phòng", variants: [{ code: "1", pages: [1], key: 2, walkthrough: g8LongXuyenWalkthrough }] },
   ];
 
   let number = 0;
