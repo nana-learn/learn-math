@@ -29,6 +29,7 @@
     { slug: "le-ngoc-han", school: "THCS Lê Ngọc Hân", pages: [1, 2], key: 3, walkthrough: g7LeNgocHanWalkthrough },
     { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "701", pages: [1, 2], walkthrough: g7NgocLam701Walkthrough },
     { slug: "ngoc-lam", school: "THCS Ngọc Lâm", code: "702", pages: [3, 4], walkthrough: g7NgocLam702Walkthrough },
+    { slug: "tan-trieu", school: "THCS Tân Triều", pages: [1, 2], key: 3, walkthrough: g7TanTrieuWalkthrough },
   ];
 
   for (const [i, { slug, school, code, pages, key, walkthrough }] of papers.entries()) {
