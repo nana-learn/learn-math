@@ -3,7 +3,7 @@
   const course = COURSES.find(c => c.id === "9");
   const chapter = 11;
   course.examChapterId = chapter;
-  course.chapters.push({ id: chapter, label: "Đề thi", title: "Đề cuối học kỳ I Toán 9 – Hà Nội",
+  course.chapters.push({ id: chapter, label: "Đề thi", title: "Đề cuối học kỳ I Toán 9",
     intro: "Chọn trường và mã đề. Mỗi đề có trang riêng để xem đề gốc và lời giải từng bước." });
 
   // Số trang dưới đây là số trang vật lý trong PDF, không phải số trang in trên đề.
@@ -34,17 +34,19 @@
     { slug: "ngo-si-lien", school: "THCS Ngô Sĩ Liên", pages: [1, 2], key: 3, walkthrough: g9NgoSiLienWalkthrough },
     { slug: "hoang-liet", school: "THCS Hoàng Liệt", pages: [1, 2], walkthrough: g9HoangLietWalkthrough },
     { slug: "nhat-tan", school: "THCS Nhật Tân", pages: [1], walkthrough: g9NhatTanWalkthrough },
+    { slug: "huynh-thuc-khang-da-nang", school: "THCS Huỳnh Thúc Kháng", place: "Đà Nẵng", code: "1", pages: [6, 7], key: 10, walkthrough: g9HuynhThucKhang1Walkthrough },
+    { slug: "huynh-thuc-khang-da-nang", school: "THCS Huỳnh Thúc Kháng", place: "Đà Nẵng", code: "2", pages: [8, 9], key: 13, walkthrough: g9HuynhThucKhang2Walkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
-    const { slug, school, code, year = "2025-2026", minutes = 90, pages, key } = paper;
+    const { slug, school, place, code, year = "2025-2026", minutes = 90, pages, key } = paper;
     const prefix = `de/hk1-toan9-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
     course.lessons.push({
       id: `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
       num: `Đ${i + 1}`, chapter,
       title: `Đề cuối kỳ I – ${school}${code ? " · Mã " + code : ""}`,
-      summary: `${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
-      paperNote: `Toán 9 · Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
+      summary: `${place ? place + " · " : ""}${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
+      paperNote: `Toán 9 · ${place ? place + " · " : ""}Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
       walkthrough: paper.walkthrough,
