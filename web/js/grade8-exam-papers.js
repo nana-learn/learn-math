@@ -30,7 +30,10 @@
       { code: "02", pages: [3, 4], key: 5, walkthrough: g8ChuVanAn02Walkthrough },
     ] },
     { slug: "tay-ho", school: "TH&THCS Tây Hồ", place: "Hà Nội", variants: [{ pages: [1], key: 2, walkthrough: g8TayHoWalkthrough }] },
-    { slug: "lam-son", school: "THCS Lam Sơn", place: "Lâm Đồng", minutes: 70, variants: [{ code: "826", pages: [1, 2], key: 5 }, { code: "827", pages: [3, 4], key: 6 }] },
+    { slug: "lam-son", school: "THCS Lam Sơn", place: "Lâm Đồng", minutes: 70, variants: [
+      { code: "826", pages: [1, 2], key: 5, walkthrough: g8LamSon826Walkthrough },
+      { code: "827", pages: [3, 4], key: 6, walkthrough: g8LamSon827Walkthrough },
+    ] },
     { slug: "dinh-tien-hoang", school: "THCS Đinh Tiên Hoàng", place: "Ninh Bình", variants: [{ pages: [4, 5], key: 6 }] },
     { slug: "doi-ngo", school: "THCS Đồi Ngô", place: "Bắc Ninh", variants: [{ pages: [1, 2], key: 3 }] },
     { slug: "tien-duong", school: "TH&THCS Tiên Dương", place: "Hà Nội", variants: [{ code: "02", pages: [1], key: 2 }] },
