@@ -42,7 +42,7 @@
       { code: "802", pages: [3, 4], key: 5, walkthrough: g8LeQuyDon802Walkthrough },
     ] },
     { slug: "da-phuoc", school: "THCS Đa Phước", place: "TP. Hồ Chí Minh", variants: [{ pages: [5, 6], key: 7, walkthrough: g8DaPhuocWalkthrough }] },
-    { slug: "thien-loc", school: "THCS Thiên Lộc", place: "Hà Nội", variants: [{ pages: [1], key: 2 }] },
+    { slug: "thien-loc", school: "THCS Thiên Lộc", place: "Hà Nội", variants: [{ pages: [1], key: 2, walkthrough: g8ThienLocWalkthrough }] },
     { slug: "phu-dien", school: "THCS Phú Diễn (Phân hiệu 2)", place: "Hà Nội", variants: [{ pages: [1], key: 3 }] },
     { slug: "phuoc-buu", school: "THCS Phước Bửu", place: "TP. Hồ Chí Minh", variants: [{ code: "1", pages: [1, 2], key: 3 }, { code: "2", pages: [6, 7], key: 8 }] },
     { slug: "tan-binh", school: "THCS Tân Bình", place: "Hải Phòng", variants: [{ code: "01", pages: [1], key: 2 }, { code: "02", pages: [5], key: 6 }] },
