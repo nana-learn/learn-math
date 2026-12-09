@@ -47,6 +47,7 @@
     { slug: "thai-nien", school: "PTDTBT THCS Thái Niên", place: "Lào Cai", code: "1", edition: "Đề 1", pages: [13, 14, 15], key: 20, walkthrough: g9ThaiNien1Walkthrough },
     { slug: "thai-nien", school: "PTDTBT THCS Thái Niên", place: "Lào Cai", code: "2", edition: "Đề 2", pages: [17, 18, 19], key: 20, walkthrough: g9ThaiNien2Walkthrough },
     { slug: "thai-nien", school: "PTDTBT THCS Thái Niên", place: "Lào Cai", code: "hskt", edition: "Dành cho học sinh khuyết tật", pages: [22, 23], key: 24, walkthrough: g9ThaiNienHsktWalkthrough },
+    { slug: "pham-dinh-ho", school: "THCS Phạm Đình Hổ", place: "TP. Hồ Chí Minh", pages: [5, 6], key: 7, walkthrough: g9PhamDinhHoWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
     const { slug, school, place, code, edition = code ? `Mã ${code}` : "", year = "2025-2026", minutes = 90, pages, key } = paper;
