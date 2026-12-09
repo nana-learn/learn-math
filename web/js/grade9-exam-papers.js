@@ -40,6 +40,7 @@
     { slug: "ly-thanh-tong", school: "THCS Lý Thánh Tông", place: "TP. Hồ Chí Minh", pages: [1, 2], walkthrough: g9LyThanhTongWalkthrough },
     { slug: "quan-toan", school: "THCS Quán Toan", place: "Hải Phòng", code: "901", pages: [1, 2], key: 5, walkthrough: g9QuanToan901Walkthrough },
     { slug: "quan-toan", school: "THCS Quán Toan", place: "Hải Phòng", code: "903", pages: [3, 4], key: 5, walkthrough: g9QuanToan903Walkthrough },
+    { slug: "phu-an", school: "THCS Phú An", place: "TP. Hồ Chí Minh", pages: [1, 2], key: 3, walkthrough: g9PhuAnWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
     const { slug, school, place, code, year = "2025-2026", minutes = 90, pages, key } = paper;
