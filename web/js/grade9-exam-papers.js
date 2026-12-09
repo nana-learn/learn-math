@@ -44,15 +44,18 @@
     { slug: "an-dien", school: "THCS An Điền", place: "TP. Hồ Chí Minh", pages: [1], key: 2, walkthrough: g9AnDienWalkthrough },
     { slug: "pham-huu-lau", school: "THCS Phạm Hữu Lầu", place: "TP. Hồ Chí Minh", pages: [1, 2], walkthrough: g9PhamHuuLauWalkthrough },
     { slug: "tran-quy-cap", school: "THCS Trần Quý Cáp", place: "Đà Nẵng", pages: [1, 2], key: 3, walkthrough: g9TranQuyCapWalkthrough },
+    { slug: "thai-nien", school: "PTDTBT THCS Thái Niên", place: "Lào Cai", code: "1", edition: "Đề 1", pages: [13, 14, 15], key: 20, walkthrough: g9ThaiNien1Walkthrough },
+    { slug: "thai-nien", school: "PTDTBT THCS Thái Niên", place: "Lào Cai", code: "2", edition: "Đề 2", pages: [17, 18, 19], key: 20, walkthrough: g9ThaiNien2Walkthrough },
+    { slug: "thai-nien", school: "PTDTBT THCS Thái Niên", place: "Lào Cai", code: "hskt", edition: "Dành cho học sinh khuyết tật", pages: [22, 23], key: 24, walkthrough: g9ThaiNienHsktWalkthrough },
   ];
   for (const [i, paper] of papers.entries()) {
-    const { slug, school, place, code, year = "2025-2026", minutes = 90, pages, key } = paper;
+    const { slug, school, place, code, edition = code ? `Mã ${code}` : "", year = "2025-2026", minutes = 90, pages, key } = paper;
     const prefix = `de/hk1-toan9-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
     course.lessons.push({
       id: `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
       num: `Đ${i + 1}`, chapter,
-      title: `Đề cuối kỳ I – ${school}${code ? " · Mã " + code : ""}`,
+      title: `Đề cuối kỳ I – ${school}${edition ? " · " + edition : ""}`,
       summary: `${place ? place + " · " : ""}${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
       paperNote: `Toán 9 · ${place ? place + " · " : ""}Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
