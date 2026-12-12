@@ -26,6 +26,8 @@ jobs:
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check lesson routes and exam assets
+        run: node scripts/check-site.mjs
       - id: upload
         uses: actions/upload-pages-artifact@v3
         with:

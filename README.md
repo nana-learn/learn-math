@@ -1,12 +1,14 @@
 # Học Toán
 
-Public static site for learning **Vietnamese math** (GDPT 2018, Kết nối tri thức). Home is a grade picker (lớp 6–12). Populated courses: **Toán 7**, **Toán 9** (both volumes), and **Thi vào 10** (Hanoi grade-10 math exam); other grades are placeholders.
+Public static site for learning **Vietnamese math** (GDPT 2018, Kết nối tri thức). Students can choose **Toán 2**, **Toán 6–12**, or **Thi vào 10** (the Hanoi grade-10 entrance exam). Grades 7, 8 and 9 also have school exam catalogs.
 
 **Live:** https://nana-learn.github.io/learn-math/
 
 ## Publishing
 
 The site is a hash-routed SPA in `web/` (no server, no build step). Push to `main` and GitHub Pages deploys `web/` automatically via `.github/workflows/pages.yml`.
+
+Before pushing, run `node scripts/check-site.mjs` (no install needed). It renders the home, course, chapter and lesson views, checks their internal route links, and verifies that the linked local exam scans and PDFs exist. The Pages workflow runs the same check before uploading `web/`.
 
 One-time setup (already done): repo **Settings → Pages → Source: GitHub Actions**.
 
