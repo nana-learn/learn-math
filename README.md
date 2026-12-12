@@ -24,7 +24,7 @@ For quizzes, use `type: "num"` with a numeric `answer` (e.g. `0.5` accepts `0,5`
 
 ## Math rendering
 
-Equations use a [local copy of KaTeX and its fonts](web/vendor/katex-0.16.21/README.md). Lessons served from GitHub Pages or a local static server do not need a separate connection to a math CDN. The pre-deployment check renders a sample fraction and verifies the font files linked by the stylesheet.
+Equations use a [local copy of KaTeX and its fonts](web/vendor/katex-0.16.21/README.md). Lessons served from GitHub Pages or a local static server do not need a separate connection to a math CDN. The pre-deployment check verifies the font files and parses the marked formulas on each route, including hidden answers. Use `\(…\)` for inline math and `\[…\]` for display math in the resulting HTML. In JavaScript, write the backslashes once in a `String.raw` template or double them in an ordinary string, not both.
 
 ## Videos
 

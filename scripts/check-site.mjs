@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkQuizGrading } from './check-quiz.mjs';
-import { checkMathAssets } from './check-math.mjs';
+import { checkMathAssets, createPageMathCheck } from './check-math.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const index = readFileSync(new URL('index.html', web), 'utf8');
@@ -52,9 +52,12 @@ for (const course of courses) {
 }
 
 const assets = new Set();
+const checkPageMath = createPageMathCheck(site.katex);
+let formulas = 0;
 for (const [path, view] of routes) {
   try {
     const html = view();
+    formulas += checkPageMath(html);
     for (const [, href] of html.matchAll(/\bhref="(#\/[^"]*)"/g)) {
       assert(routes.has(href), `Broken route link: ${href}`);
     }
@@ -69,4 +72,4 @@ for (const [path, view] of routes) {
   }
 }
 const quizzes = checkQuizGrading(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${quizzes} quiz questions and the local math renderer (${fonts} font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${quizzes} quiz questions and ${formulas} marked formulas (${fonts} local font files).`);

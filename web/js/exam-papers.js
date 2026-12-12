@@ -1,4 +1,5 @@
 // Một đề, một bài. Câu hỏi hiện sẵn. Đáp án nằm trong <details>, đóng mặc định.
+// Cả câu hỏi và đáp án dùng chuỗi JS thông thường: viết \\( ... \\) để hiển thị công thức.
 function examAnswer(html) {
   return `<details class="check"><summary>Đáp án</summary>${html}</details>`;
 }
@@ -21,16 +22,16 @@ function examAnswer(html) {
         { href: "de/ha-noi-2026-de.pdf", label: "Đề PDF" },
         { href: "de/ha-noi-2026-dap-an.pdf", label: "Đáp án PDF" },
       ],
-      body: String.raw`
+      body: `
         <p>Kỳ thi tuyển sinh vào lớp 10 THPT, Sở GDĐT Hà Nội, ngày 31/5/2026. 120 phút, thang 10. Đáp án số đã đối chiếu file đáp án của Sở. Phần chứng minh chỉ ghi ý chính; lời viết đầy đủ nằm trong file đáp án.</p>
         <div class="examq">
           <p><strong>Câu I (1,5 điểm).</strong></p>
           <p>1) Chiều cao của 50 học sinh lớp 6, đơn vị cm:</p>
           <table>
-            <tr><th>Chiều cao</th><td>\([140;\ 145)\)</td><td>\([145;\ 150)\)</td><td>\([150;\ 155)\)</td><td>\([155;\ 160)\)</td><td>\([160;\ 165)\)</td></tr>
+            <tr><th>Chiều cao</th><td>\\([140;\\ 145)\\)</td><td>\\([145;\\ 150)\\)</td><td>\\([150;\\ 155)\\)</td><td>\\([155;\\ 160)\\)</td><td>\\([160;\\ 165)\\)</td></tr>
             <tr><th>Số học sinh</th><td>10</td><td>18</td><td>14</td><td>6</td><td>2</td></tr>
           </table>
-          <p>Xác định tần số và tần số tương đối của nhóm \([150;\ 155)\).</p>
+          <p>Xác định tần số và tần số tương đối của nhóm \\([150;\\ 155)\\).</p>
           ${examAnswer("<p>Tần số là 14. Tần số tương đối là \\(\\dfrac{14}{50}\\cdot 100\\% = 28\\%\\).</p>")}
           <p>2) Hộp có 6 quả bóng cùng loại, ghi 1, 2, 3, 4, 5, 6, mỗi số một quả. Lấy ngẫu nhiên một quả. Tính xác suất biến cố “số ghi trên quả bóng là số chẵn”.</p>
           ${examAnswer("<p>\\(P(A) = \\dfrac{3}{6} = \\dfrac{1}{2}\\).</p>")}
@@ -81,16 +82,16 @@ function examAnswer(html) {
         { href: "de/ha-noi-2025-de.pdf", label: "Đề PDF" },
         { href: "de/ha-noi-2025-dap-an.pdf", label: "Đáp án PDF" },
       ],
-      body: String.raw`
+      body: `
         <p>Kỳ thi tuyển sinh vào lớp 10 THPT, Sở GDĐT Hà Nội, ngày 8/6/2025. 120 phút, thang 10.</p>
         <div class="examq">
           <p><strong>Câu I (1,5 điểm).</strong></p>
           <p>1) Thời gian tự học trong một tuần của 300 học sinh lớp 9, đơn vị giờ:</p>
           <table>
-            <tr><th>Giờ</th><td>\([0;\ 4)\)</td><td>\([4;\ 8)\)</td><td>\([8;\ 12)\)</td><td>\([12;\ 16)\)</td><td>\([16;\ 20)\)</td></tr>
+            <tr><th>Giờ</th><td>\\([0;\\ 4)\\)</td><td>\\([4;\\ 8)\\)</td><td>\\([8;\\ 12)\\)</td><td>\\([12;\\ 16)\\)</td><td>\\([16;\\ 20)\\)</td></tr>
             <tr><th>Số học sinh</th><td>17</td><td>72</td><td>94</td><td>75</td><td>42</td></tr>
           </table>
-          <p>Xác định tần số và tần số tương đối của nhóm \([12;\ 16)\).</p>
+          <p>Xác định tần số và tần số tương đối của nhóm \\([12;\\ 16)\\).</p>
           ${examAnswer("<p>Tần số là 75. Tần số tương đối là \\(\\dfrac{75}{300}\\cdot 100\\% = 25\\%\\).</p>")}
           <p>2) Hộp có 8 thẻ cùng loại, ghi 1 đến 8, mỗi số một thẻ. Rút ngẫu nhiên một thẻ. Tính xác suất biến cố “số ghi trên thẻ chia hết cho 3”.</p>
           ${examAnswer("<p>Thuận lợi là thẻ 3 và thẻ 6. \\(P(A) = \\dfrac{2}{8} = \\dfrac{1}{4}\\).</p>")}
@@ -141,7 +142,7 @@ function examAnswer(html) {
         { href: "de/ha-noi-2024-de.pdf", label: "Đề PDF" },
         { href: "de/ha-noi-2024-dap-an.pdf", label: "Đáp án PDF" },
       ],
-      body: String.raw`
+      body: `
         <p>Kỳ thi tuyển sinh vào lớp 10 THPT, Sở GDĐT Hà Nội, ngày 9/6/2024. 120 phút, thang 10. Năm này căn ở câu I, hình trụ ở câu II.</p>
         <div class="examq">
           <p><strong>Câu I (2,0 điểm).</strong> \\(A = \\dfrac{x}{\\sqrt{x}-3}\\), \\(B = \\dfrac{2x-3}{x-3\\sqrt{x}} - \\dfrac{1}{\\sqrt{x}}\\), với \\(x > 0\\), \\(x \\neq 9\\).</p>
@@ -184,7 +185,7 @@ function examAnswer(html) {
 
   const older = course.lessons.find((l) => l.id === "tv10-12");
   if (older && !older.body.includes("Đáp án")) {
-    older.body += String.raw`
+    older.body += `
       <div class="warn">
         <p>Đáp án dưới đây là lời giải riêng, vì đề 2021 không có file đáp án của trường. Ảnh gốc nhỏ, mẫu số ở Bài 3 đọc là \\(x - 2y\\).</p>
       </div>

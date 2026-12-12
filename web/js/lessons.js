@@ -2170,7 +2170,7 @@ const LESSONS = [
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Hạ vuông góc từ tâm, so \(d\) với \(R\). Nhỏ hơn: hai điểm. Bằng: một tiếp điểm, bán kính vuông góc tiếp tuyến. Lớn hơn: không gặp.</p></div>
       <div class="idea">
-        <p><strong>Kĩ năng cần luyện.</strong> Hạ vuông góc từ tâm xuống đường thẳng, so \(d\) với \(R\). \(d<R\) hai điểm, \(d=R\) tiếp xúc, \(d>R\) không gặp. Nửa dây \(\sqrt{R^2-d^2}\).</p>
+        <p><strong>Kĩ năng cần luyện.</strong> Hạ vuông góc từ tâm xuống đường thẳng, so \(d\) với \(R\). \(d\lt R\) hai điểm, \(d=R\) tiếp xúc, \(d>R\) không gặp. Nửa dây \(\sqrt{R^2-d^2}\).</p>
       </div>
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội, 2024, câu IV.</strong> Từ điểm \(A\) ngoài đường tròn \((O)\), kẻ hai tiếp tuyến \(AB\) và \(AC\), với \(B, C\) là tiếp điểm. Ý 1 chứng minh tứ giác \(ABOC\) nội tiếp. Dùng ngay dấu hiệu của bài này: bán kính tới tiếp điểm vuông góc với tiếp tuyến, nên \(\widehat{OBA}=\widehat{OCA}=90^\circ\).</p>
@@ -3584,9 +3584,9 @@ const LESSONS = [
       <div class="definition">
         <p><strong>Định lí.</strong> Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn:</p>
         \[
-          \widehat{ACB} = \frac{1}{2} \operatorname{sd} \wideparen{AB}
+          \widehat{BAC} = \frac{1}{2}\,\text{sđ}\,\overset{\frown}{BC}.
         \]
-        <p>(với cung \(AB\) không chứa \(C\)).</p>
+        <p>Ở đây “sđ” là số đo; cung bị chắn là cung \(BC\) không chứa đỉnh \(A\).</p>
       </div>
       
       <figure class="figure" data-animation="c9-b27-inscribed">

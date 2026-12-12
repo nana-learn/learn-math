@@ -3233,7 +3233,7 @@ String.raw`
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> \(|a-b|<c<a+b\). Bằng thì thẳng hàng, không phải tam giác. Kiểm tra cả ba cặp.</p>
+        <p><strong>Kĩ năng sách bài tập.</strong> \(|a-b|\lt c\lt a+b\). Bằng thì thẳng hàng, không phải tam giác. Kiểm tra cả ba cặp.</p>
       </div>
 <div class="warn">
         <p><strong>Phải lớn hơn, không được bằng.</strong></p>
