@@ -4,7 +4,7 @@
 
 - [Lớp 7 · Học kỳ I](grade-7/semester-1/): các PDF gốc dùng cho [danh mục đề cuối học kỳ I Toán 7](https://nana-learn.github.io/learn-math/#/g/7/ch/11).
 - [Lớp 8 · Giữa học kỳ I](grade-8/semester-1/midterm/): PDF gốc và tệp Word/RAR từ trang đầu TOANMATH, dùng cho [danh mục đề giữa học kỳ I Toán 8](https://nana-learn.github.io/learn-math/#/g/8/ch/11) năm học 2026–2027.
-- [Lớp 9 · Học kỳ I](grade-9/semester-1/): các PDF gốc dùng cho [danh mục đề cuối học kỳ I](https://nana-learn.github.io/learn-math/#/g/9/ch/11).
+- [Lớp 9 · Học kỳ I](grade-9/semester-1/): các PDF gốc dùng cho [danh mục đề cuối học kỳ I](https://nana-learn.github.io/learn-math/#/g/9/ch/11), cùng [kho bổ sung đề của các trường trên toàn quốc](grade-9/semester-1/toanmath-nationwide/) chưa đưa lên danh mục.
 
 Khi bổ sung đề, lưu PDF gốc vào `exam-docs/grade-<lớp>/semester-<kỳ>/` thay vì thư mục gốc. Các bản phục vụ trang web vẫn nằm trong `web/de/`; không đổi đường dẫn ở đó khi sắp xếp kho PDF gốc.
 
