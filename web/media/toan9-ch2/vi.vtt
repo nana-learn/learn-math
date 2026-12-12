@@ -1,0 +1,120 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:05.768
+Khi nhân cả hai vế với một số âm,
+vì sao dấu nhỏ hơn lại thành dấu lớn hơn?
+
+00:00:06.528 --> 00:00:11.655
+Em thử nhìn hai điểm này trên trục số nhé.
+Mình sẽ gặp lại chúng vài lần đấy.
+
+00:00:12.895 --> 00:00:17.714
+Trước hết, hãy tìm những giá trị của x
+làm cho tích này bằng 0.
+
+00:00:18.474 --> 00:00:22.347
+Nếu cả hai thừa số đều khác 0,
+tích của chúng cũng khác 0.
+
+00:00:23.107 --> 00:00:28.693
+Vậy chỉ cần một thừa số bằng 0.
+Thừa số đầu bằng 0 khi x = −2.
+
+00:00:29.453 --> 00:00:33.772
+Còn thừa số thứ hai bằng 0 khi x = 1.
+Ta có hai nghiệm.
+
+00:00:35.012 --> 00:00:39.737
+Bây giờ, lấy tích ấy chia cho x − 1.
+Cả hai nghiệm còn đúng không?
+
+00:00:40.497 --> 00:00:45.977
+Thử thay 1 vào mẫu. 1 − 1 = 0.
+Phép chia này không có nghĩa.
+
+00:00:46.737 --> 00:00:53.306
+Với x ≠ 1, ta rút gọn được hai thừa số
+giống nhau. Chỉ còn nghiệm −2.
+
+00:00:54.546 --> 00:00:58.701
+Quay lại trục số. −2 nằm bên trái số 1,
+nên −2 nhỏ hơn 1.
+
+00:00:59.461 --> 00:01:05.538
+Cộng 1 vào cả hai số, hai điểm cùng dịch
+sang phải. Thứ tự vẫn giữ nguyên.
+
+00:01:06.298 --> 00:01:12.007
+Nhân hai số ban đầu với 2. −4 vẫn nhỏ hơn 2.
+Điểm xanh vẫn ở bên trái.
+
+00:01:12.767 --> 00:01:20.032
+Còn nhân với −1 thì sao? Hãy tưởng tượng
+có một tấm gương đặt ở số 0.
+
+00:01:20.792 --> 00:01:24.877
+−2 biến thành 2, còn 1 biến thành −1.
+Hai điểm đã đổi bên.
+
+00:01:25.637 --> 00:01:31.771
+Bây giờ điểm màu xanh nằm bên phải.
+2 lớn hơn −1. Vì thế, dấu phải đảo chiều.
+
+00:01:32.531 --> 00:01:39.474
+Chia hai số ban đầu cho −2. Khoảng cách
+tới gốc giảm một nửa và hai điểm đổi bên.
+
+00:01:40.714 --> 00:01:46.483
+Thử giải bất phương trình này nhé.
+Trước tiên, trừ cả hai vế đi 3.
+
+00:01:47.243 --> 00:01:49.951
+Ta còn −2x ≤ 4.
+
+00:01:50.711 --> 00:01:55.881
+Chia hai vế cho −2, nhớ đổi chiều.
+Vậy x ≥ −2.
+
+00:01:56.641 --> 00:02:01.339
+Ở −2, vế trái bằng 7. Ta lấy cả điểm này,
+nên vẽ chấm đặc.
+
+00:02:02.099 --> 00:02:06.807
+Thử thêm số 0. 3 nhỏ hơn 7,
+nên số 0 cũng thuộc miền nghiệm.
+
+00:02:08.047 --> 00:02:15.048
+Giờ đến lượt em. Nếu đổi dấu thành lớn hơn,
+em sẽ tô phía nào? Có lấy điểm biên không?
+
+00:02:20.648 --> 00:02:26.397
+Chia cho −2, ta được x &lt; −2.
+Tô bên trái và vẽ chấm rỗng.
+
+00:02:27.637 --> 00:02:33.508
+Thử áp dụng nhé. Thanh có 100 nghìn đồng,
+đã mua giấy hết 18 nghìn.
+
+00:02:34.268 --> 00:02:39.140
+Mỗi quyển vở giá 7 nghìn. Thanh mua được
+nhiều nhất bao nhiêu quyển?
+
+00:02:40.380 --> 00:02:47.265
+Gọi x là số quyển vở. Tiền vở cộng tiền giấy
+không được vượt quá 100 nghìn.
+
+00:02:48.025 --> 00:02:56.703
+Trừ đi 18, còn 82. Chia cho 7,
+kết quả nằm giữa 11 và 12.
+
+00:02:57.463 --> 00:03:03.589
+Nhưng phải mua nguyên quyển. 11 quyển
+thì tổng cộng hết 95 nghìn.
+
+00:03:04.349 --> 00:03:12.848
+12 quyển thì hết 102 nghìn, vượt mất 2 nghìn.
+Vậy tối đa là 11 quyển.
+
+00:03:14.088 --> 00:03:21.286
+Khi giải xong, hãy nhìn lại trục số.
+Điểm nào được lấy và điểm nào phù hợp với đề bài?

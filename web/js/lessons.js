@@ -11,7 +11,18 @@ const CHAPTERS = [
       sections: [[0, "Lập phương trình"], [32.6, "Đồ thị"], [70.8, "Phép thế"], [93.9, "Khử ẩn"], [129.7, "Tự luyện"]],
     },
   },
-  { id: 2, title: "Phương trình và bất phương trình bậc nhất một ẩn" },
+  {
+    id: 2, title: "Phương trình và bất phương trình bậc nhất một ẩn",
+    chapterVideo: {
+      title: "Từ hai điểm trên trục số đến bất phương trình",
+      path: "media/toan9-ch2",
+      sections: [
+        [0, "Vì sao phải đổi chiều?"], [12.6, "Phương trình tích"], [34.7, "Điều kiện xác định"],
+        [54.2, "Bất đẳng thức"], [72.5, "Nhân với số âm"], [100.4, "Giải bất phương trình"],
+        [127.7, "Tự luyện"], [147.3, "Bài toán mua vở"],
+      ],
+    },
+  },
   { id: 3, title: "Căn bậc hai và căn bậc ba" },
   { id: 4, title: "Hệ thức lượng trong tam giác vuông" },
   { id: 5, title: "Đường tròn" },
