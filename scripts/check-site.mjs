@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { checkQuizGrading } from './check-quiz.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const index = readFileSync(new URL('index.html', web), 'utf8');
@@ -64,4 +65,5 @@ for (const [path, view] of routes) {
     throw new Error(`Checking ${path}`, { cause });
   }
 }
-console.log(`Checked ${routes.size} routes across ${courses.length} courses and ${assets.size} local exam assets.`);
+const quizzes = checkQuizGrading(site, courses);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets and ${quizzes} quiz questions.`);

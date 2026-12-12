@@ -554,7 +554,7 @@ function lessonView(course, id) {
       }
       return `<div class="q" data-i="${i}" data-type="${ex.type}">
         <p><strong>${qLabel}.</strong> ${ex.prompt}</p>
-        <input type="text" name="q${i}" inputmode="${ex.type === "num" ? "decimal" : "text"}" placeholder="${kid ? "Viết đáp án ở đây" : "Đáp án"}">
+        <input type="text" name="q${i}" inputmode="${quizInputMode(ex)}" placeholder="${kid ? "Viết đáp án ở đây" : "Đáp án"}">
         ${hint}
         <div class="feedback" hidden></div>
         <div class="explain" hidden>${ex.explain}</div>
@@ -579,6 +579,7 @@ function lessonView(course, id) {
         ${kid ? `<p class="quiz-lead">Em làm từng câu. Không biết thì bấm “Cần gợi ý?”.</p>` : ""}
         <form id="quiz-form">${exercises}
           <button class="btn" type="submit">${kid ? "Xem đúng chưa" : "Kiểm tra"}</button>
+          <p class="quiz-result" role="status"></p>
         </form>
       </section>`
           : ""
@@ -591,38 +592,72 @@ function lessonView(course, id) {
   `;
 }
 
+function quizAnswerKeys(ex) {
+  return [ex.answer, ...(ex.accept || [])].filter(key => key != null);
+}
+
+// Compare decimal spellings exactly, without turning blanks into 0 or rounding a near miss.
+function quizDecimal(value) {
+  const s = String(value).trim().replace("−", "-").replace(",", ".");
+  if (!/^[+-]?(?:(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return null;
+  const [mantissa, exponent = "0"] = s.replace(/^[+-]/, "").replace(/\s/g, "").toLowerCase().split("e");
+  const [whole, fraction = ""] = mantissa.split(".");
+  const digits = (whole + fraction).replace(/^0+/, "");
+  if (!digits) return "0";
+  // 1.20 and 12e-1 both have coefficient 12 and power -1.
+  const coefficient = digits.replace(/0+$/, "");
+  const power = Number(exponent) - fraction.length + (digits.length - coefficient.length);
+  return Number.isSafeInteger(power) ? `${s.startsWith("-") ? "-" : ""}${coefficient}e${power}` : null;
+}
+
+function hasScalarQuizAnswer(ex) {
+  // Some legacy 'num' keys are words, fractions in a required form, or pairs like '8,5'.
+  // Only a number or a dot-decimal key denotes a scalar; a comma in student input is fine.
+  return ex.type === "num" && !String(ex.answer).includes(",") && quizDecimal(ex.answer) !== null;
+}
+
+function quizInputMode(ex) {
+  return hasScalarQuizAnswer(ex) && quizAnswerKeys(ex).every(key => quizDecimal(key) !== null) ? "decimal" : "text";
+}
+
+function foldQuizText(value) {
+  // Remove Vietnamese accents, not mathematical marks such as the stroke in ≠.
+  return String(value).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u0303\u0306\u0309\u031b\u0323]/g, "")
+    .replace(/đ/g, "d").replace(/−/g, "-").replace(/\s+/g, " ").replace(/\s*([,;/])\s*/g, "$1");
+}
+
+// null = not attempted, false = attempted but incorrect.
+function checkQuizAnswer(ex, value) {
+  const input = String(value ?? "").trim();
+  if (!input) return null;
+  if (ex.type === "mc") return input === String(ex.correct);
+  const keys = quizAnswerKeys(ex);
+  if (hasScalarQuizAnswer(ex)) {
+    const number = quizDecimal(input);
+    if (number !== null && keys.some(key => quizDecimal(key) === number)) return true;
+  }
+  const text = foldQuizText(input);
+  return keys.some(key => foldQuizText(key) === text);
+}
+
 function gradeQuiz(courseId, id) {
   const course = courseById(courseId);
   const lesson = course.lessons.find((l) => l.id === id);
   const form = document.getElementById("quiz-form");
-  let score = 0;
+  let score = 0, missing = 0;
   lesson.exercises.forEach((ex, i) => {
     const box = form.querySelector(`.q[data-i="${i}"]`);
     const fb = box.querySelector(".feedback");
     const explain = box.querySelector(".explain");
-    let ok = false;
-    if (ex.type === "mc") {
-      const picked = form.querySelector(`input[name="q${i}"]:checked`);
-      ok = picked && Number(picked.value) === ex.correct;
-    } else if (ex.type === "num") {
-      const raw = String(form[`q${i}`].value).replace(/\s/g, "").replace(",", ".").trim();
-      const val = Number(raw);
-      ok = val === ex.answer;
-    } else {
-      const fold = (s) =>
-        String(s)
-          .trim()
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/đ/g, "d")
-          .replace(/\s+/g, " ");
-      const val = fold(form[`q${i}`].value);
-      const accept = (ex.accept || [ex.answer]).map(fold);
-      ok = accept.includes(val);
-    }
+    const ok = checkQuizAnswer(ex, form.elements.namedItem(`q${i}`).value);
     fb.hidden = false;
-    explain.hidden = false;
+    explain.hidden = ok === null;
+    if (ok === null) {
+      missing++;
+      fb.className = "feedback";
+      fb.textContent = ex.type === "mc" ? "Em chưa chọn đáp án." : "Em chưa nhập đáp án.";
+      return;
+    }
     fb.className = "feedback " + (ok ? "ok" : "bad");
     const kid = courseId === "2";
     fb.textContent = ok
@@ -634,7 +669,11 @@ function gradeQuiz(courseId, id) {
         : "Chưa đúng.";
     if (ok) score += 1;
   });
-  markLesson(courseId, id, score, lesson.exercises.length);
+  const total = lesson.exercises.length;
+  form.querySelector(".quiz-result").textContent = missing
+    ? `Đã trả lời ${total - missing}/${total} câu. Còn ${missing} câu chưa làm; hãy làm tiếp rồi kiểm tra lại.`
+    : `Đúng ${score}/${total} câu.`;
+  if (!missing) markLesson(courseId, id, score, total);
 }
 
 function playGrade2Figures() {

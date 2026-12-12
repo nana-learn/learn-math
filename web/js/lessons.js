@@ -5475,7 +5475,7 @@ const G8_LESSONS = [
       </div>
     `,
     exercises: [
-      { type: "num", prompt: "ΔABC, DE ∥ BC, AD=3cm, DB=5cm, AE=4cm. Tính EC.", answer: 6.67, accept: ["6.67", "20/3", "6.7"], hint: "AD/DB = AE/EC.", explain: "3/5 = 4/EC → EC = 20/3 ≈ 6.67 cm." },
+      { type: "num", prompt: "Trong tam giác ABC, D thuộc AB, E thuộc AC và DE ∥ BC. Biết AD = 3 cm, DB = 5 cm, AE = 4 cm. Tính EC (cm), viết phân số tối giản hoặc làm tròn đến hàng phần trăm.", answer: 6.67, accept: ["20/3"], hint: "AD/DB = AE/EC.", explain: "3/5 = 4/EC → EC = 20/3 ≈ 6.67 cm." },
       { type: "num", prompt: "ΔMNP, QR ∥ NP, MQ=4cm, QP=6cm, NR=9cm. Tính MR.", answer: 6, hint: "MQ/QP = MR/RN.", explain: "4/6 = MR/9 → MR = 6 cm." },
       { type: "mc", prompt: "ΔABC, D∈AB, E∈AC, AD=5cm, DB=10cm, AE=3cm, EC=6cm. Kết luận nào đúng?", choices: ["DE ∥ BC", "DE không song song BC", "Không đủ thông tin", "DE = BC"], correct: 0, hint: "AD/DB = AE/EC.", explain: "5/10 = 3/6 = 0.5 → DE ∥ BC." },
       { type: "num", prompt: "ΔABC, DE ∥ BC, AD=4cm, AB=12cm, BC=9cm. Tính DE.", answer: 3, hint: "AD/AB = DE/BC.", explain: "4/12 = DE/9 → DE = 3 cm." },
@@ -5577,8 +5577,8 @@ const G8_LESSONS = [
       { type: "num", prompt: "Hình thang MNPQ (MN ∥ PQ), MN=6cm, PQ=14cm. Đường trung bình EF. Tính EF.", answer: 10, hint: "(6+14):2.", explain: "10 cm." },
       { type: "mc", prompt: "Hình thang ABCD (AB ∥ CD), AB=5cm, CD=11cm, E∈AD, F∈BC, EF∥AB, AE/ED=1/2. Tính BF/FC.", choices: ["1/2", "2/1", "1/1", "Không xác định được"], correct: 0, hint: "Định lí Thalès.", explain: "AE/ED = BF/FC = 1/2." },
       { type: "num", prompt: "Hình thang ABCD (AB ∥ CD), AB=12cm, CD=20cm, AE/ED=3/5. Tính EF.", answer: 15, hint: "(5/8)·12 + (3/8)·20.", explain: "7.5 + 7.5 = 15 cm." },
-      { type: "text", prompt: "Hình thang ABCD (AB ∥ CD), AB=a, CD=b, AE/ED=k. Viết công thức EF theo a, b, k.", answer: "(1-k)a + kb", accept: ["(1-k)a + kb", "a - ka + kb"], hint: "Định lí Thalès.", explain: "EF = (1 − k)a + kb." },
-      { type: "num", prompt: "Hình thang ABCD (AB ∥ CD), AB=10cm, CD=18cm, EF=13cm, EF∥AB. Tính AE/ED.", answer: 3, accept: ["3", "3/5"], hint: "Gọi k=AE/AD, (1-k)·10 + k·18 = 13.", explain: "10 + 8k = 13 → k=3/8 → AE/ED=3/5." },
+      { type: "text", prompt: "Trong hình thang ABCD (AB ∥ CD), E thuộc AD, F thuộc BC, EF ∥ AB. Cho AB = a, CD = b và AE/AD = k. Viết công thức EF theo a, b, k.", answer: "(1-k)a + kb", accept: ["(1-k)a + kb", "a - ka + kb"], hint: "Định lí Thalès.", explain: "EF = (1 − k)a + kb." },
+      { type: "num", prompt: "Trong hình thang ABCD (AB ∥ CD), E thuộc AD, F thuộc BC và EF ∥ AB. Cho AB = 10 cm, CD = 18 cm, EF = 13 cm. Tính AE/ED.", answer: 0.6, accept: ["3/5"], hint: "Gọi k = AE/AD. Khi đó (1 − k) × 10 + k × 18 = 13.", explain: "10 + 8k = 13 nên AE/AD = 3/8. Còn ED/AD = 5/8, do đó AE/ED = 3/5 = 0,6." },
     ],
   },
 
@@ -5770,7 +5770,7 @@ const G8_LESSONS = [
 
     `,
     exercises: [
-      { type: "num", prompt: "ΔABC, DE ∥ BC, AD=3cm, DB=5cm, AE=4cm. Tính EC.", answer: 6.67, accept: ["6.67", "20/3", "6.7"], hint: "AD/DB = AE/EC.", explain: "3/5 = 4/EC → EC = 20/3 ≈ 6.67 cm." },
+      { type: "num", prompt: "Trong tam giác ABC, D thuộc AB, E thuộc AC và DE ∥ BC. Biết AD = 3 cm, DB = 5 cm, AE = 4 cm. Tính EC (cm), viết phân số tối giản hoặc làm tròn đến hàng phần trăm.", answer: 6.67, accept: ["20/3"], hint: "AD/DB = AE/EC.", explain: "3/5 = 4/EC → EC = 20/3 ≈ 6.67 cm." },
       { type: "num", prompt: "ΔMNP, QR ∥ NP, MQ=4cm, QP=6cm, NR=9cm. Tính MR.", answer: 6, hint: "MQ/QP = MR/RN.", explain: "4/6 = MR/9 → MR = 6 cm." },
       { type: "mc", prompt: "ΔABC, D∈AB, E∈AC, AD=5cm, DB=10cm, AE=3cm, EC=6cm. Kết luận nào đúng?", choices: ["DE ∥ BC", "DE không song song BC", "Không đủ thông tin", "DE = BC"], correct: 0, hint: "AD/DB = AE/EC.", explain: "5/10 = 3/6 = 0.5 → DE ∥ BC." },
       { type: "num", prompt: "ΔABC, DE ∥ BC, AD=4cm, AB=12cm, BC=9cm. Tính DE.", answer: 3, hint: "AD/AB = DE/BC.", explain: "4/12 = DE/9 → DE = 3 cm." },
@@ -6203,7 +6203,7 @@ const G8_LESSONS = [
       <div class="example">
         <p><strong>Ví dụ.</strong> Điểm kiểm tra Toán: 5(2), 6(3), 7(5), 8(4), 9(4), 10(2).</p>
         <p>Giá trị phổ biến nhất: 7 (tần số 5).</p>
-        <p>Điểm trung bình: \(\dfrac{5·2 + 6·3 + 7·5 + 8·4 + 9·4 + 10·2}{20} = \dfrac{141}{20} = 7.05\).</p>
+        <p>Điểm trung bình: \(\dfrac{5·2 + 6·3 + 7·5 + 8·4 + 9·4 + 10·2}{20} = \dfrac{151}{20} = 7{,}55\).</p>
         <p>Tỷ lệ điểm >= 8: \(\dfrac{4 + 4 + 2}{20} = 50\)%.</p>
       </div>
       <div class="example">
@@ -6239,7 +6239,7 @@ const G8_LESSONS = [
         <p>Biểu đồ quạt tròn có 3 quạt: 30%, 45%, 25%. Quạt lớn nhất = ? <em>— Quạt 45%.</em></p>
       </div>
       <div class="example">
-        <p><strong>Luyện dạng SBT.</strong> Dãy số: 1(2), 2(3), 3(4), 4(1). Trung bình = 2.6.</p>
+        <p><strong>Luyện dạng SBT.</strong> Dãy số: 1(2), 2(3), 3(4), 4(1). Tổng là 2 + 6 + 12 + 4 = 24. Có 10 quan sát nên trung bình là 2,4.</p>
       </div>
       <figure class="figure" data-animation="g8-b20-pie-chart">
         <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ hình quạt phân tích số liệu">
@@ -6261,8 +6261,8 @@ const G8_LESSONS = [
       </figure>
     `,
     exercises: [
-      { type: "num", prompt: "Điểm: 5(2), 6(3), 7(5), 8(4), 9(4), 10(2). Tính điểm trung bình.", answer: 7.05, accept: ["7.05", "7.1"], hint: "(5×2 + 6×3 + 7×5 + 8×4 + 9×4 + 10×2)/20.", explain: "141/20 = 7.05." },
-      { type: "num", prompt: "Dãy số: 1(2), 2(3), 3(4), 4(1). Tính trung bình.", answer: 2.6, accept: ["2.6", "13/5"], hint: "(1×2 + 2×3 + 3×4 + 4×1)/10.", explain: "26/10 = 2.6." },
+      { type: "num", prompt: "Điểm: 5(2), 6(3), 7(5), 8(4), 9(4), 10(2). Tính điểm trung bình.", answer: 7.55, accept: ["151/20"], hint: "Nhân từng điểm với số lần xuất hiện, rồi chia tổng cho 20.", explain: "10 + 18 + 35 + 32 + 36 + 20 = 151, nên điểm trung bình bằng 151/20 = 7,55." },
+      { type: "num", prompt: "Dãy số: 1(2), 2(3), 3(4), 4(1). Tính trung bình.", answer: 2.4, accept: ["12/5", "24/10"], hint: "Có 2 + 3 + 4 + 1 = 10 quan sát.", explain: "Tổng là 1×2 + 2×3 + 3×4 + 4×1 = 24. Trung bình bằng 24/10 = 2,4." },
       { type: "mc", prompt: "Điểm: 5(2), 6(3), 7(5), 8(4), 9(4), 10(2). Giá trị phổ biến nhất là:", choices: ["5", "6", "7", "10"], correct: 2, hint: "Tần số lớn nhất là 5 (giá trị 7).", explain: "7." },
       { type: "num", prompt: "Biểu đồ quạt tròn: 30%, 45%, 25%. Tổng = 200 người. Số người quạt lớn nhất = ?", answer: 90, hint: "45% × 200.", explain: "90 người." },
       { type: "text", prompt: "Điểm: 6(3), 7(5), 8(4), 9(2). Tính % điểm >= 8.", answer: "60%", accept: ["60%", "60%", "0.6"], hint: "(4+2)/(3+5+4+2) = 6/10.", explain: "60%." },
@@ -6418,11 +6418,11 @@ const G8_LESSONS = [
     `,
     exercises: [
       { type: "text", prompt: "Rút gọn $\frac{6x^2}{9x}$ khi x ≠ 0.", answer: "2x/3", accept: ["2x/3", "2x:3"], hint: "Rút 3x.", explain: "6x²/9x = 2x/3." },
-      { type: "num", prompt: "Giá trị của $\frac{x+3}{2x+6}$ tại x = 1.", answer: 0.5, accept: ["0.5", "1/2"], hint: "Rút gọn trước.", explain: "(x+3)/[2(x+3)] = 1/2." },
+      { type: "num", prompt: String.raw`Giá trị của \(\frac{x+3}{2x+6}\) tại x = 1 là bao nhiêu?`, answer: 0.5, accept: ["0.5", "1/2"], hint: "Rút gọn trước.", explain: "(x+3)/[2(x+3)] = 1/2." },
       { type: "mc", prompt: "Phân thức nào bằng $\frac{x}{x+1}$?", choices: ["$\frac{x^2}{x(x+1)}$", "$\frac{x+1}{x+2}$"], correct: 0, hint: "Nhân tử và mẫu với x.", explain: "x²/[x(x+1)] = x/(x+1)." },
       { type: "text", prompt: "Quy đồng $\frac{1}{x}$ và $\frac{1}{x+2}$. Mẫu chung là gì?", answer: "x(x+2)", accept: ["x(x+2)"], hint: "Tích của hai mẫu.", explain: "x(x+2)." },
       { type: "text", prompt: "Rút gọn $\frac{x^2-4}{x^2+4x+4}$ khi x ≠ -2.", answer: "(x-2)/(x+2)", accept: ["(x-2)/(x+2)"], hint: "Phân tích thành nhân tử.", explain: "(x-2)(x+2)/(x+2)² = (x-2)/(x+2)." },
-      { type: "num", prompt: "Giá trị của $\frac{x^2-1}{x^2+2x+1}$ tại x = 3.", answer: 0.5, accept: ["0.5", "1/2"], hint: "Rút gọn trước.", explain: "(x-1)/(x+1) = 2/4 = 1/2." },
+      { type: "num", prompt: String.raw`Giá trị của \(\frac{x^2-1}{x^2+2x+1}\) tại x = 3 là bao nhiêu?`, answer: 0.5, accept: ["0.5", "1/2"], hint: "Rút gọn trước.", explain: "(x-1)/(x+1) = 2/4 = 1/2." },
     ],
   },
 
@@ -8212,7 +8212,7 @@ const G8_LESSONS = [
     exercises: [
       { type: "text", prompt: "Thế nào là hình chóp tam giác đều?", answer: "Có đáy là tam giác đều, các cạnh bên bằng nhau, chân đường cao trùng trọng tâm", accept: ["đáy tam giác đều, cạnh bên bằng nhau, chân đường cao trọng tâm"], hint: "Định nghĩa hình chóp tam giác đều.", explain: "Ba điều kiện: đáy tam giác đều, cạnh bên bằng nhau, chân đường cao trùng trọng tâm." },
       { type: "text", prompt: "Công thức tính thể tích hình chóp tam giác đều?", answer: "V = 1/3·Sđáy·h", accept: ["V = 1/3·Sđáy·h", "V = 1/3 * Sđáy * h"], hint: "Tương tự thể tích hình chóp nói chung.", explain: "V = 1/3·diện tích đáy·chiều cao." },
-      { type: "num", prompt: "Hình chóp tam giác đều có cạnh đáy 6cm, chiều cao 4cm. Tính thể tích (lấy √3 ≈ 1.73).", answer: 20, accept: ["20", "20cm³"], hint: "Sđáy = (√3/4)·6² = 9√3, V = 1/3·Sđáy·h.", explain: "Sđáy = 9√3 ≈ 15.57 cm², V ≈ 1/3·15.57·4 ≈ 20.76 cm³ ≈ 20 cm³." },
+      { type: "num", prompt: "Hình chóp tam giác đều có cạnh đáy 6 cm, chiều cao 4 cm. Tính thể tích theo cm³, dùng √3 ≈ 1,73.", answer: 20.76, accept: ["20,76 cm³", "20.76 cm³"], hint: "Sđáy = (√3/4) × 6². Lấy một phần ba diện tích đáy nhân với chiều cao.", explain: "Sđáy = 9√3 cm² nên V = 12√3 cm³. Dùng giá trị gần đúng đã cho: 12 × 1,73 = 20,76." },
       { type: "text", prompt: "Hình chóp tam giác đều S.ABC có cạnh đáy AB = 4cm. Gọi M là trung điểm BC. Tam giác SAB là tam giác gì?", answer: "cân", accept: ["cân", "tam giác cân"], hint: "SA = SB (cạnh bên bằng nhau).", explain: "SA = SB → ΔSAB cân tại S." },
       { type: "text", prompt: "Trong hình chóp tam giác đều, chân đường cao nằm ở vị trí nào của đáy?", answer: "trọng tâm", accept: ["trọng tâm", "giao điểm 3 đường trung tuyến"], hint: "Tính chất của hình chóp đều.", explain: "Chân đường cao trùng trọng tâm của tam giác đáy." },
       { type: "text", prompt: "Hình chóp tam giác đều có diện tích đáy 9√3 cm², chiều cao 6cm. Tính thể tích.", answer: "18√3", accept: ["18√3", "18*sqrt(3)"], hint: "V = 1/3·Sđáy·h.", explain: "V = 1/3·9√3·6 = 18√3 cm³." }

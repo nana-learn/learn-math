@@ -8,17 +8,19 @@ Public static site for learning **Vietnamese math** (GDPT 2018, Kết nối tri 
 
 The site is a hash-routed SPA in `web/` (no server, no build step). Push to `main` and GitHub Pages deploys `web/` automatically via `.github/workflows/pages.yml`.
 
-Before pushing, run `node scripts/check-site.mjs` (no install needed). It renders the home, course, chapter and lesson views, checks their internal route links, and verifies that the linked local exam scans and PDFs exist. The Pages workflow runs the same check before uploading `web/`.
+Before pushing, run `node scripts/check-site.mjs` (no install needed). It renders the home, course, chapter and lesson views, checks their internal route links, verifies that the linked local exam scans and PDFs exist, and checks that the grader accepts each quiz answer key and its declared alternatives. The Pages workflow runs the same check before uploading `web/`.
 
 One-time setup (already done): repo **Settings → Pages → Source: GitHub Actions**.
 
-Hash routes (`#/…`) are used deliberately so Pages needs no server-side rewrites. Progress is stored in the browser (`localStorage`), per grade; there is no login.
+Hash routes (`#/…`) are used deliberately so Pages needs no server-side rewrites. Quiz progress is stored in the browser (`localStorage`), per grade; there is no login. Students can check a partial attempt without revealing the answers to skipped questions or overwriting a completed score.
 
 Routes: `#/` grades · `#/g/thi10` Hanoi grade-10 exam · `#/g/{grade}` course · `#/g/{grade}/ch/{n}` chapter lessons · `#/g/{grade}/lessons` · `#/g/{grade}/lesson/{id}`.
 
 ## Adding a grade
 
 Put chapters and lessons on the matching object in `COURSES` inside `web/js/lessons.js` (see the Toán 9 entry; `web/js/grade7.js` is another example — it attaches lessons to the stub at the bottom of the file). Cards on the home page light up once `lessons.length > 0`.
+
+For quizzes, use `type: "num"` with a numeric `answer` (e.g. `0.5` accepts `0,5`), `type: "text"` for words, ordered pairs or a required fraction form, and `type: "mc"` with a zero-based `correct` choice index. Each item in `accept` is an alternative **complete** answer, not one part of a multi-part answer.
 
 ## Videos
 
