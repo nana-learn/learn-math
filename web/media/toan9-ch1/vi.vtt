@@ -1,0 +1,105 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:04.372
+Mai mua quýt và cam hết 90 nghìn đồng.
+Em đoán được mỗi loại mấy quả không?
+
+00:00:05.342 --> 00:00:09.336
+Quýt giá 15 nghìn, cam giá 20 nghìn một quả.
+Ta tính tiền theo nghìn đồng.
+
+00:00:10.306 --> 00:00:15.240
+Gọi x là số quýt, y là số cam.
+Tổng tiền: 15x + 20y = 90.
+
+00:00:16.210 --> 00:00:21.098
+Chia hai vế cho 5, ta được 3x + 4y = 18.
+Những cặp số nào làm cho câu này đúng?
+
+00:00:22.068 --> 00:00:26.061
+Mua 6 quả quýt thì vừa hết tiền, không mua cam.
+Ta đánh dấu điểm (6; 0).
+
+00:00:27.031 --> 00:00:31.896
+Mua 2 quýt thì còn 60 nghìn, vừa đủ mua 3 cam.
+Ta có thêm điểm (2; 3).
+
+00:00:32.866 --> 00:00:37.568
+Cho x thay đổi liên tục. Mỗi khi x tăng 4,
+y phải giảm 3 để tổng tiền không đổi.
+
+00:00:38.538 --> 00:00:42.973
+Các nghiệm thực trải dài trên một đường thẳng.
+Nhưng số quả phải là số nguyên không âm.
+
+00:00:43.943 --> 00:00:48.564
+Mai cho biết có tất cả 5 quả. Vậy x + y = 5.
+Ta vẽ đường thứ hai.
+
+00:00:49.534 --> 00:00:54.770
+Điểm (6; 0) đúng về tiền nhưng sai về số quả.
+Muốn đúng cả hai, điểm phải nằm trên cả hai đường.
+
+00:00:55.740 --> 00:01:00.198
+Hai đường cắt nhau tại (2; 3). Đó là nghiệm
+duy nhất của hệ. Có phải hệ nào cũng vậy không?
+
+00:01:01.168 --> 00:01:04.489
+Hai đường song song và phân biệt
+không có điểm chung. Hệ vô nghiệm.
+
+00:01:05.459 --> 00:01:09.534
+Hai đường trùng nhau thì mọi điểm đều chung.
+Hệ có vô số nghiệm.
+
+00:01:11.104 --> 00:01:15.597
+Làm sao tìm chính xác giao điểm mà không
+cần nhìn hình? Ta dùng phương pháp thế.
+
+00:01:16.567 --> 00:01:21.965
+Từ tổng số quả, ta rút y = 5 − x. Thay y
+trong phương trình tiền bằng biểu thức ấy.
+
+00:01:22.935 --> 00:01:26.871
+Nhân 4 vào trong ngoặc. 3x − 4x còn −x.
+Vậy 20 − x = 18.
+
+00:01:27.841 --> 00:01:32.578
+Suy ra x = 2. Thế ngược lại, y = 5 − 2 = 3.
+Đúng là giao điểm vừa thấy!
+
+00:01:34.148 --> 00:01:38.792
+Còn một cách nhìn khác. Nếu cả 5 quả đều là quýt,
+ta sẽ trả 75 nghìn đồng.
+
+00:01:39.762 --> 00:01:44.725
+So với hóa đơn thật, còn thiếu 15 nghìn.
+Mỗi lần đổi 1 quýt thành 1 cam thì tăng 5 nghìn.
+
+00:01:45.695 --> 00:01:50.606
+Phải đổi 3 lần. Còn 2 quýt và có 3 cam.
+Trên giấy, ta làm đúng việc đó bằng phép trừ.
+
+00:01:51.576 --> 00:01:56.360
+Nhân phương trình số quả với 15. Trừ dòng dưới
+khỏi dòng trên, hai hạng tử 15x triệt tiêu.
+
+00:01:57.330 --> 00:02:01.950
+Còn 5y = 15, vậy y = 3. Đó là cách khử
+một ẩn bằng phương pháp cộng đại số.
+
+00:02:02.920 --> 00:02:08.400
+Kiểm tra: 2 + 3 = 5 quả. 30 + 60 = 90 nghìn.
+Cả hai số đều là số tự nhiên.
+
+00:02:09.970 --> 00:02:15.787
+Đến lượt em. Vẫn 5 quả, vẫn giá cũ, nhưng
+tổng tiền là 95 nghìn. Có bao nhiêu quả cam?
+
+00:02:21.107 --> 00:02:26.293
+So với 5 quýt, tiền tăng 20 nghìn. Mỗi lần đổi
+tăng 5 nghìn, nên có 4 cam và 1 quýt.
+
+00:02:27.263 --> 00:02:33.126
+Mỗi điều kiện cho một đường thẳng. Tìm điểm chung,
+rồi kiểm tra xem có phù hợp với câu chuyện không.

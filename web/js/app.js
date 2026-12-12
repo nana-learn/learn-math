@@ -112,6 +112,23 @@ function youtubeIdFor(lesson) {
   return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
 }
 
+function chapterVideoBlock(ch) {
+  if (!ch?.chapterVideo) return "";
+  const { title, path, sections } = ch.chapterVideo;
+  const buttons = sections.map(([seconds, label]) => {
+    const time = `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+    return `<button type="button" data-start="${seconds}">${time} · ${escapeHtml(label)}</button>`;
+  }).join("");
+  return `<section class="watch chapter-video" aria-label="Video bài giảng">
+    <h2>${escapeHtml(title)}</h2>
+    <video controls playsinline preload="none" poster="${path}/poster.jpg" src="${path}/lesson.mp4" aria-label="${escapeHtml(title)}">
+      <track kind="captions" src="${path}/vi.vtt" srclang="vi" label="Tiếng Việt">
+    </video>
+    <div class="actions">${buttons}</div>
+    <p class="video-info">Thuyết minh và phụ đề tiếng Việt · <a href="${path}/lesson.mp4" download>Tải video</a></p>
+  </section>`;
+}
+
 function videoBlock(lesson) {
   const id = youtubeIdFor(lesson);
   if (!id) return "";
@@ -432,6 +449,7 @@ function chapterView(course, chapterId) {
       <span class="stamp">${escapeHtml(kid ? "Toán lớp 2" : chapterStamp(ch))}</span>
       <h2>${escapeHtml(ch.title)}</h2>
       ${ch.intro ? `<p class="lede kid-today">${escapeHtml(ch.intro)}</p>` : ""}
+      ${chapterVideoBlock(ch)}
       <p class="quiz-lead">${chapterProgress(course, ch, items, progress)}.</p>
       ${next ? `<p class="actions" style="margin:0.6rem 0 1rem"><a class="btn" href="#/g/${course.id}/lesson/${next.id}">Học tiếp: Bài ${next.num}</a></p>` : ""}
       ${
@@ -612,6 +630,7 @@ function lessonView(course, id) {
       <p class="lede">${escapeHtml(ch ? ch.title : "")}</p>
       ${paperView(lesson)}
       <div class="body">${lesson.body}${examSolutionBlock(lesson)}</div>
+      ${chapterVideoBlock(ch)}
       ${videoBlock(lesson)}
       ${
         lesson.exercises.length
@@ -800,6 +819,20 @@ function render() {
     AnimationManager.init();
   }
   playGrade2Figures();
+
+  const player = app.querySelector(".chapter-video video");
+  if (player) {
+    for (const button of app.querySelectorAll(".chapter-video [data-start]")) {
+      button.addEventListener("click", () => {
+        player.currentTime = Number(button.dataset.start);
+        player.play().catch(error => {
+          if (error.name !== "AbortError") {
+            app.querySelector(".video-info").firstChild.textContent = "Không phát được video. Hãy thử tải về. ";
+          }
+        });
+      });
+    }
+  }
 
   const checkForm = document.getElementById("ch-check");
   if (checkForm && course && chapterMatch) {

@@ -3,7 +3,14 @@
 // ví dụ làm chậm → thêm ví dụ dễ rồi ví dụ có bẫy → luyện tập.
 // Không dịch sách tiếng Anh có bản quyền. Ví dụ viết mới, cùng cách dạy nhiều ví dụ.
 const CHAPTERS = [
-  { id: 1, title: "Phương trình và hệ hai phương trình bậc nhất hai ẩn" },
+  {
+    id: 1, title: "Phương trình và hệ hai phương trình bậc nhất hai ẩn",
+    chapterVideo: {
+      title: "Từ giỏ quýt và cam đến hệ phương trình",
+      path: "media/toan9-ch1",
+      sections: [[0, "Lập phương trình"], [32.6, "Đồ thị"], [70.8, "Phép thế"], [93.9, "Khử ẩn"], [129.7, "Tự luyện"]],
+    },
+  },
   { id: 2, title: "Phương trình và bất phương trình bậc nhất một ẩn" },
   { id: 3, title: "Căn bậc hai và căn bậc ba" },
   { id: 4, title: "Hệ thức lượng trong tam giác vuông" },
@@ -143,7 +150,7 @@ const LESSONS = [
         <p><strong>Luyện dạng sách bài tập.</strong> \(3x - y = 7\). Cặp \((2;\ -1)\): \(6 - (-1) = 7\), đúng. Cặp \((1;\ -2)\): \(3 - (-2) = 5 \neq 7\), sai. Chỉ cần một phép thế. Không giải cả hệ khi đề mới cho một phương trình.</p>
       </div>
 
-      <p><strong>Khi một điều kiện chưa đủ.</strong> Biết \(3x + 4y = 18\) thì Mai còn rất nhiều cách mua. Thêm một câu: tổng số quả là 5, tức \(x + y = 5\). Một cặp muốn được nhận phải làm <em>cả hai</em> câu đúng cùng lúc.</p>
+      <p><strong>Khi một điều kiện chưa đủ.</strong> Biết \(3x + 4y = 18\) thì Mai có hai cách mua nếu tính theo quả nguyên: 6 quýt và 0 cam, hoặc 2 quýt và 3 cam. Thêm một câu: tổng số quả là 5, tức \(x + y = 5\). Một cặp muốn được nhận phải làm <em>cả hai</em> câu đúng cùng lúc.</p>
       <div class="definition">
         <p>Hai phương trình bậc nhất hai ẩn viết cùng nhau là một <strong>hệ hai phương trình bậc nhất hai ẩn</strong>:</p>
         \[
@@ -152,7 +159,8 @@ const LESSONS = [
         <p>Cặp \((x_0;\ y_0)\) là nghiệm của hệ khi nó là nghiệm của phương trình thứ nhất <em>và</em> của phương trình thứ hai. Đúng một vế, sai vế kia: chưa phải nghiệm của hệ.</p>
       </div>
       <div class="example">
-        <p><strong>So hai cặp của Mai.</strong> Hệ là \(\begin{cases} 3x + 4y = 18 \\ x + y = 5. \end{cases}\)</p>
+        <p><strong>So hai cặp của Mai.</strong> Hệ là:</p>
+        \[\begin{cases} 3x + 4y = 18 \\ x + y = 5. \end{cases}\]
         <p>\((2;\ 3)\): tiền \(3 \cdot 2 + 4 \cdot 3 = 18\), đúng; số quả \(2 + 3 = 5\), đúng. Vậy \((2;\ 3)\) là nghiệm của hệ.</p>
         <p>\((6;\ 0)\): tiền \(18 + 0 = 18\), đúng; số quả \(6 + 0 = 6 \neq 5\), sai. Đây là nghiệm của phương trình tiền, <strong>không</strong> phải nghiệm của hệ.</p>
       </div>
@@ -182,7 +190,8 @@ const LESSONS = [
         <p><strong>Ba khả năng, nhìn trước đã.</strong> Hai đường thường cắt nhau tại một điểm: hệ có một nghiệm. Song song, không cắt: vô nghiệm. Trùng nhau: mọi điểm trên đường đó đều thoả cả hai phương trình, hệ có vô số nghiệm. Bài sau học cách tìm giao điểm bằng tính toán. Bài này cần thấy nghiệm của hệ là gì, và biết kiểm tra một cặp.</p>
       </div>
       <div class="example">
-        <p><strong>Kiểm tra, chưa cần giải.</strong> Hệ \(\begin{cases} x + y = 5 \\ x - y = 1. \end{cases}\)</p>
+        <p><strong>Kiểm tra, chưa cần giải.</strong> Xét hệ:</p>
+        \[\begin{cases} x + y = 5 \\ x - y = 1. \end{cases}\]
         <p>\((3;\ 2)\): \(3 + 2 = 5\) và \(3 - 2 = 1\). Cả hai đúng, nên \((3;\ 2)\) là nghiệm của hệ.</p>
         <p>\((4;\ 1)\): \(4 + 1 = 5\) đúng, nhưng \(4 - 1 = 3 \neq 1\). Loại.</p>
         <p>\((2;\ 3)\): tổng bằng 5, nhưng \(2 - 3 = -1 \neq 1\). Cũng loại. Đúng một phương trình thì chưa được nhận.</p>
@@ -199,10 +208,13 @@ const LESSONS = [
       <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Vì sao \(x + 2y = 3\) có nghiệm \((1;\ 1)\) mà vẫn còn nghiệm khác? <em>— Mới có một điều kiện cho hai số. Chọn \(y\) khác 1, giải ra \(x\) khác, vẫn thoả cùng phương trình. Các cặp ấy nằm trên cùng một đường thẳng.</em></p>
-        <p>Cặp \((6;\ 0)\) có phải nghiệm của hệ \(\begin{cases} 3x + 4y = 18 \\ x + y = 5 \end{cases}\) không? <em>— Không. Nó đúng phương trình tiền, sai phương trình số quả.</em></p>
+        <p>Cặp \((6;\ 0)\) có phải nghiệm của hệ sau không?</p>
+        \[\begin{cases} 3x + 4y = 18 \\ x + y = 5 \end{cases}\]
+        <p><em>— Không. Nó đúng phương trình tiền, sai phương trình số quả.</em></p>
       </details>
       <div class="example">
-        <p><strong>Ví dụ làm chậm.</strong> Xét \(\begin{cases} 2x + y = 7 \\ x + y = 4. \end{cases}\)</p>
+        <p><strong>Ví dụ làm chậm.</strong> Xét hệ:</p>
+        \[\begin{cases} 2x + y = 7 \\ x + y = 4. \end{cases}\]
         <p>Cặp \((3;\ 1)\): \(2 \cdot 3 + 1 = 7\) và \(3 + 1 = 4\). Đúng cả hai, nên là nghiệm của hệ.</p>
         <p>Cặp \((2;\ 3)\): \(2 \cdot 2 + 3 = 7\), đúng phương trình thứ nhất; \(2 + 3 = 5 \neq 4\), sai phương trình thứ hai. Không phải nghiệm của hệ.</p>
       </div>
@@ -210,7 +222,9 @@ const LESSONS = [
         <p><strong>Ví dụ dễ.</strong> Phương trình \(2x + y = 7\). Cặp \((3;\ 1)\): \(6 + 1 = 7\), đúng. Cặp \((1;\ 3)\): \(2 + 3 = 5 \neq 7\), sai. Nghiệm là cả cặp, không phải từng số đứng riêng.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Hệ \(\begin{cases} x + y = 5 \\ 2x + y = 8. \end{cases}\) Cặp \((2;\ 3)\): câu thứ nhất đúng, câu thứ hai \(4 + 3 = 7 \neq 8\). Không phải nghiệm của hệ. Cặp \((3;\ 2)\): \(3 + 2 = 5\) và \(6 + 2 = 8\). Đúng cả hai, mới là nghiệm của hệ.</p>
+        <p><strong>Ví dụ thêm một bước.</strong> Xét hệ:</p>
+        \[\begin{cases} x + y = 5 \\ 2x + y = 8. \end{cases}\]
+        <p>Cặp \((2;\ 3)\): câu thứ nhất đúng, câu thứ hai \(4 + 3 = 7 \neq 8\). Không phải nghiệm của hệ. Cặp \((3;\ 2)\): \(3 + 2 = 5\) và \(6 + 2 = 8\). Đúng cả hai, mới là nghiệm của hệ.</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> \(x + y = 6\) có nghiệm \((1;\ 5)\). Dừng ở đó thì sai. \((2;\ 4)\) và \((0;\ 6)\) cũng đúng. Một phương trình hai ẩn không có một nghiệm duy nhất.</p>

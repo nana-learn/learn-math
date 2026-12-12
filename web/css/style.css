@@ -419,6 +419,27 @@ details.check {
   aspect-ratio: 16 / 9;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
 }
+.chapter-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #08121f;
+  border-radius: 12px;
+}
+.chapter-video .actions { margin-top: 0.75rem; }
+.chapter-video button {
+  background: var(--card);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+}
+.chapter-video button:hover { border-color: var(--accent); }
+.video-info { color: var(--muted); font-size: 0.9rem; }
 .video iframe {
   display: block;
   width: 100%;

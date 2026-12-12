@@ -53,6 +53,7 @@ for (const course of courses) {
 }
 
 const assets = new Set();
+const media = new Set();
 const checkPageMath = createPageMathCheck(site.katex);
 checkMathExamples(checkPageMath);
 let formulas = 0;
@@ -60,6 +61,12 @@ for (const [path, view] of routes) {
   try {
     const html = view();
     formulas += checkPageMath(html);
+    for (const [, src] of html.matchAll(/\b(?:src|poster|href)="(media\/[^"]+)"/g)) {
+      if (media.has(src)) continue;
+      const file = statSync(new URL(src, web), { throwIfNoEntry: false });
+      assert(file?.isFile() && file.size, `Missing video asset: ${src}`);
+      media.add(src);
+    }
     for (const [, href] of html.matchAll(/\bhref="(#\/[^"]*)"/g)) {
       assert(routes.has(href), `Broken route link: ${href}`);
     }
@@ -75,4 +82,4 @@ for (const [path, view] of routes) {
 }
 const quizzes = checkQuizGrading(site, courses);
 const papers = checkProgress(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${quizzes} quiz questions, ${papers} self-marked papers and ${formulas} marked formulas (${fonts} local font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${quizzes} quiz questions, ${papers} self-marked papers and ${formulas} marked formulas (${fonts} local font files).`);

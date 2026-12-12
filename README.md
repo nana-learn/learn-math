@@ -31,6 +31,8 @@ Equations use a [local copy of KaTeX and its fonts](web/vendor/katex-0.16.21/REA
 
 ## Videos
 
+The [Grade 9 chapter 1 video](web/media/toan9-ch1/lesson.mp4) is an original animation with Vietnamese synthetic narration and [captions](web/media/toan9-ch1/vi.vtt). A `chapterVideo` entry in `web/js/lessons.js` shares the local player and chapter timestamps across the chapter and its lessons. Narration: Piper `vi_VN-vais1000-medium` via sherpa-onnx, trained on the [VAIS 1000 Vietnamese Speech Synthesis Corpus](https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
 Unlisted YouTube IDs go in `web/js/videos.js` (`"c1-b1": "xxxxxxxxxxx"`). YouTube cannot lock a video to this domain; Unlisted is the practical combo.
 
 ## What is not in git
