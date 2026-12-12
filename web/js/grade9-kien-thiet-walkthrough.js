@@ -8,6 +8,7 @@ function g9KienThietWalkthrough() {
       <h3>Bài 1 · Khử mẫu trong phương trình và bất phương trình</h3>
       <h4>a) Ghi điều kiện trước khi nhân với mẫu chung</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Tách \(x^2-9=(x-3)(x+3)\). Mẫu chung khác 0 khi \(x\ne3\) và \(x\ne-3\); trên miền này, nhân hai vế với mẫu chung không làm mất nghiệm.</p></div>
+      <p>Khi nhân với \((x-3)(x+3)\), phân thức đầu mất mẫu \(x-3\) nên còn \(2(x+3)\); phân thức thứ hai mất mẫu \(x+3\) nên còn \(3(x-3)\). Giữ dấu trừ trước cả tích thứ hai: \(-3(x-3)=-3x+9\).</p>
       \[\begin{aligned}
         2(x+3)-3(x-3)&=3x-5,\\
         -x+15&=3x-5,\\
@@ -28,7 +29,8 @@ function g9KienThietWalkthrough() {
       <h3>Bài 2 · Đưa căn về cùng loại và xét dấu</h3>
       <p><strong>a)</strong> Tách thừa số chính phương: \(45=9\cdot5\), \(20=4\cdot5\), \(80=16\cdot5\). Giữ các hệ số đứng trước căn rồi gộp:</p>
       \[3\sqrt5-2\cdot2\sqrt5+\tfrac12\cdot4\sqrt5=\boxed{\sqrt5}.\]
-      <p><strong>b)</strong> \(\sqrt{u^2}=|u|\). Vì \(\sqrt3>1\), cả \(\sqrt3-1\) và \(3+\sqrt3\) đều dương. Vậy biểu thức bằng \((\sqrt3-1)-(3+\sqrt3)=\boxed{-4}\). Dấu trừ áp dụng cho cả ngoặc thứ hai.</p>
+      <p>Vì sao cộng được? Sau khi tách căn, cả ba số hạng đều là bội của \(\sqrt5\). Số bội còn lại là \(3-4+2=1\); phần dưới dấu căn vẫn là 5.</p>
+      <p><strong>b)</strong> Lần này không tách thừa số: dưới mỗi dấu căn đã là một bình phương. Căn bậc hai số học luôn không âm, nên \(\sqrt{u^2}=|u|\). Vì \(\sqrt3>1\), cả \(\sqrt3-1\) và \(3+\sqrt3\) đều dương. Vậy biểu thức bằng \((\sqrt3-1)-(3+\sqrt3)=\boxed{-4}\). Dấu trừ áp dụng cho cả ngoặc thứ hai.</p>
     </section>
 
     <section>
@@ -43,7 +45,7 @@ function g9KienThietWalkthrough() {
         </svg>
         <figcaption>Bồn hoa chỉ là phần tô màu giữa hai cung, không gồm phần sát tâm O.</figcaption>
       </figure>
-      <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Hai hình quạt có cùng góc ở tâm. Lấy hiệu hai diện tích hình tròn rồi nhân với phần góc \(60/360=1/6\).</p></div>
+      <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Hãy tưởng tượng ghép sáu bồn như phần tô màu quanh O. Vì \(6\cdot60^\circ=360^\circ\), chúng vừa kín phần vành giữa hai đường tròn. Cả vành có diện tích \(49\pi-9\pi\); một bồn chỉ lấy một phần sáu. Số \(7-3=4\) m là bề rộng của vành, không phải bán kính của một hình tròn mới.</p></div>
       \[S=\frac{\pi}{6}(7^2-3^2)=\frac{20\pi}{3}\approx20{,}94\ \text{m}^2.\]
       <p>Đề ghi “làm tròn đến mét”, nhưng đây là <em>diện tích</em>, nên hiểu là làm tròn đến đơn vị mét vuông: <strong>21 m²</strong>. Kết quả nhỏ hơn diện tích hình quạt bán kính 7 m vì đã trừ phần trong.</p>
     </section>
@@ -56,7 +58,7 @@ function g9KienThietWalkthrough() {
         P&=2[(25+x)+(40+x)]=4x+130.
       \end{aligned}\]
       <p>S có hạng tử \(x^2\) với hệ số khác 0, nên <strong>không</strong> là hàm số bậc nhất. P có dạng \(ax+b\) với \(a=4\ne0\), nên <strong>là</strong> hàm số bậc nhất của x.</p>
-      <p><strong>b)</strong> \(4x+130=144\) cho \(4x=14\), tức <strong>\(x=3{,}5\) m</strong>. Kiểm tra: \(2(28{,}5+43{,}5)=144\) m.</p>
+      <p><strong>b)</strong> Chu vi ban đầu là \(2(25+40)=130\) m. Chu vi mới lớn hơn \(144-130=14\) m. Cả bốn cạnh đều dài thêm \(x\), nên phần tăng là \(4x\), không phải \(2x\). Từ \(4x=14\) được <strong>\(x=3{,}5\) m</strong>. Kiểm tra: \(2(28{,}5+43{,}5)=144\) m.</p>
     </section>
 
     <section>
@@ -64,7 +66,8 @@ function g9KienThietWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Giảm 10% thì trả 90%; giảm 25% thì trả 75%. Áp dụng mỗi tỷ lệ cho đúng món hàng, không cộng hai tỷ lệ giảm.</p></div>
       <p>Gọi u, v lần lượt là giá niêm yết bộ đồ và bóng rổ (nghìn đồng; u, v dương). Để tính đáp số, lấy số 840 nghìn mà đề gọi là “ước tính” làm tổng giá niêm yết. Khi đó:</p>
       \[u+v=840,\qquad 0{,}9u+0{,}75v=702.\]
-      <p>Nhân phương trình thứ nhất với \(0{,}75\), rồi lấy phương trình tiền đã trả trừ đi phương trình vừa nhân: \(0{,}15u=702-630=72\). Suy ra \(u=480\), \(v=360\).</p>
+      <p><strong>Vì sao chọn nhân với 0,75?</strong> Thử hình dung cả hai món đều bán với 75% giá niêm yết: Nam chỉ trả \(0{,}75\cdot840=630\) nghìn. Trên hóa đơn thật, giá bóng vẫn đúng mức đó. Khoản chênh \(702-630=72\) nghìn chỉ đến từ bộ đồ: phải trả 90% thay vì 75%, tức thêm 15% <em>giá bộ đồ</em>.</p>
+      <p>Vậy \(0{,}15u=72\), nên \(u=72/0{,}15=480\). Lấy tổng giá ban đầu trừ giá bộ đồ: \(v=840-480=360\).</p>
       <p><strong>Bộ đồ giá 480 nghìn đồng, bóng rổ giá 360 nghìn đồng.</strong> Kiểm tra: tổng niêm yết là 840 nghìn; sau giảm còn \(432+270=702\) nghìn. Nếu 840 chỉ là một giá trị gần đúng mà không có quy tắc làm tròn, đề không xác định duy nhất hai giá chính xác.</p>
     </section>
 
@@ -80,7 +83,7 @@ function g9KienThietWalkthrough() {
         </svg>
         <figcaption>Từ 0 lên 1500 m, áp suất giảm 125 mmHg. Do đó hệ số của x mang dấu âm.</figcaption>
       </figure>
-      <p><strong>a)</strong> Tại \(x=0\), \(y=b=760\). Tại \(x=1500\), \(1500a+760=635\), nên \(a=(635-760)/1500=-1/12\). Vậy <strong>\(y=760-x/12\)</strong>. Thế 1500 được \(760-125=635\), đúng dữ kiện.</p>
+      <p><strong>a)</strong> Tại \(x=0\), \(y=b=760\). Tại \(x=1500\), \(1500a+760=635\), nên \(a=(635-760)/1500=-1/12\). Vậy <strong>\(y=760-x/12\)</strong>. Đọc hệ số \(-1/12\) bằng lời: cứ lên cao thêm 12 m thì áp suất theo mô hình giảm 1 mmHg. Lên 1500 m thì giảm 125 mmHg, vừa đúng chênh lệch đề cho.</p>
       <p><strong>b)</strong> Thay độ cao 3147 m mà đề cho: \(y=760-3147/12=497{,}75\). Theo mô hình tuyến tính của đề, áp suất là <strong>497,75 mmHg</strong> đến hàng phần trăm; đây là số tính theo mô hình, không phải số đo thực tế.</p>
     </section>
 
@@ -103,13 +106,14 @@ function g9KienThietWalkthrough() {
       <h4>b) Liên hệ cát tuyến với tiếp tuyến rồi so sánh hai góc</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> C là tiếp điểm và CE là đường kính, nên \(AC\perp CE\). Thêm góc nội tiếp chắn CE để có một cặp tam giác vuông chung góc tại A.</p></div>
       <ol>
-        <li><strong>Thứ tự điểm trên cát tuyến.</strong> H là chân đường cao từ B trong tam giác vuông ABO nên nằm giữa A và O. Vì E đối xứng với C qua O, E và O cùng phía đối với BC, còn A ở phía bên kia. Tia AE nằm trong góc BAC (đĩa tròn nằm giữa hai tiếp tuyến về phía O), nên cắt đoạn BC tại một điểm bên trong đường tròn. Vì vậy D nằm trước điểm đó trên tia AE và ở trên cung nhỏ BC hướng về A.</li>
-        <li><strong>Chứng minh tích.</strong> Góc CDE chắn đường kính CE nên \(CD\perp DE\), suy ra \(CD\perp AD\). Tam giác ACE vuông tại C và ACD vuông tại D, cùng góc tại A. Do đó \(\triangle ACE\sim\triangle ADC\), cho \(AC/AD=AE/AC\), tức <strong>\(AC^2=AD\cdot AE\)</strong>.</li>
-        <li><strong>Chứng minh góc.</strong> Vì \(AB=AC\), đẳng thức trên cho \(AB/AE=AD/AB\). Kết hợp góc chung ở A, \(\triangle ABD\sim\triangle AEB\) theo cạnh – góc – cạnh. Suy ra \(\angle ABD=\angle AEB=\angle DEB\). C và E cùng nằm trên cung lớn BD (E đối diện C qua O, không nằm trên cung nhỏ BC). Hai góc nội tiếp DEB và DCB cùng chắn cung nhỏ BD, nên <strong>\(\angle ABD=\angle DCB\)</strong>.</li>
+        <li><strong>Tìm đường cao.</strong> Khoanh tam giác ACE: tam giác này vuông tại C vì AC là tiếp tuyến. Góc CDE chắn đường kính CE nên bằng 90°. Vậy D chính là chân đường cao từ C xuống cạnh huyền AE, nằm giữa A và E.</li>
+        <li><strong>Ghép cạnh để có tích.</strong> Tam giác lớn ACE và tam giác nhỏ ADC cùng góc tại A; góc vuông C của tam giác lớn ứng với góc vuông D của tam giác nhỏ. Vì thế cạnh huyền AE ứng với AC, còn cạnh góc vuông AC ứng với AD. Từ \(AE/AC=AC/AD\), nhân chéo được <strong>\(AC^2=AD\cdot AE\)</strong>.</li>
+        <li><strong>Giữ một cặp tam giác cho cả ý c.</strong> Hai tiếp tuyến cho \(AB=AC\), nên \(AB^2=AD\cdot AE\). Viết lại thành \(AB/AE=AD/AB\). Hai cặp cạnh này kẹp cùng góc ở A vì tia AD trùng tia AE. Do đó \(\triangle ABD\sim\triangle AEB\) (cạnh – góc – cạnh): B của tam giác đầu ứng với E của tam giác sau. Suy ra \(\angle ABD=\angle AEB\).</li>
+        <li><strong>Đọc góc trên đường tròn.</strong> Nhìn từ E, tia EA đi qua D nên \(\angle AEB=\angle DEB\). D là giao điểm gần A trên cung nhỏ BC: tia AE đi từ A qua dây BC đến E ở phía O của dây. Bởi vậy C và E ở cùng phía đối với dây BD. Hai góc nội tiếp DEB và DCB cùng nhìn dây BD từ phía đó nên bằng nhau. Vậy <strong>\(\angle ABD=\angle DCB\)</strong>.</li>
       </ol>
       <h4>c) Tính BD từ tỉ số vừa có</h4>
-      <p>Đường AO là trục đối xứng đổi B thành C nên \(\angle BOA=\angle AOC=60^\circ\). Trong tam giác vuông AOC, \(OA=OC/\cos60^\circ=6\) cm và \(AC=3\sqrt3\) cm. Vì \(CE=6\) cm và \(AC\perp CE\), ta có \(AE=\sqrt{27+36}=3\sqrt7\) cm.</p>
-      <p>E đối diện C nên \(\angle BOE=180^\circ-120^\circ=60^\circ\). Tam giác OBE cân tại O có góc đỉnh \(60^\circ\), vì vậy đều và \(BE=3\) cm. Dùng \(\triangle ABD\sim\triangle AEB\) đã chứng minh:</p>
+      <p>Đường AO là trục đối xứng đổi B thành C nên \(\angle BOA=\angle AOC=60^\circ\). Trong tam giác vuông AOC, nhìn từ góc O: OC là cạnh kề dài 3 cm, AC là cạnh đối. Vì vậy \(AC=OC\tan60^\circ=3\sqrt3\) cm. Sang tam giác vuông ACE: CE là đường kính dài 6 cm, AE là cạnh huyền. Theo Pythagore, \(AE^2=27+36=63\), nên \(AE=3\sqrt7\) cm.</p>
+      <p>E đối diện C nên \(\angle BOE=180^\circ-120^\circ=60^\circ\). Tam giác OBE cân tại O có góc đỉnh \(60^\circ\), vì vậy đều và \(BE=3\) cm. Quay lại hai tam giác đồng dạng ở ý b: cạnh BD đối diện góc A ở tam giác nhỏ ứng với BE ở tam giác lớn. Tỉ số nhỏ trên lớn là \(BD/BE=AB/AE\); ta đã biết cả ba độ dài ở vế phải và mẫu bên trái:</p>
       \[BD=BE\cdot\frac{AB}{AE}=\frac{3\sqrt{21}}7\ \text{cm}.\]
       <p>Vậy <strong>\(BD=3\sqrt{21}/7\) cm</strong>, khoảng 1,964 cm. Kiểm tra: \(AB/AE\lt1\), nên BD phải ngắn hơn BE.</p>
     </section>
