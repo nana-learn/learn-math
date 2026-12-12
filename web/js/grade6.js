@@ -1189,7 +1189,7 @@ String.raw`
         <p><strong>Làm chậm.</strong> \(15 - 3 \cdot 2^2\). Bước 1: luỹ thừa \(2^2 = 4\). Bước 2: nhân \(3 \cdot 4 = 12\). Bước 3: trừ \(15 - 12 = 3\). Kết quả: 3.</p>
       </div>
       <div class="example">
-        <p><strong>Luyện dạng SBT.</strong> Mai mua 3 bút giá 5 nghìn và 2 vở giá 10 nghìn. Tổng cộng bao nhiêu? <em>— 3 \cdot 5 + 2 \cdot 10 = 15 + 20 = 35 nghìn.</em></p>
+        <p><strong>Luyện dạng SBT.</strong> Mai mua 3 bút giá 5 nghìn và 2 vở giá 10 nghìn. Tổng cộng bao nhiêu? <em>— \(3\cdot5+2\cdot10=15+20=35\) nghìn đồng.</em></p>
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Luỹ thừa trước, rồi nhân/chia, rồi cộng/trừ. Trong ngoặc trước. Từ trái sang phải cho cùng cấp.</p></div>
     `,
@@ -2803,7 +2803,7 @@ String.raw`
 String.raw`
       <p><strong>Vì sao cần phân số?</strong> Phân số dùng để biểu thị một phần của đơn vị, rất phổ biến trong đời sống và toán học.</p>
       <div class="definition">
-        <p>Phân số là biểu thức \(\frac{a}{b}\) với \(a, b \in \mathbb{Z}\), \(b \ne 0\). a gọi là tử số, b gọi là mẫu số. Tính chất cơ bản: \(\frac{a}{b} = \frac{a \cdot m}{b \cdot m}\) và \(\frac{a}{b} = \frac{a : n}{b : n}\) với \(m, n \ne 0\).</p>
+        <p>Phân số là biểu thức \(\frac{a}{b}\) với \(a, b \in \mathbb{Z}\), \(b \ne 0\). \(a\) gọi là tử số, \(b\) gọi là mẫu số. Nhân cả tử và mẫu với cùng một số nguyên \(m\ne0\) không làm đổi giá trị: \(\frac{a}{b}=\frac{a\cdot m}{b\cdot m}\). Cũng có thể chia cả hai cho cùng một ước chung \(n\ne0\): \(\frac{a}{b}=\frac{a:n}{b:n}\).</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> \(\frac{3}{4}\) là phân số với tử số 3, mẫu số 4. \(\frac{2}{5} = \frac{4}{10}\) vì nhân cả tử và mẫu với 2.</p>
@@ -2862,13 +2862,13 @@ String.raw`
 </div>
     `,
     exercises: [
-      { type: "num", prompt: "Rút gọn \(\frac{6}{9}\).", answer: "2/3", accept: ["2/3", "2:3"], hint: "Chia cả tử và mẫu cho 3.", explain: "\(\frac{2}{3}\)." },
-      { type: "num", prompt: "Viết \(\frac{2}{5}\) với mẫu số 15.", answer: "6/15", accept: ["6/15", "6:15"], hint: "Nhân cả tử và mẫu với 3.", explain: "\(\frac{6}{15}\)." },
-      { type: "num", prompt: "Rút gọn \(\frac{18}{24}\).", answer: "3/4", accept: ["3/4", "3:4"], hint: "Chia cả tử và mẫu cho 6.", explain: "\(\frac{3}{4}\)." },
-      { type: "mc", prompt: "Phân số nào bằng \(\frac{2}{3}\)?", choices: ["\(\frac{4}{5}\)", "\(\frac{6}{9}\)", "\(\frac{3}{2}\)", "\(\frac{2}{6}\)"], correct: 1, hint: "\(\frac{6}{9} = \frac{2}{3}\) sau khi rút gọn.", explain: "\(\frac{6}{9}\)." },
-      { type: "num", prompt: "Rút gọn \(\frac{20}{30}\).", answer: "2/3", accept: ["2/3", "2:3"], hint: "Chia cả tử và mẫu cho 10.", explain: "\(\frac{2}{3}\)." },
-      { type: "num", prompt: "Viết \(\frac{3}{4}\) với mẫu số 20.", answer: "15/20", accept: ["15/20", "15:20"], hint: "Nhân cả tử và mẫu với 5.", explain: "\(\frac{15}{20}\)." },
-      { type: "mc", prompt: "Phân số \(\frac{a}{0}\)", choices: ["Bằng 0", "Bằng a", "Vô nghĩa", "Bằng 1"], correct: 2, hint: "Mẫu số không thể bằng 0.", explain: "Vô nghĩa." },
+      { type: "text", prompt: String.raw`Rút gọn \(\frac{6}{9}\).`, answer: "2/3", accept: ["2:3"], hint: "Chia cả tử và mẫu cho 3.", explain: String.raw`\(\frac{6:3}{9:3}=\frac{2}{3}\).` },
+      { type: "text", prompt: String.raw`Viết \(\frac{2}{5}\) với mẫu số 15.`, answer: "6/15", accept: ["6:15"], hint: "Mẫu mới gấp mấy lần mẫu cũ?", explain: String.raw`Vì \(15=5\cdot3\), ta cũng nhân tử với 3: \(\frac{2}{5}=\frac{6}{15}\).` },
+      { type: "text", prompt: String.raw`Rút gọn \(\frac{18}{24}\).`, answer: "3/4", accept: ["3:4"], hint: "Chia cả tử và mẫu cho 6.", explain: String.raw`\(\frac{18:6}{24:6}=\frac{3}{4}\).` },
+      { type: "mc", prompt: String.raw`Phân số nào bằng \(\frac{2}{3}\)?`, choices: [String.raw`\(\frac{4}{5}\)`, String.raw`\(\frac{6}{9}\)`, String.raw`\(\frac{3}{2}\)`, String.raw`\(\frac{2}{6}\)`], correct: 1, hint: "Nhân cả tử và mẫu với cùng một số.", explain: String.raw`Nhân cả 2 và 3 với 3: \(\frac{2}{3}=\frac{6}{9}\).` },
+      { type: "text", prompt: String.raw`Rút gọn \(\frac{20}{30}\).`, answer: "2/3", accept: ["2:3"], hint: "20 và 30 cùng chia hết cho 10.", explain: String.raw`\(\frac{20:10}{30:10}=\frac{2}{3}\).` },
+      { type: "text", prompt: String.raw`Viết \(\frac{3}{4}\) với mẫu số 20.`, answer: "15/20", accept: ["15:20"], hint: "Lấy 20 chia cho 4 để tìm thừa số phụ.", explain: String.raw`Mẫu gấp 5 lần nên tử mới là \(3\cdot5=15\). Kết quả: \(\frac{15}{20}\).` },
+      { type: "mc", prompt: String.raw`Biểu thức \(\frac{a}{0}\) có giá trị nào?`, choices: ["Bằng 0", "Bằng a", "Không xác định", "Bằng 1"], correct: 2, hint: "Mẫu của phân số phải khác 0.", explain: "Phép chia cho 0 không xác định, kể cả khi tử cũng bằng 0." },
     ],
   },
 {
@@ -3034,13 +3034,13 @@ String.raw`
 String.raw`
       <p><strong>Vì sao cần so sánh phân số?</strong> So sánh phân số giúp đánh giá giá trị tương đối của các phân số.</p>
       <div class="definition">
-        <p>Để so sánh hai phân số, có thể: (1) quy đồng mẫu số rồi so sánh tử số; (2) so sánh với 1; (3) so sánh phần bù đến 1.</p>
+        <p>Để so sánh hai phân số, có thể: (1) quy đồng về cùng mẫu dương rồi so sánh tử số; (2) so sánh với 1; (3) so sánh phần bù đến 1.</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> So sánh \(\frac{3}{5}\) và \(\frac{4}{5}\): cùng mẫu, 3 < 4 nên \(\frac{3}{5} < \frac{4}{5}\). So sánh \(\frac{2}{3}\) và \(\frac{3}{2}\): \(\frac{2}{3} < 1 < \frac{3}{2}\).</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> So sánh \(\frac{5}{7}\) và \(\frac{7}{9}\): quy đồng \(\frac{45}{63}\) và \(\frac{49}{63}\), nên \(\frac{5}{7} < \frac{7}{9}\). So sánh \(\frac{8}{9}\) và \(\frac{9}{10}\): phần bù lần lượt là \(\frac{1}{9}\) và \(\frac{1}{10}\), nên \(\frac{8}{9} > \frac{9}{10}\).</p>
+        <p><strong>Ví dụ thêm một bước.</strong> So sánh \(\frac{5}{7}\) và \(\frac{7}{9}\): quy đồng \(\frac{45}{63}\) và \(\frac{49}{63}\), nên \(\frac{5}{7} < \frac{7}{9}\). So sánh \(\frac{8}{9}\) và \(\frac{9}{10}\): phần bù đến 1 lần lượt là \(\frac{1}{9}\) và \(\frac{1}{10}\). Số thứ nhất còn thiếu nhiều hơn để bằng 1, nên \(\frac{8}{9}\lt\frac{9}{10}\).</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Không được so sánh tử với tử và mẫu với mẫu riêng lẻ. \(\frac{5}{7}\) và \(\frac{7}{9}\): 5 < 7 nhưng 7 < 9, không thể kết luận. Đừng quên quy đồng trước khi so sánh tử số.</p>
@@ -3052,8 +3052,8 @@ String.raw`
         <p><strong>Lỗi thường gặp.</strong></p>
         <ul>
           <li>So sánh tử với tử, mẫu với mẫu riêng lẻ là sai.</li>
-          <li>Phân số âm cần xử lý riêng (dương < 0 < âm).</li>
-          <li>Phần bù chỉ áp dụng cho phân số bé hơn 1.</li>
+          <li>Phân số âm nhỏ hơn 0; phân số dương lớn hơn 0. Nếu mẫu âm, hãy đổi dấu cả tử và mẫu trước khi quy đồng.</li>
+          <li>Khi so hai phân số bé hơn 1, phân số có phần bù đến 1 lớn hơn lại là phân số nhỏ hơn.</li>
         </ul>
       </div>
       <details class="check">
@@ -3094,13 +3094,13 @@ String.raw`
 </div>
     `,
     exercises: [
-      { type: "mc", prompt: "So sánh \(\frac{2}{5}\) và \(\frac{3}{5}\)", choices: ["\(\frac{2}{5} > \frac{3}{5}\)", "\(\frac{2}{5} < \frac{3}{5}\)", "Bằng nhau", "Không xác định"], correct: 1, hint: "Cùng mẫu, tử 2 < 3.", explain: "\(\frac{2}{5} < \frac{3}{5}\)." },
-      { type: "num", prompt: "So sánh \(\frac{3}{7}\) và 1.", answer: "< 1", accept: ["< 1", "<1", "lt 1"], hint: "Tử < mẫu nên phân số < 1.", explain: "\(\frac{3}{7} < 1\)." },
-      { type: "mc", prompt: "So sánh \(\frac{5}{6}\) và \(\frac{7}{8}\)", choices: ["\(\frac{5}{6} > \frac{7}{8}\)", "\(\frac{5}{6} < \frac{7}{8}\)", "Bằng nhau", "Không xác định"], correct: 0, hint: "Phần bù: \(\frac{1}{6} > \frac{1}{8}\), nên \(\frac{5}{6} < \frac{7}{8}\).", explain: "\(\frac{5}{6} < \frac{7}{8}\)." },
-      { type: "num", prompt: "So sánh \(\frac{2}{3}\) và \(\frac{3}{4}\).", answer: "<", accept: ["<", "lt"], hint: "Quy đồng \(\frac{8}{12}\) và \(\frac{9}{12}\).", explain: "\(\frac{2}{3} < \frac{3}{4}\)." },
-      { type: "mc", prompt: "Phân số nào lớn hơn 1?", choices: ["\(\frac{3}{4}\)", "\(\frac{5}{5}\)", "\(\frac{7}{6}\)", "\(\frac{2}{3}\)"], correct: 2, hint: "Tử > mẫu thì phân số > 1.", explain: "\(\frac{7}{6}\)." },
-      { type: "num", prompt: "So sánh \(\frac{4}{9}\) và \(\frac{5}{12}\).", answer: "<", accept: ["<", "lt"], hint: "Quy đồng \(\frac{16}{36}\) và \(\frac{15}{36}\).", explain: "\(\frac{4}{9} > \frac{5}{12}\)." },
-      { type: "mc", prompt: "So sánh \(\frac{8}{9}\) và \(\frac{9}{10}\)", choices: ["\(\frac{8}{9} > \frac{9}{10}\)", "\(\frac{8}{9} < \frac{9}{10}\)", "Bằng nhau", "Không xác định"], correct: 0, hint: "Phần bù: \(\frac{1}{9} > \frac{1}{10}\), nên \(\frac{8}{9} > \frac{9}{10}\).", explain: "\(\frac{8}{9} > \frac{9}{10}\)." },
+      { type: "mc", prompt: String.raw`So sánh \(\frac{2}{5}\) và \(\frac{3}{5}\).`, choices: [String.raw`\(\frac{2}{5}\gt\frac{3}{5}\)`, String.raw`\(\frac{2}{5}\lt\frac{3}{5}\)`, "Bằng nhau", "Không xác định"], correct: 1, hint: "Hai phân số có cùng mẫu dương.", explain: String.raw`Vì \(2\lt3\) nên \(\frac{2}{5}\lt\frac{3}{5}\).` },
+      { type: "text", prompt: String.raw`Điền dấu so sánh: \(\frac{3}{7}\;\square\;1\).`, answer: "<", accept: ["lt", "< 1", "<1", "lt 1"], hint: "Viết 1 thành phân số có mẫu 7.", explain: String.raw`\(\frac{3}{7}\lt\frac{7}{7}=1\).` },
+      { type: "mc", prompt: String.raw`So sánh \(\frac{5}{6}\) và \(\frac{7}{8}\).`, choices: [String.raw`\(\frac{5}{6}\gt\frac{7}{8}\)`, String.raw`\(\frac{5}{6}\lt\frac{7}{8}\)`, "Bằng nhau", "Không xác định"], correct: 1, hint: "Mỗi phân số còn thiếu bao nhiêu để bằng 1?", explain: String.raw`Phân số thứ nhất thiếu \(\frac{1}{6}\), nhiều hơn \(\frac{1}{8}\). Vì vậy \(\frac{5}{6}\lt\frac{7}{8}\).` },
+      { type: "text", prompt: String.raw`Điền dấu so sánh: \(\frac{2}{3}\;\square\;\frac{3}{4}\).`, answer: "<", accept: ["lt"], hint: "Đưa cả hai về mẫu 12.", explain: String.raw`\(\frac{2}{3}=\frac{8}{12}\), còn \(\frac{3}{4}=\frac{9}{12}\). Vì \(8\lt9\), điền dấu nhỏ hơn.` },
+      { type: "mc", prompt: "Phân số nào lớn hơn 1?", choices: [String.raw`\(\frac{3}{4}\)`, String.raw`\(\frac{5}{5}\)`, String.raw`\(\frac{7}{6}\)`, String.raw`\(\frac{2}{3}\)`], correct: 2, hint: "Với mẫu dương, hãy so tử với mẫu.", explain: String.raw`Chỉ có \(7\gt6\), nên \(\frac{7}{6}\gt1\). Phân số \(\frac{5}{5}\) bằng 1.` },
+      { type: "text", prompt: String.raw`Điền dấu so sánh: \(\frac{4}{9}\;\square\;\frac{5}{12}\).`, answer: ">", accept: ["gt"], hint: "36 chia hết cho cả 9 và 12.", explain: String.raw`\(\frac{4}{9}=\frac{16}{36}\) còn \(\frac{5}{12}=\frac{15}{36}\). Vì \(16\gt15\), điền dấu lớn hơn.` },
+      { type: "mc", prompt: String.raw`So sánh \(\frac{8}{9}\) và \(\frac{9}{10}\).`, choices: [String.raw`\(\frac{8}{9}\gt\frac{9}{10}\)`, String.raw`\(\frac{8}{9}\lt\frac{9}{10}\)`, "Bằng nhau", "Không xác định"], correct: 1, hint: "Phân số nào gần 1 hơn?", explain: String.raw`Lấy 1 trừ đi \(\frac{1}{9}\) thì còn ít hơn khi trừ đi \(\frac{1}{10}\). Vậy \(\frac{8}{9}\lt\frac{9}{10}\). Kiểm tra với mẫu 90: \(80\lt81\).` },
     ],
   },
 {
@@ -3119,7 +3119,7 @@ String.raw`
 String.raw`
       <p><strong>Vì sao cần hỗn số và số thập phân?</strong> Chúng là cách biểu diễn số khác nhau, tiện lợi trong các tình huống khác nhau.</p>
       <div class="definition">
-        <p>Hỗn số là tổng của số nguyên và phân số (\(a\frac{b}{c}\) với \(a, b, c \in \mathbb{Z}\), \(c > 0\), \(b < c\)). Số thập phân là phân số có mẫu là lũy thừa của 10 (\(\frac{a}{10^n}\)).</p>
+        <p>Hỗn số dương \(a\frac{b}{c}\) là tổng của phần nguyên \(a\) và phần phân số \(\frac{b}{c}\), với \(a,b,c\) là số tự nhiên, \(a\ge1\) và \(0\lt b\lt c\). Một số thập phân hữu hạn có thể viết thành phân số với mẫu là lũy thừa của 10.</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> Hỗn số \(2\frac{3}{4} = 2 + \frac{3}{4}\). Số thập phân \(0.5 = \frac{5}{10}\), \(0.25 = \frac{25}{100}\).</p>
@@ -3131,7 +3131,7 @@ String.raw`
         <p><strong>Ví dụ có bẫy.</strong> Không được viết \(2\frac{5}{4}\) (vì \(\frac{5}{4} > 1\)). Phải đổi về \(3\frac{1}{4}\). Đừng nhầm 0.05 với 0.5: 0.05 = \(\frac{5}{100}\), 0.5 = \(\frac{5}{10}\).</p>
       </div>
       <div class="idea">
-        <p><strong>Công thức.</strong> Hỗn số \(a\frac{b}{c} = \frac{a \cdot c + b}{c}\). Số thập phân: số chữ số sau dấu phẩy = số zero sau 1 trong mẫu.</p>
+        <p><strong>Công thức.</strong> Với hỗn số dương, \(a\frac{b}{c}=\frac{ac+b}{c}\). Nếu có dấu trừ phía trước thì lấy số đối của cả hỗn số: \(-2\frac{1}{2}=-\left(2+\frac{1}{2}\right)=-\frac{5}{2}\).</p>
       </div>
       <div class="warn">
         <p><strong>Lỗi thường gặp.</strong></p>
@@ -3152,7 +3152,7 @@ String.raw`
       <div class="example">
         <p><strong>Luyện dạng SBT.</strong> Đổi \(\frac{7}{20}\) ra số thập phân. <em>— \(\frac{35}{100} = 0.35\).</em></p>
       </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Hỗn số \(a\frac{b}{c} = \frac{a \cdot c + b}{c}\). Số thập phân có mẫu là 10, 100, 1000, v.v.</p></div>
+      <div class="memory"><p><strong>Nhìn lại.</strong> Đổi hỗn số dương ra phân số: lấy phần nguyên nhân mẫu rồi cộng tử, giữ nguyên mẫu. Để đổi sang số thập phân, có thể đưa mẫu về 10, 100, 1000, … nếu được.</p></div>
       <figure class="figure" data-animation="g6-b32-mixed-decimal">
         <svg viewBox="0 0 260 140" role="img" aria-label="Hỗn số và số thập phân">
           <text x="50" y="60" font-size="20" fill="#58C167">2 1/4</text>
@@ -3167,12 +3167,12 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Đổi \(2\frac{1}{2}\) ra phân số.", answer: "5/2", accept: ["5/2", "5:2"], hint: "2 × 2 + 1 = 5.", explain: "\(\frac{5}{2}\)." },
-      { type: "num", prompt: "Đổi \(\frac{3}{4}\) ra số thập phân.", answer: "0.75", accept: ["0.75", ".75"], hint: "\(\frac{3}{4} = \frac{75}{100}\).", explain: "0.75." },
-      { type: "num", prompt: "Đổi \(5\frac{2}{5}\) ra phân số.", answer: "27/5", accept: ["27/5", "27:5"], hint: "5 × 5 + 2 = 27.", explain: "\(\frac{27}{5}\)." },
-      { type: "mc", prompt: "Số thập phân 0.05 bằng phân số", choices: ["\(\frac{5}{10}\)", "\(\frac{5}{100}\)", "\(\frac{5}{1000}\)", "\(\frac{50}{100}\)"], correct: 1, hint: "0.05 = \(\frac{5}{100}\).", explain: "\(\frac{5}{100}\)." },
-      { type: "num", prompt: "Đổi \(\frac{1}{2}\) ra số thập phân.", answer: "0.5", accept: ["0.5", ".5"], hint: "\(\frac{1}{2} = \frac{5}{10}\).", explain: "0.5." },
-      { type: "num", prompt: "Đổi \(3\frac{3}{4}\) ra phân số.", answer: "15/4", accept: ["15/4", "15:4"], hint: "3 × 4 + 3 = 15.", explain: "\(\frac{15}{4}\)." },
+      { type: "text", prompt: String.raw`Đổi \(2\frac{1}{2}\) ra phân số.`, answer: "5/2", accept: ["5:2"], hint: "Mỗi đơn vị gồm hai nửa.", explain: String.raw`Hai đơn vị là bốn nửa; thêm một nửa được \(\frac{2\cdot2+1}{2}=\frac{5}{2}\).` },
+      { type: "num", prompt: String.raw`Đổi \(\frac{3}{4}\) ra số thập phân.`, answer: 0.75, hint: "Đưa mẫu về 100.", explain: String.raw`\(\frac{3}{4}=\frac{75}{100}=0{,}75\).` },
+      { type: "text", prompt: String.raw`Đổi \(5\frac{2}{5}\) ra phân số.`, answer: "27/5", accept: ["27:5"], hint: "Tính số phần năm trong 5 đơn vị.", explain: String.raw`\(5\frac{2}{5}=\frac{5\cdot5+2}{5}=\frac{27}{5}\).` },
+      { type: "mc", prompt: "Số thập phân 0,05 bằng phân số nào?", choices: [String.raw`\(\frac{5}{10}\)`, String.raw`\(\frac{5}{100}\)`, String.raw`\(\frac{5}{1000}\)`, String.raw`\(\frac{50}{100}\)`], correct: 1, hint: "Chữ số 5 ở hàng nào sau dấu phẩy?", explain: String.raw`0,05 là năm phần trăm của một đơn vị: \(\frac{5}{100}\).` },
+      { type: "num", prompt: String.raw`Đổi \(\frac{1}{2}\) ra số thập phân.`, answer: 0.5, hint: "Đưa mẫu về 10.", explain: String.raw`\(\frac{1}{2}=\frac{5}{10}=0{,}5\).` },
+      { type: "text", prompt: String.raw`Đổi \(3\frac{3}{4}\) ra phân số.`, answer: "15/4", accept: ["15:4"], hint: "Tính số phần tư trong 3 đơn vị.", explain: String.raw`\(3\frac{3}{4}=\frac{3\cdot4+3}{4}=\frac{15}{4}\).` },
       { type: "mc", prompt: "Số nào lớn hơn: 2.5 hay 2.05?", choices: ["2.5", "2.05", "Bằng nhau", "Không xác định"], correct: 0, hint: "2.5 = 2.50 > 2.05.", explain: "2.5." },
     ],
   },
@@ -3239,13 +3239,13 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Tính \(\frac{3}{7} + \frac{2}{7}\).", answer: "5/7", accept: ["5/7", "5:7"], hint: "Cùng mẫu, cộng tử: 3+2=5.", explain: "\(\frac{5}{7}\)." },
-      { type: "num", prompt: "Tính \(\frac{1}{2} + \frac{1}{4}\).", answer: "3/4", accept: ["3/4", "3:4"], hint: "Quy đồng \(\frac{2}{4} + \frac{1}{4}\).", explain: "\(\frac{3}{4}\)." },
-      { type: "num", prompt: "Tính \(1\frac{1}{2} + 2\frac{1}{2}\).", answer: "4", accept: ["4", "4/1"], hint: "1+2=3, \(\frac{1}{2} + \frac{1}{2} = 1\), 3+1=4.", explain: "4." },
-      { type: "num", prompt: "Tính \(\frac{2}{5} + \frac{3}{10}\).", answer: "7/10", accept: ["7/10", "7:10"], hint: "Quy đồng \(\frac{4}{10} + \frac{3}{10}\).", explain: "\(\frac{7}{10}\)." },
-      { type: "mc", prompt: "Kết quả \(\frac{1}{3} + \frac{1}{3}\) là", choices: ["\(\frac{2}{3}\)", "\(\frac{2}{6}\)", "\(\frac{1}{6}\)", "\(\frac{3}{6}\)"], correct: 0, hint: "\(\frac{1}{3} + \frac{1}{3} = \frac{2}{3}\).", explain: "\(\frac{2}{3}\)." },
-      { type: "num", prompt: "Tính \(2\frac{1}{3} + 1\frac{2}{3}\).", answer: "4", accept: ["4", "4/1"], hint: "2+1=3, \(\frac{1}{3} + \frac{2}{3} = 1\), 3+1=4.", explain: "4." },
-      { type: "num", prompt: "Tính \(\frac{3}{8} + \frac{1}{4}\).", answer: "5/8", accept: ["5/8", "5:8"], hint: "Quy đồng \(\frac{3}{8} + \frac{2}{8}\).", explain: "\(\frac{5}{8}\)." },
+      { type: "text", prompt: String.raw`Tính \(\frac{3}{7}+\frac{2}{7}\).`, answer: "5/7", accept: ["5:7"], hint: "Đang đếm các phần bảy nên giữ nguyên mẫu 7.", explain: String.raw`\(\frac{3+2}{7}=\frac{5}{7}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{1}{2}+\frac{1}{4}\).`, answer: "3/4", accept: ["3:4"], hint: "Một nửa bằng mấy phần tư?", explain: String.raw`\(\frac{2}{4}+\frac{1}{4}=\frac{3}{4}\).` },
+      { type: "num", prompt: String.raw`Tính \(1\frac{1}{2}+2\frac{1}{2}\).`, answer: 4, accept: ["4/1"], hint: "Cộng riêng hai phần nguyên và hai phần phân số.", explain: String.raw`Phần nguyên cho \(1+2=3\); hai nửa ghép thành 1. Tổng là \(3+1=4\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{2}{5}+\frac{3}{10}\).`, answer: "7/10", accept: ["7:10"], hint: "Đổi phần năm ra phần mười.", explain: String.raw`\(\frac{4}{10}+\frac{3}{10}=\frac{7}{10}\).` },
+      { type: "mc", prompt: String.raw`Kết quả \(\frac{1}{3}+\frac{1}{3}\) là`, choices: [String.raw`\(\frac{2}{3}\)`, String.raw`\(\frac{2}{6}\)`, String.raw`\(\frac{1}{6}\)`, String.raw`\(\frac{3}{6}\)`], correct: 0, hint: "Đã cùng mẫu nên chỉ cần cộng hai tử.", explain: String.raw`\(\frac{1+1}{3}=\frac{2}{3}\); mẫu vẫn là 3.` },
+      { type: "num", prompt: String.raw`Tính \(2\frac{1}{3}+1\frac{2}{3}\).`, answer: 4, accept: ["4/1"], hint: "Ghép các phần ba lại trước.", explain: String.raw`\(\frac{1}{3}+\frac{2}{3}=1\). Cộng với hai phần nguyên được \(2+1+1=4\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{3}{8}+\frac{1}{4}\).`, answer: "5/8", accept: ["5:8"], hint: "Đổi một phần tư ra phần tám.", explain: String.raw`\(\frac{3}{8}+\frac{2}{8}=\frac{5}{8}\).` },
     ],
   },
 {
@@ -3270,7 +3270,7 @@ String.raw`
         <p><strong>Ví dụ dễ.</strong> \(\frac{3}{4} - \frac{1}{4} = \frac{2}{4} = \frac{1}{2}\). \(2\frac{3}{4} - 1\frac{1}{4} = 1 + \frac{2}{4} = 1\frac{1}{2}\).</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> \(\frac{3}{4} - \frac{1}{3} = \frac{9}{12} - \frac{4}{12} = \frac{5}{12}\). \(3\frac{1}{2} - 1\frac{3}{4} = 2\frac{3}{2} - 1\frac{3}{4} = 1\frac{3}{4}\).</p>
+        <p><strong>Ví dụ thêm một bước.</strong> \(\frac{3}{4} - \frac{1}{3} = \frac{9}{12} - \frac{4}{12} = \frac{5}{12}\). Muốn tính \(3\frac{1}{2}-1\frac{3}{4}\), ta đổi về phần tư: \(\frac{14}{4}-\frac{7}{4}=\frac{7}{4}=1\frac{3}{4}\).</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Không được trừ \(\frac{3}{4} - \frac{1}{2} = \frac{2}{2} = 1\) (sai quy tắc). Phải quy đồng trước: \(\frac{3}{4} - \frac{2}{4} = \frac{1}{4}\). Đừng quên quy đồng mẫu số.</p>
@@ -3311,13 +3311,13 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Tính \(\frac{5}{8} - \frac{3}{8}\).", answer: "1/4", accept: ["1/4", "1:4", "2/8"], hint: "Cùng mẫu, trừ tử: 5-3=2, rút gọn \(\frac{2}{8} = \frac{1}{4}\).", explain: "\(\frac{1}{4}\)." },
-      { type: "num", prompt: "Tính \(\frac{4}{5} - \frac{1}{5}\).", answer: "3/5", accept: ["3/5", "3:5"], hint: "Cùng mẫu, trừ tử: 4-1=3.", explain: "\(\frac{3}{5}\)." },
-      { type: "num", prompt: "Tính \(\frac{3}{4} - \frac{1}{2}\).", answer: "1/4", accept: ["1/4", "1:4"], hint: "Quy đồng \(\frac{3}{4} - \frac{2}{4}\).", explain: "\(\frac{1}{4}\)." },
-      { type: "num", prompt: "Tính \(2\frac{3}{4} - 1\frac{1}{4}\).", answer: "1.5", accept: ["1.5", "3/2", "1 1/2", "1 1/2"], hint: "2-1=1, \(\frac{3}{4} - \frac{1}{4} = \frac{2}{4} = \frac{1}{2}\).", explain: "1\(\frac{1}{2}\)." },
-      { type: "num", prompt: "Tính \(\frac{7}{8} - \frac{1}{4}\).", answer: "5/8", accept: ["5/8", "5:8"], hint: "Quy đồng \(\frac{7}{8} - \frac{2}{8}\).", explain: "\(\frac{5}{8}\)." },
-      { type: "mc", prompt: "Kết quả \(\frac{5}{6} - \frac{1}{3}\) là", choices: ["\(\frac{4}{3}\)", "\(\frac{1}{2}\)", "\(\frac{2}{3}\)", "\(\frac{1}{6}\)"], correct: 2, hint: "\(\frac{5}{6} - \frac{2}{6} = \frac{3}{6} = \frac{1}{2}\).", explain: "\(\frac{1}{2}\)." },
-      { type: "num", prompt: "Tính \(3\frac{1}{2} - 1\frac{1}{4}\).", answer: "2.25", accept: ["2.25", "9/4", "2 1/4"], hint: "3-1=2, \(\frac{1}{2} - \frac{1}{4} = \frac{1}{4}\).", explain: "2\(\frac{1}{4}\)." },
+      { type: "text", prompt: String.raw`Tính \(\frac{5}{8}-\frac{3}{8}\).`, answer: "1/4", accept: ["1:4", "2/8"], hint: "Cùng mẫu, chỉ trừ hai tử.", explain: String.raw`\(\frac{5-3}{8}=\frac{2}{8}=\frac{1}{4}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{4}{5}-\frac{1}{5}\).`, answer: "3/5", accept: ["3:5"], hint: "Giữ nguyên mẫu 5.", explain: String.raw`\(\frac{4-1}{5}=\frac{3}{5}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{3}{4}-\frac{1}{2}\).`, answer: "1/4", accept: ["1:4"], hint: "Viết một nửa thành phần tư.", explain: String.raw`\(\frac{3}{4}-\frac{2}{4}=\frac{1}{4}\).` },
+      { type: "num", prompt: String.raw`Tính \(2\frac{3}{4}-1\frac{1}{4}\).`, answer: 1.5, accept: ["3/2", "1 1/2"], hint: "Trừ riêng phần nguyên và phần phân số.", explain: String.raw`Phần nguyên còn 1; phần phân số còn \(\frac{2}{4}=\frac{1}{2}\). Hiệu là \(1\frac{1}{2}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{7}{8}-\frac{1}{4}\).`, answer: "5/8", accept: ["5:8"], hint: "Đưa về mẫu 8 trước khi trừ.", explain: String.raw`\(\frac{7}{8}-\frac{2}{8}=\frac{5}{8}\).` },
+      { type: "mc", prompt: String.raw`Kết quả \(\frac{5}{6}-\frac{1}{3}\) là`, choices: [String.raw`\(\frac{4}{3}\)`, String.raw`\(\frac{1}{2}\)`, String.raw`\(\frac{2}{3}\)`, String.raw`\(\frac{1}{6}\)`], correct: 1, hint: "Một phần ba bằng hai phần sáu.", explain: String.raw`\(\frac{5}{6}-\frac{2}{6}=\frac{3}{6}=\frac{1}{2}\).` },
+      { type: "num", prompt: String.raw`Tính \(3\frac{1}{2}-1\frac{1}{4}\).`, answer: 2.25, accept: ["9/4", "2 1/4"], hint: "Đổi phần phân số về cùng mẫu 4.", explain: String.raw`Phần nguyên còn 2; phần phân số còn \(\frac{2}{4}-\frac{1}{4}=\frac{1}{4}\). Hiệu là \(2\frac{1}{4}\).` },
     ],
   },
 {
@@ -3353,7 +3353,7 @@ String.raw`
       <div class="warn">
         <p><strong>Lỗi thường gặp.</strong></p>
         <ul>
-          <li>Không rút gọn trước khi nhân.</li>
+          <li>Chỉ rút gọn một thừa số ở tử với một thừa số ở mẫu; không rút gọn hai tử với nhau. Có thể nhân trước rồi mới rút gọn.</li>
           <li>Nhân tử với mẫu thay vì tử với tử, mẫu với mẫu.</li>
           <li>Quên đổi hỗn số về phân số trước khi nhân.</li>
         </ul>
@@ -3383,13 +3383,13 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Tính \(\frac{3}{5} \cdot \frac{2}{3}\).", answer: "2/5", accept: ["2/5", "2:5"], hint: "\(\frac{6}{15} = \frac{2}{5}\).", explain: "\(\frac{2}{5}\)." },
-      { type: "num", prompt: "Tính \(\frac{4}{7} \cdot \frac{7}{8}\).", answer: "1/2", accept: ["1/2", "1:2"], hint: "\(\frac{28}{56} = \frac{1}{2}\).", explain: "\(\frac{1}{2}\)." },
-      { type: "num", prompt: "Tính \(5 \cdot \frac{2}{3}\).", answer: "10/3", accept: ["10/3", "10:3"], hint: "\(\frac{10}{3} = 3\frac{1}{3}\).", explain: "\(\frac{10}{3}\)." },
-      { type: "num", prompt: "Tính \(2\frac{1}{2} \cdot \frac{4}{5}\).", answer: "2", accept: ["2", "2/1"], hint: "\(\frac{5}{2} \cdot \frac{4}{5} = \frac{20}{10} = 2\).", explain: "2." },
-      { type: "mc", prompt: "Kết quả \(\frac{3}{4} \cdot \frac{2}{3}\) là", choices: ["\(\frac{5}{7}\)", "\(\frac{6}{12}\)", "\(\frac{1}{2}\)", "\(\frac{2}{4}\)"], correct: 2, hint: "\(\frac{6}{12} = \frac{1}{2}\).", explain: "\(\frac{1}{2}\)." },
-      { type: "num", prompt: "Tính \(\frac{7}{8} \cdot \frac{4}{7}\).", answer: "1/2", accept: ["1/2", "1:2"], hint: "\(\frac{28}{56} = \frac{1}{2}\).", explain: "\(\frac{1}{2}\)." },
-      { type: "num", prompt: "Tính \(3\frac{1}{3} \cdot \frac{3}{5}\).", answer: "2", accept: ["2", "2/1"], hint: "\(\frac{10}{3} \cdot \frac{3}{5} = \frac{30}{15} = 2\).", explain: "2." },
+      { type: "text", prompt: String.raw`Tính \(\frac{3}{5}\cdot\frac{2}{3}\).`, answer: "2/5", accept: ["2:5"], hint: "Có thể rút gọn thừa số 3 trước khi nhân.", explain: String.raw`\(\frac{3\cdot2}{5\cdot3}=\frac{2}{5}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{4}{7}\cdot\frac{7}{8}\).`, answer: "1/2", accept: ["1:2"], hint: "Tìm thừa số chung ở tử và mẫu của tích.", explain: String.raw`Rút gọn 7, còn \(\frac{4}{8}=\frac{1}{2}\).` },
+      { type: "text", prompt: String.raw`Tính \(5\cdot\frac{2}{3}\).`, answer: "10/3", accept: ["10:3"], hint: "Viết 5 thành phân số có mẫu 1.", explain: String.raw`\(\frac{5\cdot2}{1\cdot3}=\frac{10}{3}\).` },
+      { type: "num", prompt: String.raw`Tính \(2\frac{1}{2}\cdot\frac{4}{5}\).`, answer: 2, accept: ["2/1"], hint: "Đổi hỗn số thành phân số trước khi nhân.", explain: String.raw`\(\frac{5}{2}\cdot\frac{4}{5}=\frac{4}{2}=2\).` },
+      { type: "mc", prompt: String.raw`Tích \(\frac{3}{4}\cdot\frac{2}{3}\) viết dưới dạng phân số tối giản là`, choices: [String.raw`\(\frac{5}{7}\)`, String.raw`\(\frac{6}{12}\)`, String.raw`\(\frac{1}{2}\)`, String.raw`\(\frac{2}{4}\)`], correct: 2, hint: "Sau khi nhân, kiểm tra xem tử và mẫu còn ước chung nào lớn hơn 1 không.", explain: String.raw`Tích bằng \(\frac{6}{12}=\frac{2}{4}=\frac{1}{2}\). Chỉ \(\frac{1}{2}\) đã tối giản.` },
+      { type: "text", prompt: String.raw`Tính \(\frac{7}{8}\cdot\frac{4}{7}\).`, answer: "1/2", accept: ["1:2"], hint: "Rút gọn 7 ở tử và mẫu của tích.", explain: String.raw`Còn \(\frac{4}{8}=\frac{1}{2}\).` },
+      { type: "num", prompt: String.raw`Tính \(3\frac{1}{3}\cdot\frac{3}{5}\).`, answer: 2, accept: ["2/1"], hint: "Đổi hỗn số thành phân số có mẫu 3.", explain: String.raw`\(\frac{10}{3}\cdot\frac{3}{5}=\frac{10}{5}=2\).` },
     ],
   },
 {
@@ -3425,7 +3425,7 @@ String.raw`
       <div class="warn">
         <p><strong>Lỗi thường gặp.</strong></p>
         <ul>
-          <li>Không đổi dấu khi lấy nghịch đảo.</li>
+          <li>Đừng nhầm nghịch đảo với số đối: đổi chỗ tử và mẫu, không đổi dấu của phân số. Số 0 không có nghịch đảo.</li>
           <li>Quên đổi hỗn số về phân số trước khi chia.</li>
           <li>Chia mẫu cho tử thay vì lấy nghịch đảo.</li>
         </ul>
@@ -3455,13 +3455,13 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Tính \(\frac{3}{5} : \frac{2}{3}\).", answer: "9/10", accept: ["9/10", "9:10"], hint: "\(\frac{3}{5} \cdot \frac{3}{2} = \frac{9}{10}\).", explain: "\(\frac{9}{10}\)." },
-      { type: "num", prompt: "Tính \(4 : \frac{2}{3}\).", answer: "6", accept: ["6", "6/1"], hint: "4 \(\cdot \frac{3}{2} = 6\).", explain: "6." },
-      { type: "num", prompt: "Tính \(\frac{5}{6} : \frac{10}{9}\).", answer: "3/4", accept: ["3/4", "3:4"], hint: "\(\frac{5}{6} \cdot \frac{9}{10} = \frac{45}{60} = \frac{3}{4}\).", explain: "\(\frac{3}{4}\)." },
-      { type: "num", prompt: "Tính \(2\frac{1}{2} : \frac{5}{4}\).", answer: "2", accept: ["2", "2/1"], hint: "\(\frac{5}{2} \cdot \frac{4}{5} = 2\).", explain: "2." },
-      { type: "mc", prompt: "Kết quả \(\frac{4}{5} : \frac{2}{3}\) là", choices: ["\(\frac{6}{5}\)", "\(\frac{5}{6}\)", "\(\frac{8}{15}\)", "\(\frac{12}{10}\)"], correct: 0, hint: "\(\frac{4}{5} \cdot \frac{3}{2} = \frac{12}{10} = \frac{6}{5}\).", explain: "\(\frac{6}{5}\)." },
-      { type: "num", prompt: "Tính \(6 : \frac{3}{4}\).", answer: "8", accept: ["8", "8/1"], hint: "6 \(\cdot \frac{4}{3} = 8\).", explain: "8." },
-      { type: "num", prompt: "Tính \(\frac{7}{8} : \frac{14}{9}\).", answer: "9/16", accept: ["9/16", "9:16"], hint: "\(\frac{7}{8} \cdot \frac{9}{14} = \frac{63}{112} = \frac{9}{16}\).", explain: "\(\frac{9}{16}\)." },
+      { type: "text", prompt: String.raw`Tính \(\frac{3}{5}:\frac{2}{3}\).`, answer: "9/10", accept: ["9:10"], hint: "Giữ phân số thứ nhất, đảo phân số thứ hai rồi nhân.", explain: String.raw`\(\frac{3}{5}\cdot\frac{3}{2}=\frac{9}{10}\).` },
+      { type: "num", prompt: String.raw`Tính \(4:\frac{2}{3}\).`, answer: 6, accept: ["6/1"], hint: "Trong 4 đơn vị có 12 phần ba. Chia thành các nhóm hai phần ba.", explain: String.raw`\(4\cdot\frac{3}{2}=6\). Kiểm tra: \(6\cdot\frac{2}{3}=4\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{5}{6}:\frac{10}{9}\).`, answer: "3/4", accept: ["3:4"], hint: String.raw`Nghịch đảo của số chia là \(\frac{9}{10}\).`, explain: String.raw`\(\frac{5}{6}\cdot\frac{9}{10}=\frac{45}{60}=\frac{3}{4}\).` },
+      { type: "num", prompt: String.raw`Tính \(2\frac{1}{2}:\frac{5}{4}\).`, answer: 2, accept: ["2/1"], hint: "Đổi hỗn số thành phân số trước.", explain: String.raw`\(\frac{5}{2}:\frac{5}{4}=\frac{5}{2}\cdot\frac{4}{5}=2\).` },
+      { type: "mc", prompt: String.raw`Thương \(\frac{4}{5}:\frac{2}{3}\) viết dưới dạng phân số tối giản là`, choices: [String.raw`\(\frac{6}{5}\)`, String.raw`\(\frac{5}{6}\)`, String.raw`\(\frac{8}{15}\)`, String.raw`\(\frac{12}{10}\)`], correct: 0, hint: "Đổi phép chia thành phép nhân rồi rút gọn.", explain: String.raw`\(\frac{4}{5}\cdot\frac{3}{2}=\frac{12}{10}=\frac{6}{5}\). Phân số \(\frac{12}{10}\) chưa tối giản.` },
+      { type: "num", prompt: String.raw`Tính \(6:\frac{3}{4}\).`, answer: 8, accept: ["8/1"], hint: "Nhân với nghịch đảo của số chia.", explain: String.raw`\(6\cdot\frac{4}{3}=8\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{7}{8}:\frac{14}{9}\).`, answer: "9/16", accept: ["9:16"], hint: "Khi nhân với nghịch đảo, có thể rút gọn 7 với 14.", explain: String.raw`\(\frac{7}{8}\cdot\frac{9}{14}=\frac{1\cdot9}{8\cdot2}=\frac{9}{16}\).` },
     ],
   },
 {
@@ -3529,13 +3529,13 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Tính \(\frac{1}{2} + \frac{1}{3} \cdot \frac{3}{4}\).", answer: "5/8", accept: ["5/8", "5:8"], hint: "\(\frac{1}{3} \cdot \frac{3}{4} = \frac{1}{4}\), \(\frac{1}{2} + \frac{1}{4} = \frac{3}{4}\).", explain: "\(\frac{3}{4}\)." },
-      { type: "num", prompt: "Tính \(\left(\frac{1}{2} + \frac{1}{4}\right) \cdot \frac{4}{3}\).", answer: "1", accept: ["1", "1/1"], hint: "\(\frac{3}{4} \cdot \frac{4}{3} = 1\).", explain: "1." },
-      { type: "num", prompt: "Tính \(\frac{5}{6} - \frac{1}{3} \cdot \frac{3}{5}\).", answer: "1/2", accept: ["1/2", "1:2"], hint: "\(\frac{1}{3} \cdot \frac{3}{5} = \frac{1}{5}\), \(\frac{5}{6} - \frac{1}{5} = \frac{19}{30}\).", explain: "\(\frac{19}{30}\)." },
-      { type: "num", prompt: "Tính \(\frac{3}{4} \cdot \left(\frac{2}{3} + \frac{1}{6}\right)\).", answer: "5/8", accept: ["5/8", "5:8"], hint: "\(\frac{2}{3} + \frac{1}{6} = \frac{5}{6}\), \(\frac{3}{4} \cdot \frac{5}{6} = \frac{5}{8}\).", explain: "\(\frac{5}{8}\)." },
-      { type: "mc", prompt: "Kết quả \(\frac{1}{2} \cdot \left(\frac{2}{3} + \frac{1}{3}\right)\) là", choices: ["\(\frac{1}{2}\)", "\(\frac{1}{3}\)", "\(\frac{1}{6}\)", "1"], correct: 0, hint: "\(\frac{2}{3} + \frac{1}{3} = 1\), \(\frac{1}{2} \cdot 1 = \frac{1}{2}\).", explain: "\(\frac{1}{2}\)." },
-      { type: "num", prompt: "Tính \(\frac{4}{5} : \left(\frac{1}{2} + \frac{1}{3}\right)\).", answer: "24/25", accept: ["24/25", "24:25"], hint: "\(\frac{1}{2} + \frac{1}{3} = \frac{5}{6}\), \(\frac{4}{5} : \frac{5}{6} = \frac{24}{25}\).", explain: "\(\frac{24}{25}\)." },
-      { type: "num", prompt: "Tính \(\left(\frac{3}{4} - \frac{1}{2}\right) : \frac{1}{4}\).", answer: "1", accept: ["1", "1/1"], hint: "\(\frac{3}{4} - \frac{1}{2} = \frac{1}{4}\), \(\frac{1}{4} : \frac{1}{4} = 1\).", explain: "1." },
+      { type: "text", prompt: String.raw`Tính \(\frac{1}{2}+\frac{1}{3}\cdot\frac{3}{4}\).`, answer: "3/4", accept: ["3:4"], hint: "Không có ngoặc: làm phép nhân trước phép cộng.", explain: String.raw`Tích là \(\frac{1}{4}\). Còn \(\frac{1}{2}+\frac{1}{4}=\frac{3}{4}\).` },
+      { type: "num", prompt: String.raw`Tính \(\left(\frac{1}{2}+\frac{1}{4}\right)\cdot\frac{4}{3}\).`, answer: 1, accept: ["1/1"], hint: "Dấu ngoặc yêu cầu cộng hai phân số trước.", explain: String.raw`Trong ngoặc được \(\frac{3}{4}\). Nhân với nghịch đảo của nó, \(\frac{4}{3}\), được 1.` },
+      { type: "text", prompt: String.raw`Tính \(\frac{5}{6}-\frac{1}{3}\cdot\frac{3}{5}\).`, answer: "19/30", accept: ["19:30"], hint: "Rút gọn tích trước; sau đó dùng mẫu chung 30.", explain: String.raw`Tích là \(\frac{1}{5}\). Hiệu là \(\frac{25}{30}-\frac{6}{30}=\frac{19}{30}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{3}{4}\cdot\left(\frac{2}{3}+\frac{1}{6}\right)\).`, answer: "5/8", accept: ["5:8"], hint: "Đưa hai phân số trong ngoặc về mẫu 6.", explain: String.raw`Trong ngoặc được \(\frac{5}{6}\). Khi đó \(\frac{3}{4}\cdot\frac{5}{6}=\frac{5}{8}\).` },
+      { type: "mc", prompt: String.raw`Kết quả \(\frac{1}{2}\cdot\left(\frac{2}{3}+\frac{1}{3}\right)\) là`, choices: [String.raw`\(\frac{1}{2}\)`, String.raw`\(\frac{1}{3}\)`, String.raw`\(\frac{1}{6}\)`, "1"], correct: 0, hint: "Tổng trong ngoặc bằng bao nhiêu đơn vị?", explain: String.raw`Tổng là 1, nên tích vẫn bằng \(\frac{1}{2}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{4}{5}:\left(\frac{1}{2}+\frac{1}{3}\right)\).`, answer: "24/25", accept: ["24:25"], hint: "Tính số chia trong ngoặc trước khi lấy nghịch đảo.", explain: String.raw`Số chia bằng \(\frac{5}{6}\). Do đó thương là \(\frac{4}{5}\cdot\frac{6}{5}=\frac{24}{25}\).` },
+      { type: "num", prompt: String.raw`Tính \(\left(\frac{3}{4}-\frac{1}{2}\right):\frac{1}{4}\).`, answer: 1, accept: ["1/1"], hint: "Hãy so kết quả trong ngoặc với số chia.", explain: String.raw`Trong ngoặc còn \(\frac{1}{4}\). Lấy số đó chia cho chính nó được 1.` },
     ],
   },
 {
@@ -3554,13 +3554,13 @@ String.raw`
 String.raw`
       <p><strong>Vì sao cần số thập phân?</strong> Số thập phân tiện lợi trong tính toán và đời sống (tiền bạc, đo đạc).</p>
       <div class="definition">
-        <p>Số thập phân là số có phần nguyên và phần thập phân được ngăn cách bởi dấu phẩy. Phần thập phân có giá trị là \(\frac{1}{10}\), \(\frac{1}{100}\), \(\frac{1}{1000}\), v.v.</p>
+        <p>Số thập phân là số có phần nguyên và phần thập phân được ngăn cách bởi dấu phẩy. Từ trái sang phải sau dấu phẩy, giá trị của mỗi hàng lần lượt là \(\frac{1}{10}\), \(\frac{1}{100}\), \(\frac{1}{1000}\), v.v.</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> 2.5 = \(2 + \frac{5}{10}\). 0.25 = \(\frac{25}{100}\). 3.75 = \(3 + \frac{75}{100}\).</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Đọc 4.08: "bốn phẩy không tám" (không đọc "bốn phẩy tám" vì có số 0 ở hàng phần trăm). Đổi \(\frac{7}{20}\) = \(\frac{35}{100}\) = 0.35.</p>
+        <p><strong>Ví dụ thêm một bước.</strong> Đọc 4.08: "bốn phẩy không tám" (không đọc "bốn phẩy tám" vì chữ số hàng phần mười là 0). Đổi \(\frac{7}{20}\) = \(\frac{35}{100}\) = 0.35.</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Đừng nhầm 0.5 với 0.05: 0.5 = \(\frac{5}{10}\), 0.05 = \(\frac{5}{100}\) (khác 10 lần). Đừng bỏ qua số 0 trong phần thập phân: 2.05 khác 2.5.</p>
@@ -3582,7 +3582,7 @@ String.raw`
         <p>Đổi \(\frac{3}{4}\) ra số thập phân. <em>— 0.75.</em></p>
       </details>
       <div class="example">
-        <p><strong>Làm chậm.</strong> Đọc số 7.025. Bước 1: phần nguyên là 7. Bước 2: phần thập phân là 025. Bước 3: đọc "bảy phẩy không không năm".</p>
+        <p><strong>Làm chậm.</strong> Đọc số 7.025. Bước 1: phần nguyên là 7. Bước 2: phần thập phân là 025. Bước 3: đọc từng chữ số sau dấu phẩy: "bảy phẩy không hai năm".</p>
       </div>
       <div class="example">
         <p><strong>Luyện dạng SBT.</strong> Đọc số 12.003. <em>— "Mười hai phẩy không không ba".</em></p>
@@ -3614,11 +3614,11 @@ String.raw`
     exercises: [
       { type: "num", prompt: "Đọc số 4.07.", answer: "bốn phẩy không bảy", accept: ["bốn phẩy không bảy", "4 phẩy 0 7"], hint: "Đọc số 0 trong phần thập phân.", explain: "Bốn phẩy không bảy." },
       { type: "num", prompt: "Đọc số 15.006.", answer: "mười lăm phẩy không không sáu", accept: ["mười lăm phẩy không không sáu", "15 phẩy 0 0 6"], hint: "Đọc từng chữ số phần thập phân.", explain: "Mười lăm phẩy không không sáu." },
-      { type: "num", prompt: "Đổi \(\frac{1}{2}\) ra số thập phân.", answer: "0.5", accept: ["0.5", ".5"], hint: "\(\frac{1}{2} = \frac{5}{10}\).", explain: "0.5." },
-      { type: "num", prompt: "Đổi \(\frac{3}{8}\) ra số thập phân.", answer: "0.375", accept: ["0.375", ".375"], hint: "\(\frac{3}{8} = \frac{375}{1000}\).", explain: "0.375." },
+      { type: "num", prompt: String.raw`Đổi \(\frac{1}{2}\) ra số thập phân.`, answer: 0.5, hint: "Đổi một nửa ra phần mười.", explain: String.raw`\(\frac{1}{2}=\frac{5}{10}=0{,}5\).` },
+      { type: "num", prompt: String.raw`Đổi \(\frac{3}{8}\) ra số thập phân.`, answer: 0.375, hint: "8 nhân với 125 bằng 1000.", explain: String.raw`\(\frac{3}{8}=\frac{375}{1000}=0{,}375\).` },
       { type: "mc", prompt: "Số nào lớn hơn: 2.05 hay 2.5?", choices: ["2.05", "2.5", "Bằng nhau", "Không xác định"], correct: 1, hint: "2.5 = 2.50 > 2.05.", explain: "2.5." },
-      { type: "num", prompt: "Đọc số 8.025.", answer: "tám phẩy không hai lăm", accept: ["tám phẩy không hai lăm", "8 phẩy 0 2 5"], hint: "Đọc từng chữ số phần thập phân.", explain: "Tám phẩy không hai lăm." },
-      { type: "num", prompt: "Đổi \(\frac{7}{5}\) ra số thập phân.", answer: "1.4", accept: ["1.4", "1.40"], hint: "\(\frac{7}{5} = \frac{14}{10}\).", explain: "1.4." },
+      { type: "text", prompt: "Đọc số 8,025.", answer: "tám phẩy không hai năm", accept: ["tám phẩy không hai mươi lăm", "tám phẩy không hai lăm", "8 phẩy 0 2 5"], hint: "Có thể đọc riêng từng chữ số sau dấu phẩy.", explain: "Phần thập phân có ba chữ số 0, 2, 5. Đọc từng chữ số: tám phẩy không hai năm." },
+      { type: "num", prompt: String.raw`Đổi \(\frac{7}{5}\) ra số thập phân.`, answer: 1.4, hint: "Nhân cả tử và mẫu với 2.", explain: String.raw`\(\frac{7}{5}=\frac{14}{10}=1{,}4\).` },
     ],
   },
 {
@@ -3933,19 +3933,19 @@ String.raw`
 String.raw`
       <p><strong>Vì sao cần tỉ số phần trăm?</strong> Tỉ số phần trăm phổ biến trong đời sống: lãi suất, giảm giá, điểm thi, v.v.</p>
       <div class="definition">
-        <p>Tỉ số phần trăm là tỉ số có mẫu là 100. Viết \(\frac{a}{100}\) là \(a\)%. Tỉ số phần trăm của a và b là \(\frac{a \cdot 100}{b}\)%. Để tìm tỉ số phần trăm, thực hiện phép chia rồi nhân với 100.</p>
+        <p>Phần trăm có nghĩa là trên một trăm: \(a\%=\frac{a}{100}\). Để viết tỉ số \(\frac{a}{b}\) với \(b\ne0\) dưới dạng phần trăm, nhân tỉ số với 100 rồi viết kí hiệu % sau số vừa tìm được.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ dễ.</strong> \(\frac{50}{100} = 50\)%. \(\frac{25}{100} = 25\)%. 3 : 4 = 0.75 = 75%.</p>
+        <p><strong>Ví dụ dễ.</strong> \(\frac{50}{100}=50\%\). \(\frac{25}{100}=25\%\). \(3:4=0{,}75=75\%\).</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ thêm một bước.</strong> 15 : 60 = 0.25 = 25%. 8 : 20 = 0.4 = 40%. 30 : 50 = 0.6 = 60%.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> Đừng quên nhân với 100 khi chuyển sang phần trăm. 0.5 ≠ 5% (sai!). Phải là 0.5 = 50%. Đừng nhầm 25% = 0.25 (đúng), nhưng 2.5% = 0.025 (không phải 0.25).</p>
+        <p><strong>Ví dụ có bẫy.</strong> Đừng quên nhân với 100 khi chuyển sang phần trăm. \(0{,}5=50\%\), không phải \(5\%\). Kiểm tra theo chiều ngược lại: \(25\%=0{,}25\), còn \(2{,}5\%=0{,}025\).</p>
       </div>
       <div class="idea">
-        <p><strong>Công thức.</strong> Tỉ số phần trăm của a và b: \(\frac{a}{b} \cdot 100\)%. Đọc: "a phần trăm của b" là \(\frac{a \cdot b}{100}\).</p>
+        <p><strong>Công thức.</strong> Tỉ số phần trăm của \(a\) và \(b\ne0\) là \(\left(\frac{a}{b}\cdot100\right)\%\). Ngược lại, để tính \(a\%\) của \(b\), lấy \(\frac{a}{100}\cdot b\).</p>
       </div>
       <div class="warn">
         <p><strong>Lỗi thường gặp.</strong></p>
@@ -3981,8 +3981,8 @@ String.raw`
 
     `,
     exercises: [
-      { type: "num", prompt: "Viết \(\frac{30}{100}\) thành phần trăm.", answer: "30%", accept: ["30%", "30 %"], hint: "30/100 = 30%.", explain: "30%." },
-      { type: "num", prompt: "Viết \(\frac{5}{100}\) thành phần trăm.", answer: "5%", accept: ["5%", "5 %"], hint: "5/100 = 5%.", explain: "5%." },
+      { type: "text", prompt: String.raw`Viết \(\frac{30}{100}\) thành phần trăm.`, answer: "30%", accept: ["30 %"], hint: "Kí hiệu % có nghĩa là trên một trăm.", explain: String.raw`Có 30 phần trong 100 phần bằng nhau, tức \(30\%\).` },
+      { type: "text", prompt: String.raw`Viết \(\frac{5}{100}\) thành phần trăm.`, answer: "5%", accept: ["5 %"], hint: "Mẫu đã là 100; đọc tử số kèm dấu phần trăm.", explain: String.raw`\(\frac{5}{100}=5\%\).` },
       { type: "num", prompt: "Tính 20% của 60.", answer: "12", accept: ["12", "12.0"], hint: "(20 × 60) / 100 = 12.", explain: "12." },
       { type: "num", prompt: "Tính 50% của 80.", answer: "40", accept: ["40", "40.0"], hint: "(50 × 80) / 100 = 40.", explain: "40." },
       { type: "num", prompt: "Viết 0.75 thành phần trăm.", answer: "75%", accept: ["75%", "75 %"], hint: "0.75 × 100 = 75.", explain: "75%." },

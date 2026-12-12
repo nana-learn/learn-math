@@ -3886,25 +3886,25 @@ const LESSONS = [
           exercises: [
         {
           type: "mc",
-          prompt: String.raw`Góc có đỉnh nằm trong đường tròn chắn hai cung có số đo lần lượt là 60^\circ và 40^\circ. Góc đó có số đo bằng bao nhiêu?`,
-          choices: ["50^\circ", "100^\circ", "20^\circ", "30^\circ"],
+          prompt: "Hai dây cắt nhau trong đường tròn. Một góc tại giao điểm và góc đối đỉnh với nó chắn hai cung có số đo 60° và 40°. Góc đó bằng bao nhiêu độ?",
+          choices: ["50°", "100°", "20°", "30°"],
           correct: 0,
           hint: "Góc trong đường tròn bằng một nửa tổng hai cung bị chắn.",
           explain: "(60° + 40°) : 2 = 50°.",
         },
         {
           type: "mc",
-          prompt: String.raw`Góc có đỉnh nằm ngoài đường tròn chắn hai cung có số đo lần lượt là 100^\circ và 40^\circ. Góc đó có số đo bằng bao nhiêu?`,
-          choices: ["30^\circ", "70^\circ", "140^\circ", "60^\circ"],
+          prompt: "Hai cát tuyến xuất phát từ một điểm ngoài đường tròn. Hai cung bị chắn có số đo 100° và 40°. Góc tạo bởi hai cát tuyến bằng bao nhiêu độ?",
+          choices: ["30°", "70°", "140°", "60°"],
           correct: 0,
           hint: "Góc ngoài đường tròn bằng một nửa hiệu hai cung bị chắn.",
           explain: "(100° - 40°) : 2 = 30°.",
         },
         {
-          type: "text",
-          prompt: String.raw`Hai cung bị chắn bởi góc trong đường tròn có số đo 80^\circ và 60^\circ. Số đo góc đó là bao nhiêu?`,
-          answer: "70^\circ",
-          accept: ["70^\circ", "70 độ", "70°"],
+          type: "num",
+          prompt: "Một góc có đỉnh ở trong đường tròn và góc đối đỉnh với nó chắn hai cung 80° và 60°. Số đo của góc đó bằng bao nhiêu độ?",
+          answer: 70,
+          accept: ["70 độ", "70°"],
           hint: "Một nửa tổng hai cung bị chắn.",
           explain: "(80° + 60°) : 2 = 70°.",
         },
@@ -6328,11 +6328,10 @@ const G8_LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Xác định điều kiện. Rút gọn phân thức. Chứng minh hai phân thức bằng nhau.</p>
       </div>
-      <div class="check">
-        <summary>Tự kiểm tra</summary>
-        <p>Phân thức \(\dfrac{x}{x-5}\) xác định khi nào? <em>— x ≠ 5.</em></p>
-        <p>\(\dfrac{2x+4}{x+2} = ?\) khi x ≠ -2. <em>— = 2.</em></p>
-      </div>
+      <p><strong>Tự kiểm tra.</strong> Phân thức \(\frac{x}{x-5}\) xác định khi nào? Rút gọn \(\frac{2x+4}{x+2}\) khi \(x\ne-2\).</p>
+      <details class="check"><summary>Đối chiếu kết quả</summary>
+        <p>Phân thức thứ nhất cần \(x-5\ne0\), tức \(x\ne5\). Ở phân thức thứ hai, tử bằng \(2(x+2)\); chia cả tử và mẫu cho \(x+2\ne0\) được 2.</p>
+      </details>
       <div class="example">
         <p><strong>Luyện dạng SBT.</strong> \(\dfrac{x^2-9}{x-3} = x+3\) khi x ≠ 3.</p>
         <p>\(\dfrac{4x^2-1}{2x-1} = 2x+1\) khi x ≠ 1/2.</p>
@@ -6353,12 +6352,12 @@ const G8_LESSONS = [
       </figure>
     `,
     exercises: [
-      { type: "text", prompt: "Phân thức \(\dfrac{3x}{x-4}\) xác định khi nào?", answer: "x ≠ 4", accept: ["x ≠ 4", "x != 4"], hint: "Mẫu ≠ 0.", explain: "x - 4 ≠ 0 → x ≠ 4." },
-      { type: "num", prompt: "Giá trị của \(\dfrac{x+1}{x-1}\) tại x = 3 là bao nhiêu?", answer: 2, hint: "Thay x=3 vào.", explain: "(3+1)/(3-1) = 4/2 = 2." },
-      { type: "text", prompt: "Rút gọn \(\dfrac{2x^2}{4x}\) khi x ≠ 0.", answer: "x/2", accept: ["x/2", "x:2", "x\\/2"], hint: "Rút 2x từ tử và mẫu.", explain: "2x²/4x = x/2." },
-      { type: "mc", prompt: "Phân thức nào sau đây xác định khi x = 2?", choices: ["\(\dfrac{x}{x-2}\)", "\(\dfrac{x+1}{x+2}\)", "\(\dfrac{3}{x-3}\)", "\(\dfrac{x}{x}\)"], correct: 1, hint: "Mẫu ≠ 0 tại x=2.", explain: "(x+1)/(x+2) có mẫu = 4 ≠ 0." },
-      { type: "text", prompt: "Chứng minh \(\dfrac{x-3}{2(3-x)} = -\dfrac{1}{2}\) khi x ≠ 3.", answer: "-1/2", accept: ["-1/2", "-0.5"], hint: "3-x = -(x-3).", explain: "(x-3)/[2(3-x)] = (x-3)/[-2(x-3)] = -1/2." },
-      { type: "num", prompt: "Giá trị lớn nhất của \(\dfrac{5}{x^2+1}\) là bao nhiêu?", answer: 5, hint: "x²+1 ≥ 1.", explain: "x²+1 ≥ 1 nên 5/(x²+1) ≤ 5. Đạt tại x=0." },
+      { type: "text", prompt: String.raw`Phân thức \(\frac{3x}{x-4}\) xác định khi nào?`, answer: "x ≠ 4", accept: ["x != 4", "x≠4", "x!=4"], hint: "Mẫu phải khác 0.", explain: String.raw`Cần \(x-4\ne0\), tức \(x\ne4\).` },
+      { type: "num", prompt: String.raw`Tính \(\frac{x+1}{x-1}\) tại \(x=3\).`, answer: 2, hint: "Thay 3 vào cả tử và mẫu.", explain: String.raw`\(\frac{3+1}{3-1}=\frac{4}{2}=2\).` },
+      { type: "text", prompt: String.raw`Rút gọn \(\frac{2x^2}{4x}\) khi \(x\ne0\).`, answer: "x/2", accept: ["x:2"], hint: "Tìm nhân tử chung của tử và mẫu.", explain: String.raw`Chia cả tử và mẫu cho \(2x\ne0\), ta được \(\frac{x}{2}\).` },
+      { type: "mc", prompt: String.raw`Phân thức nào <strong>không</strong> xác định khi \(x=2\)?`, choices: [String.raw`\(\frac{x}{x-2}\)`, String.raw`\(\frac{x+1}{x+2}\)`, String.raw`\(\frac{3}{x-3}\)`, String.raw`\(\frac{x}{x}\)`], correct: 0, hint: "Thay 2 vào từng mẫu, chưa cần tính tử.", explain: String.raw`Bốn mẫu lần lượt bằng \(0,4,-1,2\). Chỉ \(\frac{x}{x-2}\) có mẫu bằng 0.` },
+      { type: "num", prompt: String.raw`Rút gọn \(\frac{x-3}{2(3-x)}\) khi \(x\ne3\).`, answer: -0.5, accept: ["-1/2"], hint: String.raw`\(3-x=-(x-3)\).`, explain: String.raw`Mẫu bằng \(-2(x-3)\). Chia cả tử và mẫu cho \(x-3\ne0\), ta được \(-\frac{1}{2}\).` },
+      { type: "num", prompt: String.raw`Giá trị lớn nhất của \(\frac{5}{x^2+1}\) là bao nhiêu?`, answer: 5, hint: "Với tử dương cố định, mẫu dương càng nhỏ thì phân thức càng lớn.", explain: String.raw`Vì \(x^2+1\ge1\), phân thức không vượt quá 5. Tại \(x=0\), mẫu bằng 1 nên giá trị 5 đạt được.` },
     ],
   },
 
@@ -6370,36 +6369,26 @@ const G8_LESSONS = [
     title: "Tính chất cơ bản của phân thức đại số",
     summary: "Tính chất cơ bản: nhân/chia tử và mẫu với cùng một đa thức khác 0. Quy đồng mẫu thức bằng cách tìm mẫu chung.",
     body: String.raw`
-      <p><strong>Tình huống.</strong> Khi cộng hai phân thức $\frac{1}{x}$ và $\frac{1}{x+1}$, ta cần quy đồng mẫu thức.</p>
+      <p><strong>Bắt đầu từ đâu?</strong> Muốn cộng \(\frac{1}{x}\) và \(\frac{1}{x+1}\), ta cần cùng một mẫu. Làm sao đổi mẫu mà không đổi giá trị của phân thức?</p>
       <div class="definition">
-        <p><strong>Tính chất 1:</strong> $\frac{A}{B} = \frac{A\cdot M}{B\cdot M}$ với M là đa thức ≠ 0.</p>
-        <p><strong>Tính chất 2:</strong> $\frac{A}{B} = \frac{A:N}{B:N}$ với N là đa thức ≠ 0.</p>
-        <p><strong>Tính chất 3:</strong> $\frac{A}{B} = \frac{-A}{-B}$.</p>
+        <p>Với \(B\ne0\), nhân tử và mẫu với cùng một biểu thức \(M\ne0\) tức là nhân phân thức với \(\frac{M}{M}=1\). Vì thế \(\frac{A}{B}=\frac{AM}{BM}\).</p>
+        <p>Ngược lại, nếu tử và mẫu có nhân tử chung \(N\), ta được rút gọn nhân tử đó tại các giá trị \(N\ne0\). Nhân cả tử và mẫu với \(-1\) cũng không đổi giá trị: \(\frac{A}{B}=\frac{-A}{-B}\).</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> Biến đổi $\frac{x-2}{x+3} = \frac{x^2-4}{?}$</p>
-        <p>Tử mới = (x-2)(x+2) = x²-4, nên mẫu mới = (x+3)(x+2).</p>
+        <p><strong>Đổi tử.</strong> Muốn đưa tử của \(\frac{x-2}{x+3}\) về \(x^2-4\), nhận ra \(x^2-4=(x-2)(x+2)\). Tử nhân với \(x+2\) thì mẫu mới phải là \((x+3)(x+2)\).</p>
+        <p>Hai phân thức cho cùng giá trị khi \(x\ne-3\) và \(x\ne-2\). Tại \(x=-2\), phân thức ban đầu vẫn tính được nhưng mẫu mới bằng 0.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> Quy đồng $\frac{2}{x-1}$ và $\frac{3}{x+1}$</p>
-        <p>MC = (x-1)(x+1) = x²-1.</p>
+        <p><strong>Quy đồng.</strong> Với \(x\ne1\) và \(x\ne-1\), chọn mẫu chung \((x-1)(x+1)=x^2-1\). Mỗi mẫu còn thiếu nhân tử nào?</p>
+        <p>Phân thức thứ nhất: \(\frac{2}{x-1}=\frac{2(x+1)}{x^2-1}\). Phân thức thứ hai: \(\frac{3}{x+1}=\frac{3(x-1)}{x^2-1}\). Hai tử mới khác nhau vì hai thừa số phụ khác nhau.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ dễ.</strong> $\frac{3x}{6} = \frac{x}{2}$ (rút gọn).</p>
+        <p><strong>Rút gọn.</strong> Tử và mẫu của \(\frac{3x}{6}\) cùng có nhân tử 3. Chia cả hai cho 3 được \(\frac{x}{2}\).</p>
       </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong></p>
-        <ul>
-          <li>Nhân mẫu nhưng quên nhân tử: $\frac{x}{x+1} ≠ \frac{x^2}{x+1}$.</li>
-          <li>Chia mẫu nhưng quên chia tử: $\frac{2x}{4} ≠ \frac{x}{4}$.</li>
-          <li>Thay đổi giá trị khi rút gọn: luôn kiểm tra điều kiện.</li>
-        </ul>
-      </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Nhân/chia tử mẫu với cùng biểu thức ≠ 0.</p></div>
-      <div class="check">
-        <summary>Tự kiểm tra</summary>
-        <p>Rút gọn $\frac{4x^2}{8x}$ khi x ≠ 0. <em>— = x/2.</em></p>
-      </div>
+      <div class="warn"><p><strong>Lỗi thường gặp.</strong> Chỉ nhân hoặc chia tử mà giữ nguyên mẫu sẽ không bảo toàn giá trị nói chung. Chẳng hạn tại \(x=2\), \(\frac{2x}{4}=1\) nhưng \(\frac{x}{4}=\frac{1}{2}\).</p></div>
+      <div class="memory"><p><strong>Nhìn lại.</strong> Ghi điều kiện của mẫu trước khi rút gọn; nhân tử bị rút gọn vẫn phải khác 0.</p></div>
+      <p><strong>Tự kiểm tra.</strong> Rút gọn \(\frac{4x^2}{8x}\). Giá trị nào của \(x\) phải loại?</p>
+      <details class="check"><summary>Đối chiếu kết quả</summary><p>Mẫu \(8x\ne0\) nên \(x\ne0\). Chia tử và mẫu cho \(4x\) được \(\frac{x}{2}\), với điều kiện ban đầu vẫn giữ nguyên.</p></details>
       <figure class="figure" data-animation="g8-b22-fraction-properties">
         <svg viewBox="0 0 360 210" role="img" aria-label="Tính chất cơ bản của phân thức đại số">
           <rect x="60" y="120" width="120" height="60" fill="none" stroke="#83C167" stroke-width="2"/>
@@ -6417,12 +6406,12 @@ const G8_LESSONS = [
       </figure>
     `,
     exercises: [
-      { type: "text", prompt: "Rút gọn $\frac{6x^2}{9x}$ khi x ≠ 0.", answer: "2x/3", accept: ["2x/3", "2x:3"], hint: "Rút 3x.", explain: "6x²/9x = 2x/3." },
-      { type: "num", prompt: String.raw`Giá trị của \(\frac{x+3}{2x+6}\) tại x = 1 là bao nhiêu?`, answer: 0.5, accept: ["0.5", "1/2"], hint: "Rút gọn trước.", explain: "(x+3)/[2(x+3)] = 1/2." },
-      { type: "mc", prompt: "Phân thức nào bằng $\frac{x}{x+1}$?", choices: ["$\frac{x^2}{x(x+1)}$", "$\frac{x+1}{x+2}$"], correct: 0, hint: "Nhân tử và mẫu với x.", explain: "x²/[x(x+1)] = x/(x+1)." },
-      { type: "text", prompt: "Quy đồng $\frac{1}{x}$ và $\frac{1}{x+2}$. Mẫu chung là gì?", answer: "x(x+2)", accept: ["x(x+2)"], hint: "Tích của hai mẫu.", explain: "x(x+2)." },
-      { type: "text", prompt: "Rút gọn $\frac{x^2-4}{x^2+4x+4}$ khi x ≠ -2.", answer: "(x-2)/(x+2)", accept: ["(x-2)/(x+2)"], hint: "Phân tích thành nhân tử.", explain: "(x-2)(x+2)/(x+2)² = (x-2)/(x+2)." },
-      { type: "num", prompt: String.raw`Giá trị của \(\frac{x^2-1}{x^2+2x+1}\) tại x = 3 là bao nhiêu?`, answer: 0.5, accept: ["0.5", "1/2"], hint: "Rút gọn trước.", explain: "(x-1)/(x+1) = 2/4 = 1/2." },
+      { type: "text", prompt: String.raw`Rút gọn \(\frac{6x^2}{9x}\) khi \(x\ne0\).`, answer: "2x/3", accept: ["2x:3"], hint: String.raw`Tìm nhân tử chung \(3x\).`, explain: String.raw`Chia cả tử và mẫu cho \(3x\ne0\) được \(\frac{2x}{3}\).` },
+      { type: "num", prompt: String.raw`Giá trị của \(\frac{x+3}{2x+6}\) tại \(x=1\) là bao nhiêu?`, answer: 0.5, accept: ["1/2"], hint: "Rút gọn trước.", explain: String.raw`Mẫu bằng \(2(x+3)\). Tại \(x=1\) thì \(x+3\ne0\), nên chia cả tử và mẫu cho \(x+3\) được \(\frac{1}{2}\).` },
+      { type: "mc", prompt: String.raw`Nhân cả tử và mẫu của \(\frac{x}{x+1}\) với \(x\) thì được phân thức nào (với \(x\ne0,\ x\ne-1\))?`, choices: [String.raw`\(\frac{x^2}{x(x+1)}\)`, String.raw`\(\frac{x+1}{x+2}\)`], correct: 0, hint: "Phân biệt nhân thêm một nhân tử với cộng thêm một số hạng.", explain: String.raw`Tử mới là \(x\cdot x=x^2\); mẫu mới là \(x(x+1)\).` },
+      { type: "text", prompt: String.raw`Quy đồng \(\frac{1}{x}\) và \(\frac{1}{x+2}\). Viết mẫu chung là tích của hai mẫu.`, answer: "x(x+2)", accept: ["(x+2)x", "x*(x+2)", "(x+2)*x"], hint: "Mỗi mẫu đóng góp một nhân tử.", explain: String.raw`Mẫu chung là \(x(x+2)\), với \(x\ne0\) và \(x\ne-2\).` },
+      { type: "text", prompt: String.raw`Rút gọn \(\frac{x^2-4}{x^2+4x+4}\) khi \(x\ne-2\).`, answer: "(x-2)/(x+2)", hint: "Dùng hiệu hai bình phương ở tử, bình phương một tổng ở mẫu.", explain: String.raw`\(\frac{(x-2)(x+2)}{(x+2)^2}=\frac{x-2}{x+2}\) vì \(x+2\ne0\).` },
+      { type: "num", prompt: String.raw`Giá trị của \(\frac{x^2-1}{x^2+2x+1}\) tại \(x=3\) là bao nhiêu?`, answer: 0.5, accept: ["1/2"], hint: "Phân tích tử và mẫu trước khi thay số.", explain: String.raw`Tử bằng \((x-1)(x+1)\), mẫu bằng \((x+1)^2\). Tại \(x=3\), ta được \(\frac{x-1}{x+1}=\frac{2}{4}=\frac{1}{2}\).` },
     ],
   },
 
@@ -6433,34 +6422,23 @@ const G8_LESSONS = [
     title: "Phép cộng và phép trừ phân thức đại số",
     summary: "Cộng/trừ cùng mẫu: giữ mẫu, cộng/trừ tử. Khác mẫu: quy đồng rồi cộng/trừ.",
     body: String.raw`
-      <p><strong>Tình huống.</strong> Tổng thời gian: $\frac{9}{x} + \frac{5}{y}$ giờ.</p>
+      <p><strong>Bắt đầu từ đâu?</strong> Một bạn đi 9 km đầu với vận tốc \(x\) km/h rồi đi 5 km với vận tốc \(y\) km/h (hai vận tốc đều dương). Tổng thời gian là \(\frac{9}{x}+\frac{5}{y}\) giờ. Muốn cộng hai phân thức khác mẫu, trước hết hãy quy đồng.</p>
       <div class="definition">
-        <p><strong>Cộng/trừ cùng mẫu:</strong> $\frac{A}{M} \pm \frac{B}{M} = \frac{A\pm B}{M}$.</p>
-        <p><strong>Cộng/trừ khác mẫu:</strong> Quy đồng rồi cộng/trừ.</p>
+        <p><strong>Cùng mẫu:</strong> \(\frac{A}{M}\pm\frac{B}{M}=\frac{A\pm B}{M}\), với \(M\ne0\). Ví dụ \(\frac{1}{x}+\frac{1}{x}=\frac{2}{x}\) khi \(x\ne0\).</p>
+        <p><strong>Khác mẫu:</strong> tìm điều kiện xác định, phân tích mẫu và quy đồng. Khi trừ, đặt cả tử thứ hai trong ngoặc.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> $\frac{3}{x-1} + \frac{2}{x+1}$</p>
-        <p>MC = x²-1. Kết quả: $\frac{5x+1}{x^2-1}$.</p>
+        <p><strong>Cộng.</strong> Tính \(\frac{3}{x-1}+\frac{2}{x+1}\), với \(x\ne1,\ x\ne-1\). Mẫu chung là \((x-1)(x+1)=x^2-1\).</p>
+        <p>Tử mới của tổng là \(3(x+1)+2(x-1)=5x+1\). Giữ mẫu chung, được \(\frac{5x+1}{x^2-1}\).</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ làm chậm.</strong> $\frac{2x}{x^2-4} - \frac{1}{x-2}$</p>
-        <p>Kết quả: $\frac{1}{x+2}$ (khi x ≠ 2).</p>
+        <p><strong>Trừ.</strong> Tính \(\frac{2x}{x^2-4}-\frac{1}{x-2}\). Vì \(x^2-4=(x-2)(x+2)\), phải loại cả \(x=2\) và \(x=-2\).</p>
+        <p>Phân thức thứ hai thiếu nhân tử \(x+2\) ở mẫu. Sau khi quy đồng, tử của hiệu là \(2x-(x+2)=x-2\). Do đó \(\frac{x-2}{(x-2)(x+2)}=\frac{1}{x+2}\). Vẫn giữ cả hai điều kiện ban đầu.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> $\frac{1}{x} + \frac{1}{x} = \frac{2}{x}$.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong></p>
-        <ul>
-          <li>Cộng mẫu với mẫu: $\frac{1}{x} + \frac{1}{y} ≠ \frac{1}{x+y}$.</li>
-          <li>Quên dấu trừ khi trừ: $\frac{x}{x-1} - \frac{1}{x-1} = \frac{x-1}{x-1} = 1$.</li>
-        </ul>
-      </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Cùng mẫu: giữ mẫu. Khác mẫu: quy đồng trước.</p></div>
-      <div class="check">
-        <summary>Tự kiểm tra</summary>
-        <p>$\frac{1}{x} + \frac{1}{2x} = ?$ <em>— = 3/(2x).</em></p>
-      </div>
+      <div class="warn"><p><strong>Lỗi thường gặp.</strong> Không cộng các mẫu với nhau. Chẳng hạn nếu \(x=y=1\), tổng \(\frac{1}{x}+\frac{1}{y}\) bằng 2, trong khi \(\frac{1}{x+y}\) chỉ bằng \(\frac{1}{2}\).</p></div>
+      <div class="memory"><p><strong>Nhìn lại.</strong> Cùng mẫu: giữ mẫu, cộng hoặc trừ các tử. Khác mẫu: quy đồng trước.</p></div>
+      <p><strong>Tự kiểm tra.</strong> Tính \(\frac{1}{x}+\frac{1}{2x}\), với \(x\ne0\).</p>
+      <details class="check"><summary>Đối chiếu kết quả</summary><p>Đổi \(\frac{1}{x}=\frac{2}{2x}\). Cộng thêm \(\frac{1}{2x}\) được \(\frac{3}{2x}\).</p></details>
       <figure class="figure" data-animation="g8-b23-fraction-addition">
         <svg viewBox="0 0 360 210" role="img" aria-label="Phép cộng phân thức đại số">
           <rect x="40" y="130" width="80" height="50" fill="none" stroke="#83C167" stroke-width="2"/>
@@ -6482,11 +6460,11 @@ const G8_LESSONS = [
       </figure>
     `,
     exercises: [
-      { type: "text", prompt: "Tính $\frac{2}{x} + \frac{3}{x}$.", answer: "5/x", accept: ["5/x", "5:x"], hint: "Cùng mẫu.", explain: "5/x." },
-      { type: "text", prompt: "Tính $\frac{1}{x-1} + \frac{1}{x-1}$.", answer: "2/(x-1)", accept: ["2/(x-1)", "2:(x-1)"], hint: "Cùng mẫu.", explain: "2/(x-1)." },
-      { type: "text", prompt: "Tính $\frac{1}{x} + \frac{1}{x+1}$.", answer: "(2x+1)/(x(x+1))", accept: ["(2x+1)/(x(x+1))"], hint: "Quy đồng.", explain: "(x+1+x)/(x(x+1))." },
-      { type: "text", prompt: "Tính $\frac{x}{x+2} - \frac{2}{x+2}$.", answer: "(x-2)/(x+2)", accept: ["(x-2)/(x+2)"], hint: "Cùng mẫu.", explain: "(x-2)/(x+2)." },
-      { type: "text", prompt: "Tính $\frac{1}{x-2} - \frac{1}{x+2}$.", answer: "4/(x^2-4)", accept: ["4/(x^2-4)", "4:(x^2-4)"], hint: "MC = x²-4.", explain: "[(x+2)-(x-2)]/(x²-4)." },
+      { type: "text", prompt: String.raw`Tính \(\frac{2}{x}+\frac{3}{x}\), với \(x\ne0\).`, answer: "5/x", accept: ["5:x"], hint: "Hai mẫu đã bằng nhau.", explain: String.raw`\(\frac{2+3}{x}=\frac{5}{x}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{1}{x-1}+\frac{1}{x-1}\), với \(x\ne1\).`, answer: "2/(x-1)", accept: ["2:(x-1)"], hint: "Giữ nguyên toàn bộ mẫu.", explain: String.raw`Tử mới là \(1+1=2\); kết quả là \(\frac{2}{x-1}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{1}{x}+\frac{1}{x+1}\), với \(x\ne0,\ x\ne-1\).`, answer: "(2x+1)/(x(x+1))", accept: ["(2x+1)/(x^2+x)"], hint: String.raw`Chọn mẫu chung \(x(x+1)\).`, explain: String.raw`Tử mới là \((x+1)+x=2x+1\). Tổng bằng \(\frac{2x+1}{x(x+1)}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{x}{x+2}-\frac{2}{x+2}\), với \(x\ne-2\).`, answer: "(x-2)/(x+2)", hint: "Chỉ trừ hai tử.", explain: String.raw`Giữ mẫu \(x+2\), trừ 2 khỏi tử \(x\) được \(\frac{x-2}{x+2}\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{1}{x-2}-\frac{1}{x+2}\), với \(x\ne2,\ x\ne-2\).`, answer: "4/(x^2-4)", accept: ["4:(x^2-4)", "4/((x-2)(x+2))"], hint: String.raw`Mẫu chung là \(x^2-4\). Đặt tử thứ hai trong ngoặc.`, explain: String.raw`Tử mới là \((x+2)-(x-2)=4\), nên hiệu bằng \(\frac{4}{x^2-4}\).` },
     ],
   },
 
@@ -6497,32 +6475,22 @@ const G8_LESSONS = [
     title: "Phép nhân và phép chia phân thức đại số",
     summary: "Nhân: nhân tử với tử, mẫu với mẫu. Chia: nhân với nghịch đảo.",
     body: String.raw`
-      <p><strong>Tình huống.</strong> Diện tích: $\frac{x+1}{2} \cdot \frac{2}{x-1}$.</p>
+      <p><strong>Bắt đầu từ đâu?</strong> Một hình chữ nhật có hai cạnh dài \(\frac{x+1}{2}\) mét và \(\frac{2}{x-1}\) mét, với \(x\gt1\). Để tính diện tích, ta nhân hai độ dài; không cần quy đồng mẫu.</p>
       <div class="definition">
-        <p><strong>Nhân:</strong> $\frac{A}{B} \cdot \frac{C}{D} = \frac{A\cdot C}{B\cdot D}$.</p>
-        <p><strong>Chia:</strong> $\frac{A}{B} : \frac{C}{D} = \frac{A}{B} \cdot \frac{D}{C}$.</p>
+        <p><strong>Nhân:</strong> \(\frac{A}{B}\cdot\frac{C}{D}=\frac{AC}{BD}\), với \(B\ne0,\ D\ne0\). Trong ví dụ hình chữ nhật, rút gọn nhân tử 2 được diện tích \(\frac{x+1}{x-1}\) mét vuông.</p>
+        <p><strong>Chia:</strong> \(\frac{A}{B}:\frac{C}{D}=\frac{A}{B}\cdot\frac{D}{C}\). Ngoài điều kiện các mẫu khác 0, cần \(C\ne0\) vì không thể chia cho 0.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> $\frac{x+1}{x-1} \cdot \frac{x-1}{x+2}$ = $\frac{x+1}{x+2}$.</p>
+        <p><strong>Nhân.</strong> Với \(\frac{x+1}{x-1}\cdot\frac{x-1}{x+2}\), cần \(x\ne1,\ x\ne-2\). Tử và mẫu của tích cùng có nhân tử \(x-1\); rút gọn được \(\frac{x+1}{x+2}\), không bỏ các điều kiện ban đầu.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ làm chậm.</strong> $\frac{2x}{x+3} : \frac{4x}{x+3}$ = $\frac{1}{2}$.</p>
+        <p><strong>Chia.</strong> Tính \(\frac{2x}{x+3}:\frac{4x}{x+3}\). Trước hết, hai mẫu khác 0 khi \(x\ne-3\); số chia khác 0 khi \(x\ne0\) trên miền đó.</p>
+        <p>Chỉ đảo phân thức thứ hai: \(\frac{2x}{x+3}\cdot\frac{x+3}{4x}=\frac{2x}{4x}=\frac{1}{2}\). Kiểm tra tại \(x=1\): một nửa chia cho 1 vẫn bằng một nửa.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> $\frac{x}{2} \cdot \frac{2}{x} = 1$ (x ≠ 0).</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong></p>
-        <ul>
-          <li>Nhân mẫu với tử: $\frac{x}{y} \cdot \frac{y}{x} ≠ \frac{xy}{yx}$ (sai logic).</li>
-          <li>Chia cho phân thức: phải nhân với nghịch đảo.</li>
-        </ul>
-      </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Nhân: tử×tử, mẫu×mẫu. Chia: nhân với nghịch đảo.</p></div>
-      <div class="check">
-        <summary>Tự kiểm tra</summary>
-        <p>$\frac{x}{y} \cdot \frac{y}{x} = ?$ <em>— = 1.</em></p>
-      </div>
+      <div class="warn"><p><strong>Lỗi thường gặp.</strong> Chỉ rút gọn <em>nhân tử chung</em>, không gạch hai chữ \(x\) trong \(\frac{x+1}{x+2}\): chúng là số hạng của hai tổng. Tại \(x=1\), phân thức bằng \(\frac{2}{3}\), không phải \(\frac{1}{2}\).</p></div>
+      <div class="memory"><p><strong>Nhìn lại.</strong> Nhân: tử với tử, mẫu với mẫu. Chia: kiểm tra số chia khác 0 rồi nhân với nghịch đảo của nó.</p></div>
+      <p><strong>Tự kiểm tra.</strong> Với \(x\ne0,\ y\ne0\), tính \(\frac{x}{y}\cdot\frac{y}{x}\).</p>
+      <details class="check"><summary>Đối chiếu kết quả</summary><p>Tích bằng \(\frac{xy}{yx}=1\) vì tử và mẫu bằng nhau và khác 0.</p></details>
       <figure class="figure" data-animation="g8-b24-fraction-multiplication">
         <svg viewBox="0 0 360 210" role="img" aria-label="Phép nhân phân thức đại số">
           <rect x="50" y="130" width="80" height="50" fill="none" stroke="#83C167" stroke-width="2"/>
@@ -6544,11 +6512,11 @@ const G8_LESSONS = [
       </figure>
     `,
     exercises: [
-      { type: "text", prompt: "Tính $\frac{x}{2} \cdot \frac{4}{x}$.", answer: "2", accept: ["2"], hint: "Rút gọn.", explain: "4/2 = 2." },
-      { type: "text", prompt: "Tính $\frac{x+1}{x} \cdot \frac{x}{x+2}$.", answer: "(x+1)/(x+2)", accept: ["(x+1)/(x+2)"], hint: "Rút x.", explain: "(x+1)/(x+2)." },
-      { type: "text", prompt: "Tính $\frac{3x}{4} : \frac{6x}{8}$.", answer: "1", accept: ["1"], hint: "Nhân với nghịch đảo.", explain: "1." },
-      { type: "text", prompt: "Tính $\frac{x^2-1}{x} : \frac{x+1}{x}$.", answer: "x-1", accept: ["x-1"], hint: "Phân tích tử.", explain: "(x-1)(x+1)/x \cdot x/(x+1) = x-1." },
-      { type: "text", prompt: "Tính $\frac{2}{x-1} \cdot \frac{x-1}{3}$.", answer: "2/3", accept: ["2/3", "2:3"], hint: "Rút (x-1).", explain: "2/3." },
+      { type: "num", prompt: String.raw`Tính \(\frac{x}{2}\cdot\frac{4}{x}\), với \(x\ne0\).`, answer: 2, hint: "Rút gọn nhân tử x.", explain: String.raw`\(\frac{4x}{2x}=\frac{4}{2}=2\).` },
+      { type: "text", prompt: String.raw`Tính \(\frac{x+1}{x}\cdot\frac{x}{x+2}\), với \(x\ne0,\ x\ne-2\).`, answer: "(x+1)/(x+2)", hint: "Tìm nhân tử có mặt ở cả tử và mẫu của tích.", explain: String.raw`Rút gọn nhân tử \(x\ne0\), còn \(\frac{x+1}{x+2}\). Không thể rút gọn tiếp hai số hạng \(x\).` },
+      { type: "num", prompt: String.raw`Tính \(\frac{3x}{4}:\frac{6x}{8}\), với \(x\ne0\).`, answer: 1, hint: "So sánh hai phân thức trước khi chia.", explain: String.raw`Vì \(\frac{6x}{8}=\frac{3x}{4}\ne0\), đây là một số chia cho chính nó, bằng 1.` },
+      { type: "text", prompt: String.raw`Tính \(\frac{x^2-1}{x}:\frac{x+1}{x}\), với \(x\ne0,\ x\ne-1\).`, answer: "x-1", hint: "Phân tích hiệu hai bình phương rồi nhân với nghịch đảo của số chia.", explain: String.raw`\(\frac{(x-1)(x+1)}{x}\cdot\frac{x}{x+1}=x-1\). Các nhân tử đã rút gọn đều khác 0.` },
+      { type: "text", prompt: String.raw`Tính \(\frac{2}{x-1}\cdot\frac{x-1}{3}\), với \(x\ne1\).`, answer: "2/3", accept: ["2:3"], hint: "Nhân tử nào có thể rút gọn?", explain: String.raw`Rút gọn \(x-1\ne0\) ở tử và mẫu của tích, còn \(\frac{2}{3}\).` },
     ],
   },
   {

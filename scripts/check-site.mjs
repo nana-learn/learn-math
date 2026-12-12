@@ -4,7 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkQuizGrading } from './check-quiz.mjs';
-import { checkMathAssets, createPageMathCheck } from './check-math.mjs';
+import { checkMathAssets, checkMathExamples, createPageMathCheck } from './check-math.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const index = readFileSync(new URL('index.html', web), 'utf8');
@@ -53,6 +53,7 @@ for (const course of courses) {
 
 const assets = new Set();
 const checkPageMath = createPageMathCheck(site.katex);
+checkMathExamples(checkPageMath);
 let formulas = 0;
 for (const [path, view] of routes) {
   try {
