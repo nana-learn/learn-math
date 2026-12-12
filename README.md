@@ -12,7 +12,10 @@ Before pushing, run `node scripts/check-site.mjs` (no install needed). It render
 
 One-time setup (already done): repo **Settings → Pages → Source: GitHub Actions**.
 
-Hash routes (`#/…`) are used deliberately so Pages needs no server-side rewrites. Quiz progress is stored in the browser (`localStorage`), per grade; there is no login. Students can check a partial attempt without revealing the answers to skipped questions or overwriting a completed score.
+Hash routes (`#/…`) are used deliberately so Pages needs no server-side rewrites. Progress is stored in the browser (`localStorage`), per grade; there is no login. Only lessons listed in a chapter count toward course totals. Removed lessons and direct-link practice (chapter 0) do not affect those totals.
+
+- **Quizzes** save a score only after all questions have been attempted. Checking a partial attempt neither reveals skipped answers nor overwrites a completed score.
+- **Papers without a quiz** have a reversible **Đã làm đề này** checkbox. Opening the paper or its solution does not mark it done. The checkbox saves completion, not a score, separately for each paper or exam code.
 
 Routes: `#/` grades · `#/g/thi10` Hanoi grade-10 exam · `#/g/{grade}` course · `#/g/{grade}/ch/{n}` chapter lessons · `#/g/{grade}/lessons` · `#/g/{grade}/lesson/{id}`.
 

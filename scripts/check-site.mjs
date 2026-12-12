@@ -4,6 +4,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkQuizGrading } from './check-quiz.mjs';
+import { checkProgress } from './check-progress.mjs';
 import { checkMathAssets, checkMathExamples, createPageMathCheck } from './check-math.mjs';
 
 const web = new URL('../web/', import.meta.url);
@@ -73,4 +74,5 @@ for (const [path, view] of routes) {
   }
 }
 const quizzes = checkQuizGrading(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${quizzes} quiz questions and ${formulas} marked formulas (${fonts} local font files).`);
+const papers = checkProgress(site, courses);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${quizzes} quiz questions, ${papers} self-marked papers and ${formulas} marked formulas (${fonts} local font files).`);

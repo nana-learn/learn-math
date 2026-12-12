@@ -28,8 +28,14 @@ function examAnswer(html) {
           <p><strong>Câu I (1,5 điểm).</strong></p>
           <p>1) Chiều cao của 50 học sinh lớp 6, đơn vị cm:</p>
           <table>
-            <tr><th>Chiều cao</th><td>\\([140;\\ 145)\\)</td><td>\\([145;\\ 150)\\)</td><td>\\([150;\\ 155)\\)</td><td>\\([155;\\ 160)\\)</td><td>\\([160;\\ 165)\\)</td></tr>
-            <tr><th>Số học sinh</th><td>10</td><td>18</td><td>14</td><td>6</td><td>2</td></tr>
+            <thead><tr><th scope="col">Chiều cao (cm)</th><th scope="col">Số học sinh</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">\\([140;\\ 145)\\)</th><td>10</td></tr>
+              <tr><th scope="row">\\([145;\\ 150)\\)</th><td>18</td></tr>
+              <tr><th scope="row">\\([150;\\ 155)\\)</th><td>14</td></tr>
+              <tr><th scope="row">\\([155;\\ 160)\\)</th><td>6</td></tr>
+              <tr><th scope="row">\\([160;\\ 165)\\)</th><td>2</td></tr>
+            </tbody>
           </table>
           <p>Xác định tần số và tần số tương đối của nhóm \\([150;\\ 155)\\).</p>
           ${examAnswer("<p>Tần số là 14. Tần số tương đối là \\(\\dfrac{14}{50}\\cdot 100\\% = 28\\%\\).</p>")}
@@ -88,8 +94,14 @@ function examAnswer(html) {
           <p><strong>Câu I (1,5 điểm).</strong></p>
           <p>1) Thời gian tự học trong một tuần của 300 học sinh lớp 9, đơn vị giờ:</p>
           <table>
-            <tr><th>Giờ</th><td>\\([0;\\ 4)\\)</td><td>\\([4;\\ 8)\\)</td><td>\\([8;\\ 12)\\)</td><td>\\([12;\\ 16)\\)</td><td>\\([16;\\ 20)\\)</td></tr>
-            <tr><th>Số học sinh</th><td>17</td><td>72</td><td>94</td><td>75</td><td>42</td></tr>
+            <thead><tr><th scope="col">Thời gian (giờ)</th><th scope="col">Số học sinh</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">\\([0;\\ 4)\\)</th><td>17</td></tr>
+              <tr><th scope="row">\\([4;\\ 8)\\)</th><td>72</td></tr>
+              <tr><th scope="row">\\([8;\\ 12)\\)</th><td>94</td></tr>
+              <tr><th scope="row">\\([12;\\ 16)\\)</th><td>75</td></tr>
+              <tr><th scope="row">\\([16;\\ 20)\\)</th><td>42</td></tr>
+            </tbody>
           </table>
           <p>Xác định tần số và tần số tương đối của nhóm \\([12;\\ 16)\\).</p>
           ${examAnswer("<p>Tần số là 75. Tần số tương đối là \\(\\dfrac{75}{300}\\cdot 100\\% = 25\\%\\).</p>")}

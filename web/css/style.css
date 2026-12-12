@@ -177,7 +177,7 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
   text-transform: uppercase;
 }
 
-.done { color: var(--leaf); font-weight: 700; font-size: 0.85rem; }
+.done { color: #3f6b32; font-weight: 700; font-size: 0.85rem; }
 .todo { color: var(--muted); font-weight: 650; font-size: 0.85rem; }
 
 .lesson-list { display: grid; gap: 0.7rem; margin-top: 1rem; }
@@ -249,6 +249,24 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
 }
 .paper-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.8rem 0 1.2rem; }
 .paper-links a { font-weight: 650; }
+
+.paper-progress {
+  margin-top: 1.2rem;
+  padding: 0.55rem 1rem 0.85rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.paper-progress label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.paper-progress input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--accent); }
+.paper-progress p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 /* Hiểu nhanh — giải thích theo ngôn ngữ đời thường */
 .idea {

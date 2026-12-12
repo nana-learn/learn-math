@@ -1,21 +1,31 @@
 const STORE_NAME = "htoan";
 const OLD_STORE = "htoan9";
 
+function isProgressMap(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
 function loadState() {
   try {
-    return JSON.parse(localStorage.getItem(STORE_NAME)) || {};
+    const state = JSON.parse(localStorage.getItem(STORE_NAME));
+    return isProgressMap(state) ? state : {};
   } catch {
     return {};
   }
 }
 
 function saveState(state) {
-  localStorage.setItem(STORE_NAME, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORE_NAME, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function getState() {
   const s = loadState();
-  if (!s.progress || typeof s.progress !== "object" || Array.isArray(s.progress)) {
+  if (!isProgressMap(s.progress)) {
     s.progress = {};
   }
   const first = Object.keys(s.progress)[0];
@@ -30,10 +40,9 @@ function getState() {
   }
   try {
     const old = JSON.parse(localStorage.getItem(OLD_STORE) || "null");
-    if (old && old.progress && Object.keys(s.progress["9"] || {}).length === 0) {
+    if (isProgressMap(old?.progress) && Object.keys(s.progress["9"] || {}).length === 0) {
       const p = old.progress;
-      s.progress["9"] =
-        p["9"] && typeof p["9"] === "object" && p["9"].score == null ? p["9"] : p;
+      s.progress["9"] = isProgressMap(p["9"]) && p["9"].score == null ? p["9"] : p;
       saveState(s);
     }
   } catch {
@@ -43,16 +52,41 @@ function getState() {
 }
 
 function progressFor(courseId) {
-  const s = getState();
-  if (!s.progress[courseId]) s.progress[courseId] = {};
-  return s.progress[courseId];
+  const progress = getState().progress[courseId];
+  return isProgressMap(progress) ? progress : {};
 }
 
-function markLesson(courseId, id, score, total) {
+// Quizzes store a score, self-checked papers store only { done: true }. Null undoes a mark.
+function saveLessonProgress(courseId, id, result) {
   const s = getState();
-  if (!s.progress[courseId]) s.progress[courseId] = {};
-  s.progress[courseId][id] = { score, total, at: Date.now() };
-  saveState(s);
+  if (!isProgressMap(s.progress[courseId])) s.progress[courseId] = {};
+  if (result === null) delete s.progress[courseId][id];
+  else s.progress[courseId][id] = { ...result, at: Date.now() };
+  return saveState(s);
+}
+
+function lessonDone(lesson, progress) {
+  const entry = progress[lesson.id];
+  if (!lesson.exercises.length) return entry?.done === true;
+  return Number.isInteger(entry?.score) && Number.isInteger(entry.total) &&
+    entry.total > 0 && entry.score >= 0 && entry.score <= entry.total;
+}
+
+function countDone(lessons, progress) {
+  return lessons.filter(l => lessonDone(l, progress)).length;
+}
+
+function courseProgress(course) {
+  const progress = progressFor(course.id);
+  // Chapter 0 is direct-link practice. Neither it nor retired IDs count toward the syllabus.
+  const listed = course.lessons.filter(l => l.chapter !== 0);
+  return { progress, n: listed.length, done: countDone(listed, progress) };
+}
+
+function chapterProgress(course, ch, items, progress) {
+  if (!items.length) return "Chưa có bài học";
+  const unit = ch.id === course.examChapterId ? "đề" : "bài";
+  return `${countDone(items, progress)}/${items.length} ${unit} đã làm`;
 }
 
 function courseById(id) {
@@ -110,8 +144,7 @@ function setChrome(course) {
 }
 
 function gradeCard(course) {
-  const n = course.lessons.length;
-  const done = n ? Object.keys(progressFor(course.id)).length : 0;
+  const { n, done } = courseProgress(course);
   const inner = `
     <span class="stamp">${escapeHtml(course.level)}</span>
     <p class="grade-num">${course.grade}</p>
@@ -124,8 +157,7 @@ function gradeCard(course) {
 function examCard() {
   const course = COURSES.find((c) => c.id === "thi10");
   if (!course) return "";
-  const n = course.lessons.length;
-  const done = n ? Object.keys(progressFor(course.id)).length : 0;
+  const { n, done } = courseProgress(course);
   return `
     <a class="card" href="#/g/${course.id}">
       <span class="stamp">Toán · Hà Nội</span>
@@ -196,7 +228,7 @@ function paperView(lesson) {
   `;
 }
 
-function examLessonsBlock(course) {
+function examLessonsBlock(course, progress) {
   const exams = course.lessons.filter((l) => l.pages && l.pages.length);
   if (!exams.length) return "";
   const order = ["tv10-hn2026", "tv10-hn2025", "tv10-hn2024", "tv10-10", "tv10-12"];
@@ -209,7 +241,7 @@ function examLessonsBlock(course) {
     .map(
       (l) => `
       <a class="lesson-row" href="#/g/${course.id}/lesson/${l.id}">
-        <div class="meta"><span>Đề</span></div>
+        <div class="meta"><span>Đề</span>${lessonMark(l, progress)}</div>
         <strong>${escapeHtml(l.title)}</strong>
         <p>${escapeHtml(l.summary)}</p>
       </a>`
@@ -250,17 +282,16 @@ function papersBlock(course) {
   </section>`;
 }
 
-function parentGuideBlock(course) {
+function parentGuideBlock(course, progress) {
   const guide = course.parentGuide;
   if (!guide) return "";
-  const progress = progressFor(course.id);
   const chapters = course.chapters || [];
   let focusCh = null;
   let focusNote = "";
   for (const ch of chapters) {
     const items = course.lessons.filter((l) => l.chapter === ch.id);
     if (!items.length) continue;
-    const done = items.filter((l) => progress[l.id]).length;
+    const done = countDone(items, progress);
     if (done < items.length) {
       focusCh = ch;
       focusNote =
@@ -302,9 +333,8 @@ function parentGuideBlock(course) {
 }
 
 function courseView(course) {
-  const n = course.lessons.length;
-  const done = Object.keys(progressFor(course.id)).length;
-  const first = course.lessons[0];
+  const { progress, n, done } = courseProgress(course);
+  const first = course.lessons.find(l => l.num === 1);
   const featured = course.lessons.find((l) => l.id === course.featuredLessonId);
   return `
     <p class="back"><a href="#/">← Các lớp</a></p>
@@ -325,10 +355,10 @@ function courseView(course) {
     </section>
     ${featured ? `<section aria-label="Học từng bước">
       <h2>Học từng bước</h2>
-      ${lessonLink(course, featured, progressFor(course.id))}
+      ${lessonLink(course, featured, progress)}
     </section>` : ""}
-    ${parentGuideBlock(course)}
-    ${course.examChapterId ? "" : examLessonsBlock(course)}
+    ${parentGuideBlock(course, progress)}
+    ${course.examChapterId ? "" : examLessonsBlock(course, progress)}
     ${papersBlock(course)}
     ${
       n
@@ -339,7 +369,7 @@ function courseView(course) {
           <a class="card" href="#/g/${course.id}/ch/${ch.id}">
             <span class="stamp">${escapeHtml(chapterStamp(ch))}</span>
             <h3>${escapeHtml(ch.title)}</h3>
-            <p>${course.lessons.filter((l) => l.chapter === ch.id).length} bài</p>
+            <p>${chapterProgress(course, ch, course.lessons.filter(l => l.chapter === ch.id), progress)}</p>
           </a>`
           )
           .join("")}
@@ -349,19 +379,20 @@ function courseView(course) {
   `;
 }
 
+function lessonMark(lesson, progress, kid = false) {
+  if (!lessonDone(lesson, progress)) return kid ? `<span class="todo">Chưa làm</span>` : "";
+  if (!lesson.exercises.length) return `<span class="done">Đã làm</span>`;
+  const { score, total } = progress[lesson.id];
+  return `<span class="done">${kid ? "Xong" : "Đã làm"} ${score}/${total}</span>`;
+}
+
 function lessonLink(course, lesson, progress) {
-  const p = progress[lesson.id];
   const kid = course.id === "2" || course.level === "Tiểu học";
-  const mark = p
-    ? `<span class="done">${kid ? "Xong " : "Đã làm "}${p.score}/${p.total}</span>`
-    : kid
-      ? `<span class="todo">Chưa làm</span>`
-      : "";
   const heading = kid ? lesson.summary || lesson.title : lesson.title;
   const sub = kid ? lesson.title : lesson.summary;
   return `
     <a class="lesson-row" href="#/g/${course.id}/lesson/${lesson.id}">
-      <div class="meta"><span>Bài ${lesson.num}</span>${mark}</div>
+      <div class="meta"><span>Bài ${lesson.num}</span>${lessonMark(lesson, progress, kid)}</div>
       <strong>${escapeHtml(heading)}</strong>
       ${kid ? "" : `<p>${escapeHtml(sub)}</p>`}
     </a>`;
@@ -394,19 +425,15 @@ function chapterView(course, chapterId) {
   const progress = progressFor(course.id);
   const rows = items.map((l) => lessonLink(course, l, progress)).join("");
   const kid = course.id === "2" || course.level === "Tiểu học";
-  const done = items.filter((l) => progress[l.id]).length;
+  const next = kid && items.length ? items.find(l => !lessonDone(l, progress)) || items[0] : null;
   return `
     <p class="back"><a href="#/g/${course.id}">← ${escapeHtml(course.title)}</a></p>
     <section class="${kid ? "grade-2" : ""}">
       <span class="stamp">${escapeHtml(kid ? "Toán lớp 2" : chapterStamp(ch))}</span>
       <h2>${escapeHtml(ch.title)}</h2>
       ${ch.intro ? `<p class="lede kid-today">${escapeHtml(ch.intro)}</p>` : ""}
-      ${(() => {
-        if (!kid || !items.length) return "";
-        const nxt = items.find((l) => !progress[l.id]) || items[0];
-        return `<p class="quiz-lead">${done}/${items.length} bài đã làm.</p>
-        <p class="actions" style="margin:0.6rem 0 1rem"><a class="btn" href="#/g/${course.id}/lesson/${nxt.id}">Học tiếp: Bài ${nxt.num}</a></p>`;
-      })()}
+      <p class="quiz-lead">${chapterProgress(course, ch, items, progress)}.</p>
+      ${next ? `<p class="actions" style="margin:0.6rem 0 1rem"><a class="btn" href="#/g/${course.id}/lesson/${next.id}">Học tiếp: Bài ${next.num}</a></p>` : ""}
       ${
         ch.pairs && ch.pairs.length
           ? `<div class="pair-board">
@@ -521,6 +548,20 @@ function examSolutionBlock(lesson) {
   </details>`;
 }
 
+function paperProgressNote(done) {
+  return done
+    ? "Đã lưu trên máy này. Bỏ chọn để hoàn tác."
+    : "Tự đánh dấu sau khi làm xong. Trang chỉ lưu tiến độ trên máy này, không chấm điểm.";
+}
+
+function paperProgress(course, lesson) {
+  const done = lessonDone(lesson, progressFor(course.id));
+  return `<div class="paper-progress">
+    <label><input type="checkbox" id="paper-done" aria-describedby="paper-status"${done ? " checked" : ""}> Đã làm đề này</label>
+    <p id="paper-status" role="status">${paperProgressNote(done)}</p>
+  </div>`;
+}
+
 function lessonView(course, id) {
   const lesson = course.lessons.find((l) => l.id === id);
   if (!lesson) {
@@ -582,7 +623,7 @@ function lessonView(course, id) {
           <p class="quiz-result" role="status"></p>
         </form>
       </section>`
-          : ""
+          : paperProgress(course, lesson)
       }
       <p class="actions" style="margin-top:1.2rem">
         ${prev ? `<a class="btn ghost" href="#/g/${course.id}/lesson/${prev.id}">${kid ? "← Bài trước" : "Bài trước"}</a>` : ""}
@@ -670,10 +711,13 @@ function gradeQuiz(courseId, id) {
     if (ok) score += 1;
   });
   const total = lesson.exercises.length;
-  form.querySelector(".quiz-result").textContent = missing
+  const result = form.querySelector(".quiz-result");
+  result.textContent = missing
     ? `Đã trả lời ${total - missing}/${total} câu. Còn ${missing} câu chưa làm; hãy làm tiếp rồi kiểm tra lại.`
     : `Đúng ${score}/${total} câu.`;
-  if (!missing) markLesson(courseId, id, score, total);
+  if (!missing && !saveLessonProgress(courseId, id, { score, total })) {
+    result.textContent += " Không lưu được tiến độ trên máy này.";
+  }
 }
 
 function playGrade2Figures() {
@@ -784,6 +828,16 @@ function render() {
         checkForm.appendChild(sum);
       }
       sum.textContent = ok === ch.checks.length ? "Giỏi lắm. Em làm tiếp bài học." : `Đúng ${ok}/${ch.checks.length}. Xem lại cặp đủ 10 rồi thử lại.`;
+    });
+  }
+
+  const paper = document.getElementById("paper-done");
+  if (paper && lessonMatch) {
+    const status = document.getElementById("paper-status");
+    paper.addEventListener("change", () => {
+      const saved = saveLessonProgress(lessonMatch[1], lessonMatch[2], paper.checked ? { done: true } : null);
+      if (!saved) paper.checked = !paper.checked;
+      status.textContent = saved ? paperProgressNote(paper.checked) : "Không lưu được tiến độ trên máy này. Hãy thử lại.";
     });
   }
 
