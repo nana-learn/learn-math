@@ -22,6 +22,10 @@ Put chapters and lessons on the matching object in `COURSES` inside `web/js/less
 
 For quizzes, use `type: "num"` with a numeric `answer` (e.g. `0.5` accepts `0,5`), `type: "text"` for words, ordered pairs or a required fraction form, and `type: "mc"` with a zero-based `correct` choice index. Each item in `accept` is an alternative **complete** answer, not one part of a multi-part answer.
 
+## Math rendering
+
+Equations use a [local copy of KaTeX and its fonts](web/vendor/katex-0.16.21/README.md). Lessons served from GitHub Pages or a local static server do not need a separate connection to a math CDN. The pre-deployment check renders a sample fraction and verifies the font files linked by the stylesheet.
+
 ## Videos
 
 Unlisted YouTube IDs go in `web/js/videos.js` (`"c1-b1": "xxxxxxxxxxx"`). YouTube cannot lock a video to this domain; Unlisted is the practical combo.

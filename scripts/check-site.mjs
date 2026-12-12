@@ -4,16 +4,18 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkQuizGrading } from './check-quiz.mjs';
+import { checkMathAssets } from './check-math.mjs';
 
 const web = new URL('../web/', import.meta.url);
 const index = readFileSync(new URL('index.html', web), 'utf8');
 // Load the same local scripts, in the same order, as a fresh visit to the site.
 // The views generate HTML; no DOM events, storage writes or CDN requests are needed.
 const site = vm.createContext({
-  document: { addEventListener() {} },
-  window: { addEventListener() {} },
+  document: { compatMode: 'CSS1Compat', addEventListener() {} },
+  addEventListener() {},
   localStorage: { getItem: () => null },
 });
+site.window = site;
 for (const [, src] of index.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
   const url = new URL(src, web);
   if (url.protocol === 'file:') {
@@ -21,6 +23,7 @@ for (const [, src] of index.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
   }
 }
 
+const fonts = checkMathAssets(site, index, web);
 const courses = vm.runInContext('COURSES', site);
 const routes = new Map();
 function add(path, view) {
@@ -66,4 +69,4 @@ for (const [path, view] of routes) {
   }
 }
 const quizzes = checkQuizGrading(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets and ${quizzes} quiz questions.`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${quizzes} quiz questions and the local math renderer (${fonts} font files).`);
