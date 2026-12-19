@@ -39,6 +39,7 @@ Original animations include Vietnamese synthetic narration and captions.
 - Chapter II: [Repeating decimals, square roots and real numbers](web/media/toan7-ch2/lesson.mp4) · [captions](web/media/toan7-ch2/vi.vtt)
 - Chapter III: [Angles and parallel lines](web/media/toan7-ch3/lesson.mp4) · [captions](web/media/toan7-ch3/vi.vtt)
 - Chapter IV: [Triangle congruence and perpendicular bisectors](web/media/toan7-ch4/lesson.mp4) · [captions](web/media/toan7-ch4/vi.vtt)
+- Chapter V: [Collecting data, pie charts and line graphs](web/media/toan7-ch5/lesson.mp4) · [captions](web/media/toan7-ch5/vi.vtt)
 
 **Grade 9**
 

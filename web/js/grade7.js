@@ -54,7 +54,20 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 5, title: "Thu thập và biểu diễn dữ liệu" },
+{
+  id: 5, title: "Thu thập và biểu diễn dữ liệu",
+  chapterVideo: {
+    title: "Ngày hội học tập: từ 40 lá phiếu đến biểu đồ",
+    path: "media/toan7-ch5",
+    sections: [
+      [0, "Đường dốc hơn, tăng nhiều hơn?"], [15.8, "Đặt câu hỏi khảo sát"], [45.8, "Thu thập và phân loại"],
+      [74.1, "Kiểm tra phiếu"], [98.7, "So sánh bằng cột"], [112.5, "Biểu đồ hình quạt tròn"],
+      [151.3, "Tự luyện: tính góc"], [182.7, "Đổi phần trăm ra độ"], [189, "Tự luyện: tính số bạn"],
+      [211.6, "Biểu đồ đoạn thẳng"], [246.9, "Đọc từng đoạn"], [264.3, "Tự luyện: mức thay đổi"],
+      [283, "So sánh thang đo"],
+    ],
+  },
+},
 { id: 6, title: "Tỉ lệ thức và đại lượng tỉ lệ" },
 { id: 7, title: "Biểu thức đại số và đa thức một biến" },
 { id: 8, title: "Biến cố và xác suất" },
