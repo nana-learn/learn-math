@@ -111,7 +111,20 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 10, title: "Một số hình khối trong thực tiễn" },
+  {
+    id: 10, title: "Một số hình khối trong thực tiễn",
+    chapterVideo: {
+      title: "Cùng bán kính, cùng chiều cao: nón, cầu và trụ chứa được bao nhiêu?",
+      path: "media/toan9-ch10",
+      sections: [
+        [0, "So sánh ba khối"], [18.1, "Trải nhãn lon sữa"], [58.4, "Thể tích hình trụ"],
+        [73.5, "Hình nón"], [89.8, "Tự luyện: đường sinh"], [113.6, "Trải nón thành hình quạt"],
+        [142.7, "Rót nước từ nón sang trụ"], [170.7, "Mặt cầu và hình cầu"], [185.1, "Mặt cắt"],
+        [205.3, "Tự luyện: bán kính mặt cắt"], [232.3, "Diện tích mặt cầu"],
+        [242, "Thể tích hình cầu qua lát cắt"], [312.6, "Tỉ lệ thể tích"],
+      ],
+    },
+  },
 
   
   
@@ -4311,7 +4324,7 @@ const LESSONS = [
         <p>Khi quay <em>nửa đường tròn</em> quanh đường kính \(AB\) cố định của nó, ta được một <strong>mặt cầu</strong>. Khi quay <em>nửa hình tròn</em> quanh đường kính \(AB\), ta được một <strong>hình cầu</strong>. Tâm và bán kính của nửa đường tròn (nửa hình tròn) cũng là tâm và bán kính của mặt cầu (hình cầu).</p>
       </div>
       <div class="definition">
-        <p>Nếu cắt một mặt cầu bởi một mặt phẳng thì phần chung (gọi là <em>mặt cắt</em>) là một hình tròn; cắt mặt cầu bán kính \(R\) bởi một mặt phẳng thì mặt cắt là một đường tròn:</p>
+        <p>Khi một mặt phẳng cắt qua phần bên trong của <strong>hình cầu</strong> bán kính \(R\), mặt cắt là một <strong>hình tròn</strong>. Nếu chỉ xét <strong>mặt cầu</strong> (lớp vỏ), giao tuyến là <strong>đường tròn</strong> bao quanh hình tròn ấy:</p>
         <ul>
           <li>Mặt phẳng đi qua tâm: đường tròn có bán kính \(R\), gọi là <em>đường tròn lớn</em>;</li>
           <li>Mặt phẳng không đi qua tâm: đường tròn có bán kính nhỏ hơn \(R\).</li>

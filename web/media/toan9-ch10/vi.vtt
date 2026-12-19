@@ -1,0 +1,149 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:07.790
+Nón, cầu và trụ cùng cao 6 cm.
+Bán kính của mỗi hình là 3 cm.
+
+00:00:08.550 --> 00:00:12.823
+Nếu thể tích hình nón là 1 phần,
+hình cầu và hình trụ chiếm mấy phần?
+
+00:00:18.423 --> 00:00:26.824
+Quay hình chữ nhật quanh một cạnh cố định.
+Cạnh đối diện quét nên mặt xung quanh hình trụ.
+
+00:00:27.584 --> 00:00:35.096
+Bóc nhãn một lon sữa hình trụ.
+Trải phẳng ra, chiếc nhãn có hình gì?
+
+00:00:35.856 --> 00:00:42.098
+Nhãn là hình chữ nhật. Một cạnh bằng chiều cao,
+cạnh kia bằng chu vi đáy.
+
+00:00:42.858 --> 00:00:48.757
+Diện tích xung quanh bằng chu vi đáy
+nhân chiều cao, chưa tính hai đáy.
+
+00:00:49.517 --> 00:00:57.472
+R = 3 cm, h = 6 cm.
+Diện tích nhãn: 2π × 3 × 6 = 36π cm².
+
+00:00:58.712 --> 00:01:03.131
+Muốn biết lon chứa được bao nhiêu, hãy xếp
+thật nhiều lớp hình tròn mỏng lên nhau.
+
+00:01:03.891 --> 00:01:12.533
+Thể tích = diện tích đáy × chiều cao.
+V = π × 3² × 6 = 54π cm³.
+
+00:01:13.773 --> 00:01:20.210
+Quay tam giác vuông quanh một cạnh góc vuông,
+ta được hình nón.
+
+00:01:20.970 --> 00:01:29.399
+Từ đỉnh xuống tâm đáy là chiều cao h.
+Từ đỉnh dọc mặt bên đến vành đáy là đường sinh l.
+
+00:01:30.159 --> 00:01:37.247
+Một chiếc nón khác có R = 3 cm, h = 4 cm.
+Đường sinh dài bao nhiêu?
+
+00:01:42.847 --> 00:01:52.642
+Đường sinh là cạnh huyền.
+l² = 3² + 4² = 25, nên l = 5 cm.
+
+00:01:53.882 --> 00:01:59.433
+Cắt mặt bên dọc một đường sinh rồi trải phẳng.
+Ta được một hình quạt tròn.
+
+00:02:00.193 --> 00:02:05.216
+Bán kính quạt bằng đường sinh l.
+Cung ngoài dài bằng chu vi đáy nón: 2πR.
+
+00:02:05.976 --> 00:02:11.584
+Diện tích hình quạt bằng độ dài cung
+nhân bán kính quạt rồi chia đôi.
+
+00:02:12.344 --> 00:02:21.813
+Diện tích xung quanh dùng đường sinh, không dùng h.
+S = π × 3 × 5 = 15π cm².
+
+00:02:23.053 --> 00:02:31.744
+Trở lại hai cốc có cùng diện tích đáy và chiều cao.
+Rót một cốc nước đầy hình nón vào cốc hình trụ.
+
+00:02:32.504 --> 00:02:39.853
+Cần đúng 3 lần rót. Thể tích hình nón bằng
+1/3 thể tích hình trụ cùng đáy, cùng chiều cao.
+
+00:02:40.613 --> 00:02:49.762
+Thể tích dùng chiều cao h.
+Nón: 54π : 3 = 18π cm³. Trụ: 54π cm³.
+
+00:02:51.002 --> 00:02:57.853
+Quay nửa đường tròn quanh đường kính,
+ta được mặt cầu.
+
+00:02:58.613 --> 00:03:04.203
+Mặt cầu là lớp vỏ. Tính cả phần bên trong,
+ta có hình cầu.
+
+00:03:05.443 --> 00:03:12.616
+Cắt hình cầu qua tâm, ta được hình tròn lớn nhất.
+Càng xa tâm, mặt cắt càng nhỏ.
+
+00:03:13.376 --> 00:03:18.835
+Nhìn từ bên cạnh, ta có một tam giác vuông.
+Cạnh huyền là bán kính R của hình cầu.
+
+00:03:19.595 --> 00:03:24.897
+Hai cạnh góc vuông là khoảng cách d từ tâm
+đến mặt phẳng cắt và bán kính mặt cắt r.
+
+00:03:25.657 --> 00:03:34.504
+Quả cầu đường kính 10 cm, mặt phẳng cắt cách tâm
+3 cm. Bán kính mặt cắt bằng bao nhiêu?
+
+00:03:40.104 --> 00:03:51.368
+R = 10 : 2 = 5 cm. Ta có r² = 5² − 3² = 16.
+Vậy r = 4 cm.
+
+00:03:52.608 --> 00:04:01.118
+Diện tích mặt cầu bằng 4 lần diện tích
+hình tròn lớn nhất: S = 4πR².
+
+00:04:02.358 --> 00:04:11.037
+Quả cầu vừa khít trong hình trụ cao 2R.
+Ta thử so sánh từng lát cắt.
+
+00:04:11.797 --> 00:04:19.818
+Bỏ đi hai khối nón có chung đỉnh ở giữa.
+Hai đáy nón trùng với hai đáy trụ.
+
+00:04:20.578 --> 00:04:26.542
+Cắt ngang ở cùng độ cao. Bên trái là hình tròn,
+bên phải là hình vành khuyên.
+
+00:04:27.302 --> 00:04:36.572
+Mỗi nón có chiều cao bằng bán kính đáy.
+Ở khoảng cách d từ mặt phẳng giữa, lỗ có bán kính d.
+
+00:04:37.332 --> 00:04:44.720
+Diện tích vành khuyên: πR² − πd².
+Diện tích lát cắt hình cầu: π(R² − d²).
+
+00:04:45.480 --> 00:04:55.109
+Các lát cắt tương ứng luôn có diện tích bằng nhau.
+Vì thế, hai khối có cùng thể tích.
+
+00:04:56.349 --> 00:05:03.535
+Hai nón chiếm 1/3 thể tích trụ.
+Hình cầu chiếm 2/3 thể tích trụ.
+
+00:05:04.295 --> 00:05:11.690
+Thay h = 2R vào thể tích hình trụ.
+Thể tích hình cầu: V = (4/3)πR³.
+
+00:05:12.930 --> 00:05:20.379
+Cùng bán kính R và chiều cao 2R, thể tích
+nón, cầu, trụ có tỉ lệ 1 : 2 : 3.
