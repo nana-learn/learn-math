@@ -44,6 +44,7 @@ Original animations include Vietnamese synthetic narration and captions.
 - Chapter VII: [Algebraic expressions and polynomials in one variable](web/media/toan7-ch7/lesson.mp4) · [captions](web/media/toan7-ch7/vi.vtt)
 - Chapter VIII: [Events and probability](web/media/toan7-ch8/lesson.mp4) · [captions](web/media/toan7-ch8/vi.vtt)
 - Chapter IX: [Triangle inequalities, distances and the four triangle centers](web/media/toan7-ch9/lesson.mp4) · [captions](web/media/toan7-ch9/vi.vtt)
+- Chapter X: [Surface area and volume of boxes, cubes and right prisms](web/media/toan7-ch10/lesson.mp4) · [captions](web/media/toan7-ch10/vi.vtt)
 
 **Grade 9**
 

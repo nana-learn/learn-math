@@ -124,7 +124,20 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 10, title: "Một số hình khối trong thực tiễn" }
+{
+  id: 10, title: "Một số hình khối trong thực tiễn",
+  chapterVideo: {
+    title: "Hai hộp cùng thể tích có cần cùng lượng giấy gói?",
+    path: "media/toan7-ch10",
+    sections: [
+      [0, "Hai hộp và giấy gói"], [26.3, "Xếp các khối đơn vị"], [61.7, "Tự luyện: thể tích hộp B"],
+      [81.3, "Khai triển hình hộp"], [117.5, "So sánh diện tích toàn phần"], [135.6, "Hộp không nắp"],
+      [158.2, "Bốn mặt bên"], [173.2, "Hình lập phương"], [193.7, "Gấp đôi độ dài cạnh"],
+      [221.2, "Lăng trụ đứng tam giác"], [247.5, "Nhận biết chiều cao"], [268.2, "Diện tích đáy và thể tích"],
+      [285.9, "Trải các mặt bên"], [332.1, "Lăng trụ đứng tứ giác"], [340.6, "Ghi nhớ"],
+    ],
+  },
+}
 ];
 
 const G7_LESSONS = [
