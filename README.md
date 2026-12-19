@@ -35,6 +35,7 @@ Grade 9 has original animations with Vietnamese synthetic narration and captions
 
 - Chapter I: [Linear systems](web/media/toan9-ch1/lesson.mp4) · [captions](web/media/toan9-ch1/vi.vtt)
 - Chapter II: [Equations and inequalities on the number line](web/media/toan9-ch2/lesson.mp4) · [captions](web/media/toan9-ch2/vi.vtt)
+- Chapter III: [Square roots and cube roots](web/media/toan9-ch3/lesson.mp4) · [captions](web/media/toan9-ch3/vi.vtt)
 
 A `chapterVideo` entry in `web/js/lessons.js` shares the local player and chapter timestamps across the chapter and its lessons. Narration: [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)) via sherpa-onnx 2.0.4, language `vi`, speaker 3. The Vietnamese narration and captions are timed to the original animation.
 

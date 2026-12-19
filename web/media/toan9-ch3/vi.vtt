@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:06.741
+3 cộng 4 bằng 7. Thế nếu ghép hai hình vuông
+này lại, mỗi cạnh có được 7 ô không nhỉ?
+
+00:00:07.981 --> 00:00:12.962
+Khoan trả lời nhé. Nếu biết diện tích,
+làm sao để tìm độ dài mỗi cạnh nhỉ?
+
+00:00:13.722 --> 00:00:18.253
+Đây là 49 ô vuông nhỏ.
+Mỗi ô có diện tích 1 m².
+
+00:00:19.013 --> 00:00:23.190
+Xếp thành 7 hàng, mỗi hàng 7 ô.
+Vậy cạnh hình vuông dài 7 mét.
+
+00:00:23.950 --> 00:00:30.870
+Nhưng nếu chỉ hỏi số nào bình phương lên
+bằng 49, thì còn một đáp án nữa.
+
+00:00:31.630 --> 00:00:37.759
+Âm 7 nhân âm 7 cũng bằng 49.
+Vậy phương trình này có hai nghiệm.
+
+00:00:38.519 --> 00:00:43.104
+Riêng dấu căn bậc hai chỉ lấy giá trị
+không âm. Ở đây, kết quả là 7.
+
+00:00:44.344 --> 00:00:49.005
+Nhìn trên trục số, cả hai điểm
+đều cách số 0 đúng 7 đơn vị.
+
+00:00:49.765 --> 00:00:55.206
+Đó là lý do √(x²) bằng giá trị tuyệt đối
+của số ban đầu: √(x²) = |x|.
+
+00:00:55.966 --> 00:01:04.969
+Bình phương của số thực không thể âm,
+nên biểu thức dưới căn bậc hai phải ≥ 0.
+
+00:01:05.729 --> 00:01:12.011
+Chẳng hạn, muốn lấy căn của x − 2,
+ta cần x ≥ 2.
+
+00:01:13.251 --> 00:01:20.299
+Chia hình vuông thành 4 hình vuông bằng nhau,
+mỗi phần có diện tích là 3.
+
+00:01:21.059 --> 00:01:25.986
+Cạnh mỗi phần là √3. Hai phần đặt cạnh nhau,
+nên cạnh hình lớn là 2√3.
+
+00:01:26.746 --> 00:01:33.898
+Diện tích cả hình là 12. Thế là ta vừa thấy
+vì sao √12 = 2√3.
+
+00:01:34.658 --> 00:01:38.926
+Với hai số không âm, ta có thể tách căn
+của tích thành tích của hai căn.
+
+00:01:39.686 --> 00:01:48.620
+Chia diện tích cho 4 thì cạnh còn một nửa.
+Khi tách căn của thương, mẫu phải dương.
+
+00:01:49.860 --> 00:01:53.476
+Còn phép cộng thì sao?
+Hãy trở lại hai hình vuông lúc đầu.
+
+00:01:54.236 --> 00:02:00.854
+Đặt chúng vào hai góc đối diện của hình vuông
+cạnh 7. Em thấy hai khoảng trống không?
+
+00:02:01.614 --> 00:02:08.197
+Mỗi khoảng trống có 12 ô.
+Ta thiếu hẳn 24 ô mới đủ.
+
+00:02:08.957 --> 00:02:16.044
+9 ô cộng 16 ô là 25 ô.
+Xếp lại, mỗi cạnh chỉ có 5 ô thôi.
+
+00:02:16.804 --> 00:02:22.354
+Căn của tổng là 5, còn tổng hai căn là 7.
+Hai phép tính khác nhau nhé.
+
+00:02:23.594 --> 00:02:28.602
+Thế muốn cộng √12 với √27,
+ta làm thế nào?
+
+00:02:29.362 --> 00:02:34.509
+Tách 12 thành 4 × 3,
+và 27 thành 9 × 3.
+
+00:02:35.269 --> 00:02:40.153
+Khai căn 4 và 9, ta được 2 đoạn và 3 đoạn,
+mỗi đoạn đều dài √3.
+
+00:02:40.913 --> 00:02:44.895
+Ghép lại, ta có 5 đoạn như thế.
+Kết quả là 5√3.
+
+00:02:46.135 --> 00:02:54.468
+Đến lượt em. √48 − √12 bằng bao nhiêu?
+Hãy tìm một thừa số chính phương.
+
+00:03:00.068 --> 00:03:06.326
+48 = 16 × 3, mà √16 = 4.
+Vậy 4√3 − 2√3 = 2√3.
+
+00:03:07.566 --> 00:03:13.306
+Bây giờ, thay ô vuông bằng khối lập phương nhỏ.
+Mỗi khối có cạnh 1 cm.
+
+00:03:14.066 --> 00:03:20.621
+Mỗi lớp gồm 3 hàng, mỗi hàng 3 khối.
+Chồng 3 lớp lên nhau, ta có 27 khối.
+
+00:03:21.381 --> 00:03:30.207
+Từ thể tích 27 cm³, ta tìm được cạnh dài 3 cm.
+Đó là khai căn bậc ba.
+
+00:03:31.447 --> 00:03:37.670
+Nếu thay 3 bằng −3 thì sao? Hai thừa số âm
+đầu tiên nhân với nhau được 9.
+
+00:03:38.430 --> 00:03:46.102
+Nhân thêm −3, ta được −27.
+Vì vậy, căn bậc ba của −27 là −3.
+
+00:03:46.862 --> 00:03:53.914
+Mỗi số thực có đúng một căn bậc ba.
+Lập phương rồi lấy căn bậc ba, ta giữ nguyên cả dấu.
+
+00:03:54.674 --> 00:04:01.501
+Bình phương làm mất dấu, còn lập phương
+thì không. Đó là khác biệt quan trọng nhất.

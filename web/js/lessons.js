@@ -23,7 +23,18 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 3, title: "Căn bậc hai và căn bậc ba" },
+  {
+    id: 3, title: "Căn bậc hai và căn bậc ba",
+    chapterVideo: {
+      title: "Từ ô vuông đến khối lập phương: hiểu căn bậc hai và căn bậc ba",
+      path: "media/toan9-ch3",
+      sections: [
+        [0, "Ghép hai hình vuông"], [13.4, "Căn bậc hai"], [44, "Giá trị tuyệt đối"],
+        [55.7, "Điều kiện xác định"], [72.9, "Căn của tích và thương"], [109.5, "Căn của tổng"],
+        [143.3, "Rút gọn căn thức"], [165.8, "Tự luyện"], [187.3, "Căn bậc ba"],
+      ],
+    },
+  },
   { id: 4, title: "Hệ thức lượng trong tam giác vuông" },
   { id: 5, title: "Đường tròn" },
   { id: 6, title: "Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn" },
