@@ -47,7 +47,18 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 5, title: "Đường tròn" },
+  {
+    id: 5, title: "Đường tròn",
+    chapterVideo: {
+      title: "Nước có chạm tới lối đi? Khám phá đường tròn qua vòi phun",
+      path: "media/toan9-ch5",
+      sections: [
+        [0, "Vòi phun và lối đi"], [8.3, "Tâm và bán kính"], [46.7, "Cung và dây"],
+        [76.9, "Chu vi"], [95.8, "Độ dài cung và diện tích quạt"], [130.9, "Hình vành khuyên"],
+        [149.4, "Đường thẳng và đường tròn"], [194.8, "Hai đường tròn"], [243.1, "Tự luyện"],
+      ],
+    },
+  },
   { id: 6, title: "Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn" },
   { id: 7, title: "Tần số và tần số tương đối" },
   { id: 8, title: "Xác suất của biến cố trong một số mô hình xác suất đơn giản" },
