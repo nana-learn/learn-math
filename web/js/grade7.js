@@ -14,7 +14,19 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 2, title: "Số thực" },
+{
+  id: 2, title: "Số thực",
+  chapterVideo: {
+    title: "Một phần ba và căn hai: cùng viết mãi không hết, khác nhau ở đâu?",
+    path: "media/toan7-ch2",
+    sections: [
+      [0, "Hai số thập phân vô hạn"], [13.2, "Phép chia dừng lại"], [33.4, "Chữ số lặp lại"],
+      [56.5, "Số dư và chu kì"], [81.2, "Tự luyện: chu kì của 1/6"], [110, "Đổi về phân số"],
+      [143.9, "Căn bậc hai số học"], [168.6, "Phân biệt √9 và x² = 9"], [176.9, "Vì sao √2 vô tỉ?"],
+      [231.7, "Đặt √2 lên trục số"], [271.3, "Tập hợp số thực"], [281.7, "Tự luyện: phân loại số"],
+    ],
+  },
+},
 { id: 3, title: "Góc và đường thẳng song song" },
 { id: 4, title: "Tam giác bằng nhau" },
 { id: 5, title: "Thu thập và biểu diễn dữ liệu" },

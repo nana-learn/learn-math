@@ -36,6 +36,7 @@ Original animations include Vietnamese synthetic narration and captions.
 **Grade 7**
 
 - Chapter I: [Rational numbers](web/media/toan7-ch1/lesson.mp4) · [captions](web/media/toan7-ch1/vi.vtt)
+- Chapter II: [Repeating decimals, square roots and real numbers](web/media/toan7-ch2/lesson.mp4) · [captions](web/media/toan7-ch2/vi.vtt)
 
 **Grade 9**
 
