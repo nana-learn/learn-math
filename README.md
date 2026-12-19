@@ -31,7 +31,13 @@ Equations use a [local copy of KaTeX and its fonts](web/vendor/katex-0.16.21/REA
 
 ## Videos
 
-Grade 9 has original animations with Vietnamese synthetic narration and captions:
+Original animations include Vietnamese synthetic narration and captions.
+
+**Grade 7**
+
+- Chapter I: [Rational numbers](web/media/toan7-ch1/lesson.mp4) · [captions](web/media/toan7-ch1/vi.vtt)
+
+**Grade 9**
 
 - Chapter I: [Linear systems](web/media/toan9-ch1/lesson.mp4) · [captions](web/media/toan9-ch1/vi.vtt)
 - Chapter II: [Equations and inequalities on the number line](web/media/toan9-ch2/lesson.mp4) · [captions](web/media/toan9-ch2/vi.vtt)
@@ -44,7 +50,7 @@ Grade 9 has original animations with Vietnamese synthetic narration and captions
 - Chapter IX: [Inscribed angles, triangle centers and regular polygons](web/media/toan9-ch9/lesson.mp4) · [captions](web/media/toan9-ch9/vi.vtt)
 - Chapter X: [Cylinders, cones and spheres](web/media/toan9-ch10/lesson.mp4) · [captions](web/media/toan9-ch10/vi.vtt)
 
-A `chapterVideo` entry in `web/js/lessons.js` shares the local player and chapter timestamps across the chapter and its lessons. Narration: [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)) via sherpa-onnx 2.0.4, language `vi`, speaker 3. The Vietnamese narration and captions are timed to the original animation.
+A `chapterVideo` entry in `web/js/grade7.js` or `web/js/lessons.js` shares the local player and chapter timestamps across the chapter and its lessons. Narration: [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)) via sherpa-onnx 2.0.4, language `vi`, speaker 3. The Vietnamese narration and captions are timed to the original animation.
 
 Unlisted YouTube IDs go in `web/js/videos.js` (`"c1-b1": "xxxxxxxxxxx"`). YouTube cannot lock a video to this domain; Unlisted is the practical combo.
 

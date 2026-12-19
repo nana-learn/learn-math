@@ -1,7 +1,19 @@
 // Toán 7 Tập 1 – Kết nối tri thức. Mạch bài theo SGK. Mỗi bài: tình huống → làm chậm → dễ → khó hơn → bẫy → nhìn lại → luyện.
 // Không chép đề hay đoạn văn trong sách.
 const G7_CHAPTERS = [
-{ id: 1, title: "Số hữu tỉ" },
+{
+  id: 1, title: "Số hữu tỉ",
+  chapterVideo: {
+    title: "Chia thanh sô cô la: từ phân số đến quy tắc chuyển vế",
+    path: "media/toan7-ch1",
+    sections: [
+      [0, "Mai chia được cho mấy bạn?"], [14.1, "Phân số bằng nhau"], [35.1, "Số hữu tỉ"],
+      [64.7, "Số đối và so sánh"], [101.5, "Cộng và quy đồng"], [122.9, "Trừ trên trục số"],
+      [141.6, "Phép nhân"], [156.8, "Chia và nghịch đảo"], [186, "Lũy thừa"],
+      [220.9, "Cơ số âm"], [238.8, "Thứ tự phép tính"], [272.5, "Chuyển vế"],
+    ],
+  },
+},
 { id: 2, title: "Số thực" },
 { id: 3, title: "Góc và đường thẳng song song" },
 { id: 4, title: "Tam giác bằng nhau" },
@@ -785,7 +797,8 @@ String.raw`
         <p><strong>Ví dụ thêm một bước.</strong> \(\dfrac{3^7}{3^4} = 3^{3} = 27\). Không trừ cơ số.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> \(2^3 \cdot 2^3 = 2^6 = 64\), không phải \(4^3\). \((2^3)^2 = 2^6 = 64\), còn \(2^{(3^2)} = 2^9 = 512\). Thứ tự mũ khác nhau thì kết quả khác nhau.</p>
+        <p><strong>Hai cách tính cùng một tích.</strong> Cùng cơ số, ta cộng số mũ: \(2^3 \cdot 2^3 = 2^6 = 64\). Cùng số mũ, ta cũng có thể nhân hai cơ số: \(2^3 \cdot 2^3 = (2 \cdot 2)^3 = 4^3 = 64\).</p>
+        <p><strong>Chú ý dấu ngoặc.</strong> \((2^3)^2 = 2^6 = 64\), còn \(2^{(3^2)} = 2^9 = 512\). Thứ tự mũ khác nhau thì kết quả khác nhau.</p>
       </div>
             <div class="example">
         <p><strong>Làm chậm.</strong> \(2^3 \cdot 5^3 = (2 \cdot 5)^3 = 10^3 = 1000\). Cùng mũ thì gộp cơ số. Còn \(2^3 \cdot 5^2\) không gộp được thành \(10\) mũ gì, vì mũ khác nhau. Phải tính \(8 \cdot 25 = 200\).</p>
