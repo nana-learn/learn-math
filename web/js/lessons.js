@@ -98,7 +98,19 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 9, title: "Đường tròn ngoại tiếp và đường tròn nội tiếp" },
+  {
+    id: 9, title: "Đường tròn ngoại tiếp và đường tròn nội tiếp",
+    chapterVideo: {
+      title: "Đi quanh bờ hồ, góc nhìn giữa hai chiếc đèn có đổi không?",
+      path: "media/toan9-ch9",
+      sections: [
+        [0, "Hai chiếc đèn bên hồ"], [20.4, "Góc nội tiếp"], [41.1, "Vì sao bằng một nửa?"],
+        [68.3, "Chắn nửa đường tròn"], [88.5, "Tam giác vuông"], [104.4, "Tâm đường tròn ngoại tiếp"],
+        [129.7, "Tâm đường tròn nội tiếp"], [166.6, "Tứ giác nội tiếp"], [202.2, "Tự luyện: hai góc đối"],
+        [225.5, "Đa giác đều"], [267.7, "Tự luyện: ngũ giác đều"],
+      ],
+    },
+  },
   { id: 10, title: "Một số hình khối trong thực tiễn" },
 
   
