@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:09.275
+Một chiếc máy bay đang bay lên. Đi được 10 km
+theo đường nghiêng, nó lên cao được bao nhiêu?
+
+00:00:10.035 --> 00:00:17.850
+Cùng một quãng đường, góc bay càng lớn,
+máy bay càng lên cao. Tính thế nào nhỉ?
+
+00:00:19.090 --> 00:00:25.046
+Từ máy bay, hạ một đường vuông góc
+xuống mặt đất. Ta có một tam giác vuông.
+
+00:00:25.806 --> 00:00:32.181
+Chọn góc ở điểm xuất phát. Cạnh đối diện
+với góc vuông luôn là cạnh huyền.
+
+00:00:32.941 --> 00:00:37.732
+Trong hai cạnh còn lại, cạnh không chạm
+vào góc đang xét là cạnh đối.
+
+00:00:38.492 --> 00:00:41.423
+Cạnh nằm ngang chạm vào góc này,
+nên đó là cạnh kề.
+
+00:00:42.663 --> 00:00:48.974
+Lấy một tam giác có ba cạnh dài 3, 4 và 5.
+Giữ nguyên góc rồi phóng to gấp đôi.
+
+00:00:49.734 --> 00:00:56.918
+Chiều cao tăng từ 3 lên 6. Cạnh huyền tăng
+từ 5 lên 10. Nhưng tỉ số của chúng thì sao?
+
+00:00:57.678 --> 00:01:05.851
+6/10 vẫn bằng 3/5. Tam giác thay đổi kích thước,
+nhưng tỉ số chỉ phụ thuộc vào góc.
+
+00:01:07.091 --> 00:01:11.278
+Tỉ số giữa cạnh đối và cạnh huyền
+gọi là sin của góc đang xét.
+
+00:01:12.038 --> 00:01:17.194
+Vẫn chia cho cạnh huyền, nhưng thay cạnh đối
+bằng cạnh kề, ta được côsin.
+
+00:01:17.954 --> 00:01:24.084
+Nếu chỉ biết hai cạnh góc vuông thì sao?
+Lấy đối chia cho kề, ta được tang.
+
+00:01:24.844 --> 00:01:31.091
+Đảo ngược tỉ số ấy, lấy kề chia cho đối,
+ta được côtang.
+
+00:01:32.331 --> 00:01:39.560
+Chuyển sang góc nhọn ở trên. Cạnh huyền
+vẫn thế, nhưng cạnh đối và cạnh kề đổi vai.
+
+00:01:40.320 --> 00:01:46.547
+Hai góc nhọn cộng lại bằng 90°. Sin của góc
+này chính là côsin của góc kia.
+
+00:01:47.787 --> 00:01:56.663
+Nếu góc nghiêng là 30°, tại sao độ cao
+lại bằng một nửa quãng đường bay?
+
+00:01:57.423 --> 00:02:02.365
+Vẽ tam giác đều cạnh 2.
+Mỗi góc đều bằng 60°.
+
+00:02:03.125 --> 00:02:12.459
+Kẻ đường cao từ đỉnh. Hai nửa bằng nhau,
+nên góc ở đỉnh và cạnh đáy đều bị chia đôi.
+
+00:02:13.219 --> 00:02:20.015
+Trong một nửa, cạnh đối diện góc 30°
+dài 1, còn cạnh huyền dài 2.
+
+00:02:20.775 --> 00:02:26.709
+Vậy sin 30° = 1/2.
+Đó cũng là cos 60°.
+
+00:02:27.949 --> 00:02:34.714
+Với góc 45°, hai cạnh góc vuông bằng nhau.
+Vì thế, tan 45° = 1.
+
+00:02:35.954 --> 00:02:44.677
+Máy bay đi 10 km theo đường nghiêng,
+tức là ta biết cạnh huyền.
+
+00:02:45.437 --> 00:02:49.728
+Độ cao cần tìm là cạnh đối. Tỉ số nào
+nối cạnh đối với cạnh huyền nhỉ?
+
+00:02:50.968 --> 00:02:59.989
+Đó là sin. Nhân hai vế với 10, ta được
+độ cao bằng 10 × 1/2, tức là 5 km.
+
+00:03:01.229 --> 00:03:08.799
+Em đứng trên sân phẳng, cách gốc
+một cây thẳng đứng 8 m.
+
+00:03:09.559 --> 00:03:19.174
+Mắt em cao 1,5 m so với mặt đất. Từ đường
+ngang qua mắt, góc nâng lên ngọn cây là 45°.
+
+00:03:19.934 --> 00:03:25.171
+Cây cao bao nhiêu mét? Hãy dừng lại một chút.
+8 m là cạnh kề hay cạnh huyền?
+
+00:03:30.771 --> 00:03:36.151
+8 m là cạnh kề. Ta cần cạnh đối,
+nên dùng tang của góc 45°.
+
+00:03:36.911 --> 00:03:42.124
+8 × 1 = 8 m. Nhưng đó mới là phần
+ngọn cây cao hơn tầm mắt.
+
+00:03:42.884 --> 00:03:48.800
+Cộng thêm 1,5 m, ta được chiều cao
+của cây là 9,5 m.
+
+00:03:50.040 --> 00:03:58.647
+Chọn góc trước, rồi tìm cạnh đã biết và cạnh
+cần tìm. Hai cạnh ấy gợi ý tỉ số nên dùng.

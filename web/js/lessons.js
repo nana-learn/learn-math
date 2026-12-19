@@ -35,7 +35,18 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 4, title: "Hệ thức lượng trong tam giác vuông" },
+  {
+    id: 4, title: "Hệ thức lượng trong tam giác vuông",
+    chapterVideo: {
+      title: "Bay 10 km, lên cao bao nhiêu? Tỉ số lượng giác trong tam giác vuông",
+      path: "media/toan9-ch4",
+      sections: [
+        [0, "Góc bay và độ cao"], [18.8, "Đối, kề, huyền"], [42.4, "Phóng to tam giác"],
+        [66.8, "Bốn tỉ số lượng giác"], [92, "Hai góc phụ nhau"], [107.5, "Góc 30°, 45°, 60°"],
+        [155.6, "Độ cao máy bay"], [180.9, "Đo chiều cao của cây"], [199.6, "Tự luyện"],
+      ],
+    },
+  },
   { id: 5, title: "Đường tròn" },
   { id: 6, title: "Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn" },
   { id: 7, title: "Tần số và tần số tương đối" },
