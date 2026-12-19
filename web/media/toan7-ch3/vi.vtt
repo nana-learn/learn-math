@@ -1,0 +1,143 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:06.664
+Hai con đường song song và một con đường
+đi chéo qua cả hai.
+
+00:00:07.424 --> 00:00:15.502
+Hai giao lộ tạo ra 8 góc. Chỉ biết một góc
+bằng 70°, tìm được 7 góc còn lại không?
+
+00:00:16.742 --> 00:00:24.516
+Phóng to giao lộ đầu tiên.
+Ta chỉ giữ lại đường thẳng giữa mỗi con đường.
+
+00:00:25.276 --> 00:00:30.061
+Hai góc chung một cạnh.
+Hai cạnh còn lại là hai tia đối nhau.
+
+00:00:30.821 --> 00:00:36.848
+Hai góc kề bù tạo thành góc bẹt.
+Tổng số đo là 180°.
+
+00:00:37.608 --> 00:00:45.820
+Góc xanh bằng 70°.
+Góc vàng bằng 180° − 70° = 110°.
+
+00:00:47.060 --> 00:00:53.680
+Nhìn góc đối diện góc xanh. Mỗi cạnh của góc này
+là tia đối của một cạnh góc kia.
+
+00:00:54.440 --> 00:00:59.702
+Đó là hai góc đối đỉnh. Vì sao chúng bằng nhau?
+Hãy nhìn lại góc vàng.
+
+00:01:00.462 --> 00:01:11.189
+Cả hai góc xanh đều kề bù với cùng một góc vàng.
+Cùng bớt đi một số từ 180° thì kết quả bằng nhau.
+
+00:01:11.949 --> 00:01:20.014
+Giao lộ thứ nhất: hai góc 70° và hai góc 110°.
+
+00:01:21.254 --> 00:01:27.592
+Vẽ một tia bên trong góc 70°.
+Cứ nằm bên trong thì đã là tia phân giác chưa?
+
+00:01:33.192 --> 00:01:40.206
+Chưa. Hai phần 20° và 50° không bằng nhau.
+
+00:01:40.966 --> 00:01:47.531
+Xoay tia đến khi hai phần cùng bằng 35°.
+Lúc này ta mới có tia phân giác.
+
+00:01:48.771 --> 00:01:57.562
+Đường chéo cắt hai đường song song tại A và B.
+Ta gọi đường chéo là một cát tuyến.
+
+00:01:58.322 --> 00:02:07.158
+Trượt góc xanh từ A đến B dọc theo cát tuyến.
+Không xoay góc.
+
+00:02:07.918 --> 00:02:15.989
+Hai góc ở vị trí tương ứng tại hai giao điểm
+gọi là hai góc đồng vị.
+
+00:02:16.749 --> 00:02:24.558
+Vì hai đường thẳng song song, hai góc đồng vị
+bằng nhau. Góc ở B cũng bằng 70°.
+
+00:02:25.318 --> 00:02:34.781
+Dùng góc đối đỉnh và góc kề bù tại B.
+Từ 1 góc, ta đã tìm được 7 góc còn lại.
+
+00:02:36.021 --> 00:02:43.645
+Chỉ xét phần nằm giữa hai đường song song.
+Ta thấy 4 góc trong.
+
+00:02:44.405 --> 00:02:50.219
+Hai góc trong ở hai phía khác nhau của cát tuyến.
+Em có thấy hình chữ Z không?
+
+00:02:50.979 --> 00:02:56.792
+Với hai đường song song, hai góc so le trong
+bằng nhau: 70° và 70°.
+
+00:02:58.032 --> 00:03:05.069
+Hai góc trong cùng phía: một góc bằng 70°.
+Góc còn lại bằng bao nhiêu?
+
+00:03:10.669 --> 00:03:18.307
+Góc còn lại bằng 110°. Hai góc bù nhau nhưng
+không kề nhau vì có hai đỉnh khác nhau.
+
+00:03:19.547 --> 00:03:26.327
+Xoay một đường thẳng. Hai góc vẫn đồng vị,
+nhưng không còn bằng nhau.
+
+00:03:27.087 --> 00:03:36.882
+Dấu hiệu nhận biết: một cặp góc đồng vị bằng nhau
+thì hai đường thẳng song song.
+
+00:03:38.122 --> 00:03:46.612
+Cho đường thẳng d và điểm M ở ngoài d.
+Qua M, ta vẽ được nhiều đường thẳng.
+
+00:03:47.372 --> 00:03:58.070
+Qua M có đúng một đường thẳng song song với d.
+Đó là tiên đề Euclid.
+
+00:03:59.310 --> 00:04:08.344
+Hai tia phân giác của hai góc kề bù
+có vuông góc với nhau không?
+
+00:04:09.104 --> 00:04:18.586
+Giả thiết: hai góc kề bù và hai tia phân giác.
+Kết luận cần chứng minh: góc giữa hai tia bằng 90°.
+
+00:04:19.346 --> 00:04:29.799
+Với 70° và 110°, hai nửa sát nhau
+là 35° và 55°.
+
+00:04:30.559 --> 00:04:39.937
+35° + 55° = 90°. Nhưng một ví dụ đúng
+chưa phải là chứng minh cho mọi trường hợp.
+
+00:04:41.177 --> 00:04:49.134
+Góc giữa hai tia phân giác bằng nửa góc thứ nhất
+cộng nửa góc thứ hai.
+
+00:04:49.894 --> 00:04:59.519
+Hai góc kề bù có tổng 180°.
+Nửa tổng ấy là 90°. Hai tia phân giác vuông góc.
+
+00:05:00.759 --> 00:05:11.750
+Hai đường thẳng song song. Biết góc 62° ở A.
+Tìm góc có dấu hỏi ở B.
+
+00:05:17.350 --> 00:05:25.213
+Góc so le trong bằng 62°. Góc cần tìm kề bù
+với góc ấy, nên bằng 180° − 62° = 118°.
+
+00:05:26.453 --> 00:05:36.713
+Trước khi tính, hãy xét vị trí hai góc.
+Nếu dùng tính chất song song, nhớ nêu căn cứ.

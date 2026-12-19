@@ -27,7 +27,19 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 3, title: "Góc và đường thẳng song song" },
+{
+  id: 3, title: "Góc và đường thẳng song song",
+  chapterVideo: {
+    title: "Hai giao lộ: biết một góc, tìm được bảy góc còn lại không?",
+    path: "media/toan7-ch3",
+    sections: [
+      [0, "Hai giao lộ"], [16.4, "Góc kề bù"], [46.8, "Góc đối đỉnh"], [80.9, "Tia phân giác"],
+      [108.5, "Cát tuyến và góc đồng vị"], [155.7, "Góc so le trong"], [177.7, "Góc trong cùng phía"],
+      [199.2, "Dấu hiệu song song"], [217.8, "Tiên đề Euclid"], [239, "Giả thiết và kết luận"],
+      [280.9, "Chứng minh tổng quát"], [300.5, "Tự luyện"],
+    ],
+  },
+},
 { id: 4, title: "Tam giác bằng nhau" },
 { id: 5, title: "Thu thập và biểu diễn dữ liệu" },
 { id: 6, title: "Tỉ lệ thức và đại lượng tỉ lệ" },
@@ -1249,18 +1261,18 @@ String.raw`
     body: `
 ` +
 String.raw`
-      <p>Hai đường thẳng song song không có điểm chung. Khi một cát tuyến cắt hai đường song song, góc so le trong bằng nhau, góc đồng vị bằng nhau, hai góc trong cùng phía kề bù.</p>
+      <p>Hai đường thẳng song song không có điểm chung. Khi một cát tuyến cắt hai đường song song, các góc so le trong bằng nhau, các góc đồng vị bằng nhau, hai góc trong cùng phía bù nhau.</p>
       <figure class="figure">
         <svg viewBox="0 0 320 180" role="img" aria-label="Hai đường song song cắt bởi một cát tuyến">
           <line x1="20" y1="50" x2="300" y2="50" stroke="#DDDDDD" stroke-width="2"/>
           <line x1="20" y1="130" x2="300" y2="130" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="90" y1="20" x2="230" y2="160" stroke="#58C4DD" stroke-width="2"/>
+          <line x1="134.52" y1="160" x2="185.48" y2="20" stroke="#58C4DD" stroke-width="2"/>
           <text x="8" y="54" font-size="13">a</text>
           <text x="8" y="134" font-size="13">b</text>
-          <path d="M 148 50 A 18 18 0 0 1 162 62" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="168" y="48" font-size="13" fill="#FC6255">70°</text>
-          <path d="M 162 130 A 18 18 0 0 1 176 142" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="182" y="156" font-size="13" fill="#FC6255">70°</text>
+          <path d="M 194.56 50 A 20 20 0 0 0 181.4 31.21" fill="none" stroke="#FC6255" stroke-width="2"/>
+          <text x="199" y="35" font-size="13" fill="#FC6255">70°</text>
+          <path d="M 165.44 130 A 20 20 0 0 0 152.28 111.21" fill="none" stroke="#FC6255" stroke-width="2"/>
+          <text x="170" y="115" font-size="13" fill="#FC6255">70°</text>
           <text x="240" y="90" font-size="12" fill="#83C167">a ∥ b</text>
         </svg>
         <figcaption>Cát tuyến cắt hai đường song song: hai góc đồng vị cùng 70°.</figcaption>
@@ -1276,7 +1288,7 @@ String.raw`
         <p><strong>Làm chậm.</strong> Hai đường song song, cát tuyến. Một góc trong bên trái trên bằng \(70^\circ\). Góc so le trong (trong bên phải dưới) cũng \(70^\circ\). Góc trong cùng phía còn lại \(110^\circ\). Chỉ cần một góc, kéo được cả bốn góc “trong”.</p>
       </div>
       <div class="definition">
-        <p><strong>Hai đường thẳng song song</strong> là hai đường thẳng không có điểm chung, kí hiệu \(a \parallel b\). Khi một đường thẳng cắt hai đường thẳng song song, các góc so le trong bằng nhau, các góc đồng vị bằng nhau, hai góc trong cùng phía kề bù.</p>
+        <p><strong>Hai đường thẳng song song</strong> là hai đường thẳng không có điểm chung, kí hiệu \(a \parallel b\). Khi một đường thẳng cắt hai đường thẳng song song, các góc so le trong bằng nhau, các góc đồng vị bằng nhau, hai góc trong cùng phía có tổng số đo bằng \(180^\circ\). Hai góc này bù nhau nhưng không kề nhau vì chúng có hai đỉnh khác nhau.</p>
       </div>
 
 <div class="idea">
@@ -1287,7 +1299,7 @@ String.raw`
         <ul>
           <li>Hai góc bằng \(70^\circ\) chưa kết luận được hai đường song song, nếu chúng không phải cặp so le trong hoặc đồng vị. Phải nói rõ vị trí.</li>
           <li>So le trong là <em>trong</em> hai đường và khác phía cát tuyến. Đồng vị cùng phía và cùng vị trí. Đọc sai chữ “trong” là đổi kết luận.</li>
-          <li>Hai góc trong cùng phía thì cộng \(180^\circ\), không phải bằng nhau.</li>
+          <li>Khi hai đường thẳng song song, hai góc trong cùng phía có tổng \(180^\circ\). Chúng chỉ bằng nhau khi mỗi góc bằng \(90^\circ\).</li>
           <li>Muốn chứng minh song song: một cặp so le trong bằng nhau, hoặc đồng vị bằng nhau, hoặc trong cùng phía cộng \(180^\circ\).</li>
         </ul>
       </div>
@@ -1321,10 +1333,10 @@ String.raw`
         { type: "mc", prompt: "Số thực bao gồm", choices: ["Số hữu tỉ và số vô tỉ", "Chỉ số hữu tỉ", "Chỉ số vô tỉ", "Số nguyên và số thập phân"], correct: 0, hint: "Tập R = Q ∪ I.", explain: "Số hữu tỉ và số vô tỉ." },
         { type: "mc", prompt: "Số 0 là", choices: ["Số thực", "Số vô tỉ", "Số nguyên dương", "Không phải số thực"], correct: 0, hint: "0 là số hữu tỉ (0/1), nên là số thực.", explain: "Số thực." },
         { type: "text", prompt: "Tìm số đối của √5.", answer: "-√5", accept: ["-√5"], hint: "Đổi dấu.", explain: "-√5." },
-      { type: "num", prompt: "Góc đồng vị 100°. Góc đồng vị khác bằng bao nhiêu độ?", answer: 100, hint: "Song song thì đồng vị bằng nhau.", explain: "100°." },
+      { type: "num", prompt: "Một cát tuyến cắt hai đường thẳng song song. Một góc bằng 100°. Góc đồng vị với nó bằng bao nhiêu độ?", answer: 100, hint: "Song song thì đồng vị bằng nhau.", explain: "100°." },
       { type: "mc", prompt: "Hai góc so le trong bằng 50° và 50°. Hai đường bị cắt", choices: ["Song song","Vuông góc","Trùng","Không nói được"], correct: 0, hint: "Dấu hiệu so le trong.", explain: "Song song." },
       { type: "num", prompt: "a ∥ b, góc so le trong 62°. Góc so le trong kia bằng bao nhiêu độ?", answer: 62, hint: "Bằng nhau.", explain: "62°." },
-      { type: "num", prompt: "Hai góc trong cùng phía, một góc 95°. Góc kia bao nhiêu độ nếu hai đường song song?", answer: 85, hint: "Kề bù.", explain: "85°." },
+      { type: "num", prompt: "Hai góc trong cùng phía, một góc 95°. Góc kia bao nhiêu độ nếu hai đường song song?", answer: 85, hint: "Hai góc trong cùng phía bù nhau.", explain: "180° − 95° = 85°. Hai góc khác đỉnh nên không kề nhau." },
     ],
   },
 {
