@@ -43,6 +43,7 @@ Original animations include Vietnamese synthetic narration and captions.
 - Chapter VI: [Proportions and direct and inverse variation](web/media/toan7-ch6/lesson.mp4) · [captions](web/media/toan7-ch6/vi.vtt)
 - Chapter VII: [Algebraic expressions and polynomials in one variable](web/media/toan7-ch7/lesson.mp4) · [captions](web/media/toan7-ch7/vi.vtt)
 - Chapter VIII: [Events and probability](web/media/toan7-ch8/lesson.mp4) · [captions](web/media/toan7-ch8/vi.vtt)
+- Chapter IX: [Triangle inequalities, distances and the four triangle centers](web/media/toan7-ch9/lesson.mp4) · [captions](web/media/toan7-ch9/vi.vtt)
 
 **Grade 9**
 

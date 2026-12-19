@@ -109,7 +109,21 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 9, title: "Quan hệ giữa các yếu tố trong một tam giác" },
+{
+  id: 9, title: "Quan hệ giữa các yếu tố trong một tam giác",
+  chapterVideo: {
+    title: "Công viên tam giác: đặt đèn và đài phun nước ở đâu?",
+    path: "media/toan7-ch9",
+    sections: [
+      [0, "Bài toán công viên"], [13.6, "Góc và cạnh đối diện"], [58.2, "Đường ngắn nhất"],
+      [83.5, "So sánh đường xiên"], [108, "Bất đẳng thức tam giác"], [123.4, "Ghép ba thanh"],
+      [144.2, "Tìm khoảng của cạnh thứ ba"], [176.9, "Trung tuyến và trọng tâm"], [212.6, "Tự luyện: tỉ số 2 : 1"],
+      [234.8, "Phân giác và tâm nội tiếp"], [271, "Trung trực và tâm ngoại tiếp"],
+      [301.5, "Đường cao và trực tâm"], [319.7, "Tam giác vuông và tù"],
+      [339.2, "Tự luyện: tam giác đều"], [363.3, "Phân biệt bốn tâm"],
+    ],
+  },
+},
 { id: 10, title: "Một số hình khối trong thực tiễn" }
 ];
 
