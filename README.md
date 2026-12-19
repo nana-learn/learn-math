@@ -41,6 +41,7 @@ Original animations include Vietnamese synthetic narration and captions.
 - Chapter IV: [Triangle congruence and perpendicular bisectors](web/media/toan7-ch4/lesson.mp4) · [captions](web/media/toan7-ch4/vi.vtt)
 - Chapter V: [Collecting data, pie charts and line graphs](web/media/toan7-ch5/lesson.mp4) · [captions](web/media/toan7-ch5/vi.vtt)
 - Chapter VI: [Proportions and direct and inverse variation](web/media/toan7-ch6/lesson.mp4) · [captions](web/media/toan7-ch6/vi.vtt)
+- Chapter VII: [Algebraic expressions and polynomials in one variable](web/media/toan7-ch7/lesson.mp4) · [captions](web/media/toan7-ch7/vi.vtt)
 
 **Grade 9**
 

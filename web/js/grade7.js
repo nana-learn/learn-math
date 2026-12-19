@@ -82,7 +82,19 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 7, title: "Biểu thức đại số và đa thức một biến" },
+{
+  id: 7, title: "Biểu thức đại số và đa thức một biến",
+  chapterVideo: {
+    title: "Nới rộng sân chơi: ghép gạch để hiểu đa thức một biến",
+    path: "media/toan7-ch7",
+    sections: [
+      [0, "Góc sân còn thiếu"], [15.4, "Lập biểu thức"], [52.8, "Điều kiện xác định"],
+      [72.8, "Ba loại gạch"], [94.1, "Hệ số và bậc"], [120.5, "Cộng đa thức"], [141, "Trừ đa thức"],
+      [174.6, "Nhân đa thức"], [207.3, "Kiểm tra diện tích"], [220.6, "Bình phương một tổng"],
+      [242.2, "Chia đa thức"], [283.6, "Tự luyện: tìm thương"], [314, "Ghi nhớ"],
+    ],
+  },
+},
 { id: 8, title: "Biến cố và xác suất" },
 { id: 9, title: "Quan hệ giữa các yếu tố trong một tam giác" },
 { id: 10, title: "Một số hình khối trong thực tiễn" }

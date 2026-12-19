@@ -1,0 +1,145 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:08.926
+Sân vuông được nới sang phải 3 m, xuống dưới 2 m.
+Diện tích tăng thêm bao nhiêu?
+
+00:00:09.686 --> 00:00:14.500
+Chỉ cần tính hai dải đất?
+Em có thấy chỗ nào còn thiếu không?
+
+00:00:15.740 --> 00:00:22.308
+Gọi cạnh sân cũ là x mét.
+Vì là độ dài nên x &gt; 0.
+
+00:00:23.068 --> 00:00:31.838
+Chiều dài mới: x + 3. Chiều rộng mới: x + 2.
+Diện tích sân mới: (x + 3)(x + 2).
+
+00:00:32.598 --> 00:00:43.153
+Thay một giá trị cụ thể của x vào biểu thức
+để tính diện tích tương ứng.
+
+00:00:43.913 --> 00:00:51.897
+Nếu x = 4 thì sân mới dài 7 m, rộng 6 m.
+Diện tích là 7 × 6 = 42 m².
+
+00:00:53.137 --> 00:00:59.356
+Với biểu thức (x + 1)/(x − 3),
+giá trị nào của x không được phép thay vào?
+
+00:01:04.956 --> 00:01:11.829
+Loại x = 3 vì mẫu bằng 0.
+Với x = 5, giá trị là 6 : 2 = 3.
+
+00:01:13.069 --> 00:01:20.603
+Ba loại gạch biểu diễn diện tích.
+Viên vuông lớn có diện tích x².
+
+00:01:21.363 --> 00:01:26.306
+Viên dài: x × 1 = x. Viên nhỏ: 1 × 1 = 1.
+Đơn vị diện tích là mét vuông.
+
+00:01:27.546 --> 00:01:33.687
+1 viên lớn, 5 viên dài và 6 viên nhỏ.
+P(x) = x² + 5x + 6.
+
+00:01:34.447 --> 00:01:42.400
+Hệ số của x là 5. Hạng tử tự do là 6.
+Hệ số của x² là 1.
+
+00:01:43.160 --> 00:01:50.786
+Bậc là số mũ lớn nhất có hệ số khác 0
+sau khi thu gọn. Ở đây bậc bằng 2.
+
+00:01:51.546 --> 00:01:59.529
+0 × x⁵ không đóng góp hạng tử nào.
+Bậc của đa thức vẫn là 2.
+
+00:02:00.769 --> 00:02:05.711
+Cộng đa thức: xếp các hạng tử đồng dạng
+vào cùng một cột.
+
+00:02:06.471 --> 00:02:11.812
+3x + 2x = 5x. Còn 4 + 2 = 6.
+Viên vuông lớn vẫn giữ nguyên.
+
+00:02:12.572 --> 00:02:20.075
+Chỉ gộp các hạng tử đồng dạng.
+Không gộp x² và x thành một hạng tử.
+
+00:02:21.315 --> 00:02:30.520
+Thử bỏ ngoặc trong phép trừ:
+(x² + 4x) − (x² − x + 2).
+
+00:02:36.120 --> 00:02:46.367
+Đổi dấu cả ba hạng tử trong ngoặc sau:
+−(x² − x + 2) = −x² + x − 2.
+
+00:02:47.127 --> 00:02:53.676
+x² và −x² triệt tiêu. 4x + x = 5x.
+Kết quả: 5x − 2.
+
+00:02:54.916 --> 00:03:02.210
+Ghép gạch vào sân để hiểu phép nhân
+(x + 3)(x + 2).
+
+00:03:02.970 --> 00:03:09.669
+Sân cũ: x². Dải bên phải: 3x.
+Dải phía dưới: 2x.
+
+00:03:10.429 --> 00:03:17.151
+Góc còn thiếu: 3 cột, mỗi cột 2 ô.
+Phải thêm 3 × 2 = 6 viên nhỏ.
+
+00:03:17.911 --> 00:03:26.874
+Sân mới: x² + 5x + 6.
+Phần tăng thêm: 5x + 6.
+
+00:03:27.634 --> 00:03:39.666
+Với x = 4, diện tích tăng 42 − 16 = 26 m².
+Công thức cũng cho 5 × 4 + 6 = 26.
+
+00:03:40.906 --> 00:03:48.766
+Nếu mỗi chiều nới thêm 2 m,
+(x + 2)² có bằng x² + 4 không?
+
+00:03:54.366 --> 00:04:01.282
+Còn hai dải, mỗi dải có diện tích 2x.
+(x + 2)² = x² + 4x + 4.
+
+00:04:02.522 --> 00:04:10.660
+Biết diện tích và một cạnh, tìm cạnh kia:
+(x² + 5x + 6) : (x + 2).
+
+00:04:11.420 --> 00:04:20.553
+Chia hạng tử bậc cao nhất: x² : x = x.
+Hạng tử đầu của thương là x.
+
+00:04:21.313 --> 00:04:28.425
+Nhân: x(x + 2) = x² + 2x.
+Trừ phần vừa ghép khỏi đa thức ban đầu.
+
+00:04:29.185 --> 00:04:34.030
+Còn 3x + 6. Xếp thành 3 cột cao x + 2.
+Hạng tử tiếp theo của thương là 3.
+
+00:04:34.790 --> 00:04:42.682
+Thương x + 3, dư 0. Kiểm tra:
+(x + 3)(x + 2) = x² + 5x + 6.
+
+00:04:43.922 --> 00:04:51.818
+Tự luyện: Tìm thương của
+(x² + 7x + 10) : (x + 2).
+
+00:04:57.418 --> 00:05:03.962
+Trừ x² + 2x, còn 5x + 10.
+Phần này xếp được mấy cột?
+
+00:05:04.722 --> 00:05:13.087
+5x + 10 = 5(x + 2), nên thương là x + 5.
+Kiểm tra: (x + 5)(x + 2) = x² + 7x + 10.
+
+00:05:14.327 --> 00:05:22.566
+Cộng trừ: gom cùng loại. Nhân: ghép đủ các phần.
+Chia: tách từng phần, rồi nhân lại để kiểm tra.
