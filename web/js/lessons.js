@@ -72,7 +72,19 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 7, title: "Tần số và tần số tương đối" },
+  {
+    id: 7, title: "Tần số và tần số tương đối",
+    chapterVideo: {
+      title: "Cùng đi giày cỡ 39: nhóm nào có tỉ lệ cao hơn?",
+      path: "media/toan9-ch7",
+      sections: [
+        [0, "6 bạn hay 9 bạn?"], [19.8, "Đếm theo cỡ giày"], [47.9, "Bảng tần số"],
+        [65.5, "Biểu đồ cột và đoạn thẳng"], [89.6, "So sánh hai nhóm"], [126.4, "Tần số tương đối"],
+        [154, "Ghép nhóm chiều cao"], [173.3, "158 cm thuộc nhóm nào?"],
+        [191.4, "Bảng và biểu đồ ghép nhóm"], [225.7, "Tự luyện"],
+      ],
+    },
+  },
   { id: 8, title: "Xác suất của biến cố trong một số mô hình xác suất đơn giản" },
   { id: 9, title: "Đường tròn ngoại tiếp và đường tròn nội tiếp" },
   { id: 10, title: "Một số hình khối trong thực tiễn" },
@@ -3268,8 +3280,11 @@ const LESSONS = [
       <div class="example">
         <p><strong>Ví dụ.</strong> Chiều cao 40 học sinh lớp 9C, ghép nhóm [155; 158), [158; 161), [161; 164), [164; 167): tần số \(m_1 = 5,\ m_2 = 12,\ m_3 = 15,\ m_4 = 8\), tổng \(n = 40\).</p>
         <table>
-          <tr><th>Chiều cao (cm)</th><td>[155; 158)</td><td>[158; 161)</td><td>[161; 164)</td><td>[164; 167)</td></tr>
-          <tr><td>Tần số tương đối</td><td>12,5%</td><td>30%</td><td>37,5%</td><td>20%</td></tr>
+          <tr><th scope="col">Chiều cao (cm)</th><th scope="col">Tần số tương đối</th></tr>
+          <tr><th scope="row">[155; 158)</th><td>12,5%</td></tr>
+          <tr><th scope="row">[158; 161)</th><td>30%</td></tr>
+          <tr><th scope="row">[161; 164)</th><td>37,5%</td></tr>
+          <tr><th scope="row">[164; 167)</th><td>20%</td></tr>
         </table>
       </div>
       <div class="idea">
@@ -3302,8 +3317,12 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội, câu I.1.</strong> Năm 2026, chiều cao 50 học sinh lớp 6 (cm):</p>
         <table>
-          <tr><th>Chiều cao</th><td>\([140;\ 145)\)</td><td>\([145;\ 150)\)</td><td>\([150;\ 155)\)</td><td>\([155;\ 160)\)</td><td>\([160;\ 165)\)</td></tr>
-          <tr><th>Số học sinh</th><td>10</td><td>18</td><td>14</td><td>6</td><td>2</td></tr>
+          <tr><th scope="col">Chiều cao (cm)</th><th scope="col">Số học sinh</th></tr>
+          <tr><th scope="row">\([140;\ 145)\)</th><td>10</td></tr>
+          <tr><th scope="row">\([145;\ 150)\)</th><td>18</td></tr>
+          <tr><th scope="row">\([150;\ 155)\)</th><td>14</td></tr>
+          <tr><th scope="row">\([155;\ 160)\)</th><td>6</td></tr>
+          <tr><th scope="row">\([160;\ 165)\)</th><td>2</td></tr>
         </table>
       <figure class="figure">
         <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ cột tần số tương đối ghép nhóm chiều cao">
