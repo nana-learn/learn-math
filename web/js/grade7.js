@@ -40,7 +40,20 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 4, title: "Tam giác bằng nhau" },
+{
+  id: 4, title: "Tam giác bằng nhau",
+  chapterVideo: {
+    title: "Hai khung mái nhà: đo những gì để hai tam giác trùng khít?",
+    path: "media/toan7-ch4",
+    sections: [
+      [0, "Ba góc đã đủ chưa?"], [25.2, "Tổng ba góc"], [56.8, "Tự luyện: góc thứ ba"], [77.7, "Góc ngoài"],
+      [96.5, "Đỉnh tương ứng"], [113.6, "Cạnh – góc – cạnh"], [138.2, "Khi góc không xen giữa"],
+      [156.2, "Góc – cạnh – góc"], [178.1, "Cạnh – cạnh – cạnh"], [210.5, "Tam giác vuông"],
+      [242, "Cạnh huyền và góc nhọn"], [253.4, "Tam giác cân"], [280.4, "Đường trung trực"],
+      [298.4, "Tự luyện: góc ở đáy"],
+    ],
+  },
+},
 { id: 5, title: "Thu thập và biểu diễn dữ liệu" },
 { id: 6, title: "Tỉ lệ thức và đại lượng tỉ lệ" },
 { id: 7, title: "Biểu thức đại số và đa thức một biến" },
