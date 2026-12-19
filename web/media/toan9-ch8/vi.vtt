@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:06.699
+Gieo hai con xúc xắc và cộng số chấm.
+Tổng 7 hay tổng 12 dễ xuất hiện hơn?
+
+00:00:07.459 --> 00:00:12.488
+Mỗi tổng chỉ là một con số.
+Có bao nhiêu cách tạo ra từng tổng?
+
+00:00:18.088 --> 00:00:24.125
+Trước khi tung đồng xu, ta chưa biết
+mặt nào sẽ xuất hiện.
+
+00:00:24.885 --> 00:00:30.816
+Ta biết hai khả năng: sấp hoặc ngửa.
+Tung đồng xu là một phép thử ngẫu nhiên.
+
+00:00:31.576 --> 00:00:37.869
+Tung hai lần và ghi theo thứ tự.
+Vẽ hai nhánh cho lần tung đầu tiên.
+
+00:00:38.629 --> 00:00:44.096
+Dù lần đầu là sấp hay ngửa, lần thứ hai
+vẫn có hai khả năng. Mỗi nhánh tách làm đôi.
+
+00:00:44.856 --> 00:00:54.516
+Đi theo từng đường, ta được 4 kết quả.
+Tập mọi kết quả có thể là không gian mẫu Ω.
+
+00:00:55.276 --> 00:01:02.946
+SN khác NS. Cả hai đều có một lần ngửa,
+nhưng thứ tự khác nhau.
+
+00:01:04.186 --> 00:01:12.418
+Đồng xu cân đối, hai lần tung độc lập.
+Cả 4 kết quả đều có khả năng như nhau.
+
+00:01:13.178 --> 00:01:17.663
+Biến cố E: Có ít nhất một lần ngửa.
+Em chọn những ô nào?
+
+00:01:23.263 --> 00:01:31.467
+Chỉ loại SS. Còn 3 kết quả thuận lợi:
+SN, NS và cả NN.
+
+00:01:32.707 --> 00:01:41.159
+Khi các kết quả đồng khả năng, xác suất bằng
+số kết quả thuận lợi chia cho tổng số kết quả.
+
+00:01:41.919 --> 00:01:50.356
+3 trong 4 ô được chọn.
+P(E) = 3/4 = 75%.
+
+00:01:51.116 --> 00:01:57.483
+Nếu đồng xu lệch, 4 kết quả không đồng khả năng.
+Ở đây diện tích mỗi ô biểu thị xác suất.
+
+00:01:58.723 --> 00:02:04.251
+Lan gieo một con xúc xắc.
+6 hàng ứng với 6 mặt.
+
+00:02:05.011 --> 00:02:10.561
+Hòa tung một đồng xu. Mỗi hàng có 2 ô.
+Có tất cả 6 × 2 = 12 kết quả.
+
+00:02:11.321 --> 00:02:18.701
+Xúc xắc và đồng xu cân đối, độc lập.
+Ta muốn số chấm chẵn và đồng xu ngửa.
+
+00:02:19.461 --> 00:02:23.801
+Giữ các hàng 2, 4 và 6. Trong mỗi hàng đó,
+chỉ lấy ô thuộc cột ngửa.
+
+00:02:24.561 --> 00:02:29.595
+Có 3 kết quả thuận lợi trong 12 kết quả.
+Xác suất là 3/12 = 1/4.
+
+00:02:30.835 --> 00:02:37.716
+Thay đồng xu bằng xúc xắc thứ hai.
+Hai con đều cân đối và được gieo độc lập.
+
+00:02:38.476 --> 00:02:46.247
+Hàng: xúc xắc xanh. Cột: xúc xắc vàng.
+6 × 6 = 36 ô đồng khả năng.
+
+00:02:47.007 --> 00:02:51.479
+Ghi tổng số chấm vào mỗi ô.
+Hàng 2, cột 5: 2 + 5 = 7.
+
+00:02:52.239 --> 00:02:58.535
+Tổng 12 chỉ có một cách: 6 + 6.
+Xác suất là 1/36.
+
+00:02:59.295 --> 00:03:06.407
+Tổng 7: 1 + 6, 2 + 5, 3 + 4.
+Đừng quên cả 3 cách đổi chỗ nữa.
+
+00:03:07.167 --> 00:03:14.610
+6 ô cùng nằm trên một đường chéo.
+Xuống 1 hàng, sang trái 1 cột: tổng không đổi.
+
+00:03:15.850 --> 00:03:22.331
+Gom những ô có cùng tổng thành từng cột.
+Vì sao cột ở giữa cao nhất?
+
+00:03:23.091 --> 00:03:30.348
+P(tổng 7) = 6/36. P(tổng 12) = 1/36.
+Tổng 7 có xác suất lớn gấp 6 lần.
+
+00:03:31.108 --> 00:03:37.768
+Có 11 tổng từ 2 đến 12, nhưng chúng
+không đồng khả năng.
+
+00:03:39.008 --> 00:03:44.978
+Đến lượt em. Xác suất để ít nhất một con
+ra 6 chấm là bao nhiêu?
+
+00:03:50.578 --> 00:03:55.868
+Hàng cuối có 6 ô. Cột cuối cũng có 6 ô.
+Ô nào được chọn cả hai lần?
+
+00:03:56.628 --> 00:04:03.860
+Ô (6; 6) chỉ được đếm một lần.
+Có 6 + 6 − 1 = 11 ô thuận lợi.
+
+00:04:04.620 --> 00:04:12.017
+Xác suất là 11/36. Kiểm tra bằng cách
+đếm những ô còn lại nhé.
+
+00:04:13.257 --> 00:04:24.401
+Không có mặt 6: 5 × 5 = 25 ô.
+36 − 25 = 11 ô có ít nhất một mặt 6.
+
+00:04:25.641 --> 00:04:33.694
+Liệt kê đủ, kiểm tra tính đồng khả năng,
+rồi đếm mỗi kết quả thuận lợi đúng một lần.

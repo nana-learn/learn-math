@@ -85,7 +85,19 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 8, title: "Xác suất của biến cố trong một số mô hình xác suất đơn giản" },
+  {
+    id: 8, title: "Xác suất của biến cố trong một số mô hình xác suất đơn giản",
+    chapterVideo: {
+      title: "Gieo hai xúc xắc: vì sao tổng 7 dễ xuất hiện hơn tổng 12?",
+      path: "media/toan9-ch8",
+      sections: [
+        [0, "Tổng 7 hay tổng 12?"], [17.8, "Phép thử ngẫu nhiên"], [31.3, "Sơ đồ cây và không gian mẫu"],
+        [63.9, "Kết quả thuận lợi"], [92.4, "Công thức xác suất"], [110.8, "Đồng xu lệch"],
+        [118.4, "Xúc xắc và đồng xu"], [150.5, "Bảng 36 kết quả"], [195.5, "So sánh các tổng"],
+        [218.7, "Tự luyện: ít nhất một mặt 6"],
+      ],
+    },
+  },
   { id: 9, title: "Đường tròn ngoại tiếp và đường tròn nội tiếp" },
   { id: 10, title: "Một số hình khối trong thực tiễn" },
 
@@ -3453,7 +3465,12 @@ const LESSONS = [
         </ul>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> Bạn Lan gieo một xúc xắc, bạn Hoà gieo một đồng xu. Kết quả là (số chấm; mặt): \(\Omega = \{(1;\ S); (2;\ S); \dots; (6;\ S); (1;\ N); \dots; (6;\ N)\}\). Không gian mẫu có 12 phần tử.</p>
+        <p><strong>Ví dụ.</strong> Lan gieo một con xúc xắc, Hoà tung một đồng xu. Ghi mỗi kết quả thành một cặp (số chấm; mặt đồng xu). Đọc lần lượt hai cột trong bảng trên:</p>
+        <ul>
+          <li>Mặt sấp: \((1; S), (2; S), \dots, (6; S)\).</li>
+          <li>Mặt ngửa: \((1; N), (2; N), \dots, (6; N)\).</li>
+        </ul>
+        <p>Mỗi cột có 6 kết quả và hai cột không trùng nhau. Vậy không gian mẫu \(\Omega\) có \(6 + 6 = 12\) phần tử.</p>
       </div>
       
       <details class="check">

@@ -40,6 +40,7 @@ Grade 9 has original animations with Vietnamese synthetic narration and captions
 - Chapter V: [Circles, arcs, sectors and tangency](web/media/toan9-ch5/lesson.mp4) · [captions](web/media/toan9-ch5/vi.vtt)
 - Chapter VI: [Parabolas, quadratic equations and Viète’s theorem](web/media/toan9-ch6/lesson.mp4) · [captions](web/media/toan9-ch6/vi.vtt)
 - Chapter VII: [Frequency, relative frequency and grouped data](web/media/toan9-ch7/lesson.mp4) · [captions](web/media/toan9-ch7/vi.vtt)
+- Chapter VIII: [Sample spaces and probability with coins and dice](web/media/toan9-ch8/lesson.mp4) · [captions](web/media/toan9-ch8/vi.vtt)
 
 A `chapterVideo` entry in `web/js/lessons.js` shares the local player and chapter timestamps across the chapter and its lessons. Narration: [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)) via sherpa-onnx 2.0.4, language `vi`, speaker 3. The Vietnamese narration and captions are timed to the original animation.
 
