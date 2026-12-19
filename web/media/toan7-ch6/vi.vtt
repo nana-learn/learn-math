@@ -1,0 +1,141 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:10.224
+Tiệm bánh tăng gấp đôi số lò nướng.
+Số bánh gấp đôi hay thời gian còn một nửa?
+
+00:00:10.984 --> 00:00:17.639
+Cả hai đều có thể đúng.
+Đại lượng nào được giữ nguyên?
+
+00:00:18.879 --> 00:00:26.915
+3 chiếc bánh cùng giá hết 45 nghìn đồng.
+Mua 5 chiếc thì hết bao nhiêu?
+
+00:00:27.675 --> 00:00:36.088
+45 : 3 = 15 nghìn đồng mỗi chiếc.
+5 × 15 = 75 nghìn đồng.
+
+00:00:37.328 --> 00:00:44.185
+Tử số: tiền tính theo nghìn đồng.
+Mẫu số: số bánh. Hai tỉ số cùng cho đơn giá.
+
+00:00:44.945 --> 00:00:53.479
+Tỉ lệ thức là đẳng thức của hai tỉ số.
+Các mẫu số phải khác 0.
+
+00:00:54.239 --> 00:00:59.704
+Vì sao được nhân chéo?
+Nhân cả hai vế với tích của hai mẫu.
+
+00:01:00.464 --> 00:01:08.475
+Bên trái rút gọn cho 3, bên phải cho 5.
+Mỗi tử nhân với mẫu bên kia.
+
+00:01:09.715 --> 00:01:14.975
+Gọi x là số tiền mua 5 chiếc bánh,
+tính theo nghìn đồng.
+
+00:01:15.735 --> 00:01:23.927
+Nhân chéo: 3x = 45 × 5.
+Chia hai vế cho 3, được x = 75.
+
+00:01:25.167 --> 00:01:30.826
+Chia 36 chiếc bánh cho 3 nhóm
+theo tỉ lệ 2 : 3 : 7.
+
+00:01:31.586 --> 00:01:36.578
+2, 3 và 7 là số phần, chưa phải số bánh.
+Mỗi phần có cùng số bánh.
+
+00:01:37.338 --> 00:01:40.817
+Có tất cả bao nhiêu phần?
+Mỗi phần có mấy chiếc bánh?
+
+00:01:46.417 --> 00:01:54.544
+2 + 3 + 7 = 12 phần.
+36 : 12 = 3 chiếc mỗi phần.
+
+00:01:55.304 --> 00:02:02.649
+Nhóm A: 2 × 3 = 6. Nhóm B: 3 × 3 = 9.
+Nhóm C: 7 × 3 = 21 chiếc.
+
+00:02:03.889 --> 00:02:10.505
+Chia số bánh của từng nhóm cho số phần.
+6/2 = 9/3 = 21/7 = 3.
+
+00:02:11.265 --> 00:02:16.315
+Dãy tỉ số bằng nhau: gộp 3 nhóm vẫn được
+36 chiếc chia cho 12 phần, tức 3 chiếc mỗi phần.
+
+00:02:17.075 --> 00:02:24.158
+Lấy tổng các tử chia cho tổng các mẫu.
+Không phải cộng ba phân số.
+
+00:02:25.398 --> 00:02:34.140
+Đơn giá cố định: 15 nghìn đồng mỗi chiếc.
+Tăng số bánh từ 1 lên 2 rồi lên 4.
+
+00:02:34.900 --> 00:02:41.053
+Số bánh gấp đôi, tiền bánh cũng gấp đôi.
+Tiền bánh tỉ lệ thuận với số bánh.
+
+00:02:41.813 --> 00:02:51.334
+Tỉ lệ thuận: y = kx. Khi x khác 0,
+thương y/x không đổi. Ở đây k = 15.
+
+00:02:52.574 --> 00:03:00.693
+Thêm phí giao hàng 10 nghìn đồng mỗi đơn.
+Tổng tiền còn tỉ lệ thuận với số bánh không?
+
+00:03:06.293 --> 00:03:14.234
+1 chiếc: 15 + 10 = 25 nghìn đồng.
+2 chiếc: 30 + 10 = 40, không phải 50 nghìn.
+
+00:03:14.994 --> 00:03:23.896
+25 : 1 = 25, còn 40 : 2 = 20.
+Cùng tăng chưa đủ để kết luận tỉ lệ thuận.
+
+00:03:25.136 --> 00:03:33.844
+Các lò chạy cùng lúc, không nghỉ giữa các mẻ.
+Mỗi lò nướng 1 khay mỗi giờ.
+
+00:03:34.604 --> 00:03:43.351
+Cùng 3 giờ: 2 lò nướng 6 khay, 4 lò nướng 12 khay.
+Số khay tỉ lệ thuận với số lò.
+
+00:03:44.591 --> 00:03:53.816
+Đơn hàng chỉ cần đúng 36 khay.
+Lần này giữ nguyên số khay, không giữ thời gian.
+
+00:03:54.576 --> 00:04:03.342
+Mỗi hàng là 1 lò, mỗi cột là 1 giờ.
+4 lò cần 9 giờ: 4 × 9 = 36 khay.
+
+00:04:04.102 --> 00:04:10.776
+Xếp lại 36 khay thành 6 hàng.
+6 lò chỉ cần 6 giờ.
+
+00:04:11.536 --> 00:04:19.849
+Hình chữ nhật đổi dáng, số ô không đổi.
+Số lò × số giờ = 36.
+
+00:04:21.089 --> 00:04:28.993
+Tỉ lệ nghịch: xy = k. Với cùng đơn hàng,
+gấp đôi số lò thì thời gian còn một nửa.
+
+00:04:29.753 --> 00:04:36.476
+Vẫn đơn hàng 36 khay.
+Nếu có 9 lò thì cần mấy giờ?
+
+00:04:42.076 --> 00:04:50.570
+36 : 9 = 4 giờ.
+Kiểm tra: 9 × 4 = 36 khay.
+
+00:04:51.810 --> 00:05:01.617
+Gấp đôi số lò: cùng thời gian thì gấp đôi số khay.
+Cùng số khay thì thời gian còn một nửa.
+
+00:05:02.377 --> 00:05:12.729
+Đại lượng nào không đổi?
+Tỉ lệ thuận: thương. Tỉ lệ nghịch: tích.

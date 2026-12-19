@@ -68,7 +68,20 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 6, title: "Tỉ lệ thức và đại lượng tỉ lệ" },
+{
+  id: 6, title: "Tỉ lệ thức và đại lượng tỉ lệ",
+  chapterVideo: {
+    title: "Tiệm bánh gấp đôi số lò: gấp đôi số bánh hay giảm nửa thời gian?",
+    path: "media/toan7-ch6",
+    sections: [
+      [0, "Điều gì được giữ nguyên?"], [18.6, "Tỉ lệ thức và đơn giá"], [53.9, "Vì sao nhân chéo?"],
+      [69.4, "Tìm x"], [84.9, "Chia 36 chiếc bánh"], [97, "Tự luyện: tính một phần"],
+      [123.6, "Dãy tỉ số bằng nhau"], [145.1, "Tỉ lệ thuận"], [172.3, "Thêm phí giao hàng"],
+      [204.8, "Cùng thời gian"], [224.3, "Tỉ lệ nghịch"], [269.4, "Tự luyện: 9 lò nướng"],
+      [291.5, "So sánh thuận và nghịch"],
+    ],
+  },
+},
 { id: 7, title: "Biểu thức đại số và đa thức một biến" },
 { id: 8, title: "Biến cố và xác suất" },
 { id: 9, title: "Quan hệ giữa các yếu tố trong một tam giác" },
@@ -2471,7 +2484,7 @@ String.raw`
 <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>5 kg gạo giá 80 nghìn: 8 kg giá bao nhiêu? <em>— \(128\) nghìn. \(k = 80/5 = 16\) nghìn/kg, \(8 \cdot 16 = 128\).</em></p>
-        <p>2 công nhân làm xong trong 6 ngày: 4 công nhân xong trong 12 ngày đúng không? <em>— Không. Số người với số ngày thường tỉ lệ nghịch, bài sau; thuận thì gấp người làm giảm ngày.</em></p>
+        <p>2 công nhân làm xong một việc trong 6 ngày. Nếu 4 công nhân có cùng năng suất và chia đều công việc thì cần 12 ngày đúng không? <em>— Không. Khối lượng công việc không đổi nên số người và số ngày tỉ lệ nghịch. Gấp đôi số người thì thời gian còn một nửa: 3 ngày.</em></p>
       </details>
 <div class="memory"><p><strong>Nhìn lại.</strong> Tỉ lệ thuận: thương y/x không đổi. Gấp x thì gấp y.</p></div>
     `,
@@ -2492,11 +2505,11 @@ String.raw`
     title: "Đại lượng tỉ lệ nghịch",
     video: "",
 
-    spoken: "y tỉ lệ nghịch với x khi xy = k, k không đổi. Gấp x thì y giảm còn một nửa.",
+    spoken: "y tỉ lệ nghịch với x khi tích của chúng là một hằng số khác không. Nếu x gấp đôi thì y bằng một nửa giá trị ban đầu.",
 
     youtube: "",
 
-    summary: "y tỉ lệ nghịch với x khi xy = k, k không đổi. Gấp x thì y giảm còn một nửa.",
+    summary: "Tỉ lệ nghịch: xy = k, với k không đổi và khác 0. Nếu x gấp đôi thì y bằng một nửa giá trị ban đầu.",
     body: `
 ` +
 String.raw`
@@ -2526,16 +2539,16 @@ String.raw`
         <figcaption>4 máy × 9 giờ = 36 máy-giờ. 6 máy cần 36/6 = 6 giờ: gấp rưỡi số máy thì thời gian còn 2/3.</figcaption>
       </figure>
 <div class="definition">
-        <p>Đại lượng \(y\) <strong>tỉ lệ nghịch</strong> với đại lượng \(x\) theo hệ số \(k \neq 0\) nếu \(xy = k\). Tích không đổi; gấp \(x\) lên thì \(y\) giảm còn một phần.</p>
+        <p>Đại lượng \(y\) <strong>tỉ lệ nghịch</strong> với đại lượng \(x\) theo hệ số \(k \neq 0\) nếu \(xy = k\). Tích không đổi: nếu nhân \(x\) với một số dương thì phải chia \(y\) cho chính số đó.</p>
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> Tỉ lệ nghịch: \(xy=k\). Gấp \(x\) thì \(y\) còn một nửa. Số người và số ngày cùng một việc thường nghịch.</p>
+        <p><strong>Kĩ năng sách bài tập.</strong> Tỉ lệ nghịch: \(xy=k\). Gấp đôi \(x\) thì \(y\) còn một nửa. Số người và số ngày cùng một việc thường nghịch.</p>
       </div>
 <div class="warn">
         <p><strong>Thuận hay nghịch, đừng nhầm.</strong></p>
         <ul>
-          <li>Tỉ lệ nghịch là tích không đổi \(xy = k\), không phải thương. Gấp \(x\) lên thì \(y\) giảm xuống còn một phần.</li>
+          <li>Tỉ lệ nghịch là tích không đổi \(xy = k\), không phải thương. Chẳng hạn, nếu \(x\) gấp ba thì \(y\) bằng một phần ba giá trị ban đầu.</li>
           <li>Không nhân cả hai đại lượng: 6 người làm xong trong 10 ngày, 5 người cần \(6 \cdot 10 / 5 = 12\) ngày, không phải \(5 \cdot 10\).</li>
           <li>Lập tích “máy-giờ” hay “người-ngày” trước: 4 máy × 9 giờ = 36, rồi chia cho số máy mới.</li>
           <li>Gấp rưỡi số máy thì thời gian còn \(2/3\): kiểm tra xem đã dùng đúng hướng nghịch chưa.</li>
