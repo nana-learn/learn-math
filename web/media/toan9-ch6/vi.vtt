@@ -1,0 +1,141 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:08.893
+Mảnh vườn hình chữ nhật có diện tích 15 m².
+Chiều dài hơn chiều rộng 2 m. Mỗi cạnh dài bao nhiêu?
+
+00:00:09.653 --> 00:00:15.969
+Khi tính, ta sẽ tìm được hai số.
+Vì sao chỉ một số dùng được?
+
+00:00:17.209 --> 00:00:23.670
+Gọi chiều rộng là x mét, với x &gt; 0.
+Chiều dài là (x + 2) mét.
+
+00:00:24.430 --> 00:00:30.386
+Cắt riêng phần dài thêm 2 m. Ta còn một hình
+vuông có diện tích bằng bình phương chiều rộng.
+
+00:00:31.626 --> 00:00:38.634
+Cạnh hình vuông tăng từ 1 lên 2 rồi lên 3.
+Diện tích lần lượt là 1, 4 và 9.
+
+00:00:39.394 --> 00:00:47.621
+Đưa các cặp số lên hệ trục tọa độ.
+Mỗi điểm cho biết cạnh và diện tích tương ứng.
+
+00:00:48.381 --> 00:00:55.505
+Ta còn bình phương được cả số âm.
+Âm 3 và 3 đều có bình phương bằng 9.
+
+00:00:56.265 --> 00:01:04.824
+Nửa trái là ảnh của nửa phải qua trục tung.
+Đường cong này gọi là parabol.
+
+00:01:05.584 --> 00:01:11.951
+Nhân mỗi giá trị y với 2, độ cao tăng gấp đôi.
+Đồ thị trông hẹp hơn.
+
+00:01:12.711 --> 00:01:19.115
+Đổi dấu thì đường cong lật xuống dưới.
+Đỉnh vẫn ở gốc tọa độ.
+
+00:01:20.355 --> 00:01:27.514
+Dải đất thêm vào có hai cạnh là 2 m và x mét,
+nên diện tích là 2x mét vuông.
+
+00:01:28.274 --> 00:01:34.644
+Cộng hai phần diện tích, ta được
+x² + 2x = 15.
+
+00:01:35.404 --> 00:01:40.183
+Chuyển 15 sang trái: x² + 2x − 15 = 0.
+Đây là phương trình bậc hai một ẩn.
+
+00:01:41.423 --> 00:01:48.331
+Có thể ghép thành hình vuông không?
+Ta chia dải đất thành hai phần bằng nhau.
+
+00:01:49.091 --> 00:01:55.738
+Giữ một dải bên phải, xoay dải kia rồi đặt
+xuống dưới. Góc nào còn thiếu?
+
+00:01:56.498 --> 00:02:04.052
+Chỗ trống là ô vuông cạnh 1 m.
+Bù thêm ô này, diện tích tăng từ 15 lên 16 m².
+
+00:02:04.812 --> 00:02:11.038
+Cạnh mới bằng x + 1.
+Vậy (x + 1)² = 16.
+
+00:02:12.278 --> 00:02:18.044
+Những số nào bình phương lên bằng 16?
+Có hai số: 4 và −4.
+
+00:02:18.804 --> 00:02:25.080
+Trừ 1 ở cả hai trường hợp, ta được
+hai nghiệm x = 3 và x = −5.
+
+00:02:26.320 --> 00:02:34.522
+Mỗi nghiệm là hoành độ của một giao điểm
+giữa parabol y = x² và đường thẳng y = 15 − 2x.
+
+00:02:35.282 --> 00:02:42.654
+Hạ đường thẳng xuống. Hai giao điểm tiến lại
+gần nhau rồi nhập làm một. Ta có nghiệm kép.
+
+00:02:43.414 --> 00:02:49.719
+Hạ thấp hơn nữa, không còn giao điểm nào.
+Phương trình lúc này không có nghiệm thực.
+
+00:02:50.959 --> 00:02:57.636
+Làm sao biết số nghiệm mà không cần vẽ?
+Ta cũng hoàn thành bình phương như với mảnh vườn.
+
+00:02:58.396 --> 00:03:03.249
+Vế trái là một bình phương. Vế phải là biệt thức
+Δ = b² − 4ac. Dấu của Δ quyết định số nghiệm thực.
+
+00:03:04.009 --> 00:03:10.262
+Δ &gt; 0: hai nghiệm phân biệt. Δ = 0: nghiệm kép.
+Δ &lt; 0: không có nghiệm thực.
+
+00:03:11.502 --> 00:03:18.015
+Khi Δ ≥ 0, lấy căn rồi giải tiếp, ta có
+công thức nghiệm. Hai dấu ứng với hai nhánh.
+
+00:03:18.775 --> 00:03:27.687
+Với x² + 2x − 15 = 0, ta có Δ = 64,
+nên √Δ = 8.
+
+00:03:28.447 --> 00:03:36.503
+(−2 + 8) : 2 = 3 và (−2 − 8) : 2 = −5.
+Đúng như trước.
+
+00:03:37.743 --> 00:03:45.471
+Hai nghiệm có tổng là −2, tích là −15.
+Em nhận ra hai số này không?
+
+00:03:46.231 --> 00:03:53.866
+Nhân hai ngoặc: hệ số của x là số đối của
+tổng hai nghiệm, còn số cuối là tích của chúng.
+
+00:03:54.626 --> 00:04:03.090
+Với phương trình tổng quát, chia hai vế cho a
+trước khi so hệ số. Đó là định lí Viète.
+
+00:04:04.330 --> 00:04:10.073
+Chiều rộng không thể âm, nên ta nhận 3 m.
+Chiều dài là 5 m.
+
+00:04:10.833 --> 00:04:17.810
+Kiểm tra: 3 × 5 = 15 và 5 − 3 = 2.
+Cả hai điều kiện đều đúng.
+
+00:04:19.050 --> 00:04:28.583
+Đến lượt em. Diện tích là 24 m², chiều dài
+vẫn hơn chiều rộng 2 m. Chiều rộng bằng bao nhiêu?
+
+00:04:34.183 --> 00:04:42.398
+Thêm một ô vuông, ta được 25 m². Cạnh mới
+là 5 m. Vậy chiều rộng ban đầu là 4 m.

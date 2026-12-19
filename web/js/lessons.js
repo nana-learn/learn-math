@@ -59,7 +59,19 @@ const CHAPTERS = [
       ],
     },
   },
-  { id: 6, title: "Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn" },
+  {
+    id: 6, title: "Hàm số y = ax² (a ≠ 0). Phương trình bậc hai một ẩn",
+    chapterVideo: {
+      title: "Từ mảnh vườn đến parabol: vì sao có hai nghiệm mà chỉ một chiều rộng?",
+      path: "media/toan9-ch6",
+      sections: [
+        [0, "Bài toán mảnh vườn"], [31.3, "Đồ thị parabol"], [80, "Lập phương trình"],
+        [101.1, "Hoàn thành bình phương"], [146, "Giao điểm và nghiệm"], [170.6, "Biệt thức Δ"],
+        [191.2, "Công thức nghiệm"], [217.4, "Định lí Viète"], [244, "Kiểm tra điều kiện"],
+        [258.7, "Tự luyện"],
+      ],
+    },
+  },
   { id: 7, title: "Tần số và tần số tương đối" },
   { id: 8, title: "Xác suất của biến cố trong một số mô hình xác suất đơn giản" },
   { id: 9, title: "Đường tròn ngoại tiếp và đường tròn nội tiếp" },
@@ -2556,7 +2568,7 @@ const LESSONS = [
         <p><strong>Hiểu nhanh.</strong> Vì \((-x)^2 = x^2\) nên hai điểm \((x;\ y)\) và \((-x;\ y)\) luôn cùng nằm trên đồ thị, đối xứng nhau qua trục \(Oy\). Vì vậy chỉ cần tính \(y\) cho \(x \geq 0\), vẽ nửa bên phải rồi <em>gương</em> sang trái. Vẽ nên có ít nhất 5 điểm: gốc \(O\) và hai cặp điểm đối xứng.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> Vẽ đồ thị \(y = -2x^2\): lập bảng \(x = -2; -1; 0; 1; 2\) được \(y = -8; -2; 0; -2; -8\). Năm điểm \((-2; -8), (-1; -2), (0; 0), (1; -2), (2; -8)\) nối lại cho parabol hướng xuống. Tìm điểm có tung độ \(-\tfrac{1}{2}\): \(-2x^2 = -\tfrac{1}{2} \Rightarrow x = \pm\tfrac{1}{2}\), hai điểm đối xứng qua \(Oy\).</p>
+        <p><strong>Ví dụ.</strong> Vẽ đồ thị \(y = -2x^2\): lập bảng \(x = -2; -1; 0; 1; 2\) được \(y = -8; -2; 0; -2; -8\). Vẽ đường cong trơn qua năm điểm \((-2; -8)\), \((-1; -2)\), \((0; 0)\), \((1; -2)\) và \((2; -8)\), ta được parabol mở xuống. Tìm điểm có tung độ \(-\tfrac{1}{2}\): \(-2x^2 = -\tfrac{1}{2} \Rightarrow x = \pm\tfrac{1}{2}\), hai điểm đối xứng qua \(Oy\).</p>
       </div>
       
       <details class="check">
