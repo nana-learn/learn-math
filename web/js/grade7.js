@@ -95,7 +95,20 @@ const G7_CHAPTERS = [
     ],
   },
 },
-{ id: 8, title: "Biến cố và xác suất" },
+{
+  id: 8, title: "Biến cố và xác suất",
+  chapterVideo: {
+    title: "Hộp bi có hai màu: cơ hội thắng có bằng nhau không?",
+    path: "media/toan7-ch8",
+    sections: [
+      [0, "Trò chơi của Mai và Nam"], [25.3, "Kết quả và không gian mẫu"], [45.4, "Kết quả thuận lợi"],
+      [75.1, "Ba loại biến cố"], [97, "Đồng khả năng"], [115.2, "Công thức xác suất"],
+      [132.7, "Đếm viên, không đếm màu"], [169.2, "Thêm mấy viên bi xanh?"], [189.6, "Gieo xúc xắc"],
+      [204.2, "Tránh đếm trùng"], [228.6, "“Hoặc” hay “và”?"], [236.9, "Tự luyện: hai đồng xu"],
+      [298.9, "Ghi nhớ"],
+    ],
+  },
+},
 { id: 9, title: "Quan hệ giữa các yếu tố trong một tam giác" },
 { id: 10, title: "Một số hình khối trong thực tiễn" }
 ];
@@ -3039,10 +3052,10 @@ String.raw`
         <p><strong>Ví dụ dễ.</strong> Xúc xắc cân đối. P(số chẵn) = 3/6 = 1/2.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> Hộp 3 bi đỏ, 1 bi xanh. P(đỏ) = 3/4, không phải 1/2 chỉ vì có hai màu. Đếm viên, không đếm màu.</p>
+        <p><strong>Ví dụ có bẫy.</strong> Hộp có 3 viên bi đỏ và 1 viên bi xanh. Rút ngẫu nhiên 1 viên sao cho mỗi viên có cơ hội như nhau. Có 3 trong 4 viên là bi đỏ, nên \(P(\text{đỏ}) = 3/4\). Không thể kết luận xác suất là \(1/2\) chỉ vì có hai màu.</p>
       </div>
             <div class="example">
-        <p><strong>Làm chậm.</strong> Hai đồng xu, có thứ tự. \(\Omega = \{SS, SN, NS, NN\}\), bốn kết quả đồng khả năng. “Ít nhất một ngửa”: SN, NS, NN — ba kết quả, \(P = 3/4\). Không phải 1/2.</p>
+        <p><strong>Làm chậm.</strong> Tung hai đồng xu cân đối và độc lập. Ghi mặt của đồng vàng trước, đồng xanh sau (S là sấp, N là ngửa). Ta có \(\Omega = \{SS, SN, NS, NN\}\) với bốn kết quả đồng khả năng. “Ít nhất một ngửa”: SN, NS, NN — ba kết quả, \(P = 3/4\). Không phải 1/2.</p>
       </div>
             <figure class="figure" data-animation="g7-b30-probability">
         <svg viewBox="0 0 360 200" role="img" aria-label="Gieo hai đồng xu có thứ tự, Ω = {SS, SN, NS, NN}, ít nhất một ngửa">

@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.360 --> 00:00:05.302
+Hộp có 3 viên bi đỏ và 1 viên bi xanh.
+Mai lấy ngẫu nhiên 1 viên.
+
+00:00:06.062 --> 00:00:16.451
+Đỏ: Mai thắng. Xanh: Nam thắng.
+Có 2 màu, vậy cơ hội có bằng nhau không?
+
+00:00:17.691 --> 00:00:24.854
+Kết quả nào có thể xảy ra?
+Kết quả nào giúp mình thắng?
+
+00:00:25.614 --> 00:00:35.624
+Trộn đều 5 thẻ đánh số từ 1 đến 5.
+Rút 1 thẻ, ta chưa biết trước kết quả.
+
+00:00:36.384 --> 00:00:44.464
+Liệt kê đủ 5 kết quả, không bỏ sót, không lặp.
+Tập hợp ấy gọi là không gian mẫu Ω.
+
+00:00:45.704 --> 00:00:53.446
+Biến cố A: Số trên thẻ là số nguyên tố.
+Những thẻ nào làm cho câu này đúng?
+
+00:00:59.046 --> 00:01:08.009
+2, 3 và 5 là số nguyên tố.
+1 chỉ có 1 ước dương, còn 4 có 3 ước dương.
+
+00:01:08.769 --> 00:01:14.168
+A có 3 kết quả thuận lợi: 2, 3 và 5.
+
+00:01:15.408 --> 00:01:21.383
+Số trên thẻ nhỏ hơn 6: cả 5 thẻ đều đúng.
+Đây là biến cố chắc chắn.
+
+00:01:22.143 --> 00:01:28.762
+Rút được thẻ số 6: không có thẻ nào như vậy.
+Đây là biến cố không thể.
+
+00:01:29.522 --> 00:01:36.036
+Rút được số nguyên tố có thể xảy ra hoặc không.
+Đây là biến cố ngẫu nhiên.
+
+00:01:37.276 --> 00:01:44.966
+Mỗi thẻ có cơ hội được rút như nhau.
+Ta có 5 kết quả đồng khả năng.
+
+00:01:45.726 --> 00:01:54.747
+5 phần bằng nhau, 3 phần thuận lợi.
+Xác suất rút được số nguyên tố là 3/5.
+
+00:01:55.507 --> 00:02:03.336
+Khi các kết quả đồng khả năng, lấy số kết quả
+thuận lợi chia cho tổng số kết quả có thể.
+
+00:02:04.096 --> 00:02:11.760
+Không thể: xác suất 0. Chắc chắn: xác suất 1.
+Xác suất luôn từ 0 đến 1.
+
+00:02:13.000 --> 00:02:22.970
+Các viên bi cùng kích thước, cùng khối lượng.
+Trộn đều để mỗi viên có cơ hội như nhau.
+
+00:02:23.730 --> 00:02:29.001
+Đánh số từng viên. Ba viên đỏ là 3 kết quả
+riêng biệt, không phải 1 kết quả.
+
+00:02:29.761 --> 00:02:39.057
+Mai thắng với xác suất 3/4, Nam thắng với
+xác suất 1/4. Trò chơi không công bằng.
+
+00:02:39.817 --> 00:02:48.239
+Hai màu không có nghĩa là hai cơ hội bằng nhau.
+Hãy đếm viên, không đếm màu.
+
+00:02:49.479 --> 00:02:55.430
+Chỉ được thêm bi xanh. Cần thêm mấy viên
+để trò chơi công bằng?
+
+00:03:01.030 --> 00:03:08.710
+Thêm 2 viên xanh. Mỗi màu có 3 trong 6 viên.
+Xác suất thắng của mỗi bạn là 3/6 = 1/2.
+
+00:03:09.950 --> 00:03:17.632
+Gieo 1 xúc xắc cân đối. Mai thắng nếu số chấm
+là số chẵn hoặc lớn hơn 4.
+
+00:03:18.392 --> 00:03:23.779
+Số chẵn: 2, 4, 6.
+Số lớn hơn 4: 5, 6.
+
+00:03:24.539 --> 00:03:29.450
+3 + 2 = 5. Nhưng có thật là Mai thắng
+ở 5 mặt khác nhau không?
+
+00:03:35.050 --> 00:03:42.511
+Mặt 6 thỏa cả hai điều kiện.
+Chỉ được đếm mặt 6 một lần.
+
+00:03:43.271 --> 00:03:48.176
+Các mặt thuận lợi: 2, 4, 5, 6.
+Xác suất: 4/6 = 2/3.
+
+00:03:48.936 --> 00:03:55.968
+Nếu đổi thành số chẵn và lớn hơn 4,
+chỉ còn mặt 6. Xác suất là 1/6.
+
+00:03:57.208 --> 00:04:05.296
+Tung hai đồng xu cân đối và độc lập.
+Ghi kết quả đồng vàng trước, đồng xanh sau.
+
+00:04:06.056 --> 00:04:14.283
+Xác suất để ít nhất một đồng xu ngửa là bao nhiêu?
+Hãy liệt kê các kết quả trước.
+
+00:04:19.883 --> 00:04:27.518
+Mỗi đồng xu có 2 khả năng.
+Ta có 2 × 2 = 4 kết quả đồng khả năng.
+
+00:04:28.278 --> 00:04:38.406
+SN và NS đều có đúng một mặt ngửa.
+Đồng xu ngửa khác nhau, nên phải tính cả hai.
+
+00:04:39.166 --> 00:04:47.486
+Ít nhất một ngửa gồm cả hai ngửa.
+Chỉ loại SS.
+
+00:04:48.246 --> 00:04:57.977
+Ít nhất một ngửa: 3/4.
+Đúng một ngửa: 2/4 = 1/2.
+
+00:04:59.217 --> 00:05:09.397
+Liệt kê đủ chưa? Có đồng khả năng không?
+Có đếm trùng kết quả nào không?
