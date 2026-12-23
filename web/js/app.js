@@ -129,25 +129,43 @@ function chapterVideoBlock(ch) {
   </section>`;
 }
 
+function youtubeEmbedUrl(id) {
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1`;
+}
+
 function videoBlock(lesson) {
-  const id = youtubeIdFor(lesson);
-  if (!id) return "";
-  const src =
-    "https://www.youtube-nocookie.com/embed/" +
-    encodeURIComponent(id) +
-    "?rel=0&modestbranding=1&playsinline=1";
+  const override = youtubeIdFor(lesson);
+  const episodes = override || typeof VTV7_BY_LESSON === "undefined"
+    ? []
+    : VTV7_BY_LESSON[lesson.id] || [];
+  const first = episodes.length ? VTV7_TOAN2[episodes[0]] : null;
+  if (!override && !first) return "";
+  const id = override || first.id;
+  const title = first ? `VTV7 · ${first.title}` : `Video bài ${lesson.num}`;
+  const choices = episodes.length > 1
+    ? `<div class="actions episode-list" role="group" aria-label="Chọn video">
+        ${episodes.map((n, i) => `
+          <button type="button" data-episode="${n}" aria-pressed="${i === 0}">${escapeHtml(VTV7_TOAN2[n].title)}</button>`).join("")}
+      </div>`
+    : first ? `<p>${escapeHtml(first.title)}</p>` : "";
   return `
-    <section class="watch">
-      <h2>Xem giải thích</h2>
+    <section class="watch youtube-lesson">
+      <h2>${first ? "Học cùng VTV7" : "Xem giải thích"}</h2>
+      ${choices}
       <div class="video">
         <iframe
-          src="${src}"
-          title="Video bài ${lesson.num}"
+          src="${escapeHtml(youtubeEmbedUrl(id))}"
+          title="${escapeHtml(title)}"
+          loading="lazy"
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
       </div>
+      <p class="video-info">
+        <a class="youtube-link" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer">Mở trên YouTube</a>
+        ${first ? ` · <a href="${VTV7_PLAYLIST}" target="_blank" rel="noopener noreferrer">Danh sách Toán 2 của VTV7</a>` : ""}
+      </p>
     </section>`;
 }
 
@@ -819,6 +837,25 @@ function render() {
     AnimationManager.init();
   }
   playGrade2Figures();
+
+  const youtube = app.querySelector(".youtube-lesson");
+  if (youtube) {
+    const buttons = youtube.querySelectorAll("[data-episode]");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+        const video = VTV7_TOAN2[button.dataset.episode];
+        const oldFrame = youtube.querySelector("iframe");
+        // Stop the old video without adding an iframe navigation to browser history.
+        const frame = oldFrame.cloneNode(false);
+        frame.title = `VTV7 · ${video.title}`;
+        frame.src = youtubeEmbedUrl(video.id);
+        oldFrame.replaceWith(frame);
+        youtube.querySelector(".youtube-link").href = `https://www.youtube.com/watch?v=${video.id}`;
+        for (const choice of buttons) choice.setAttribute("aria-pressed", String(choice === button));
+      });
+    }
+  }
 
   const player = app.querySelector(".chapter-video video");
   if (player) {

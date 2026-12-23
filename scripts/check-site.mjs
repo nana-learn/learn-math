@@ -52,6 +52,25 @@ for (const course of courses) {
   }
 }
 
+// Check the local episode index without depending on YouTube during deployment.
+const { catalogue, matches } = vm.runInContext('({ catalogue: VTV7_TOAN2, matches: VTV7_BY_LESSON })', site);
+const youtubeIds = new Set();
+for (const [number, { id, title }] of Object.entries(catalogue)) {
+  assert.match(id, /^[\w-]{11}$/, `Invalid VTV7 ID for episode ${number}`);
+  assert(title.trim() && !youtubeIds.has(id), `Missing title or duplicate VTV7 episode ${number}`);
+  youtubeIds.add(id);
+}
+const usedEpisodes = new Set();
+for (const [lesson, episodes] of Object.entries(matches)) {
+  assert(routes.has(`#/g/2/lesson/${lesson}`), `Unknown Grade 2 lesson: ${lesson}`);
+  assert(episodes.length && new Set(episodes).size === episodes.length, `${lesson}: empty or duplicate video choices`);
+  for (const n of episodes) {
+    assert(Number.isInteger(n) && catalogue[n], `${lesson}: missing VTV7 episode ${n}`);
+    usedEpisodes.add(n);
+  }
+}
+assert.equal(usedEpisodes.size, youtubeIds.size, 'Unassigned VTV7 episodes');
+
 const assets = new Set();
 const media = new Set();
 const checkPageMath = createPageMathCheck(site.katex);
@@ -82,4 +101,4 @@ for (const [path, view] of routes) {
 }
 const quizzes = checkQuizGrading(site, courses);
 const papers = checkProgress(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${quizzes} quiz questions, ${papers} self-marked papers and ${formulas} marked formulas (${fonts} local font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers and ${formulas} marked formulas (${fonts} local font files).`);

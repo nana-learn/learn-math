@@ -427,7 +427,7 @@ details.check {
   border-radius: 12px;
 }
 .chapter-video .actions { margin-top: 0.75rem; }
-.chapter-video button {
+.watch button {
   background: var(--card);
   color: var(--accent);
   border: 1px solid var(--line);
@@ -438,7 +438,13 @@ details.check {
   font: inherit;
   font-size: 0.9rem;
 }
-.chapter-video button:hover { border-color: var(--accent); }
+.watch button:hover { border-color: var(--accent); }
+.episode-list { margin-bottom: 0.9rem; }
+.episode-list button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
 .video-info { color: var(--muted); font-size: 0.9rem; }
 .video iframe {
   display: block;

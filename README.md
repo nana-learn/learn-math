@@ -31,7 +31,11 @@ Equations use a [local copy of KaTeX and its fonts](web/vendor/katex-0.16.21/REA
 
 ## Videos
 
-Original animations include Vietnamese synthetic narration and captions.
+**Grade 2**
+
+[TOÁN 2 by VTV7](https://www.youtube.com/playlist?list=PLmQ5jM-TsmbwfK51UU6feMq2BGSs0-eHH) is embedded from YouTube, not hosted locally. `web/js/videos.js` maps site lesson IDs to VTV7 episodes **by topic**, not by lesson number. The first match is the default; buttons switch topics and review lessons reuse relevant episodes. The playlist has no dedicated video for lesson 56 (Vietnamese currency).
+
+Original animations for Grades 7 and 9 include Vietnamese synthetic narration and captions.
 
 **Grade 7**
 
@@ -61,7 +65,7 @@ Original animations include Vietnamese synthetic narration and captions.
 
 A `chapterVideo` entry in `web/js/grade7.js` or `web/js/lessons.js` shares the local player and chapter timestamps across the chapter and its lessons. Narration: [Supertone Supertonic 3](https://huggingface.co/Supertone/supertonic-3) ([OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE)) via sherpa-onnx 2.0.4, language `vi`, speaker 3. The Vietnamese narration and captions are timed to the original animation.
 
-Unlisted YouTube IDs go in `web/js/videos.js` (`"c1-b1": "xxxxxxxxxxx"`). YouTube cannot lock a video to this domain; Unlisted is the practical combo.
+To override a lesson with a single YouTube video, put its ID in `VIDEOS` in `web/js/videos.js` (e.g. `"c1-b1": "xxxxxxxxxxx"`). YouTube embeds require an internet connection.
 
 ## What is not in git
 
