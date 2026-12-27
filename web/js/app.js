@@ -252,8 +252,8 @@ function paperView(lesson) {
   if (!pages.length && !files.length) return "";
   const imgs = pages
     .map(
-      (src) =>
-        `<a href="${escapeHtml(src)}" target="_blank" rel="noopener"><img src="${escapeHtml(src)}" alt="Trang đề gốc"></a>`
+      (src, i) =>
+        `<a href="${escapeHtml(src)}" target="_blank" rel="noopener"><img src="${escapeHtml(src)}" alt="${escapeHtml(lesson.title)} · Trang đề gốc ${i + 1}/${pages.length}"></a>`
     )
     .join("");
   return `
@@ -613,7 +613,7 @@ function lessonView(course, id) {
       const hint = ex.hint
         ? `<details class="hint"><summary>${kid ? "Cần gợi ý?" : "Gợi ý"}</summary>${ex.hint}</details>`
         : "";
-      const qLabel = kid ? `Câu ${i + 1}` : `Câu ${i + 1}.`;
+      const qLabel = `Câu ${i + 1}`;
       if (ex.type === "mc") {
         const choices = ex.choices
           .map(

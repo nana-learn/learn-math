@@ -19,6 +19,11 @@ Hash routes (`#/…`) are used deliberately so Pages needs no server-side rewrit
 
 Routes: `#/` grades · `#/g/thi10` Hanoi grade-10 exam · `#/g/{grade}` course · `#/g/{grade}/ch/{n}` chapter lessons · `#/g/{grade}/lessons` · `#/g/{grade}/lesson/{id}`.
 
+## Lesson and exam sources
+
+- **Toán 7:** compare each activity with the [GDPT 2018 Grade 7 learning objectives](https://navi.edu.vn/thu-vien/wp-content/uploads/2024/08/chuong-trinh-moi-gdpt-2018-mon-toan-lop-7.pdf) and the lesson topic, not just its number. `g7Try` in `web/js/grade7.js` gives students a separate first-step hint, worked solution and check.
+- **Thi vào 10:** the [Hà Nội archive](exam-docs/README.md) links the 2024–2026 papers and official marking guides. `web/js/exam-papers.js` supplies original explanations, topic links and ungraded extra practice. Keep the point allocations in `scripts/check-site.mjs` tied to the published guides. The two Mỹ Đình 2 mock exams have reference solutions, not official keys.
+
 ## Adding a grade
 
 Put chapters and lessons on the matching object in `COURSES` inside `web/js/lessons.js` (see the Toán 9 entry; `web/js/grade7.js` is another example — it attaches lessons to the stub at the bottom of the file). Cards on the home page light up once `lessons.length > 0`.

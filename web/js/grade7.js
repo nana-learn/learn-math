@@ -140,6 +140,18 @@ const G7_CHAPTERS = [
 }
 ];
 
+// Prompt for a first step before exposing the solution. Inputs are authored lesson HTML.
+function g7Try(title, prompt, hint, steps, check) {
+  return `<section class="example worked-example">
+    <p><strong>${title}</strong> ${prompt}</p>
+    <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>${hint}</p></details>
+    <details class="check"><summary>Xem lời giải từng bước</summary>
+      <ol>${steps.map(step => `<li>${step}</li>`).join('')}</ol>
+      <p><strong>Tự kiểm tra:</strong> ${check}</p>
+    </details>
+  </section>`;
+}
+
 const G7_LESSONS = [
 {
     id: "g7-ch3-quiz",
@@ -734,21 +746,18 @@ exercises: [
 ` +
 String.raw`
       <p><strong>Vì sao cần số hữu tỉ?</strong> Số nguyên đếm được quả cam. Muốn nói “ba phần tư cái bánh” thì phải có số dạng phân số. Mọi số viết được thành \(\dfrac{a}{b}\) với \(a, b\) nguyên, \(b \neq 0\), gọi là số hữu tỉ. Tập hợp ấy kí hiệu \(\mathbb{Q}\).</p>
-            <figure class="figure" data-animation="g7-b1-natural-numbers">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Tập hợp số hữu tỉ">
-          <ellipse cx="140" cy="70" rx="110" ry="55" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="25" font-size="14" text-anchor="middle">Q = {a/b | a,b ∈ Z, b ≠ 0}</text>
-          <circle cx="90" cy="60" r="2" fill="#333330"/>
-          <circle cx="110" cy="50" r="2" fill="#333330"/>
-          <circle cx="130" cy="60" r="2" fill="#333330"/>
-          <circle cx="150" cy="50" r="2" fill="#333330"/>
-          <circle cx="170" cy="60" r="2" fill="#333330"/>
-          <text x="90" y="75" font-size="10" text-anchor="middle">1/2</text>
-          <text x="110" y="65" font-size="10" text-anchor="middle">-3</text>
-          <text x="130" y="75" font-size="10" text-anchor="middle">0</text>
-          <text x="150" y="65" font-size="10" text-anchor="middle">2/3</text>
-          <text x="170" y="75" font-size="10" text-anchor="middle">5</text>
+      <figure class="figure" data-animation="g7-b1-rational-numbers">
+        <svg viewBox="0 0 300 180" role="img" aria-label="Tập số tự nhiên nằm trong tập số nguyên, tập số nguyên nằm trong tập số hữu tỉ">
+          <ellipse cx="150" cy="90" rx="140" ry="81" stroke="#83C167" stroke-width="2" fill="none"/>
+          <ellipse cx="118" cy="90" rx="95" ry="61" stroke="#58C4DD" stroke-width="2" fill="none"/>
+          <ellipse cx="94" cy="90" rx="56" ry="36" stroke="#FFFF00" stroke-width="2" fill="none"/>
+          <g font-size="16" text-anchor="middle">
+            <text x="94" y="76" fill="#FFFF00">ℕ</text><text x="94" y="104">0, 1, 2, …</text>
+            <text x="176" y="72" fill="#58C4DD">ℤ</text><text x="176" y="104">−3</text>
+            <text x="246" y="67" fill="#83C167">ℚ</text><text x="246" y="94">1/2</text><text x="246" y="118">−2/3</text>
+          </g>
         </svg>
+        <figcaption>Mọi số nguyên đều là số hữu tỉ, vì có thể viết với mẫu 1. Chiều ngược lại không đúng: 1/2 không phải số nguyên.</figcaption>
       </figure>
       <div class="definition">
         <p>Số hữu tỉ là số viết được dưới dạng \(\dfrac{a}{b}\), \(a, b \in \mathbb{Z}\), \(b \neq 0\). Số đối của số hữu tỉ \(m\) là \(-m\), cũng hữu tỉ.</p>
@@ -792,9 +801,9 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Muốn biết một số có hữu tỉ không: tìm một phân số nguyên bằng nó. Số nguyên, thập phân hữu hạn, hỗn số đều được.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Số nào là số hữu tỉ?", choices: ["3/4", "√2", "π", "e"], correct: 0, hint: "3/4 viết được thành phân số.", explain: "3/4." },
-        { type: "mc", prompt: "Số -5 có là số hữu tỉ không?", choices: ["Có", "Không", "Tùy trường hợp", "Không xác định"], correct: 0, hint: "-5 = -5/1.", explain: "Có, vì -5 = -5/1." },
-        { type: "text", prompt: "Viết số 0,25 dưới dạng phân số.", answer: "1/4", accept: ["1/4", "0.25"], hint: "0,25 = 25/100 = 1/4.", explain: "1/4." },
+      { type: "mc", prompt: "Phân số nào biểu diễn cùng số hữu tỉ với −3/4?", choices: ["6/8", "−6/4", "6/(−8)", "−4/3"], correct: 2, hint: "Có thể nhân cả tử và mẫu với cùng một số khác 0, kể cả số âm.", explain: "Nhân cả tử và mẫu của −3/4 với −2 được 6/(−8). Phân số 6/8 lại là số dương." },
+      { type: "mc", prompt: "Vì sao −5 là số hữu tỉ?", choices: ["Vì −5 = −5/1", "Vì −5 = 5/1", "Vì −5 = 1/(−5)", "Vì −5 = −5/0"], correct: 0, hint: "Viết số nguyên thành phân số có mẫu 1.", explain: "Cả −5 và 1 đều là số nguyên, mẫu 1 khác 0. Mọi số nguyên đều viết được theo cách này." },
+        { type: "text", prompt: "Viết số 0,25 dưới dạng phân số tối giản.", answer: "1/4", hint: "Viết 25 phần trăm rồi rút gọn.", explain: "Chia cả 25 và 100 cho 25: 0,25 = 25/100 = 1/4." },
       { type: "num", prompt: "Hỗn số 3 1/5 bằng phân số a/5. Tử a bằng bao nhiêu?", answer: 16, hint: "3 lần 5 cộng 1.", explain: "3 + 1/5 = 16/5." },
       { type: "mc", prompt: "Trên trục số, điểm biểu diễn −3/2 nằm ở đâu so với gốc?", choices: ["Bên phải, cách gốc 1,5 đơn vị", "Bên trái, cách gốc 1,5 đơn vị", "Trùng gốc", "Bên trái, cách gốc 3 đơn vị"], correct: 1, hint: "Số âm đứng bên trái. 3/2 = 1,5.", explain: "−3/2 = −1,5, bên trái gốc, khoảng cách 1,5." },
       { type: "text", prompt: "Viết 0,2 thành phân số tối giản.", answer: "1/5", accept: ["1/5"], hint: "0,2 = 2/10.", explain: "2/10 = 1/5." },
@@ -815,17 +824,15 @@ String.raw`
 ` +
 String.raw`
       <p>Phép tính trên \(\mathbb{Q}\) không mới. Việc cần làm là viết mỗi số thành phân số, mẫu dương, rồi dùng quy tắc cũ.</p>
-            <figure class="figure" data-animation="g7-b2-operations">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Phép cộng và nhân số hữu tỉ">
-          <path d="M20,20 L120,20 L120,60 L20,60 Z" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="70" y="40" font-size="12" text-anchor="middle">a/b + c/d = (ad+bc)/bd</text>
-          <path d="M160,20 L260,20 L260,60 L160,60 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="210" y="40" font-size="12" text-anchor="middle">a/b × c/d = ac/bd</text>
-          <path d="M45,80 L95,80 L95,100 L45,100 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="70" y="95" font-size="11" text-anchor="middle">1/3 + 1/6 = 1/2</text>
-          <path d="M160,80 L235,80 L235,100 L160,100 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="197.5" y="95" font-size="11" text-anchor="middle">2/3 × 3/4 = 1/2</text>
+      <figure class="figure" data-animation="g7-b2-operations">
+        <svg viewBox="0 0 300 128" role="img" aria-label="Một phần ba thanh gồm hai ô. Thêm một phần sáu là thêm một ô, thành ba trong sáu ô.">
+          <rect x="18" y="39" width="88" height="42" fill="#58C4DD"/>
+          <rect x="106" y="39" width="44" height="42" fill="#83C167"/>
+          <path d="M18 39h264v42H18zM62 39v42M106 39v42M150 39v42M194 39v42M238 39v42" fill="none" stroke="#eee" stroke-width="2"/>
+          <g text-anchor="middle" font-size="16"><text x="62" y="27" fill="#58C4DD">1/3</text><text x="128" y="27" fill="#83C167">1/6</text>
+            <text x="150" y="110">2/6 + 1/6 = 3/6 = 1/2</text></g>
         </svg>
+        <figcaption>Quy đồng để đếm các phần bằng nhau. Một phần ba là hai ô xanh dương. Thêm một ô xanh lá được nửa thanh.</figcaption>
       </figure>
       <div class="definition">
         <p>Số hữu tỉ là số viết được dưới dạng \(\dfrac{a}{b}\) với \(a, b \in \mathbb{Z}\), \(b \neq 0\). Phép cộng, trừ quy đồng mẫu; nhân: tử nhân tử, mẫu nhân mẫu; chia: nhân với nghịch đảo của số chia. Mẫu của kết quả phải khác 0.</p>
@@ -866,7 +873,7 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Mẫu dương trước khi tính. Chia cho 0 thì phép tính không có nghĩa.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Hai phân số bằng nhau khi", choices: ["Tử và mẫu của phân số này gấp k lần tử và mẫu của phân số kia", "Tử bằng nhau", "Mẫu bằng nhau", "Cả A và B"], correct: 0, hint: "Định nghĩa hai phân số bằng nhau.", explain: "Tử và mẫu gấp k lần." },
+        { type: "mc", prompt: "Phép tính nào bằng 3/4 : 2/5?", choices: ["3/4 × 2/5", "4/3 × 2/5", "3/4 × 5/2", "4/3 × 5/2"], correct: 2, hint: "Giữ số bị chia, lấy nghịch đảo của số chia.", explain: "Chỉ đảo 2/5 thành 5/2. Ta được 3/4 × 5/2 = 15/8." },
         { type: "mc", prompt: "Số đối của 3/5 là", choices: ["-3/5", "5/3", "-5/3", "3/5"], correct: 0, hint: "Đổi dấu tử số.", explain: "-3/5." },
         { type: "text", prompt: "Tính (-2/3) + (5/3).", answer: "1", accept: ["1", "3/3"], hint: "Cùng mẫu: (-2+5)/3 = 3/3 = 1.", explain: "1." },
       { type: "text", prompt: "Tính (−3/4) : (1/8). Viết số nguyên hoặc phân số.", answer: "-6", accept: ["-6", "−6"], hint: "Chia là nhân nghịch đảo 8/1.", explain: "(−3/4)·8 = −6." },
@@ -889,18 +896,11 @@ String.raw`
 ` +
 String.raw`
       <p>\(2^5\) không phải \(2 \cdot 5\). Đó là năm thừa số 2 nhân với nhau: \(2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32\).</p>
-            <figure class="figure" data-animation="g7-b3-subtraction-division">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Phép trừ và chia số hữu tỉ">
-          <path d="M20,20 L120,20 L120,60 L20,60 Z" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="70" y="40" font-size="12" text-anchor="middle">a/b - c/d = (ad-bc)/bd</text>
-          <path d="M160,20 L260,20 L260,60 L160,60 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="210" y="40" font-size="12" text-anchor="middle">a/b : c/d = ad/bc</text>
-          <path d="M45,80 L95,80 L95,100 L45,100 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="70" y="95" font-size="11" text-anchor="middle">3/4 - 1/6 = 7/12</text>
-          <path d="M160,80 L235,80 L235,100 L160,100 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="197.5" y="95" font-size="11" text-anchor="middle">2/3 : 4/5 = 5/6</text>
-        </svg>
-      </figure>
+      ${g7Try('Mỗi lần giữ một nửa.', 'Ban đầu có một thanh sô cô la. Sau ba lần, mỗi lần giữ lại một nửa phần đang có, em còn bao nhiêu thanh?',
+        'Đếm số lần nhân với 1/2, không nhân 1/2 với số lần.', [
+          String.raw`Sau lần đầu còn \(1/2\) thanh; sau lần hai còn \((1/2)^2=1/4\) thanh.`,
+          String.raw`Sau lần ba còn \((1/2)^3=1/8\) thanh. Số mũ 3 cho biết có ba thừa số bằng nhau.`
+        ], 'Ghép 8 phần như thế sẽ được đúng 1 thanh.')}
       <div class="definition">
         <p>Với \(n\) nguyên dương, \(a^n = a \cdot a \cdots a\) (\(n\) thừa số). \(a^1 = a\). Nếu \(a \neq 0\) thì \(a^0 = 1\).</p>
         <p>\(a^m \cdot a^n = a^{m+n}\). \(a^m : a^n = a^{m-n}\) khi \(a \neq 0\) và \(m \geq n\). \((a^m)^n = a^{mn}\). \((ab)^n = a^n b^n\).</p>
@@ -938,9 +938,9 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Cùng cơ số thì cộng trừ mũ khi nhân chia. Nhân cơ số thì mũ phân phối. Không đổi \(a^n + b^n\) thành \((a+b)^n\).</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Giá trị tuyệt đối của -7 là", choices: ["7", "-7", "0", "1/7"], correct: 0, hint: "|-7| = 7.", explain: "7." },
-        { type: "mc", prompt: "Số nào có giá trị tuyệt đối bằng 5?", choices: ["5 và -5", "5", "-5", "Không có"], correct: 0, hint: "|5| = 5, |-5| = 5.", explain: "5 và -5." },
-        { type: "text", prompt: "Tính (-3) + |−5|.", answer: "2", accept: ["2"], hint: "|−5| = 5, (-3) + 5 = 2.", explain: "2." },
+        { type: "text", prompt: "Viết (−2/3)³ dưới dạng phân số tối giản.", answer: "-8/27", hint: "Có mấy thừa số âm? Nâng cả tử và mẫu lên lũy thừa bậc ba.", explain: "Ba thừa số âm cho tích âm. 2³ = 8, 3³ = 27 nên kết quả là −8/27." },
+        { type: "mc", prompt: "Viết (3²)⁴ thành lũy thừa cơ số 3.", choices: ["3⁶", "3⁸", "3¹⁶", "3²"], correct: 1, hint: "Có bốn nhóm, mỗi nhóm có hai thừa số 3.", explain: "Lũy thừa của một lũy thừa: nhân các số mũ. 2 × 4 = 8." },
+        { type: "num", prompt: "Với a = −5/7, tính a⁰.", answer: 1, hint: "Kiểm tra cơ số có khác 0 không.", explain: "a khác 0 nên a⁰ = 1, kể cả khi a âm." },
       { type: "num", prompt: "2^3 · 2^4 = 2^k. k bằng bao nhiêu?", answer: 7, hint: "Cộng mũ.", explain: "7." },
       { type: "mc", prompt: "(−3)^2 và −3^2", choices: ["Bằng nhau, đều 9","Bằng nhau, đều −9","Khác nhau: 9 và −9","Không tính được"], correct: 2, hint: "Ngoặc đổi thứ tự mũ và dấu.", explain: "(−3)^2 = 9, −3^2 = −9." },
       { type: "num", prompt: "(−1)^8 bằng bao nhiêu?", answer: 1, hint: "Mũ chẵn.", explain: "1." },
@@ -972,18 +972,11 @@ String.raw`
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> \(12 : 3 \cdot 2 = 4 \cdot 2 = 8\), không phải \(12 : 6 = 2\). Nhân và chia cùng bậc, làm từ trái sang phải. \(2^{3^2}\) nếu viết chồng thì từ trên xuống, còn \( (2^3)^2 = 64\).</p>
       </div>
-                  <figure class="figure" data-animation="g7-b4-powers">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Luỹ thừa số hữu tỉ">
-          <rect x="20" y="20" width="240" height="40" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="40" font-size="12" text-anchor="middle">(a/b)^n = a^n / b^n</text>
-          <path d="M50,80 L90,80 L90,100 L50,100 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="70" y="95" font-size="11" text-anchor="middle">(2/3)^2 = 4/9</text>
-          <path d="M140,80 L180,80 L180,100 L140,100 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="160" y="95" font-size="11" text-anchor="middle">(3/4)^3 = 27/64</text>
-          <path d="M220,80 L260,80 L260,100 L220,100 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="240" y="95" font-size="11" text-anchor="middle">(5/2)^0 = 1</text>
-        </svg>
-      </figure>
+            ${g7Try('Bớt cùng một lượng ở hai vế.', String.raw`Tìm \(x\) biết \(x+2\cdot(1/2)^3=3/4\).`,
+        'Xử lí lũy thừa trước. Sau đó cần bớt bao nhiêu để vế trái chỉ còn x?', [
+          String.raw`\((1/2)^3=1/8\), nên \(2\cdot(1/2)^3=1/4\).`,
+          String.raw`Trừ \(1/4\) ở cả hai vế: \(x=3/4-1/4=1/2\).`
+        ], String.raw`Thay lại: \(1/2+2\cdot1/8=3/4\).`)}
       <div class="definition">
         <p><strong>Thứ tự thực hiện phép tính</strong> trong một biểu thức: làm trong ngoặc trước, rồi luỹ thừa, rồi nhân và chia từ trái sang phải, cuối cùng cộng và trừ từ trái sang phải.</p>
       </div>
@@ -1014,9 +1007,9 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Chuyển hạng tử sang vế kia thì đổi dấu. Chuyển thừa số thì nhân hoặc chia hai vế cùng một số khác 0.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Phép nhân số hữu tỉ có tính chất nào?", choices: ["Giao hoán, kết hợp, phân phối", "Chỉ giao hoán", "Chỉ kết hợp", "Không có tính chất"], correct: 0, hint: "Tương tự số nguyên.", explain: "Giao hoán, kết hợp, phân phối." },
-        { type: "mc", prompt: "Nghịch đảo của 2/3 là", choices: ["3/2", "2/3", "-3/2", "-2/3"], correct: 0, hint: "Hoán đổi tử và mẫu.", explain: "3/2." },
-        { type: "text", prompt: "Tính (3/4) × (2/3).", answer: "1/2", accept: ["1/2", "0.5"], hint: "(3×2)/(4×3) = 6/12 = 1/2.", explain: "1/2." },
+        { type: "num", prompt: "Tính 24 : 3 × 2.", answer: 16, hint: "Nhân và chia cùng mức ưu tiên. Đọc từ trái sang phải.", explain: "24 : 3 = 8 rồi 8 × 2 = 16. Không tự thêm ngoặc quanh 3 × 2." },
+        { type: "mc", prompt: "Từ x − 3/5 = 1/2, bước nào giữ nguyên đẳng thức?", choices: ["x = 1/2 − 3/5", "x = 3/5 − 1/2", "x = 1/2 : 3/5", "x = 1/2 + 3/5"], correct: 3, hint: "Cộng vào cả hai vế để khử −3/5.", explain: "Cộng 3/5 vào hai vế được x = 1/2 + 3/5 = 11/10." },
+        { type: "text", prompt: "Tính 1 − 2 × (1/3)². Viết phân số tối giản.", answer: "7/9", hint: "Tính bình phương trước, phép trừ sau cùng.", explain: "Bình phương được 1/9. Nhân 2 được 2/9. Lấy 9/9 trừ 2/9 còn 7/9." },
       { type: "num", prompt: "2 + 3^2 bằng bao nhiêu?", answer: 11, hint: "Mũ trước.", explain: "2 + 9 = 11." },
       { type: "num", prompt: "2x = 10. x bằng bao nhiêu?", answer: 5, hint: "Chia hai vế cho 2.", explain: "5." },
       { type: "num", prompt: "20 − 3 · 4 bằng bao nhiêu?", answer: 8, hint: "Nhân trước.", explain: "20 − 12 = 8." },
@@ -1051,22 +1044,17 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> Đổi \(0,\overline{12}\) thành phân số. Đặt \(x = 0{,}121212\ldots\). Nhân 100 vì cụm lặp 2 chữ số: \(100x = 12{,}1212\ldots\). Trừ: \(99x = 12\), \(x = \dfrac{12}{99} = \dfrac{4}{33}\). Mọi thập phân tuần hoàn đều làm được vậy.</p>
       </div>
-            <figure class="figure" data-animation="g7-b5-priority">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Thứ tự thực hiện phép tính">
-          <rect x="15" y="15" width="250" height="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="35" font-size="12" text-anchor="middle">1. Trong ngoặc: ( ) → [ ] → { }</text>
-          <rect x="15" y="55" width="250" height="30" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="140" y="75" font-size="12" text-anchor="middle">2. Luỹ thừa: ^</text>
-          <rect x="15" y="95" width="250" height="30" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="140" y="115" font-size="12" text-anchor="middle">3. Nhân/chia → Cộng/trừ (trái sang phải)</text>
-        </svg>
-      </figure>
+      ${g7Try('Chữ số nào lặp lại?', String.raw`Viết \(5/12\) dưới dạng số thập phân tuần hoàn.`,
+        'Ghi số dư sau mỗi lần chia. Nếu số dư lặp lại, các bước tiếp theo cũng lặp lại.', [
+          '50 chia 12 được 4 dư 2. Tiếp tục, 20 chia 12 được 1 dư 8.',
+          String.raw`80 chia 12 được 6 dư 8. Lại dư 8 nên chữ số 6 lặp mãi. Vậy \(5/12=0{,}41\overline6\).`
+        ], '0,41(6) viết tiếp là 0,416666… chứ không phải 0,416416…')}
       <div class="definition">
         <p><strong>Số thập phân vô hạn tuần hoàn</strong> là số thập phân có phần sau dấu phẩy lặp lại một cụm chữ số. Ví dụ \(0{,}333\ldots\) viết gọn là \(0{,}(3)\). Mỗi số như vậy vẫn là số hữu tỉ, vì viết được thành phân số.</p>
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> Đổi thập phân tuần hoàn thành phân số: nhân \(10^k\) nếu cụm lặp \(k\) chữ số, trừ, rút gọn. Hữu hạn thì mẫu là luỹ thừa 10.</p>
+        <p><strong>Kĩ năng sách bài tập.</strong> Với số thập phân tuần hoàn, dịch dấu phẩy qua phần không lặp, rồi dịch tiếp đúng một chu kì. Trừ hai kết quả để phần đuôi lặp triệt tiêu. Số thập phân hữu hạn viết được với mẫu là luỹ thừa của 10 <em>trước khi rút gọn</em>, chẳng hạn \(0{,}25=25/100=1/4\).</p>
       </div>
 <div class="warn">
         <p><strong>Đừng gọi mọi thập phân dài là vô tỉ.</strong></p>
@@ -1085,9 +1073,9 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Hữu hạn hay tuần hoàn thì hữu tỉ. Thập phân vô hạn không tuần hoàn thì không hữu tỉ.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Phép chia số hữu tỉ", choices: ["Nhân với số nghịch đảo", "Chia tử cho tử, mẫu cho mẫu", "Giữ nguyên và đổi dấu", "Cả A và B"], correct: 0, hint: "a/b : c/d = a/b × d/c.", explain: "Nhân với số nghịch đảo." },
-        { type: "mc", prompt: "(-3/4) : (2/5) =", choices: ["-15/8", "8/15", "-8/15", "15/8"], correct: 0, hint: "(-3/4) × (5/2) = -15/8.", explain: "-15/8." },
-        { type: "text", prompt: "Tính (5/6) : (-1/3).", answer: "-5/2", accept: ["-5/2", "-2.5"], hint: "(5/6) × (-3/1) = -15/6 = -5/2.", explain: "-5/2." },
+        { type: "mc", prompt: "Chu kì ngắn nhất của 0,16666… là gì?", choices: ["1", "16", "6", "66"], correct: 2, hint: "Chữ số nào chỉ xuất hiện ở đầu?", explain: "Chữ số 1 chỉ xuất hiện một lần. Chỉ cần lặp 6, nên viết 0,1(6)." },
+        { type: "num", prompt: "Đặt x = 0,(27). Nhân x với số nào nhỏ nhất trong các số 10, 100, 1 000 để phần sau dấu phẩy giữ nguyên?", answer: 100, hint: "Đếm chữ số của cụm lặp ngắn nhất.", explain: "Dịch dấu phẩy 2 chữ số thì được 27,(27), có đúng phần đuôi của x." },
+        { type: "text", prompt: "Viết 0,(27) thành phân số tối giản.", answer: "3/11", hint: "Đặt x = 0,(27) rồi tính 100x − x.", explain: "99x = 27, nên x = 27/99 = 3/11 sau khi chia cả tử và mẫu cho 9." },
       { type: "num", prompt: "0,25 bằng phân số tối giản a/4. Tử a bằng bao nhiêu?", answer: 1, hint: "0,25 = 25/100 rồi rút.", explain: "1/4." },
       { type: "mc", prompt: "Số nào là thập phân tuần hoàn?", choices: ["0,5", "0,125", "0,142857142857…", "2"], correct: 2, hint: "Nhìn cụm chữ số lặp.", explain: "Đó là 1/7." },
       { type: "mc", prompt: "1/2 viết thập phân là", choices: ["0,5 hữu hạn","0,555… tuần hoàn","Vô tỉ","Không viết được"], correct: 0, hint: "Chia 1 cho 2 hết dư.", explain: "0,5." },
@@ -1112,15 +1100,15 @@ String.raw`
 ` +
 String.raw`
       <p>Hình vuông diện tích 2. Cạnh \(x > 0\) thỏa \(x^2 = 2\). Không có phân số nào bình phương ra 2. Số ấy viết \(x = \sqrt{2} \approx 1{,}41421\ldots\), thập phân vô hạn không tuần hoàn. Đó là số vô tỉ.</p>
-            <figure class="figure" data-animation="g7-b6-divisibility">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Dấu hiệu chia hết">
-          <rect x="15" y="15" width="250" height="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="35" font-size="12" text-anchor="middle">Chia hết cho 2: chữ số cuối chẵn</text>
-          <rect x="15" y="55" width="250" height="30" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="140" y="75" font-size="12" text-anchor="middle">Chia hết cho 5: chữ số cuối là 0 hoặc 5</text>
-          <rect x="15" y="95" width="250" height="30" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="140" y="115" font-size="12" text-anchor="middle">Chia hết cho 3: tổng các chữ số chia hết cho 3</text>
+      <figure class="exam-diagram">
+        <svg viewBox="0 0 280 174" role="img" aria-label="Nối trung điểm bốn cạnh của hình vuông cạnh 2. Hình vuông bên trong chiếm bốn nửa ô đơn vị.">
+          <path class="edge" d="M68 14h144v144H68z"/>
+          <path d="M140 14L212 86 140 158 68 86Z" fill="#c5e8e4" stroke="#096f70" stroke-width="2"/>
+          <path class="guide" d="M68 86h144M140 14v144"/>
+          <text x="116" y="73">½</text><text x="151" y="73">½</text>
+          <text x="116" y="109">½</text><text x="151" y="109">½</text>
         </svg>
+        <figcaption>Bốn ô vuông cạnh 1. Mỗi tam giác tô màu chiếm nửa ô, nên hình vuông bên trong có diện tích \(4\cdot 1/2=2\) và cạnh \(\sqrt2\).</figcaption>
       </figure>
       <div class="definition">
         <p>Với \(a \geq 0\), căn bậc hai số học \(\sqrt{a}\) là số không âm \(b\) sao cho \(b^2 = a\). \(\sqrt{a} \geq 0\). \(\sqrt{a^2} = |a|\).</p>
@@ -1160,9 +1148,9 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Dấu √ không cho số âm. \(\sqrt{a}\) chỉ có khi \(a \geq 0\).</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Số thập phân hữu hạn là", choices: ["Có thể viết hết các chữ số sau dấu phẩy", "Có vô số chữ số sau dấu phẩy", "Chỉ có một chữ số sau dấu phẩy", "Không có dấu phẩy"], correct: 0, hint: "Ví dụ: 0.25, 1.5.", explain: "Có thể viết hết các chữ số." },
-        { type: "mc", prompt: "Số 0,75 bằng phân số nào?", choices: ["3/4", "7/5", "75/10", "1/4"], correct: 0, hint: "0.75 = 75/100 = 3/4.", explain: "3/4." },
-        { type: "text", prompt: "Viết phân số 2/5 dưới dạng số thập phân.", answer: "0.4", accept: ["0.4", "0,4"], hint: "2 ÷ 5 = 0.4.", explain: "0.4." },
+        { type: "mc", prompt: "Vì sao √49 không bằng −7?", choices: ["Vì (−7)² = −49", "Vì căn bậc hai số học không âm", "Vì 49 là số lẻ", "Vì −7 không phải số thực"], correct: 1, hint: "Phân biệt √49 với việc giải x² = 49.", explain: "Cả 7 và −7 bình phương đều bằng 49, nhưng dấu căn chỉ lấy giá trị không âm là 7." },
+        { type: "num", prompt: "Một hình vuông có diện tích 0,64 m². Cạnh dài bao nhiêu mét?", answer: 0.8, hint: "Tìm số dương nhân với chính nó được 0,64.", explain: "0,8 × 0,8 = 0,64 nên cạnh dài 0,8 m." },
+        { type: "mc", prompt: "√30 nằm giữa hai số nguyên liên tiếp nào?", choices: ["3 và 4", "4 và 5", "6 và 7", "5 và 6"], correct: 3, hint: "Tìm hai số chính phương ngay dưới và trên 30.", explain: "5² = 25 < 30 < 36 = 6² nên 5 < √30 < 6." },
       { type: "mc", prompt: "Số nào vô tỉ?", choices: ["√9", "0,5", "√2", "−4/7"], correct: 2, hint: "Không viết được thành a/b.", explain: "√2 không phải số hữu tỉ." },
       { type: "num", prompt: "√0 bằng bao nhiêu?", answer: 0, hint: "0² = 0.", explain: "0." },
       { type: "mc", prompt: "√(−4) trong số thực", choices: ["Bằng −2","Bằng 2","Không có","Bằng 4"], correct: 2, hint: "Trong căn phải ≥ 0.", explain: "Không có căn bậc hai thực của số âm." },
@@ -1186,20 +1174,21 @@ String.raw`
 ` +
 String.raw`
       <p>Gộp \(\mathbb{Q}\) với các số vô tỉ được tập hợp số thực \(\mathbb{R}\). Trên trục số, mỗi điểm ứng đúng một số thực, mỗi số thực ứng đúng một điểm.</p>
-            <figure class="figure" data-animation="g7-b7-prime-composite">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Số nguyên tố và hợp số">
-          <path d="M20,20 L120,20 L120,60 L20,60 Z" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="70" y="35" font-size="12" text-anchor="middle">Số nguyên tố</text>
-          <text x="70" y="55" font-size="10" text-anchor="middle">Chỉ có 2 ước: 1 và chính nó</text>
-          <path d="M160,20 L260,20 L260,60 L160,60 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="210" y="35" font-size="12" text-anchor="middle">Hợp số</text>
-          <text x="210" y="55" font-size="10" text-anchor="middle">Có nhiều hơn 2 ước</text>
-          <circle cx="70" cy="90" r="3" fill="#83C167"/>
-          <text x="70" y="105" font-size="11" text-anchor="middle">2, 3, 5, 7, 11, ...</text>
-          <circle cx="210" cy="90" r="3" fill="#58C4DD"/>
-          <text x="210" y="105" font-size="11" text-anchor="middle">4, 6, 8, 9, 10, ...</text>
+      <figure class="exam-diagram">
+        <svg viewBox="0 0 300 94" role="img" aria-label="Hai điểm âm 2,5 và 2,5 đối xứng qua 0, cùng cách 0 một khoảng 2,5">
+          <path class="edge" d="M12 52h274l-10 -5m10 5-10 5 M150 44v16"/>
+          <path class="guide" d="M40 43V26H260V43 M150 26V43"/>
+          <circle class="dot" cx="40" cy="52" r="4"/><circle class="dot" cx="260" cy="52" r="4"/>
+          <g text-anchor="middle"><text x="40" y="77">−2,5</text><text x="150" y="77">0</text><text x="260" y="77">2,5</text>
+          <text x="95" y="19">2,5</text><text x="205" y="19">2,5</text></g>
         </svg>
+        <figcaption>Hai số đối nhau nằm đối xứng qua 0. Giá trị tuyệt đối là khoảng cách đến 0: \(|-2{,}5|=|2{,}5|=2{,}5\).</figcaption>
       </figure>
+      ${g7Try('Độ chính xác và làm tròn.', 'Làm tròn 3,746 đến hàng phần trăm. Sai số có vượt quá 0,005 không?',
+        'Để chọn giữa 3,74 và 3,75, xem chữ số hàng phần nghìn.', [
+          'Chữ số thứ ba sau dấu phẩy là 6 nên tăng chữ số hàng phần trăm lên một: 3,75.',
+          'Sai số là khoảng cách giữa hai số: |3,746 − 3,75| = 0,004.'
+        ], '0,004 nhỏ hơn 0,005, tức nửa đơn vị của hàng phần trăm.')}
       <div class="definition">
         <p><strong>Số thực</strong> là tập hợp gồm số hữu tỉ và số vô tỉ: \(\mathbb{R} = \mathbb{Q} \cup\) số vô tỉ. Trên trục số, mỗi số thực ứng với đúng một điểm và ngược lại.</p>
       </div>
@@ -1236,9 +1225,9 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Hữu tỉ: phân số. Vô tỉ: không phải phân số. Thực: cả hai.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Làm tròn 3.76 đến hàng phần mười được", choices: ["3.8", "3.7", "4", "3"], correct: 0, hint: "Hàng phần trăm là 6 ≥ 5, nên làm tròn lên.", explain: "3.8." },
-        { type: "mc", prompt: "Làm tròn 125 đến hàng chục được", choices: ["130", "120", "100", "125"], correct: 0, hint: "Hàng đơn vị là 5 ≥ 5, làm tròn lên.", explain: "130." },
-        { type: "text", prompt: "Làm tròn 0.837 đến hàng phần trăm.", answer: "0.84", accept: ["0.84", "0,84"], hint: "Hàng phần nghìn là 7 ≥ 5, làm tròn lên.", explain: "0.84." },
+        { type: "mc", prompt: "Điểm nào ở bên trái −1,4 trên trục số?", choices: ["−1", "−1,39", "−√2", "√2"], correct: 2, hint: "So sánh √2 và 1,4 rồi lấy hai số đối.", explain: "1,4² = 1,96 < 2 nên √2 > 1,4. Lấy số đối thì đổi chiều: −√2 < −1,4." },
+        { type: "num", prompt: "Một điểm biểu diễn số −2,75. Điểm ấy cách gốc 0 bao nhiêu đơn vị?", answer: 2.75, hint: "Khoảng cách không âm.", explain: "Giá trị tuyệt đối |−2,75| bằng 2,75, dù điểm nằm bên trái 0." },
+        { type: "num", prompt: "Làm tròn √2 = 1,414213… đến hàng phần trăm.", answer: 1.41, hint: "Nhìn chữ số thứ ba sau dấu phẩy.", explain: "Chữ số hàng phần nghìn là 4, nhỏ hơn 5. Giữ nguyên chữ số hàng phần trăm: 1,41." },
       { type: "mc", prompt: "0 có thuộc N không? (theo SGK, N gồm 0, 1, 2, …)", choices: ["Có", "Không", "Chỉ khi viết 0/1", "Tùy năm"], correct: 0, hint: "Số tự nhiên bắt đầu từ 0 trong chương trình này.", explain: "0 ∈ N ⊂ Z ⊂ Q ⊂ R." },
       { type: "num", prompt: "Có bao nhiêu số nguyên nằm giữa −1,5 và 2,5?", answer: 4, hint: "−1, 0, 1, 2.", explain: "Bốn số: −1, 0, 1, 2." },
       { type: "mc", prompt: "−8 thuộc tập nào nhỏ nhất trong các tập đã học?", choices: ["N","Z","Q","Chỉ R"], correct: 1, hint: "Số nguyên âm.", explain: "Z, rồi Q, R. Không thuộc N." },
@@ -1263,17 +1252,17 @@ String.raw`
 ` +
 String.raw`
       <p>Hai góc kề bù: chung một cạnh, hai cạnh còn lại là hai tia đối nhau. Tổng \(180^\circ\). Hai góc đối đỉnh: hai cặp tia đối nhau, hai góc bằng nhau.</p>
-      <figure class="figure" data-animation="g7-b8-angles">
-        <svg viewBox="0 0 320 170" role="img" aria-label="Hai đường thẳng cắt nhau tạo góc kề bù và góc đối đỉnh">
-          <line x1="20" y1="130" x2="300" y2="40" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="40" y1="30" x2="280" y2="150" stroke="#DDDDDD" stroke-width="2"/>
+      <figure class="figure">
+        <svg viewBox="0 0 320 170" role="img" aria-label="Hai đường thẳng cắt nhau tại O, tạo hai góc đối đỉnh 55 độ và hai góc đối đỉnh 125 độ">
+          <path d="M20 85H300M108.38 158.72L211.62 11.28" fill="none" stroke="#ddd" stroke-width="2"/>
           <circle cx="160" cy="85" r="3" fill="#FFFF00"/>
-          <text x="168" y="78" font-size="13">O</text>
-          <path d="M 185 77 A 28 28 0 0 1 175 108" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="196" y="100" font-size="14" fill="#FC6255">55°</text>
-          <path d="M 135 93 A 28 28 0 0 1 145 62" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="98" y="78" font-size="14" fill="#58C4DD">55°</text>
-          <text x="210" y="60" font-size="12" fill="#83C167">kề bù 125°</text>
+          <text x="166" y="102" font-size="14">O</text>
+          <path d="M188 85A28 28 0 0 0 176.06 62.06" fill="none" stroke="#FC6255" stroke-width="2"/>
+          <text x="199" y="67" font-size="15" fill="#FC6255">55°</text>
+          <path d="M132 85A28 28 0 0 0 143.94 107.94" fill="none" stroke="#58C4DD" stroke-width="2"/>
+          <text x="98" y="113" font-size="15" fill="#58C4DD">55°</text>
+          <path d="M132 85A28 28 0 0 1 176.06 62.06" fill="none" stroke="#83C167" stroke-width="2"/>
+          <text x="118" y="42" font-size="15" fill="#83C167">125°</text>
         </svg>
         <figcaption>Đối đỉnh bằng nhau (hai góc 55°). Kề bù cộng 180°.</figcaption>
       </figure>
@@ -1312,25 +1301,23 @@ String.raw`
       </details>
 <div class="memory"><p><strong>Nhìn lại.</strong> Kề bù: tổng 180°. Đối đỉnh: bằng nhau. Phân giác: hai nửa bằng nhau.</p></div>
       <figure class="figure" data-animation="g7-b8-angles">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Góc kề bù, đối đỉnh và tia phân giác">
-          <line x1="50" y1="150" x2="310" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="180" y1="150" x2="180" y2="50" stroke="#83C167" stroke-width="2"/>
-          <line x1="180" y1="150" x2="260" y2="80" stroke="#58C4DD" stroke-width="2"/>
-          <circle cx="180" cy="150" r="2.5" fill="#9A72AC"/>
-          <text x="170" y="168" font-size="11" fill="#9A72AC">O</text>
-          <text x="185" y="40" font-size="10" fill="#83C167">Ox</text>
-          <text x="270" y="70" font-size="10" fill="#58C4DD">Oy</text>
-          <text x="145" y="140" font-size="10" fill="#FC6255">xOy</text>
-          <text x="215" y="140" font-size="10" fill="#FC6255">yOx'</text>
-          <text x="175" y="120" font-size="11" fill="#9A72AC">xOy + yOx' = 180°</text>
-          <text x="175" y="100" font-size="11" fill="#9A72AC">Hai góc kề bù</text>
+        <svg viewBox="0 0 300 154" role="img" aria-label="Tia Oz chia góc xOy 80 độ thành hai góc 40 độ">
+          <line x1="65" y1="130" x2="270" y2="130" stroke="#ddd" stroke-width="2"/>
+          <line x1="65" y1="130" x2="84.1" y2="21.67" stroke="#ddd" stroke-width="2"/>
+          <line x1="65" y1="130" x2="187.57" y2="27.15" stroke="#58C4DD" stroke-width="2"/>
+          <circle cx="65" cy="130" r="2.5" fill="#FFFF00"/>
+          <text x="47" y="144" font-size="15">O</text><text x="275" y="135" font-size="15">x</text>
+          <text x="72" y="19" font-size="15">y</text><text x="192" y="23" font-size="15" fill="#58C4DD">z</text>
+          <text x="98" y="62" font-size="16" fill="#83C167">40°</text>
+          <text x="132" y="108" font-size="16" fill="#83C167">40°</text>
         </svg>
+        <figcaption>Tia Oz nằm giữa Ox, Oy và chia góc 80° thành hai góc 40°, nên Oz là tia phân giác.</figcaption>
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Số nào là số vô tỉ?", choices: ["√2", "1/3", "0.5", "2"], correct: 0, hint: "√2 không viết được thành phân số.", explain: "√2." },
-        { type: "mc", prompt: "Số π là", choices: ["Số vô tỉ", "Số hữu tỉ", "Số nguyên", "Số tự nhiên"], correct: 0, hint: "π có vô số chữ số thập phân không tuần hoàn.", explain: "Số vô tỉ." },
-        { type: "text", prompt: "Viết √9 dưới dạng số nguyên.", answer: "3", accept: ["3"], hint: "√9 = 3 vì 3² = 9.", explain: "3." },
+        { type: "num", prompt: "Hai đường thẳng cắt nhau, một góc bằng 68°. Góc kề bù với nó bằng bao nhiêu độ?", answer: 112, hint: "Hai góc tạo thành một góc bẹt.", explain: "180° − 68° = 112°. Đừng nhầm với góc đối đỉnh bằng 68°." },
+        { type: "mc", prompt: "Tia Oz nằm trong góc xOy bằng 80°. Khi nào Oz là tia phân giác?", choices: ["Góc xOz bằng 20°", "Góc xOz bằng 40°", "Góc xOz bằng 60°", "Cứ nằm trong góc là được"], correct: 1, hint: "So sánh hai góc nhỏ ở hai bên Oz.", explain: "40° + 40° = 80°. Nếu một góc là 20° thì góc kia là 60°, không bằng nhau." },
+        { type: "num", prompt: "Hai góc đối đỉnh có tổng 146°. Mỗi góc bằng bao nhiêu độ?", answer: 73, hint: "Đối đỉnh thì hai số đo bằng nhau.", explain: "Chia đều 146° cho hai góc: 146° : 2 = 73°." },
       { type: "num", prompt: "Hai góc đối đỉnh, một góc 18°. Góc kia bao nhiêu độ?", answer: 18, hint: "Đối đỉnh bằng nhau.", explain: "18°." },
       { type: "num", prompt: "Góc 160°, tia phân giác tạo mỗi phần bao nhiêu độ?", answer: 80, hint: "Chia đôi.", explain: "80°." },
       { type: "num", prompt: "Góc kề bù với 1° bằng bao nhiêu độ?", answer: 179, hint: "180 − 1.", explain: "179°." },
@@ -1408,22 +1395,21 @@ String.raw`
           <line x1="30" y1="180" x2="330" y2="40" stroke="#FC6255" stroke-width="2"/>
           <text x="320" y="75" font-size="11" fill="#83C167">a</text>
           <text x="320" y="155" font-size="11" fill="#83C167">b</text>
-          <text x="325" y="45" font-size="11" fill="#58C4DD">c</text>
-          <text x="325" y="185" font-size="11" fill="#FC6255">d</text>
-          <text x="180" y="30" font-size="12" fill="#9A72AC">a ∥ b (hai đường thẳng song song)</text>
-          <circle cx="160" cy="110" r="1.5" fill="#58C4DD"/>
-          <circle cx="180" cy="115" r="1.5" fill="#FC6255"/>
-          <circle cx="200" cy="120" r="1.5" fill="#58C4DD"/>
-          <circle cx="220" cy="125" r="1.5" fill="#FC6255"/>
-          <circle cx="240" cy="130" r="1.5" fill="#58C4DD"/>
-          <circle cx="260" cy="135" r="1.5" fill="#FC6255"/>
+          <text x="336" y="186" font-size="15" fill="#58C4DD">c</text>
+          <text x="336" y="42" font-size="15" fill="#FC6255">d</text>
+          <text x="180" y="30" font-size="16" text-anchor="middle">a ∥ b</text>
+          <circle cx="115.71" cy="80" r="1.5" fill="#58C4DD"/>
+          <circle cx="265.71" cy="150" r="1.5" fill="#58C4DD"/>
+          <circle cx="244.29" cy="80" r="1.5" fill="#FC6255"/>
+          <circle cx="94.29" cy="150" r="1.5" fill="#FC6255"/>
         </svg>
+        <figcaption>Cả c và d đều cắt hai đường song song a, b. Khi tìm một cặp góc đồng vị, chỉ xét một cát tuyến mỗi lần.</figcaption>
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Số thực bao gồm", choices: ["Số hữu tỉ và số vô tỉ", "Chỉ số hữu tỉ", "Chỉ số vô tỉ", "Số nguyên và số thập phân"], correct: 0, hint: "Tập R = Q ∪ I.", explain: "Số hữu tỉ và số vô tỉ." },
-        { type: "mc", prompt: "Số 0 là", choices: ["Số thực", "Số vô tỉ", "Số nguyên dương", "Không phải số thực"], correct: 0, hint: "0 là số hữu tỉ (0/1), nên là số thực.", explain: "Số thực." },
-        { type: "text", prompt: "Tìm số đối của √5.", answer: "-√5", accept: ["-√5"], hint: "Đổi dấu.", explain: "-√5." },
+        { type: "mc", prompt: "Một cát tuyến cắt hai đường thẳng song song. Hai góc trong cùng phía có tính chất gì?", choices: ["Luôn bằng nhau", "Luôn kề nhau", "Có tổng 180°", "Có tổng 90°"], correct: 2, hint: "Hai góc này có hai đỉnh khác nhau.", explain: "Hai góc trong cùng phía bù nhau, không kề nhau. Chúng chỉ bằng nhau nếu mỗi góc 90°." },
+        { type: "num", prompt: "Hai đường song song bị cắt bởi một cát tuyến. Một góc bằng 72°. Góc kề bù với góc đồng vị của nó bằng bao nhiêu độ?", answer: 108, hint: "Tìm góc đồng vị trước.", explain: "Góc đồng vị bằng 72°. Góc kề bù với nó bằng 180° − 72° = 108°." },
+        { type: "mc", prompt: "Cát tuyến tạo hai góc so le trong 70° và 68°. Hai đường bị cắt có song song không?", choices: ["Có vì cả hai nhọn", "Có vì chênh ít", "Không đủ dữ kiện", "Không song song"], correct: 3, hint: "Nếu song song thì hai góc ấy có bằng nhau không?", explain: "70° khác 68°, trái với tính chất hai góc so le trong của hai đường song song." },
       { type: "num", prompt: "Một cát tuyến cắt hai đường thẳng song song. Một góc bằng 100°. Góc đồng vị với nó bằng bao nhiêu độ?", answer: 100, hint: "Song song thì đồng vị bằng nhau.", explain: "100°." },
       { type: "mc", prompt: "Hai góc so le trong bằng 50° và 50°. Hai đường bị cắt", choices: ["Song song","Vuông góc","Trùng","Không nói được"], correct: 0, hint: "Dấu hiệu so le trong.", explain: "Song song." },
       { type: "num", prompt: "a ∥ b, góc so le trong 62°. Góc so le trong kia bằng bao nhiêu độ?", answer: 62, hint: "Bằng nhau.", explain: "62°." },
@@ -1461,7 +1447,7 @@ String.raw`
       </figure>
 
       <div class="example">
-        <p><strong>Ví dụ dễ.</strong> \(a \parallel b\) và \(b \parallel c\) thì \(a \parallel c\). Quan hệ song song “truyền” được.</p>
+        <p><strong>Ví dụ dễ.</strong> Với ba đường thẳng phân biệt, nếu \(a \parallel b\) và \(b \parallel c\) thì \(a \parallel c\).</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Hai đường cùng vuông góc với đường thứ ba thì song song với nhau. Một đường vuông góc, một đường chỉ cắt \(70^\circ\), thì hai đường ấy không song song.</p>
@@ -1470,7 +1456,7 @@ String.raw`
         <p><strong>Làm chậm.</strong> Cho đường \(d\) và điểm \(M\) ngoài \(d\). Kẻ vuông góc từ \(M\) xuống \(d\), được chân \(H\). Đường qua \(M\) vuông góc với \(MH\) sẽ song song với \(d\). Đó là đúng một đường: tiên đề nói không có đường thứ hai.</p>
       </div>
       <div class="definition">
-        <p><strong>Tiên đề Euclid:</strong> qua một điểm không nằm trên đường thẳng \(d\), có một và chỉ một đường thẳng song song với \(d\). Từ đó, nếu \(a \parallel b\) và \(b \parallel c\) thì \(a \parallel c\).</p>
+        <p><strong>Tiên đề Euclid:</strong> qua một điểm không nằm trên đường thẳng \(d\), có một và chỉ một đường thẳng song song với \(d\). Nếu hai đường thẳng <em>phân biệt</em> cùng song song với một đường thứ ba thì chúng song song với nhau. Thật vậy, nếu chúng cắt nhau tại M, qua M sẽ có hai đường song song với đường thứ ba, trái với tiên đề.</p>
       </div>
 
 <div class="idea">
@@ -1479,15 +1465,15 @@ String.raw`
 <div class="warn">
         <p><strong>“Đúng một” và hai đường cùng vuông góc.</strong></p>
         <ul>
-          <li>Qua một điểm ngoài đường thẳng có đúng <em>một</em> đường song song. Viết “ít nhất một” là sai.</li>
-          <li>Hai đường cùng vuông góc với đường thứ ba thì song song với nhau. Đổi thành “cùng cắt góc \(70^\circ\)” thì hai đường ấy không song song.</li>
-          <li>\(a \parallel b\), \(b \parallel c\) thì \(a \parallel c\): quan hệ song song truyền được. Nhưng “cùng cắt nhau ở một điểm” thì không.</li>
+          <li>“Ít nhất một” chỉ nói có đường song song, chưa nói đường đó là duy nhất.</li>
+          <li>Hai đường phân biệt cùng vuông góc với đường thứ ba thì song song với nhau. Nếu chỉ biết chúng cùng tạo góc \(70^\circ\) với đường thứ ba, chúng có thể nghiêng về hai phía khác nhau. Phải kiểm tra vị trí các góc.</li>
+          <li>Nếu bỏ điều kiện phân biệt, hai đường cùng đi qua một điểm và cùng song song với \(d\) sẽ trùng nhau.</li>
           <li>Đường qua \(M\) vuông góc với \(MH\) (chân \(H\)) là đường song song duy nhất với \(d\): không kẻ được đường thứ hai.</li>
         </ul>
       </div>
 <details class="check">
         <summary>Tự kiểm tra</summary>
-        <p>Qua một điểm ngoài đường thẳng, kẻ được mấy đường song song với đường ấy? <em>— Đúng một. Viết “ít nhất một” là sai: tiên đề Euclid nói đúng một.</em></p>
+        <p>Qua một điểm ngoài đường thẳng, kẻ được mấy đường song song với đường ấy? <em>— Đúng một. Tiên đề Euclid khẳng định cả sự tồn tại lẫn tính duy nhất.</em></p>
         <p>Hai đường cùng vuông góc với đường thứ ba thì thế nào với nhau? <em>— Song song với nhau. Cùng cắt góc \(70^\circ\) thì chưa chắc, chỉ cùng vuông góc mới đủ.</em></p>
       </details>
 <div class="memory"><p><strong>Nhìn lại.</strong> Đúng một đường song song kẻ từ một điểm ngoài. Hai đường cùng vuông góc một đường thì song song.</p></div>
@@ -1495,29 +1481,28 @@ String.raw`
         <svg viewBox="0 0 360 210" role="img" aria-label="Tiên đề Euclid và tính chất đường song song">
           <line x1="50" y1="100" x2="310" y2="100" stroke="#83C167" stroke-width="2"/>
           <line x1="50" y1="160" x2="310" y2="160" stroke="#83C167" stroke-width="2"/>
-          <line x1="30" y1="50" x2="330" y2="180" stroke="#58C4DD" stroke-width="2"/>
-          <circle cx="180" cy="100" r="2.5" fill="#9A72AC"/>
-          <circle cx="180" cy="160" r="2.5" fill="#9A72AC"/>
-          <text x="170" y="90" font-size="11" fill="#9A72AC">A</text>
-          <text x="170" y="178" font-size="11" fill="#9A72AC">B</text>
+          <line x1="60" y1="20" x2="315" y2="190" stroke="#58C4DD" stroke-width="2"/>
+          <circle cx="180" cy="100" r="2.5" fill="#FFFF00"/>
+          <circle cx="270" cy="160" r="2.5" fill="#FFFF00"/>
+          <text x="188" y="90" font-size="15">A</text>
+          <text x="254" y="180" font-size="15">B</text>
           <text x="320" y="95" font-size="11" fill="#83C167">a</text>
           <text x="320" y="165" font-size="11" fill="#83C167">b</text>
-          <text x="325" y="55" font-size="11" fill="#58C4DD">c</text>
-          <text x="180" y="35" font-size="11" fill="#FC6255">Tiên đề Euclid:</text>
-          <text x="180" y="55" font-size="10" fill="#FC6255">Qua A ∉ b, có một và chỉ một đường thẳng ∥ b</text>
+          <text x="320" y="196" font-size="15" fill="#58C4DD">c</text>
         </svg>
+        <figcaption>Cả a và c đi qua A. Chỉ a song song với b; c cắt b tại B.</figcaption>
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Tỉ lệ thức a/b = c/d suy ra", choices: ["ad = bc", "ac = bd", "a + d = b + c", "a - d = b - c"], correct: 0, hint: "Tích trung bằng tích ngoại.", explain: "ad = bc." },
-        { type: "mc", prompt: "Từ tỉ lệ thức 3/4 = 6/8, ta suy ra", choices: ["3×8 = 4×6", "3×6 = 4×8", "3+8 = 4+6", "3-8 = 4-6"], correct: 0, hint: "3×8 = 24, 4×6 = 24.", explain: "3×8 = 4×6." },
-        { type: "text", prompt: "Tìm x trong tỉ lệ thức x/4 = 3/6.", answer: "2", accept: ["2"], hint: "x×6 = 4×3 → 6x = 12 → x = 2.", explain: "2." },
-      { type: "mc", prompt: "a ∥ b và b ∥ c. Kết luận đúng là", choices: ["a cắt c", "a ∥ c", "a vuông góc c", "Không nói được"], correct: 1, hint: "Song song truyền được.", explain: "a ∥ c." },
-      { type: "mc", prompt: "Hai đường cùng vuông góc với một đường thứ ba. Hai đường ấy", choices: ["Cắt nhau", "Song song", "Trùng nhau", "Vuông góc với nhau"], correct: 1, hint: "Cùng vuông góc một đường thì song song.", explain: "Đó là tính chất vừa học." },
+        { type: "num", prompt: "M ở ngoài d. Qua M kẻ được bao nhiêu đường thẳng song song với d?", answer: 1, hint: "Nhớ cả phần tồn tại và phần duy nhất của tiên đề Euclid.", explain: "Có một và chỉ một đường thẳng qua M song song với d." },
+        { type: "mc", prompt: "Hai đường a và b cùng đi qua M, cùng song song với d. Theo tiên đề Euclid, a và b phải thế nào?", choices: ["Vuông góc", "Trùng nhau", "Phân biệt và song song", "Tạo góc 45°"], correct: 1, hint: "Nếu a và b khác nhau, có mấy đường qua M song song với d?", explain: "Nếu khác nhau sẽ có hai đường cùng thỏa điều kiện, trái với tính duy nhất." },
+        { type: "num", prompt: "a song song với b. Cát tuyến c tạo với a một góc 48°. Góc tù tạo bởi c và b bằng bao nhiêu độ?", answer: 132, hint: "Tìm góc nhọn đồng vị rồi xét góc kề bù.", explain: "Góc nhọn là 48°, góc tù bằng 180° − 48° = 132°." },
+      { type: "mc", prompt: "Cho ba đường thẳng phân biệt a, b, c. Biết a ∥ b và b ∥ c. Kết luận đúng là", choices: ["a cắt c", "a ∥ c", "a vuông góc c", "Không nói được"], correct: 1, hint: "Song song truyền được.", explain: "a ∥ c." },
+      { type: "mc", prompt: "Hai đường cùng tạo góc nhọn 70° với một đường thứ ba tại hai điểm khác nhau. Chưa biết vị trí hai góc. Có kết luận được hai đường song song không?", choices: ["Có vì cùng 70°", "Chưa, cần biết vị trí hai góc", "Chắc chắn cắt nhau", "Chắc chắn trùng nhau"], correct: 1, hint: "Hãy thử vẽ hai đường nghiêng theo cùng hướng rồi theo hai hướng khác nhau.", explain: "Phải kiểm tra hai góc có phải là một cặp đồng vị hoặc so le trong hay không. Chỉ bằng nhau thì chưa đủ." },
       { type: "mc", prompt: "Qua M ngoài d có thể kẻ bao nhiêu đường vuông góc với d?", choices: ["0","1","2","Vô số"], correct: 1, hint: "Đúng một chân H, đúng một MH.", explain: "Một đường vuông góc." },
-      { type: "mc", prompt: "a ⊥ c và b ⊥ c. a và b", choices: ["Vuông góc","Song song","Cắt 45°","Trùng c"], correct: 1, hint: "Cùng vuông góc một đường.", explain: "Song song." },
+      { type: "mc", prompt: "a và b phân biệt, cùng vuông góc với c. Hai đường a và b thế nào?", choices: ["Vuông góc","Song song","Cắt 45°","Trùng c"], correct: 1, hint: "Cùng vuông góc một đường.", explain: "Song song." },
       { type: "mc", prompt: "Hai đường phân biệt cùng song song với đường thứ ba thì", choices: ["Cắt nhau","Song song với nhau","Vuông góc","Trùng đường thứ ba"], correct: 1, hint: "Song song truyền được.", explain: "Song song với nhau." },
-      { type: "mc", prompt: "Qua M ngoài d, số đường thẳng vuông góc với đường song song với d kẻ từ M là", choices: ["0","1","2","Vô số"], correct: 1, hint: "Đúng một đường vuông góc.", explain: "Một." },
+      { type: "mc", prompt: "Qua M ngoài d, kẻ a song song với d. Có bao nhiêu đường thẳng đi qua M và vuông góc với a?", choices: ["0","1","2","Vô số"], correct: 1, hint: "Đúng một đường vuông góc.", explain: "Một." },
     ],
   },
 {
@@ -1580,13 +1565,13 @@ String.raw`
 <div class="memory"><p><strong>Nhìn lại.</strong> Viết rõ giả thiết. Mỗi câu có vì sao. Đừng dùng điều chưa chứng minh.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Nếu a/b = c/d thì", choices: ["(a+c)/(b+d) = a/b", "(a-c)/(b-d) = a/b", "a+d = b+c", "ac = bd"], correct: 0, hint: "Tính chất dãy tỉ số bằng nhau.", explain: "(a+c)/(b+d) = a/b." },
-        { type: "mc", prompt: "x/2 = y/3 và x + y = 10. x =", choices: ["4", "6", "5", "3"], correct: 0, hint: "x/2 = y/3 = (x+y)/(2+3) = 10/5 = 2. x = 2×2 = 4.", explain: "4." },
-        { type: "text", prompt: "x/3 = y/4 và x - y = 2. y =", answer: "8", accept: ["8"], hint: "x/3 = y/4 = (x-y)/(3-4) = 2/(-1) = -2. y = 4×(-2) = -8? Đếm lại: x-y=2, x=3k, y=4k → 3k-4k=2 → -k=2 → k=-2 → y=-8.", explain: "-8." },
+        { type: "mc", prompt: "Nếu hai góc kề bù bằng nhau thì mỗi góc là góc vuông. Kết luận là gì?", choices: ["Hai góc kề nhau", "Hai góc bằng nhau", "Mỗi góc bằng 90°", "Hai góc bù nhau"], correct: 2, hint: "Tìm phần đứng sau chữ “thì”.", explain: "Kề bù và bằng nhau là giả thiết. Phải chứng minh mỗi góc bằng 90°." },
+        { type: "mc", prompt: "Để bác bỏ câu “Hai góc bằng nhau thì đối đỉnh”, chọn ví dụ nào?", choices: ["Hai góc bằng 50° ở hai đỉnh khác nhau", "Hai góc đối đỉnh bằng 50°", "Hai góc 30° và 60°", "Hai góc kề bù 40° và 140°"], correct: 0, hint: "Cần một trường hợp thỏa giả thiết nhưng sai kết luận.", explain: "Hai góc 50° bằng nhau nhưng khác đỉnh nên không thể đối đỉnh." },
+        { type: "num", prompt: "Hai tia phân giác của hai góc kề bù tạo với nhau góc bao nhiêu độ?", answer: 90, hint: "Cộng hai nửa của hai góc đã cho.", explain: "Góc cần tìm bằng nửa tổng hai góc kề bù: 180° : 2 = 90°." },
       { type: "mc", prompt: "Giả thiết của định lí góc đối đỉnh là", choices: ["Hai góc bằng nhau", "Hai góc đối đỉnh", "Hai góc kề bù", "Hai góc nhọn"], correct: 1, hint: "Giả thiết là cái đề cho.", explain: "Cho hai góc đối đỉnh, kết luận chúng bằng nhau." },
-      { type: "num", prompt: "Một chứng minh đúng có 3 bước, mỗi bước một lý do. Cần ít nhất bao nhiêu lý do?", answer: 3, hint: "Mỗi bước một vì sao.", explain: "Ba bước, ba lý do." },
+      { type: "mc", prompt: "Biết góc A và góc B đều bù với góc C. Lập luận nào chứng minh góc A bằng góc B?", choices: ["Hai góc cùng nhọn", "Cả hai có số đo bằng 180° trừ số đo góc C", "Hai góc có cùng đỉnh", "Hai góc đều bằng góc C"], correct: 1, hint: "Viết hai đẳng thức từ định nghĩa góc bù nhau.", explain: "Trừ cùng một số đo khỏi 180° thì được hai kết quả bằng nhau. Các góc không cần chung đỉnh." },
       { type: "mc", prompt: "Kết luận của định lí nằm ở", choices: ["Cái đề cho sẵn","Cái phải chứng ra","Hình vẽ","Số đo trên thước"], correct: 1, hint: "Giả thiết cho, kết luận phải ra.", explain: "Kết luận là điều cần chứng." },
-      { type: "mc", prompt: "Một bước chứng minh cần", choices: ["Lý do","Hình đẹp","Số lẻ","Màu bút"], correct: 0, hint: "Vì sao.", explain: "Mỗi bước một lý do." },
+      { type: "mc", prompt: "Bạn An muốn chứng minh a song song với b. An dùng ngay tính chất hai đường song song để kết luận hai góc đồng vị bằng nhau, rồi suy ra a song song với b. Lỗi ở đâu?", choices: ["Thiếu số đo hai góc", "Chưa ghi tên cát tuyến", "Phải dùng góc đối đỉnh", "Đã dùng chính điều cần chứng minh"], correct: 3, hint: "Muốn dùng tính chất ở bước đầu, An phải biết trước điều gì?", explain: "Bước đầu đã giả sử a song song với b. Cần chứng minh hai góc đồng vị bằng nhau từ giả thiết khác rồi mới dùng dấu hiệu song song." },
       { type: "mc", prompt: "Đo góc trên hình bằng 90° rồi kết luận vuông. Cách ấy", choices: ["Là chứng minh","Không phải chứng minh","Đúng nếu thước tốt","Đúng nếu vẽ to"], correct: 1, hint: "Hình minh họa.", explain: "Phải dùng giả thiết." },
       { type: "mc", prompt: "Giả thiết nằm ở", choices: ["Điều đề cho","Điều phải chứng","Hình phụ","Đáp số"], correct: 0, hint: "Cái đã có.", explain: "Đề cho." },
     ],
@@ -1609,13 +1594,16 @@ String.raw`
       <p>Kẻ đường thẳng qua một đỉnh, song song cạnh đối. Hai góc ở đáy so le trong với hai góc vừa tạo, cộng với góc ở đỉnh được góc bẹt. Vậy tổng ba góc là \(180^\circ\).</p>
       <figure class="figure">
         <svg viewBox="0 0 280 200" role="img" aria-label="Tam giác với tổng ba góc 180 độ">
-          <polygon points="40,170 240,170 140,40" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-          <text x="28" y="186" font-size="13">A</text>
-          <text x="244" y="186" font-size="13">B</text>
-          <text x="132" y="32" font-size="13">C</text>
-          <text x="58" y="158" font-size="13" fill="#FC6255">50°</text>
-          <text x="198" y="158" font-size="13" fill="#58C4DD">70°</text>
-          <text x="128" y="68" font-size="13" fill="#83C167">60°</text>
+          <polygon points="40,185 240,185 179.49,18.75" fill="none" stroke="#DDDDDD" stroke-width="2"/>
+          <path d="M24 18.75H259" stroke="#ddd" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="26" y="193" font-size="14">A</text>
+          <text x="245" y="193" font-size="14">B</text>
+          <text x="174" y="14" font-size="14">C</text>
+          <text x="112" y="40" font-size="13" fill="#FC6255">50°</text>
+          <text x="207" y="40" font-size="13" fill="#58C4DD">70°</text>
+          <text x="68" y="168" font-size="13" fill="#FC6255">50°</text>
+          <text x="198" y="168" font-size="13" fill="#58C4DD">70°</text>
+          <text x="160" y="68" font-size="13" fill="#83C167">60°</text>
         </svg>
         <figcaption>50° + 70° + 60° = 180°. Biết hai góc thì suy được góc còn lại.</figcaption>
       </figure>
@@ -1671,9 +1659,9 @@ String.raw`
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Số nào là số thập phân vô hạn tuần hoàn?", choices: ["0.333...", "0.25", "1.5", "0.75"], correct: 0, hint: "0.333... = 1/3 có chu kỳ 3.", explain: "0.333..." },
-        { type: "mc", prompt: "1/6 viết dưới dạng số thập phân là", choices: ["0.1(6)", "0.16", "0.1666", "0.(16)"], correct: 0, hint: "1 ÷ 6 = 0.1666..., chu kỳ 6.", explain: "0.1(6)." },
-        { type: "text", prompt: "Viết số 0.(4) dưới dạng phân số tối giản.", answer: "4/9", accept: ["4/9"], hint: "Gọi x = 0.444..., 10x = 4.444..., 10x - x = 4 → 9x = 4 → x = 4/9.", explain: "4/9." },
+        { type: "num", prompt: "Tam giác có hai góc 43° và 72°. Góc thứ ba bằng bao nhiêu độ?", answer: 65, hint: "Gộp hai góc đã biết rồi trừ khỏi một góc bẹt.", explain: "43° + 72° = 115°. Còn lại 180° − 115° = 65°." },
+        { type: "mc", prompt: "Bộ ba nào có thể là ba góc trong một tam giác?", choices: ["30°, 60°, 100°", "42°, 48°, 90°", "80°, 50°, 40°", "90°, 90°, 0°"], correct: 1, hint: "Mỗi góc phải dương và cả ba có tổng 180°.", explain: "42° + 48° = 90°, thêm 90° được 180°. Bộ cuối có tổng đúng nhưng có góc 0°." },
+        { type: "num", prompt: "Tam giác ABC có góc A bằng 45°, góc B bằng 63°. Góc ngoài kề bù với góc C bằng bao nhiêu độ?", answer: 108, hint: "Có thể cộng hai góc trong không kề với góc ngoài.", explain: "Góc ngoài bằng 45° + 63° = 108°. Kiểm tra: góc C bằng 72°, kề bù với 108°." },
       { type: "num", prompt: "Tam giác đều, mỗi góc bao nhiêu độ?", answer: 60, hint: "180 : 3.", explain: "60°." },
       { type: "num", prompt: "Góc ngoài 100°, một góc trong không kề bằng 35°. Góc trong không kề còn lại bao nhiêu độ?", answer: 65, hint: "Góc ngoài = tổng hai góc trong không kề.", explain: "65°." },
       { type: "num", prompt: "Hai góc 20° và 80°. Góc thứ ba bằng bao nhiêu độ?", answer: 80, hint: "180 − 100.", explain: "80°. Tam giác cân." },
@@ -1768,9 +1756,9 @@ String.raw`
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "2^3 × 2^2 =", choices: ["2^5", "2^6", "4^5", "4^6"], correct: 0, hint: "a^m × a^n = a^{m+n}.", explain: "2^5." },
-        { type: "mc", prompt: "(3^2)^4 =", choices: ["3^8", "3^6", "9^4", "3^16"], correct: 0, hint: "(a^m)^n = a^{m×n}.", explain: "3^8." },
-        { type: "text", prompt: "Tính (2/3)^3.", answer: "8/27", accept: ["8/27"], hint: "2^3/3^3 = 8/27.", explain: "8/27." },
+        { type: "mc", prompt: "Biết AB = DE, AC = DF. Cần thêm gì để dùng cạnh – góc – cạnh?", choices: ["Góc B bằng góc E", "Góc C bằng góc F", "Góc A bằng góc D", "Góc B bằng góc F"], correct: 2, hint: "Hai cạnh đã biết của mỗi tam giác gặp nhau ở đỉnh nào?", explain: "AB và AC gặp tại A, DE và DF gặp tại D. Cần hai góc xen giữa bằng nhau." },
+        { type: "num", prompt: "Cho ΔABC = ΔMNP và AC = 6,5 cm. MP dài bao nhiêu cm?", answer: 6.5, hint: "Ghép chữ thứ nhất và thứ ba trong hai tên tam giác.", explain: "A ứng với M, C ứng với P. Vì thế MP = AC = 6,5 cm." },
+        { type: "mc", prompt: "Hai tam giác có AB = PQ, BC = PR và góc ABC bằng góc QPR. Cách viết đúng thứ tự tương ứng là gì?", choices: ["ΔABC = ΔQPR", "ΔABC = ΔPQR", "ΔABC = ΔRQP", "ΔABC = ΔPRQ"], correct: 0, hint: "Đỉnh giữa trong tên góc là đỉnh chung của hai cạnh.", explain: "B ứng với P. Từ AB = PQ suy ra A ứng với Q, còn C ứng với R." },
       { type: "mc", prompt: "ΔABC = ΔDEF theo cgc. Cạnh BC bằng cạnh nào?", choices: ["DE", "DF", "EF", "Không biết"], correct: 2, hint: "Thứ tự đỉnh A↔D, B↔E, C↔F.", explain: "BC ứng EF." },
       { type: "num", prompt: "Hai tam giác bằng nhau. Một góc 47°. Góc tương ứng bằng bao nhiêu độ?", answer: 47, hint: "Góc tương ứng bằng nhau.", explain: "47°." },
       { type: "mc", prompt: "Góc trong cgc phải", choices: ["Nhỏ hơn 90°","Xen giữa hai cạnh đã cho","Đối diện cạnh lớn","Ở đỉnh bất kì"], correct: 1, hint: "Xen giữa.", explain: "Nằm giữa hai cạnh." },
@@ -1865,9 +1853,9 @@ String.raw`
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Hai đại lượng tỉ lệ thuận nếu", choices: ["Tỉ số của chúng không đổi", "Tích của chúng không đổi", "Tổng của chúng không đổi", "Hiệu của chúng không đổi"], correct: 0, hint: "Định nghĩa tỉ lệ thuận.", explain: "Tỉ số không đổi." },
-        { type: "mc", prompt: "y tỉ lệ thuận với x theo hệ số k = 3. Khi x = 2 thì y =", choices: ["6", "2/3", "3/2", "5"], correct: 0, hint: "y = kx = 3×2 = 6.", explain: "6." },
-        { type: "text", prompt: "x và y tỉ lệ thuận. Khi x = 4 thì y = 12. Hệ số tỉ lệ là", answer: "3", accept: ["3"], hint: "k = y/x = 12/4 = 3.", explain: "3." },
+        { type: "mc", prompt: "Trong tam giác ABC, cạnh nào nằm giữa góc A và góc C?", choices: ["AB", "BC", "Không có", "AC"], correct: 3, hint: "Cạnh cần tìm nối hai đỉnh đã nêu.", explain: "AC có hai đầu chính là A và C. Đó là cạnh xen giữa khi dùng góc – cạnh – góc." },
+        { type: "mc", prompt: "Tam giác ABC và DEF có AB = DE, AC = DF, BC = EF. Dùng ngay trường hợp nào?", choices: ["Góc – cạnh – góc", "Cạnh – cạnh – cạnh", "Chỉ hai góc", "Chưa thể kết luận"], correct: 1, hint: "Đếm số cặp cạnh tương ứng đã biết.", explain: "Ba cặp cạnh tương ứng bằng nhau. Không cần đo thêm góc." },
+        { type: "num", prompt: "Hai tam giác bằng nhau. Một tam giác có chu vi 26 cm. Tam giác kia có hai cạnh 7 cm và 9 cm. Cạnh còn lại dài bao nhiêu cm?", answer: 10, hint: "Hai tam giác bằng nhau có cùng chu vi.", explain: "Chu vi tam giác thứ hai cũng là 26 cm. Cạnh còn lại dài 26 − 7 − 9 = 10 cm." },
       { type: "mc", prompt: "ccc là", choices: ["Hai cạnh một góc", "Ba cạnh", "Ba góc", "Hai góc một cạnh"], correct: 1, hint: "Ba chữ c.", explain: "Ba cạnh tương ứng bằng nhau." },
       { type: "num", prompt: "ΔABC = ΔMNP theo ccc. Nếu AB = 7 cm thì MN bằng bao nhiêu cm?", answer: 7, hint: "A↔M, B↔N.", explain: "7 cm." },
       { type: "mc", prompt: "gcg cần cạnh", choices: ["Bất kì","Xen giữa hai góc","Lớn nhất","Nhỏ nhất"], correct: 1, hint: "Xen giữa.", explain: "Cạnh giữa hai góc." },
@@ -1960,9 +1948,9 @@ String.raw`
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Hai đại lượng tỉ lệ nghịch nếu", choices: ["Tích của chúng không đổi", "Tỉ số của chúng không đổi", "Tổng của chúng không đổi", "Hiệu của chúng không đổi"], correct: 0, hint: "Định nghĩa tỉ lệ nghịch.", explain: "Tích không đổi." },
-        { type: "mc", prompt: "y tỉ lệ nghịch với x theo hệ số a = 12. Khi x = 3 thì y =", choices: ["4", "36", "1/4", "9"], correct: 0, hint: "y = a/x = 12/3 = 4.", explain: "4." },
-        { type: "text", prompt: "x và y tỉ lệ nghịch. Khi x = 6 thì y = 4. Khi x = 8 thì y =", answer: "3", accept: ["3"], hint: "a = xy = 24. y = 24/8 = 3.", explain: "3." },
+        { type: "mc", prompt: "Hai tam giác vuông có cùng độ dài cạnh huyền. Biết thêm điều gì thì đủ kết luận chúng bằng nhau?", choices: ["Mỗi tam giác có một góc vuông", "Cả hai có hai góc nhọn", "Một cặp cạnh góc vuông tương ứng bằng nhau", "Cạnh huyền là cạnh dài nhất"], correct: 2, hint: "Tìm thông tin mới về một cạnh, không phải tính chất đã biết.", explain: "Dùng trường hợp cạnh huyền – cạnh góc vuông. Chỉ biết cạnh huyền thì chưa đủ." },
+        { type: "num", prompt: "Cho ΔABC = ΔDEF, vuông tại A và D, góc B bằng 32°. Góc F bằng bao nhiêu độ?", answer: 58, hint: "Hai góc nhọn trong tam giác vuông có tổng 90°.", explain: "Góc E bằng góc B là 32°. Góc F bằng 90° − 32° = 58°." },
+        { type: "mc", prompt: "Hai tam giác vuông đều có một góc 35°. Chỉ với dữ kiện này có thể kết luận chúng bằng nhau không?", choices: ["Không, chưa biết độ dài cạnh", "Có, vì cùng góc vuông", "Có, vì cùng góc 55°", "Có, vì tổng góc là 180°"], correct: 0, hint: "Hãy tưởng tượng phóng to hình lên hai lần.", explain: "Phóng to giữ nguyên các góc nhưng làm thay đổi độ dài, nên hai hình chưa chắc trùng khít." },
       { type: "mc", prompt: "Cạnh huyền đối diện", choices: ["Góc nhọn nhỏ hơn", "Góc vuông", "Góc tù", "Góc nào cũng được"], correct: 1, hint: "Cạnh lớn đối diện góc lớn.", explain: "Đối diện 90°." },
       { type: "mc", prompt: "Cạnh huyền là", choices: ["Cạnh góc vuông ngắn","Cạnh đối diện góc vuông","Trung tuyến","Cạnh bên của tam giác cân"], correct: 1, hint: "Đối diện 90°.", explain: "Cạnh lớn nhất." },
       { type: "num", prompt: "Hai tam giác vuông bằng nhau, một cạnh góc vuông 9 cm. Cạnh tương ứng kia bằng bao nhiêu cm?", answer: 9, hint: "Cạnh tương ứng bằng nhau.", explain: "9 cm." },
@@ -2049,9 +2037,9 @@ String.raw`
     `,
           
 exercises: [
-        { type: "mc", prompt: "Hàm số là quy tắc", choices: ["Mỗi giá trị của x tương ứng với một giá trị duy nhất của y", "Mỗi giá trị của x tương ứng với nhiều giá trị của y", "Không có quy tắc cụ thể", "Tất cả các đáp án trên"], correct: 0, hint: "Định nghĩa hàm số.", explain: "Mỗi x có một y duy nhất." },
-        { type: "mc", prompt: "Cho hàm số y = 2x + 1. Khi x = 3 thì y =", choices: ["7", "5", "6", "4"], correct: 0, hint: "y = 2×3 + 1 = 7.", explain: "7." },
-        { type: "text", prompt: "Hàm số y = x^2. Khi x = -3 thì y =", answer: "9", accept: ["9"], hint: "y = (-3)^2 = 9.", explain: "9." },
+        { type: "num", prompt: "Tam giác ABC cân tại A, góc A bằng 46°. Góc B bằng bao nhiêu độ?", answer: 67, hint: "Bớt góc đỉnh rồi chia đều cho hai góc đáy.", explain: "Góc B bằng góc C, nên mỗi góc bằng (180° − 46°) : 2 = 67°." },
+        { type: "mc", prompt: "M khác A, B và MA = MB. M phải thuộc đường nào?", choices: ["Đường thẳng AB", "Đường trung trực của AB", "Đường thẳng qua A vuông góc AB", "Đường thẳng qua B vuông góc AB"], correct: 1, hint: "Tìm đường gồm tất cả những điểm cách đều A và B.", explain: "Theo tính chất đảo, điểm cách đều hai đầu của đoạn thẳng nằm trên đường trung trực của đoạn đó." },
+        { type: "num", prompt: "Tam giác cân có chu vi 31 cm, cạnh đáy 11 cm. Mỗi cạnh bên dài bao nhiêu cm?", answer: 10, hint: "Hai cạnh bên bằng nhau. Trừ đáy khỏi chu vi trước.", explain: "Tổng hai cạnh bên là 31 − 11 = 20 cm, mỗi cạnh dài 10 cm." },
       { type: "num", prompt: "Tam giác cân góc đáy 40°. Góc đỉnh bằng bao nhiêu độ?", answer: 100, hint: "180 − 40 − 40.", explain: "100°." },
       { type: "mc", prompt: "Mọi điểm trên trung trực của AB đều", choices: ["Nằm trên AB","Cách đều A và B","Gần A","Là trung điểm"], correct: 1, hint: "Định nghĩa.", explain: "MA = MB." },
     ],
@@ -2063,15 +2051,24 @@ exercises: [
     title: "Thu thập và phân loại dữ liệu",
     video: "",
 
-    spoken: "Dữ liệu rời rạc đếm được từng giá trị. Dữ liệu liên tục thì ghép nhóm.",
+    spoken: "Chọn người để hỏi, phân loại câu trả lời, rồi kiểm tra dữ liệu trước khi kết luận.",
 
     youtube: "",
 
-    summary: "Dữ liệu rời rạc đếm được từng giá trị. Dữ liệu liên tục thì ghép nhóm.",
+    summary: "Chọn mẫu, phân biệt dữ liệu số và dữ liệu không phải số, kiểm tra bảng đếm.",
     body: `
 ` +
 String.raw`
-      <p>Thu thập xong phải xếp. Số anh chị em là rời rạc: 0, 1, 2, 3. Chiều cao là liên tục: ghép [140; 145), [145; 150), …</p>
+      <p>Muốn mở câu lạc bộ thể thao, trường cần biết học sinh thích môn gì. Nếu chỉ hỏi các bạn đang đá bóng, kết quả có đại diện cho cả trường không?</p>
+      <div class="idea">
+        <p><strong>Hỏi ai?</strong> Xác định nhóm muốn tìm hiểu. Nếu không thể hỏi hết, có thể chọn ngẫu nhiên học sinh trong từng khối, với số bạn được chọn tỉ lệ với sĩ số khối.</p>
+        <p><strong>Ghi gì?</strong> Môn yêu thích là dữ liệu không phải số. Dù dùng mã 1 cho bóng đá, 2 cho cầu lông, lấy trung bình hai mã không cho biết học sinh thích môn nào. Số buổi tập trong tuần là dữ liệu số.</p>
+      </div>
+      ${g7Try('Kiểm tra phiếu khảo sát.', 'Hỏi 30 bạn, mỗi bạn chọn một môn. Bảng đếm có 14 phiếu bóng đá, 8 phiếu bóng rổ và 10 phiếu cầu lông. Có thể công bố ngay không?',
+        'Mỗi bạn được ghi nhận mấy lần? So sánh tổng số lượt chọn với số người.', [
+          'Ba nhóm có tổng 14 + 8 + 10 = 32 lượt chọn, nhiều hơn 30 bạn.',
+          'Chưa thể công bố. Đối chiếu phiếu gốc để tìm phiếu chọn nhiều môn, phiếu đếm trùng hoặc số liệu chép sai. Không tự ý bớt hai lượt của một nhóm.'
+        ], 'Nếu được chọn nhiều môn thì 32 lượt không nhất thiết sai. Luôn đọc lại quy định của phiếu.')}
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> Tám bạn: 2, 1, 0, 2, 3, 1, 2, 0 anh chị em. Giá trị 2 xuất hiện 3 lần. Đó là tần số của 2.</p>
       </div>
@@ -2085,39 +2082,30 @@ String.raw`
         <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ cột tần số số anh chị em của 12 bạn">
           <line x1="60" y1="30" x2="60" y2="170" stroke="#DDDDDD" stroke-width="2"/>
           <line x1="60" y1="170" x2="345" y2="170" stroke="#DDDDDD" stroke-width="2"/>
-          <text x="54" y="38" font-size="12" text-anchor="end">5</text>
-          <text x="54" y="70" font-size="12" text-anchor="end">4</text>
-          <text x="54" y="102" font-size="12" text-anchor="end">3</text>
-          <text x="54" y="134" font-size="12" text-anchor="end">2</text>
-          <text x="54" y="166" font-size="12" text-anchor="end">1</text>
-          <rect x="110" y="70" width="55" height="100" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5"/>
-          <rect x="180" y="10" width="55" height="160" fill="#FC6255" fill-opacity="0.35" stroke="#FC6255" stroke-width="1.5"/>
-          <rect x="250" y="70" width="55" height="100" fill="#83C167" fill-opacity="0.35" stroke="#83C167" stroke-width="1.5"/>
-          <rect x="320" y="137" width="55" height="33" fill="#9A72AC" fill-opacity="0.35" stroke="#9A72AC" stroke-width="1.5"/>
-          <text x="137" y="62" font-size="12" text-anchor="middle">3</text>
-          <text x="207" y="2" font-size="12" text-anchor="middle">5</text>
-          <text x="277" y="62" font-size="12" text-anchor="middle">3</text>
-          <text x="347" y="129" font-size="12" text-anchor="middle">1</text>
-          <text x="137" y="186" font-size="12" text-anchor="middle">0</text>
-          <text x="207" y="186" font-size="12" text-anchor="middle">1</text>
-          <text x="277" y="186" font-size="12" text-anchor="middle">2</text>
-          <text x="347" y="186" font-size="12" text-anchor="middle">3</text>
-          <text x="200" y="202" font-size="12" fill="#9A72AC" text-anchor="middle">Số anh chị em</text>
+          <text x="10" y="19" font-size="14">Số bạn</text>
+          ${[0, 1, 2, 3, 4, 5].map(i => `
+            <line x1="60" y1="${170-28*i}" x2="345" y2="${170-28*i}" stroke="#ddd" stroke-opacity=".2"/>
+            <text x="50" y="${175-28*i}" font-size="14" text-anchor="end">${i}</text>`).join('')}
+          ${[3, 5, 3, 1].map((count, i) => `
+            <rect x="${79+70*i}" y="${170-28*count}" width="38" height="${28*count}" fill="#58C4DD" fill-opacity=".45" stroke="#58C4DD"/>
+            <text x="${98+70*i}" y="${164-28*count}" font-size="14" text-anchor="middle">${count}</text>
+            <text x="${98+70*i}" y="186" font-size="14" text-anchor="middle">${i}</text>`).join('')}
+          <text x="200" y="205" font-size="14" text-anchor="middle">Số anh chị em</text>
         </svg>
         <figcaption>Tần số: 0 có 3, 1 có 5, 2 có 3, 3 có 1. Cộng 3 + 5 + 3 + 1 = 12, khớp số bạn đã hỏi.</figcaption>
       </figure>
 <div class="definition">
-        <p>Dữ liệu <strong>rời rạc</strong> là các giá trị đếm được (số anh chị em, số ngày), đếm từng giá trị. Dữ liệu <strong>liên tục</strong> là các giá trị đo được (chiều cao, cân nặng), phải ghép nhóm \([a; b)\). <strong>Tần số</strong> của một giá trị là số lần nó xuất hiện.</p>
+        <p>Trong dữ liệu số, số anh chị em là <strong>rời rạc</strong>: có thể là 0, 1, 2, … nhưng không thể là 1,5. Chiều cao là <strong>liên tục</strong>: giữa 145 và 146 cm còn có 145,2 cm, 145,21 cm, … <strong>Tần số</strong> của một giá trị là số lần nó xuất hiện.</p>
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> Cộng tần số ra cỡ mẫu. Rời rạc thì đếm từng giá trị. Liên tục thì ghép nhóm.</p>
+        <p><strong>Khi nào nên ghép nhóm?</strong> Nếu có quá nhiều giá trị khác nhau, có thể ghép nhóm để thấy xu hướng dễ hơn, nhưng khi đó ta không đọc lại được từng số đo từ bảng nhóm.</p>
       </div>
 <div class="warn">
         <p><strong>Đếm xong phải khớp.</strong></p>
         <ul>
           <li>Tổng tần số phải bằng cỡ mẫu (số bạn đã hỏi). Cộng tần số ra 7 mà hỏi 8 bạn là đếm sót một người.</li>
-          <li>Rời rạc (số anh chị em, số ngày) thì đếm từng giá trị. Liên tục (chiều cao, cân nặng) thì ghép nhóm \([a; b)\) — không đếm theo từng cm lẻ.</li>
+          <li>Nếu đo chiều cao rồi làm tròn đến xentimét, ta vẫn có thể đếm số lần xuất hiện của từng kết quả đã làm tròn.</li>
           <li>Khi ghép nhóm, mỗi dữ liệu nằm đúng một nhóm: \(145\) thuộc \([145; 150)\), không thuộc nhóm trước.</li>
           <li>Kiểm tra bằng cách cộng lại từng nhóm; lệch một là phải đếm lại từ đầu.</li>
         </ul>
@@ -2125,14 +2113,14 @@ String.raw`
 <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Hỏi 8 bạn số anh chị em, cộng tần số được 7. Có vấn đề gì? <em>— Đếm sót một bạn. Tổng tần số phải bằng cỡ mẫu (số người đã hỏi), phải đếm lại từ đầu.</em></p>
-        <p>Chiều cao đo từng cm rồi đếm từng giá trị có phải cách làm đúng không? <em>— Không. Chiều cao liên tục phải ghép nhóm \([a; b)\), không đếm theo từng cm lẻ.</em></p>
+        <p>Ba bạn đo được 145, 145 và 147 cm. Cần ghép nhóm mới biết số bạn cao 145 cm không? <em>— Không. Đếm trực tiếp được 2 bạn. Nếu ghép cả ba vào nhóm [145; 150), thông tin ấy không còn hiện rõ.</em></p>
       </details>
-<div class="memory"><p><strong>Nhìn lại.</strong> Rời rạc: từng giá trị. Liên tục: nhóm [a; b). Tổng tần số bằng cỡ mẫu.</p></div>
+<div class="memory"><p><strong>Nhìn lại.</strong> Hỏi đúng đối tượng, ghi cùng đơn vị, kiểm tra giá trị bất thường và tổng số quan sát.</p></div>
     `,
           exercises: [
-        { type: "mc", prompt: "Điểm A(3, -2) nằm ở góc phần tư", choices: ["IV", "I", "II", "III"], correct: 0, hint: "Hoành độ dương, tung độ âm.", explain: "Góc phần tư IV." },
-        { type: "mc", prompt: "Điểm B(-1, 5) nằm ở góc phần tư", choices: ["II", "I", "III", "IV"], correct: 0, hint: "Hoành độ âm, tung độ dương.", explain: "Góc phần tư II." },
-        { type: "text", prompt: "Tọa độ điểm gốc O là", answer: "(0, 0)", accept: ["(0, 0)", "(0,0)", "0, 0", "0,0"], hint: "Gốc tọa độ có cả hoành độ và tung độ bằng 0.", explain: "(0, 0)." },
+        { type: "mc", prompt: "Để biết môn thể thao yêu thích của cả trường, cách khảo sát nào ít thiên lệch nhất?", choices: ["Chỉ hỏi đội bóng đá", "Chỉ hỏi lớp em", "Chọn ngẫu nhiên học sinh từ mỗi khối theo tỉ lệ sĩ số", "Chỉ hỏi đội bơi"], correct: 2, hint: "Nhóm nào có cơ hội đại diện cho tất cả các khối?", explain: "Chỉ hỏi một đội dễ làm môn của đội đó được chọn nhiều hơn. Lấy mẫu ở mọi khối giảm thiên lệch này." },
+        { type: "mc", prompt: "Thông tin nào là dữ liệu không phải số?", choices: ["Tên môn thể thao", "Số buổi tập", "Thời gian tập", "Chiều cao"], correct: 0, hint: "Phân biệt tên nhóm với số lượng trong nhóm.", explain: "Bóng đá, cầu lông là tên nhóm. Số bạn chọn mỗi môn mới là dữ liệu số." },
+        { type: "num", prompt: "Mỗi bạn trong 30 bạn nộp đúng một phiếu. Ba nhóm đã có 9, 7 và 6 phiếu. Nhóm thứ tư có mấy phiếu nếu không còn nhóm nào khác?", answer: 8, hint: "Bốn nhóm phải có tổng bằng sĩ số.", explain: "Ba nhóm có 9 + 7 + 6 = 22 phiếu. Còn 30 − 22 = 8 phiếu." },
       { type: "num", prompt: "Hỏi 20 bạn, các tần số cộng được 20. Bảng ấy khớp cỡ mẫu chưa? Trả 1 nếu khớp, 0 nếu không.", answer: 1, hint: "Tổng tần số bằng 20.", explain: "Khớp." },
       { type: "num", prompt: "Tần số 2, 5, 3. Cỡ mẫu bằng bao nhiêu?", answer: 10, hint: "Cộng tần số.", explain: "10." },
       { type: "mc", prompt: "Số giày là dữ liệu", choices: ["Liên tục, phải ghép nhóm","Rời rạc, đếm từng cỡ","Không thống kê được","Chỉ vẽ quạt"], correct: 1, hint: "Cỡ 38, 39, 40…", explain: "Rời rạc." },
@@ -2192,7 +2180,7 @@ String.raw`
           <li>\(p\%\) ứng góc \(3{,}6p\) độ: 25% thì \(90^\circ\), không phải \(25^\circ\). 40% thì \(144^\circ\), không phải \(40^\circ\).</li>
           <li>Khi có số học sinh, đổi ra phần trăm trước: 10/40 = 25% rồi mới nhân 3,6.</li>
           <li>Tổng các góc phải ra \(360^\circ\). Thiếu một nhóm thì hình không khép, tổng không đủ 360°.</li>
-          <li>Tổng phần trăm phải ra 100%. Cộng ra 99% hay 101% là làm tròn hoặc đếm sai, phải sửa.</li>
+          <li>Các tỉ lệ chính xác có tổng 100%. Nếu chia đều cho 3 nhóm, mỗi nhãn làm tròn là 33%, tổng nhãn chỉ 99%. Hãy vẽ theo số liệu gốc (mỗi góc 120°), không tự sửa một nhóm thành lớn hơn.</li>
         </ul>
       </div>
 <details class="check">
@@ -2202,24 +2190,24 @@ String.raw`
       </details>
 <div class="memory"><p><strong>Nhìn lại.</strong> Phần trăm nhân 3,6 ra số độ. Kiểm tra tổng 100% và 360°.</p></div>
       <figure class="figure" data-animation="g7-b18-pie-chart">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ hình quạt tròn">
-          <circle cx="180" cy="110" r="60" fill="none" stroke="#83C167" stroke-width="2"/>
-          <path d="M 180 110 L 180 50 A 60 60 0 0 1 232 142 Z" fill="#83C167" opacity="0.6"/>
-          <path d="M 180 110 L 232 142 A 60 60 0 0 1 208 172 Z" fill="#58C4DD" opacity="0.6"/>
-          <path d="M 180 110 L 208 172 A 60 60 0 0 1 132 172 Z" fill="#FC6255" opacity="0.6"/>
-          <path d="M 180 110 L 132 172 A 60 60 0 0 1 180 50 Z" fill="#9A72AC" opacity="0.6"/>
-          <text x="180" y="30" font-size="11" fill="#9A72AC">Biểu đồ hình quạt tròn</text>
-          <text x="230" y="60" font-size="9" fill="#555">20%</text>
-          <text x="230" y="80" font-size="9" fill="#555">30%</text>
-          <text x="230" y="100" font-size="9" fill="#555">25%</text>
-          <text x="230" y="120" font-size="9" fill="#555">25%</text>
+        <svg viewBox="0 0 260 210" role="img" aria-label="Bốn hình quạt ứng với 20, 30, 25 và 25 phần trăm">
+          <circle cx="130" cy="105" r="90" fill="none" stroke="#ddd" stroke-width="2"/>
+          <g stroke="#ddd" fill-opacity=".4">
+            <path d="M130 105V15A90 90 0 0 1 215.595 77.188Z" fill="#83C167"/>
+            <path d="M130 105L215.595 77.188A90 90 0 0 1 130 195Z" fill="#58C4DD"/>
+            <path d="M130 105V195A90 90 0 0 1 40 105Z" fill="#FC6255"/>
+            <path d="M130 105H40A90 90 0 0 1 130 15Z" fill="#9A72AC"/>
+          </g>
+          <g text-anchor="middle" font-size="15"><text x="163" y="65">20%</text><text x="176" y="142">30%</text>
+            <text x="90" y="150">25%</text><text x="90" y="71">25%</text></g>
         </svg>
+        <figcaption>Bên phải: 20% và 30% ứng với 72° và 108°, vừa đủ nửa vòng. Bên trái: hai phần tư bằng nhau.</figcaption>
       </figure>
     `,
           exercises: [
-        { type: "mc", prompt: "Đồ thị của hàm số y = ax (a ≠ 0) là", choices: ["Đường thẳng đi qua gốc tọa độ", "Đường cong", "Hai đường thẳng song song", "Đường tròn"], correct: 0, hint: "Định nghĩa đồ thị hàm số bậc nhất.", explain: "Đường thẳng qua O." },
-        { type: "mc", prompt: "Điểm nào thuộc đồ thị y = 2x?", choices: ["(1, 2)", "(2, 1)", "(0, 1)", "(1, 0)"], correct: 0, hint: "y = 2×1 = 2.", explain: "(1, 2)." },
-        { type: "text", prompt: "Đồ thị y = -3x đi qua điểm (2, y). y =", answer: "-6", accept: ["-6"], hint: "y = -3×2 = -6.", explain: "-6." },
+        { type: "num", prompt: "Trong biểu đồ của lớp 40 bạn, hình quạt Tiếng Anh chiếm 35%. Có bao nhiêu bạn chọn Tiếng Anh?", answer: 14, hint: "Tìm 35 phần trăm của sĩ số lớp.", explain: "40 × 35 : 100 = 14 bạn. Không nhầm 35% với 35 bạn." },
+        { type: "num", prompt: "Một biểu đồ tròn có đúng ba nhóm. Hai nhóm đã chiếm 28% và 37%. Nhóm còn lại chiếm bao nhiêu phần trăm?", answer: 35, hint: "Cả hình tròn ứng với 100%.", explain: "100 − 28 − 37 = 35, vậy nhóm còn lại chiếm 35%." },
+        { type: "mc", prompt: "Lớp A có 20 bạn, 40% chọn cờ vua. Lớp B có 30 bạn, 30% chọn cờ vua. Lớp nào có nhiều bạn chọn cờ vua hơn?", choices: ["Lớp A vì 40% lớn hơn 30%", "Hai lớp bằng nhau", "Chưa biết sĩ số", "Lớp B"], correct: 3, hint: "Hai hình tròn ứng với hai sĩ số khác nhau. Tính số người trước.", explain: "Lớp A có 20 × 0,4 = 8 bạn, lớp B có 30 × 0,3 = 9 bạn. Tỉ lệ nhỏ hơn nhưng số bạn lớn hơn." },
       { type: "num", prompt: "10% trên quạt. Góc bao nhiêu độ?", answer: 36, hint: "0,1 · 360.", explain: "36°." },
       { type: "num", prompt: "Góc 180° chiếm bao nhiêu phần trăm?", answer: 50, hint: "Nửa vòng.", explain: "50%." },
       { type: "num", prompt: "40% trên quạt. Góc bằng bao nhiêu độ?", answer: 144, hint: "0,4 · 360.", explain: "144°." },
@@ -2362,18 +2350,11 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> Tìm \(x\) để \(\dfrac{x-1}{4} = \dfrac{3}{6}\). Nhân chéo: \(6(x-1) = 12\), \(x-1 = 2\), \(x = 3\). Thế lại: \(\dfrac{2}{4} = \dfrac{3}{6}\), đúng. Quên ngoặc, viết \(6x - 1 = 12\), sẽ ra \(x\) sai.</p>
       </div>
-            <figure class="figure" data-animation="g7-b20-equations">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Phương trình bậc nhất một ẩn">
-          <rect x="20" y="20" width="240" height="40" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="40" font-size="12" text-anchor="middle">ax + b = 0 (a ≠ 0)</text>
-          <path d="M50,80 L90,80 L90,100 L50,100 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="70" y="95" font-size="11" text-anchor="middle">2x + 5 = 0 → x = -2.5</text>
-          <path d="M140,80 L180,80 L180,100 L140,100 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="160" y="95" font-size="11" text-anchor="middle">3x - 9 = 0 → x = 3</text>
-          <path d="M220,80 L260,80 L260,100 L220,100 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="240" y="95" font-size="11" text-anchor="middle">-4x + 8 = 0 → x = 2</text>
-        </svg>
-      </figure>
+      ${g7Try('So giá hai hộp bánh.', '3 chiếc hết 45 nghìn đồng. Hộp 5 chiếc giá 70 nghìn. Hai hộp có cùng đơn giá không?',
+        'Viết mỗi tỉ số theo thứ tự tiền : số bánh. So sánh hai tích chéo.', [
+          String.raw`Nếu cùng giá mỗi chiếc thì \(45/3=70/5\).`,
+          String.raw`Nhưng \(45\cdot5=225\) còn \(70\cdot3=210\). Hai tích khác nhau nên không có tỉ lệ thức.`
+        ], 'Đơn giá lần lượt là 15 và 14 nghìn đồng mỗi chiếc. Hộp 5 chiếc rẻ hơn tính theo từng chiếc.')}
       <div class="definition">
         <p><strong>Tỉ lệ thức</strong> là đẳng thức của hai tỉ số \(\dfrac{a}{b} = \dfrac{c}{d}\) với \(b, d \neq 0\). Nó đúng khi và chỉ khi \(ad = bc\).</p>
       </div>
@@ -2422,7 +2403,7 @@ String.raw`
     body: `
 ` +
 String.raw`
-      <p>Nếu \(\dfrac{a}{b} = \dfrac{c}{d} = \dfrac{e}{f} = k\) thì \(a = kb\), \(c = kd\), \(e = kf\). Cộng tử và cộng mẫu: \(\dfrac{a + c + e}{b + d + f} = k\).</p>
+      <p>Nếu \(\dfrac{a}{b} = \dfrac{c}{d} = \dfrac{e}{f} = k\) thì \(a = kb\), \(c = kd\), \(e = kf\). Cộng ba đẳng thức được \(a+c+e=k(b+d+f)\). Nếu \(b+d+f\ne0\) thì chia hai vế cho tổng mẫu để được \(\dfrac{a+c+e}{b+d+f}=k\).</p>
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> \(1/2 = 2/4 = 3/6\). Tổng tử 6, tổng mẫu 12, \(6/12 = 1/2\).</p>
       </div>
@@ -2432,24 +2413,17 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> Chia 12 cái kẹo theo tỉ số 2 : 3 : 7. Tổng phần \(2+3+7 = 12\). Mỗi phần 1 kẹo. Ba nhóm được 2, 3, 7. Tỉ số \(\dfrac{2}{2} = \dfrac{3}{3} = \dfrac{7}{7} = 1\), khớp dãy tỉ số.</p>
       </div>
-            <figure class="figure" data-animation="g7-b21-word-problems">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Giải bài toán bằng cách lập phương trình">
-          <rect x="15" y="15" width="250" height="25" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="30" font-size="11" text-anchor="middle">Bước 1: Chọn ẩn, đặt điều kiện</text>
-          <rect x="15" y="45" width="250" height="25" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="140" y="60" font-size="11" text-anchor="middle">Bước 2: Express các đại lượng theo ẩn</text>
-          <rect x="15" y="75" width="250" height="25" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="140" y="90" font-size="11" text-anchor="middle">Bước 3: Lập phương trình</text>
-          <rect x="15" y="105" width="250" height="25" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="140" y="120" font-size="11" text-anchor="middle">Bước 4-5: Giải và kiểm tra</text>
-        </svg>
-      </figure>
+      ${g7Try('Dùng hiệu thay vì tổng.', String.raw`Cho \(x/3=y/4\) và \(x-y=2\). Tìm \(x,y\).`,
+        'Đặt hai tỉ số cùng bằng k. Chú ý thứ tự x trừ y.', [
+          String.raw`Ta có \(x=3k, y=4k\). Vậy \(x-y=3k-4k=-k=2\).`,
+          String.raw`Suy ra \(k=-2\), do đó \(x=-6, y=-8\).`
+        ], String.raw`\((-6)-(-8)=2\) và \((-6)/3=(-8)/4=-2\).`)}
       <div class="definition">
-        <p>Nếu \(\dfrac{a}{b} = \dfrac{c}{d} = \dfrac{e}{f} = k\) thì \(a = kb\), \(c = kd\), \(e = kf\), và \(\dfrac{a + c + e}{b + d + f} = k\) (dãy tỉ số bằng nhau).</p>
+        <p>Nếu \(\dfrac{a}{b} = \dfrac{c}{d} = \dfrac{e}{f} = k\) thì \(a = kb\), \(c = kd\), \(e = kf\). Khi \(b+d+f\ne0\), ta có \(\dfrac{a+c+e}{b+d+f}=k\).</p>
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> Dãy tỉ số bằng \(k\) thì tổng tử trên tổng mẫu vẫn bằng \(k\). Chia một tổng theo tỉ số: cộng các phần, lấy một phần rồi nhân.</p>
+        <p><strong>Kĩ năng sách bài tập.</strong> Nếu tổng mẫu khác 0, tổng tử trên tổng mẫu vẫn bằng tỉ số chung \(k\). Chia một tổng theo tỉ số: cộng các phần, lấy một phần rồi nhân.</p>
       </div>
 <div class="warn">
         <p><strong>Cộng tử với tử, mẫu với mẫu.</strong></p>
@@ -2465,7 +2439,7 @@ String.raw`
         <p>Chia 12 cái kẹo theo tỉ số \(2 : 3 : 7\): mỗi nhóm được bao nhiêu? <em>— \(2, 3, 7\). Cộng phần \(2+3+7 = 12\), mỗi phần 1 kẹo, nhân từng số phần.</em></p>
         <p>\(\dfrac{1}{2} + \dfrac{2}{4}\) có phải cách dùng dãy tỉ số bằng nhau không? <em>— Không. Dãy tỉ số dùng \(\dfrac{a+c+e}{b+d+f}\), cộng tử với tử, mẫu với mẫu — không cộng hai phân số rời.</em></p>
       </details>
-<div class="memory"><p><strong>Nhìn lại.</strong> Cùng một hệ số k. Tổng các tử trên tổng các mẫu vẫn bằng k.</p></div>
+<div class="memory"><p><strong>Nhìn lại.</strong> Tổng các tử chia cho tổng các mẫu vẫn bằng tỉ số chung khi tổng mẫu khác 0. Nếu dùng hiệu thì cũng cần hiệu mẫu khác 0.</p></div>
     `,
     exercises: [
       { type: "text", prompt: "1/3 = 2/6 = 4/x. x bằng bao nhiêu?", answer: "12", accept: ["12"], hint: "1/3 = 4/x.", explain: "x = 12." },
@@ -2474,7 +2448,7 @@ String.raw`
       { type: "num", prompt: "Chia 20 cái theo 1 : 3. Phần nhỏ được bao nhiêu cái?", answer: 5, hint: "1+3=4 phần, mỗi phần 5.", explain: "5." },
       { type: "num", prompt: "2/3 = 4/6 = 6/x. x bằng bao nhiêu?", answer: 9, hint: "2/3 = 6/x.", explain: "9." },
       { type: "num", prompt: "Chia 18 cái theo 2 : 4. Phần lớn được bao nhiêu?", answer: 12, hint: "2+4=6, mỗi phần 3.", explain: "4·3=12." },
-      { type: "num", prompt: "1/4 = 2/8 = 3/x. x bằng bao nhiêu?", answer: 12, hint: "1/4 = 3/x.", explain: "12." },
+      { type: "mc", prompt: "Ta có 1/2 = (−1)/(−2). Vì sao không được suy ra (1 − 1)/(2 − 2) = 1/2?", choices: ["Tử bằng 0", "Mẫu bằng 0", "Không được cộng số âm", "Hai tỉ số đầu khác nhau"], correct: 1, hint: "Thử tính riêng tổng hai mẫu.", explain: "Tổng hai mẫu là 2 + (−2) = 0. Không thể chia cho 0, kể cả khi tử số cũng bằng 0." },
     ],
   },
 {
@@ -2648,18 +2622,11 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> Biểu thức \(\dfrac{x+1}{x-3}\). Điều kiện \(x \neq 3\). Khi \(x = 5\): \(\dfrac{6}{2} = 3\). Khi \(x = 3\): mẫu 0, gạch bỏ, không ghi “bằng vô cùng”.</p>
       </div>
-            <figure class="figure" data-animation="g7-b24-ratio">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Tỉ lệ thức">
-          <rect x="20" y="20" width="240" height="40" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="40" font-size="14" text-anchor="middle">a/b = c/d (b ≠ 0, d ≠ 0)</text>
-          <path d="M50,80 L90,80 L90,100 L50,100 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="70" y="95" font-size="11" text-anchor="middle">2/3 = 4/6 (tỉ lệ thức)</text>
-          <path d="M140,80 L180,80 L180,100 L140,100 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="160" y="95" font-size="11" text-anchor="middle">3/5 ≠ 4/7 (không là tỉ lệ thức)</text>
-          <path d="M220,80 L260,80 L260,100 L220,100 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="240" y="95" font-size="11" text-anchor="middle">a×d = b×c (tích trung = tích ngoại)</text>
-        </svg>
-      </figure>
+      ${g7Try('Viết trước, thay số sau.', 'Mua 3 quyển vở giá x nghìn đồng mỗi quyển và một chiếc bút giá 5 nghìn đồng. Viết biểu thức tính tổng tiền rồi tính khi x = 8.',
+        'Món nào mua ba lần, món nào chỉ mua một lần?', [
+          String.raw`Ba quyển vở hết \(3x\) nghìn đồng. Cộng giá một chiếc bút: \(3x+5\).`,
+          String.raw`Với \(x=8\), số tiền là \(3\cdot8+5=29\) nghìn đồng.`
+        ], String.raw`\(3(x+5)\) là tiền của ba bộ vở và bút, tức đã tính thừa hai chiếc bút.`)}
       <div class="definition">
         <p><strong>Biểu thức đại số</strong> gồm các số, chữ (biểu thị số chưa biết) và phép tính. Thế giá trị của chữ vào thì tính được giá trị của biểu thức, nếu phép tính có nghĩa.</p>
       </div>
@@ -2718,25 +2685,16 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> Sắp \(4x - x^3 + 2x^2 - 7\) theo bậc giảm: \(-x^3 + 2x^2 + 4x - 7\). Bậc 3. Hệ số cao nhất \(-1\), không phải 4. Nhìn mũ, không nhìn số đứng đầu lúc chưa sắp.</p>
       </div>
-            <figure class="figure" data-animation="g7-b25-properties">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Tính chất của tỉ lệ thức">
-          <rect x="15" y="15" width="250" height="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="35" font-size="12" text-anchor="middle">Tính chất 1: ad = bc</text>
-          <rect x="15" y="55" width="250" height="30" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="140" y="75" font-size="12" text-anchor="middle">Tính chất 2: Hoán vị các tỉ số</text>
-          <rect x="15" y="95" width="250" height="30" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="140" y="115" font-size="12" text-anchor="middle">Tính chất 3: Dãy tỉ lệ thức bằng nhau</text>
-        </svg>
-      </figure>
       <div class="definition">
-        <p><strong>Đa thức một biến</strong> là tổng các đơn thức cùng một biến, mỗi hạng tử có bậc là số mũ của biến. <strong>Bậc của đa thức</strong> là bậc của hạng tử có bậc cao nhất; đa thức bậc 0 là số khác 0.</p>
+        <p><strong>Đa thức một biến</strong> là tổng các hạng tử dạng \(ax^n\), với \(n\) là số tự nhiên. Sau khi thu gọn, số mũ lớn nhất có hệ số khác 0 là <strong>bậc của đa thức</strong>. Một hằng số khác 0 có bậc 0; đa thức 0 không có bậc.</p>
+        <p>Số \(a\) là <strong>nghiệm</strong> của đa thức \(P(x)\) nếu \(P(a)=0\).</p>
       </div>
 
 <div class="idea">
         <p><strong>Kĩ năng sách bài tập.</strong> Sắp theo bậc giảm. Bậc là mũ lớn nhất có hệ số khác 0. \(1/x\) không phải đa thức.</p>
       </div>
 <div class="warn">
-        <p><strong>Bậc là mũ lớn nhất còn sống.</strong></p>
+        <p><strong>Thu gọn rồi mới tìm bậc.</strong></p>
         <ul>
           <li>\(0 \cdot x^5 + x^2\) bậc 2, không phải 5: hạng tử có hệ số 0 không tính.</li>
           <li>\(x + \dfrac{1}{x}\) không phải đa thức, vì có \(x\) ở mẫu. Đa thức không chia chữ, không căn chữ.</li>
@@ -2749,7 +2707,11 @@ String.raw`
         <p>\(0 \cdot x^5 + x^2\) bậc bao nhiêu? <em>— Bậc 2. Hạng tử có hệ số 0 không tính, mũ lớn nhất còn sống là 2.</em></p>
         <p>\(x + \dfrac{1}{x}\) có phải đa thức không? <em>— Không. Có \(x\) ở mẫu; đa thức không chia chữ.</em></p>
       </details>
-<div class="memory"><p><strong>Nhìn lại.</strong> Đa thức không chia chữ, không căn chữ. Bậc = mũ lớn nhất còn sống.</p></div>
+      ${g7Try('Bậc cao nhất có biến mất không?', String.raw`Tìm bậc và nghiệm của \(P(x)=x^3+2x-4-x^3\).`,
+        'Thu gọn rồi mới tìm bậc. Muốn tìm nghiệm, hãy xem khi nào giá trị bằng 0.', [
+          String.raw`Hai hạng tử \(x^3\) và \(-x^3\) triệt tiêu. Còn \(P(x)=2x-4\), bậc 1.`,
+          String.raw`\(2x-4=0\) khi \(x=2\). Vậy 2 là nghiệm của đa thức.`
+        ], String.raw`Thay vào biểu thức đầu: \(8+4-4-8=0\).`)}
     `,
     exercises: [
       { type: "num", prompt: "Bậc của 2x^4 − x + 9 là bao nhiêu?", answer: 4, hint: "Mũ lớn nhất.", explain: "4." },
@@ -2758,7 +2720,7 @@ String.raw`
       { type: "num", prompt: "Bậc của 9x là bao nhiêu?", answer: 1, hint: "x = x^1.", explain: "1." },
       { type: "mc", prompt: "x^3 + 1/x có là đa thức không?", choices: ["Có, bậc 3","Không, vì có 1/x","Có, bậc −1","Chỉ khi x > 0"], correct: 1, hint: "Mẫu chứa chữ.", explain: "Không phải đa thức." },
       { type: "num", prompt: "Bậc của 6 là bao nhiêu?", answer: 0, hint: "Hằng số.", explain: "0." },
-      { type: "mc", prompt: "√x + 1 có là đa thức không?", choices: ["Có","Không","Chỉ khi x≥0","Bậc 1/2"], correct: 1, hint: "Căn chữ.", explain: "Không." },
+      { type: "num", prompt: "Tìm nghiệm của đa thức P(x) = 3x − 12.", answer: 4, hint: "Giá trị nào của x làm P(x) bằng 0?", explain: "3x − 12 = 0 nên 3x = 12 và x = 4. Thử lại: P(4) = 3 × 4 − 12 = 0." },
     ],
   },
 {
@@ -2789,18 +2751,11 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> \((2x^2 - x + 3) - (x^2 - 4x + 1)\). Đổi dấu ngoặc sau: \(2x^2 - x + 3 - x^2 + 4x - 1 = x^2 + 3x + 2\). Từng cột: \(x^2\), rồi \(x\), rồi số.</p>
       </div>
-            <figure class="figure" data-animation="g7-b26-proportional">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Đại lượng tỉ lệ thuận">
-          <rect x="15" y="15" width="250" height="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="35" font-size="12" text-anchor="middle">y = kx (k là hệ số tỉ lệ)</text>
-          <path d="M45,60 L95,60 L95,80 L45,80 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="70" y="75" font-size="11" text-anchor="middle">Ví dụ: y = 2x → k = 2</text>
-          <path d="M145,60 L195,60 L195,80 L145,80 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="170" y="75" font-size="11" text-anchor="middle">x1/y1 = x2/y2 = k</text>
-          <path d="M215,60 L265,60 L265,80 L215,80 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="240" y="75" font-size="11" text-anchor="middle">Tính chất: Tỉ số hai giá trị bằng tỉ số hai giá trị tương ứng</text>
-        </svg>
-      </figure>
+      ${g7Try('Dấu trừ tác động đến đâu?', String.raw`Tính \((3x^2-2x+1)-(x^2-5x+4)\).`,
+        'Đổi dấu tất cả hạng tử trong ngoặc thứ hai, kể cả số cuối.', [
+          String.raw`Số đối của \(x^2-5x+4\) là \(-x^2+5x-4\).`,
+          String.raw`Gom các hạng tử đồng dạng: \((3-1)x^2+(-2+5)x+1-4\), được \(2x^2+3x-3\).`
+        ], String.raw`Thử \(x=1\): biểu thức đầu bằng \(2-0=2\), kết quả cũng bằng \(2+3-3=2\).`)}
       <div class="definition">
         <p>Hai đơn thức <strong>đồng dạng</strong> nếu cùng biến và cùng số mũ. Chỉ cộng, trừ được các đơn thức đồng dạng: cộng, trừ hệ số và giữ nguyên phần biến.</p>
       </div>
@@ -2862,18 +2817,11 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> \((2x - 1)(x + 4) = 2x \cdot x + 2x \cdot 4 + (-1) \cdot x + (-1) \cdot 4 = 2x^2 + 8x - x - 4 = 2x^2 + 7x - 4\). Bốn tích, rồi gộp. Thiếu một tích là sai hệ số giữa.</p>
       </div>
-            <figure class="figure" data-animation="g7-b27-inverse">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Đại lượng tỉ lệ nghịch">
-          <rect x="15" y="15" width="250" height="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="35" font-size="12" text-anchor="middle">y = k/x hoặc xy = k (k ≠ 0)</text>
-          <path d="M45,60 L95,60 L95,80 L45,80 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="70" y="75" font-size="11" text-anchor="middle">Ví dụ: xy = 12 → y = 12/x</text>
-          <path d="M145,60 L195,60 L195,80 L145,80 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="170" y="75" font-size="11" text-anchor="middle">x1×y1 = x2×y2 = k</text>
-          <path d="M215,60 L265,60 L265,80 L215,80 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="240" y="75" font-size="11" text-anchor="middle">Tính chất: Tỉ số hai giá trị này bằng nghịch đảo tỉ số hai giá trị tương ứng</text>
-        </svg>
-      </figure>
+      ${g7Try('Chia sân thành bốn phần.', String.raw`Sân hình chữ nhật có hai kích thước \(x+2\) và \(x+3\) mét, \(x>0\). Viết diện tích dưới dạng đa thức.`,
+        'Chia một cạnh thành x và 2, cạnh kia thành x và 3. Mỗi phần của cạnh này nhân với từng phần của cạnh kia.', [
+          String.raw`Bốn phần có diện tích \(x^2, 3x, 2x, 6\) mét vuông.`,
+          String.raw`Cộng lại: \((x+2)(x+3)=x^2+5x+6\).`
+        ], String.raw`Với \(x=4\), sân có diện tích \(6\cdot7=42\) m², cũng bằng \(16+20+6\) m².`)}
       <div class="definition">
         <p>Nhân hai đơn thức: nhân hệ số với nhau và nhân phần biến theo luỹ thừa (\(x^m \cdot x^n = x^{m+n}\)). Nhân đơn thức với đa thức: phân phối; nhân hai đa thức: nhân từng hạng tử rồi cộng.</p>
       </div>
@@ -2934,18 +2882,11 @@ String.raw`
             <div class="example">
         <p><strong>Làm chậm.</strong> Chia \(x^2 + 7x + 10\) cho \(x + 2\). \(x^2 : x = x\). \(x(x+2) = x^2 + 2x\). Trừ: \(5x + 10\). \(5x : x = 5\). \(5(x+2) = 5x + 10\). Dư 0. Thương \(x + 5\). Nhân lại: \((x+2)(x+5) = x^2 + 7x + 10\).</p>
       </div>
-            <figure class="figure" data-animation="g7-b28-function">
-        <svg viewBox="0 0 280 140" role="img" aria-label="Hàm số">
-          <rect x="15" y="15" width="250" height="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <text x="140" y="35" font-size="12" text-anchor="middle">y = f(x): Mỗi x có đúng một y</text>
-          <path d="M50,60 L90,60 L90,80 L50,80 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="70" y="75" font-size="11" text-anchor="middle">Ví dụ: y = 2x + 3</text>
-          <path d="M140,60 L180,60 L180,80 L140,80 Z" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="160" y="75" font-size="11" text-anchor="middle">Ví dụ: y = x²</text>
-          <path d="M220,60 L260,60 L260,80 L220,80 Z" fill="none" stroke="#9A72AC" stroke-width="2"/>
-          <text x="240" y="75" font-size="11" text-anchor="middle">Ví dụ: y = 5 (hàm hằng)</text>
-        </svg>
-      </figure>
+      ${g7Try('Chia có dư.', String.raw`Chia \(x^2+5x+7\) cho \(x+2\).`,
+        'So với tích của hai đa thức x + 2 và x + 3, đa thức bị chia thừa bao nhiêu?', [
+          String.raw`Lấy \(x^2:x=x\). Trừ \(x(x+2)\) khỏi đa thức ban đầu, còn \(3x+7\).`,
+          String.raw`Trừ tiếp \(3(x+2)\) còn 1. Thương là \(x+3\), dư 1.`
+        ], String.raw`Nhân ngược: \((x+2)(x+3)+1=x^2+5x+7\).`)}
       <div class="definition">
         <p>Chia đơn thức cho đơn thức (khi phần biến của số chia là ước của số bị chia): chia hệ số và chia phần biến (\(x^m : x^n = x^{m-n}\) khi \(x \neq 0\)). Chia đa thức cho đơn thức: chia từng hạng tử.</p>
       </div>

@@ -26,4 +26,9 @@ Nguồn:
 
 Trang Sở: https://hanoi.edu.vn/phong-quan-ly-thi-va-kdcl/c/552
 
-Đề không chuyên: 120 phút, 5 câu tự luận, thang 10. Câu I thống kê và xác suất, câu II căn thức, câu III phương trình hoặc hệ, câu IV hình trụ hoặc nón rồi hình phẳng, câu V bài tối ưu 0,5 điểm.
+Cả ba đề không chuyên đều có 5 câu tự luận, thời gian 120 phút, thang 10 điểm. Cấu trúc và điểm từng câu khác nhau:
+
+- [2024](https://nana-learn.github.io/learn-math/#/g/thi10/lesson/tv10-hn2024): I căn thức (2); II bài toán thực tế và hình trụ (2); III hệ phương trình và giao điểm (2,5); IV hình học (3); V cực trị (0,5).
+- [2025](https://nana-learn.github.io/learn-math/#/g/thi10/lesson/tv10-hn2025) và [2026](https://nana-learn.github.io/learn-math/#/g/thi10/lesson/tv10-hn2026): I thống kê và xác suất (1,5); II căn thức (1,5); III bài toán thực tế và Viète (2,5); IV hình trụ và hình học phẳng (4); V tối ưu (0,5).
+
+Điểm từng ý lấy từ đáp án của Sở. Gợi ý, lời giải tham khảo, hình minh họa và bài tự luyện trên trang do Học Toán biên soạn. Bài tự luyện không thuộc đề gốc và không tính vào thang điểm.

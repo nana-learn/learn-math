@@ -2,6 +2,21 @@
 // Câu trong bài lấy từ đề chính thức của Sở GDĐT Hà Nội, các năm 2022–2026,
 // và các đề thi thử của trường, phòng GD&ĐT Hà Nội năm học 2025–2026 và 2026–2027.
 // Lời giải ngắn là lời giải riêng, đã đối chiếu đáp án chính thức 2024, 2025, 2026.
+// Use the same grouped data in the revision lesson and in the two original papers.
+function hanoiFrequencyTable(year) {
+  const { label, start, step, counts } = {
+    2026: { label: 'Chiều cao (cm)', start: 140, step: 5, counts: [10, 18, 14, 6, 2] },
+    2025: { label: 'Thời gian (giờ)', start: 0, step: 4, counts: [17, 72, 94, 75, 42] },
+  }[year];
+  return `<table>
+    <thead><tr><th scope="col">${label}</th><th scope="col">Số học sinh</th></tr></thead>
+    <tbody>${counts.map((count, i) => {
+      const a = start + i * step;
+      return `<tr><th scope="row">[${a}; ${a + step})</th><td>${count}</td></tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
 const THI10_CHAPTERS = [
   { id: 1, label: "Câu I", title: "Thống kê và xác suất" },
   { id: 2, label: "Câu II", title: "Biểu thức chứa căn" },
@@ -22,17 +37,14 @@ const THI10_LESSONS = [
     body: String.raw`
       <p>Từ 2025, câu I mở bằng bảng tần số ghép nhóm. Năm 2024 không hỏi thống kê ở câu I. Kỹ năng thì giống nhau: đọc đầu mút, cộng, chia.</p>
       <div class="idea">
-        <p><strong>Ba việc.</strong> Cộng các tần số, tổng phải bằng cỡ mẫu. Lấy đúng cột được hỏi. Chia cho cỡ mẫu rồi nhân 100%. Nhóm \([a;\ b)\) lấy \(a\), không lấy \(b\).</p>
+        <p><strong>Ba việc.</strong> Cộng các tần số, tổng phải bằng cỡ mẫu. Tìm đúng nhóm được hỏi. Chia cho cỡ mẫu rồi nhân 100%. Nhóm \([a;\ b)\) lấy \(a\), không lấy \(b\).</p>
       </div>
       <div class="warn">
-        <p><strong>Sai lầm thường gặp.</strong> Viết 14 mà không viết \(\dfrac{14}{50}\). Cho giá trị đúng bằng đầu mút phải vào nhóm đang xét. Cộng năm cột không ra cỡ mẫu mà vẫn chia.</p>
+        <p><strong>Sai lầm thường gặp.</strong> Tần số là số học sinh, không phải phần trăm. Ví dụ: 14 trong 50 bạn là \(28\%\), không phải \(14\%\). Nếu bạn cao đúng 155 cm, hãy tìm nhóm <em>bắt đầu</em> ở 155.</p>
       </div>
       <div class="examq">
         <p><strong>Hà Nội 2026, câu I.1.</strong> Chiều cao của 50 học sinh lớp 6, đơn vị cm.</p>
-        <table>
-          <tr><th>Chiều cao</th><td>\([140;\ 145)\)</td><td>\([145;\ 150)\)</td><td>\([150;\ 155)\)</td><td>\([155;\ 160)\)</td><td>\([160;\ 165)\)</td></tr>
-          <tr><th>Số học sinh</th><td>10</td><td>18</td><td>14</td><td>6</td><td>2</td></tr>
-        </table>
+        ${hanoiFrequencyTable(2026)}
         <p>Tần số nhóm \([150;\ 155)\) là 14. Kiểm tra \(10 + 18 + 14 + 6 + 2 = 50\). Tần số tương đối \(\dfrac{14}{50} \cdot 100\% = 28\%\). Bạn cao đúng 155 cm không thuộc nhóm này. 155 thuộc \([155;\ 160)\).</p>
       </div>
       <figure class="figure">
@@ -70,10 +82,7 @@ const THI10_LESSONS = [
 
       <div class="examq">
         <p><strong>Hà Nội 2025, câu I.1.</strong> Thời gian tự học của 300 học sinh lớp 9, đơn vị giờ.</p>
-        <table>
-          <tr><th>Giờ</th><td>\([0;\ 4)\)</td><td>\([4;\ 8)\)</td><td>\([8;\ 12)\)</td><td>\([12;\ 16)\)</td><td>\([16;\ 20)\)</td></tr>
-          <tr><th>Số học sinh</th><td>17</td><td>72</td><td>94</td><td>75</td><td>42</td></tr>
-        </table>
+        ${hanoiFrequencyTable(2025)}
         <p>\(17 + 72 + 94 + 75 + 42 = 300\). Nhóm \([12;\ 16)\) có tần số 75, tần số tương đối \(\dfrac{75}{300} \cdot 100\% = 25\%\). Bạn học đúng 16 giờ thuộc \([16;\ 20)\), không thuộc \([12;\ 16)\).</p>
       </div>
       
@@ -86,9 +95,9 @@ const THI10_LESSONS = [
 
     `,
     exercises: [
-      { type: "num", prompt: "Đề 2026: tần số của nhóm chiều cao [150; 155) là bao nhiêu?", answer: 14, hint: "Đọc đúng cột, rồi kiểm tra tổng năm cột bằng 50.", explain: "Cột [150; 155) ghi 14. Tổng 10 + 18 + 14 + 6 + 2 = 50." },
+      { type: "num", prompt: "Đề 2026: tần số của nhóm chiều cao [150; 155) là bao nhiêu?", answer: 14, hint: "Tìm dòng có cận trái 150, rồi kiểm tra tổng số học sinh.", explain: "Dòng [150; 155) ghi 14. Tổng 10 + 18 + 14 + 6 + 2 = 50." },
       { type: "num", prompt: "Đề 2026: tần số tương đối của nhóm đó bằng bao nhiêu phần trăm?", answer: 28, hint: "(14/50)·100.", explain: "14/50 = 0,28, tức 28%." },
-      { type: "num", prompt: "Đề 2025: tần số của nhóm [12; 16) là bao nhiêu?", answer: 75, hint: "Cột thứ tư trong bảng 300 học sinh.", explain: "Nhóm [12; 16) có 75 học sinh. Tổng năm cột là 300." },
+      { type: "num", prompt: "Đề 2025: tần số của nhóm [12; 16) là bao nhiêu?", answer: 75, hint: "Tìm nhóm có cận trái 12 trong bảng 300 học sinh.", explain: "Nhóm [12; 16) có 75 học sinh. Tổng tần số của năm nhóm là 300." },
       { type: "num", prompt: "Đề 2025: tần số tương đối của nhóm [12; 16) bằng bao nhiêu phần trăm?", answer: 25, hint: "75/300 rồi nhân 100.", explain: "75/300 = 1/4 = 25%." },
       { type: "mc", prompt: "Ở bảng 2026, học sinh cao đúng 155 cm thuộc nhóm nào?", choices: ["[145; 150)", "[150; 155)", "[155; 160)", "[160; 165)"], correct: 2, hint: "[150; 155) không lấy 155.", explain: "Ngoặc tròn bỏ đầu mút phải. 155 thuộc [155; 160)." },
     ],
@@ -148,7 +157,7 @@ const THI10_LESSONS = [
         <p><strong>Hà Nội 2026, câu II.</strong> \(A = \dfrac{\sqrt{x} - 4}{\sqrt{x}}\), \(B = \dfrac{4}{\sqrt{x} - 3} + \dfrac{x - 7\sqrt{x} - 12}{x - 9}\), với \(x > 0\), \(x \neq 9\).</p>
         <p>Khi \(x = 25\), \(\sqrt{x} = 5\), \(A = \dfrac{5 - 4}{5} = \dfrac{1}{5}\).</p>
         <p>Đặt \(t = \sqrt{x}\), \(t > 0\), \(t \neq 3\). Mẫu thứ hai là \((t - 3)(t + 3)\). Quy đồng rồi rút được \(B = \dfrac{t}{t + 3}\). Nhân lại: \(P = A \cdot B = \dfrac{t - 4}{t + 3} = 1 - \dfrac{7}{t + 3}\).</p>
-        <p>\(P\) nguyên khi \(\dfrac{7}{t + 3}\) nguyên. Với \(t > 0\) và \(t \neq 3\), chỉ còn \(t = 4\) và \(t = \dfrac{1}{2}\). Vậy \(x = 16\) hoặc \(x = \dfrac{1}{4}\). Đáp án chính thức đúng hai giá trị này.</p>
+        <p>\(P\) nguyên khi \(\dfrac{7}{t + 3}\) nguyên. Vì \(t>0\), ta có \(0 < \dfrac{7}{t+3} < \dfrac{7}{3}\). Chỉ có thể nhận 1 hoặc 2. Giải \(t+3=7\) hoặc \(t+3=7/2\), được \(t=4\) hoặc \(t=1/2\); cả hai đều khác 3. Vậy \(x = 16\) hoặc \(x = \dfrac{1}{4}\). Đáp án chính thức đúng hai giá trị này.</p>
       </div>
       <div class="examq">
         <p><strong>Hà Nội 2025, câu II.</strong> \(A = \dfrac{\sqrt{x} + 2}{\sqrt{x} - 2}\), \(x > 0\), \(x \neq 4\). Khi \(x = 9\), \(A = \dfrac{3 + 2}{3 - 2} = 5\).</p>
@@ -162,14 +171,14 @@ const THI10_LESSONS = [
       <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Khi tìm x để P nguyên, nghiệm x = 1/4 có bị loại vì là phân số không? <em>— Không. Phân số không phải lý do loại; chỉ loại theo điều kiện x > 0, x ≠ 9.</em></p>
-        <p>Đề hỏi số nguyên dương lớn nhất thì có chọn x = 1 không? <em>— Không, kiểm tra điều kiện rồi mới chọn; x = 1 không thỏa bất phương trình.</em></p>
+        <p>Ở đề 2025, vì sao không chọn \(x=1\)? <em>— Thay vào được \(-1 < 1/2\), nên 1 có thỏa. Nhưng trong các số nguyên dương 1, 2, 3 thỏa mãn, đề hỏi số <strong>lớn nhất</strong> là 3.</em></p>
       </details>
       <div class="memory"><p><strong>Nhớ nhanh.</strong> Đặt t = √x, phân tích mẫu (x - 9 = (t-3)(t+3)), rút gọn rồi mới thế. Chọn nghiệm theo điều kiện của đề.</p></div>
 
     `,
     exercises: [
       { type: "num", prompt: "Đề 2026, A = (√x − 4)/√x. Khi x = 25, 5A bằng bao nhiêu?", answer: 1, hint: "A = 1/5.", explain: "√25 = 5, A = 1/5, nên 5A = 1." },
-      { type: "text", prompt: "Đề 2026, P = A·B nguyên tại x = 16 và một giá trị nữa. Viết giá trị đó dưới dạng phân số.", answer: "1/4", accept: ["1/4", "0,25", "0.25"], hint: "√x = 1/2, nên x = 1/4.", explain: "Đáp án chính thức là x = 16 và x = 1/4." },
+      { type: "text", prompt: "Đề 2026, P = A·B nguyên tại x = 16 và một giá trị nữa. Viết giá trị đó dưới dạng phân số tối giản.", answer: "1/4", hint: "Xét trường hợp 7/(√x + 3) bằng 2. Nhớ bình phương để tìm x.", explain: "√x + 3 = 7/2 nên √x = 1/2. Bình phương được x = 1/4, cho P = −1." },
       { type: "num", prompt: "Đề 2025, A = (√x + 2)/(√x − 2). Khi x = 9, A bằng bao nhiêu?", answer: 5, hint: "√9 = 3.", explain: "A = (3 + 2)/(3 − 2) = 5. Đáp án chính thức." },
       { type: "num", prompt: "Đề 2025 hỏi số nguyên dương x lớn nhất để A/B < 1/2. Số đó là bao nhiêu?", answer: 3, hint: "Bất phương trình dẫn tới x < 4.", explain: "x nguyên dương và x < 4, lớn nhất là 3." },
       { type: "num", prompt: "Đề 2024, A = x/(√x − 3). Khi x = 16, A bằng bao nhiêu?", answer: 16, hint: "√16 = 4, mẫu bằng 1.", explain: "16/(4 − 3) = 16. Đáp án chính thức." },
@@ -357,10 +366,10 @@ const THI10_LESSONS = [
         <p>\(\dfrac{3x - 2x}{120} = 1\), \(x = 120\). Đáp án: 120 km.</p>
         <p><strong>Hà Nội 2025, câu III.2.</strong> Ba lô và máy tính có giá niêm yết tổng 885 nghìn đồng. Giảm 20% ba lô và 25% máy tính thì trả 682 nghìn. Gọi giá niêm yết ba lô là \(x\), máy tính là \(y\), cả hai dương.</p>
         \[ \begin{cases} x + y = 885 \\ 0{,}8x + 0{,}75y = 682. \end{cases} \]
-        <p>Đáp án chính thức: ba lô 365 nghìn, máy tính 520 nghìn. Kiểm tra: \(0{,}8 \cdot 365 + 0{,}75 \cdot 520 = 292 + 390 = 682\).</p>
+        <p>Nếu cả hai món đều giảm 25% thì trả \(0{,}75\cdot885=663{,}75\) nghìn. Phần chênh \(682-663{,}75=18{,}25\) chính là 5% giá ba lô. Chia cho \(0{,}05\) được 365 nghìn; máy tính giá \(885-365=520\) nghìn. Kiểm tra: \(0{,}8 \cdot 365 + 0{,}75 \cdot 520 = 292 + 390 = 682\).</p>
       </div>
       <div class="examq">
-        <p><strong>Hà Nội 2024, câu II.1.</strong> Đội dự định dùng \(x\) xe tải lớn, \(x\) nguyên dương. Thực tế giảm 2 xe, mỗi xe lớn chở hơn mỗi xe nhỏ 2 tấn, và cả hai cách đều chở đủ 15 tấn. Đáp án chính thức: 3 xe tải lớn. Khi đó mỗi xe lớn chở 5 tấn, 5 xe nhỏ mỗi xe chở 3 tấn.</p>
+        <p><strong>Hà Nội 2024, câu II.1.</strong> Gọi \(x\) là số xe lớn thực dùng, \(x\) nguyên dương. Dự định ban đầu là \(x+2\) xe nhỏ. Mỗi cách đều chở 15 tấn, chia đều cho các xe. Mỗi xe lớn chở nhiều hơn 2 tấn nên \(15/x-15/(x+2)=2\). Khử mẫu được \(x(x+2)=15\), tức \((x-3)(x+5)=0\). Chỉ nhận 3 xe lớn. Kiểm tra: mỗi xe lớn chở 5 tấn, mỗi xe nhỏ chở 3 tấn.</p>
         <p><strong>Hà Nội 2023.</strong> Phân xưởng làm 900 sản phẩm. Thực tế mỗi ngày hơn kế hoạch 15 sản phẩm và xong trước 3 ngày. Đáp án: theo kế hoạch mỗi ngày làm 60 sản phẩm.</p>
         <p><strong>Hà Nội 2022.</strong> Ô tô và xe máy đi 60 km. Ô tô nhanh hơn 20 km/h và đến sớm hơn 30 phút. Đáp án: xe máy 40 km/h, ô tô 60 km/h. Kiểm tra: \(60/40 - 60/60 = 0{,}5\) giờ.</p>
       </div>
@@ -383,7 +392,7 @@ const THI10_LESSONS = [
     body: String.raw`
       <p>Ý cuối câu phương trình thường không bảo tìm từng nghiệm. Dùng tổng và tích. Chỉ dùng khi phương trình có nghiệm.</p>
 <div class="warn">
-        <p><strong>Sai lầm thường gặp.</strong> Chỉ dùng Viète khi phương trình có nghiệm thực. Tổng \(-\dfrac{b}{a}\), tích \(\dfrac{c}{a}\) — đừng nhầm dấu của \(-\dfrac{b}{a}\). Khi nghiệm thỏa \(x^2 = px + q\), thay \(x^2\) bằng \(px + q\) để hạ bậc; quy đồng với mẫu \(x_1 x_2 = 1\) rồi mới thay vào.</p>
+        <p><strong>Sai lầm thường gặp.</strong> Chỉ dùng Viète khi phương trình có nghiệm thực. Tổng \(-\dfrac{b}{a}\), tích \(\dfrac{c}{a}\) — đừng nhầm dấu của \(-\dfrac{b}{a}\). Khi nghiệm thỏa \(x^2 = px + q\), thay \(x^2\) bằng \(px + q\) để hạ bậc; kiểm tra tích \(x_1x_2\) trước khi chia. Tích bằng 1 trong đề 2026 nhưng bằng \(-6\) trong đề 2025.</p>
       </div>
       <details class="check">
         <summary>Tự kiểm tra</summary>
@@ -398,7 +407,9 @@ const THI10_LESSONS = [
       <div class="examq">
         <p><strong>Hà Nội 2026, câu III.3.</strong> \(x^2 - 3x + 1 = 0\) có hai nghiệm phân biệt \(x_1, x_2\). Tính</p>
         \[ Q = \dfrac{3x_2 - 1}{x_1} + \dfrac{3x_1}{x_2} - x_1. \]
-        <p>Tổng 3, tích 1. Từ phương trình, \(x_2^2 = 3x_2 - 1\). Quy đồng với mẫu \(x_1 x_2 = 1\), rồi thay \(x_1^2 = 3x_1 - 1\) và \(x_2^2 = 3x_2 - 1\), được \(Q = 8(x_1 + x_2) - 6 = 24 - 6 = 18\). Đáp án chính thức: \(Q = 18\).</p>
+        <p>Tổng 3, tích 1. <strong>Đổi phép chia thành phép nhân:</strong> \(1/x_1=x_2\) và \(1/x_2=x_1\). Nhờ vậy hai phân thức tưởng như lệch nhau lại ghép được thành một tổng đối xứng:</p>
+        \[Q=3(x_1^2+x_2^2)-(x_1+x_2).\]
+        <p>Vì \(x_1^2+x_2^2=3^2-2\cdot1=7\), kết quả là \(Q=3\cdot7-3=18\).</p>
       </div>
       <div class="examq">
         <p><strong>Hà Nội 2025, câu III.3.</strong> \(x^2 + 8x - 6 = 0\) có hai nghiệm \(x_1, x_2\). Tìm \(m\) để</p>
@@ -407,13 +418,13 @@ const THI10_LESSONS = [
       </div>
       <div class="examq">
         <p><strong>Hà Nội 2024, câu III.2.</strong> Parabol \(y = x^2\) và đường thẳng \(y = (m - 2)x + 5\). Phương trình hoành độ giao điểm là \(x^2 - (m - 2)x - 5 = 0\). \(\Delta = (m - 2)^2 + 20 > 0\) với mọi \(m\), nên luôn cắt tại hai điểm phân biệt.</p>
-        <p>Điều kiện \(x_1 + 5x_2 = 0\). Kết hợp tích bằng \(-5\), đáp án chính thức: \(m = -2\) hoặc \(m = 6\).</p>
+        <p>Từ \(x_1+5x_2=0\), thay \(x_1=-5x_2\) vào \(x_1x_2=-5\). Được \(x_2^2=1\), nên có hai cặp \((-5;1)\) và \((5;-1)\). Tổng hai nghiệm lần lượt là −4 và 4. Vì tổng bằng \(m-2\), suy ra \(m=-2\) hoặc \(m=6\).</p>
       </div>
     `,
     exercises: [
-      { type: "num", prompt: "Đề 2026: Q bằng bao nhiêu?", answer: 18, hint: "Tổng hai nghiệm là 3, tích là 1. Hạ bậc bằng chính phương trình.", explain: "Đáp án chính thức là Q = 18." },
-      { type: "num", prompt: "Đề 2025: giá trị m cần tìm bằng bao nhiêu?", answer: 1, hint: "x1² + x2² = 76, và phương trình rút về 76 = 76m.", explain: "m = 1. Không nghiệm nào làm mẫu bằng 0." },
-      { type: "num", prompt: "Đề 2024: hai giá trị của m là −2 và 6. Tổng hai giá trị đó bằng bao nhiêu?", answer: 4, hint: "Cộng hai đáp án.", explain: "(−2) + 6 = 4. Cả hai đều làm đường thẳng cắt parabol tại hai điểm thỏa điều kiện." },
+      { type: "num", prompt: "Đề 2026: Q bằng bao nhiêu?", answer: 18, hint: "Tích hai nghiệm bằng 1. Hãy thay nghịch đảo của mỗi nghiệm bằng nghiệm kia.", explain: "Tổng bình phương là 9 − 2 = 7, nên Q = 3 × 7 − 3 = 18." },
+      { type: "num", prompt: "Đề 2025: giá trị m cần tìm bằng bao nhiêu?", answer: 1, hint: "Kiểm tra mẫu khác 0, nhân hai vế với x₂ rồi nhóm các hạng tử chứa m.", explain: "Ta có m(x₁² + x₂²) = 70 − x₁x₂. Với tổng −8, tích −6, suy ra 76m = 76, tức m = 1." },
+      { type: "num", prompt: "Đề 2024: tổng các giá trị của m để x₁ + 5x₂ = 0 bằng bao nhiêu?", answer: 4, hint: "Dùng tích x₁x₂ = −5 để tìm cả hai giá trị của x₂. Sau đó dùng x₁ + x₂ = m − 2.", explain: "Thay x₁ = −5x₂ vào tích, được x₂² = 1. Hai tổng nghiệm là −4 và 4, tương ứng m = −2 và 6. Tổng cần tìm là 4." },
       { type: "mc", prompt: "Vì sao đề 2024 kết luận đường thẳng luôn cắt parabol tại hai điểm phân biệt?", choices: ["Vì Δ = (m − 2)² + 20 luôn dương", "Vì m = 0", "Vì parabol đi qua gốc tọa độ", "Vì tích hai hoành độ bằng 5"], correct: 0, hint: "Nhìn biệt thức, không cần tìm m trước.", explain: "Biệt thức là một bình phương cộng 20, nên luôn lớn hơn 0." },
     ],
   },
@@ -460,7 +471,8 @@ const THI10_LESSONS = [
         <p><strong>Hà Nội 2026, câu IV.1.</strong> Xô hình trụ, cao 25 cm, bán kính đáy 12 cm. Coi đáy không đáng kể.</p>
         <p>a) \(S_{xq} = 2 \cdot 3{,}14 \cdot 12 \cdot 25 = 1884\) cm². Đáp án chính thức: khoảng 1884 cm².</p>
         <p>b) Múc vào bể 150 lít. Mỗi lần chỉ múc 80% thể tích xô. Lúc đầu bể không có nước.</p>
-        \[ V = 3{,}14 \cdot 12^2 \cdot 25 = 11304 \text{ cm}^3, \quad 80\% \text{ là } 9043{,}2 \text{ cm}^3. \]
+        \[\begin{aligned}V&\approx3{,}14\cdot12^2\cdot25\\&=11\,304\ \text{cm}^3.\end{aligned}\]
+        <p>Mỗi lần múc được khoảng \(0{,}8\cdot11\,304=9\,043{,}2\) cm³.</p>
         <p>\(150000 : 9043{,}2 \approx 16{,}6\). Mười sáu lần chưa đủ. Đáp án chính thức: ít nhất 17 xô.</p>
       </div>
       <div class="examq">
@@ -488,16 +500,16 @@ const THI10_LESSONS = [
     num: 7,
     chapter: 4,
     title: "Chứng minh: ý a thường là tứ giác nội tiếp",
-    summary: "Hai góc đối cộng 180°, hoặc cùng chắn một cung. Lấy điểm ý a trước.",
-    body: String.raw`
+    summary: "Tìm hai góc vuông cùng nhìn một đoạn và xác định đường kính trước khi kết luận.",
+    get body() { return String.raw`
       <p>Nửa sau câu IV là chứng minh, khoảng 2,5 đến 3 điểm. Ý a gần như luôn là chứng minh bốn điểm cùng thuộc một đường tròn, và ý đó khoảng 1 điểm. Làm xong ý a rồi mới sang ý b.</p>
 <div class="warn">
-        <p><strong>Sai lầm thường gặp.</strong> Chứng minh tứ giác nội tiếp thường dùng hai góc cùng nhìn một cạnh, hoặc một góc vuông ứng với đường kính. Làm xong ý a rồi mới sang ý b. Đừng kết luận bốn điểm nội tiếp khi chưa chứng minh được hai góc bằng nhau hay hai góc vuông cùng nhìn một đoạn.</p>
+        <p><strong>Sai lầm thường gặp.</strong> Hai góc bằng nhau bất kì chưa đủ để kết luận bốn điểm đồng viên. Với hai góc vuông, hãy chỉ ra <strong>cùng một cạnh huyền</strong>. Chẳng hạn, nếu cả hai tam giác vuông có cạnh huyền HC thì trung điểm HC cách đều cả bốn đỉnh.</p>
       </div>
       <details class="check">
         <summary>Tự kiểm tra</summary>
-        <p>Chứng minh tứ giác nội tiếp thường dùng cách nào? <em>— Hai góc cùng nhìn một cạnh, hoặc một góc vuông ứng với đường kính.</em></p>
-        <p>Khi nào kết luận bốn điểm cùng thuộc một đường tròn? <em>— Khi đã chứng minh hai góc bằng nhau hoặc hai góc vuông cùng nhìn một đoạn.</em></p>
+        <p>Vì sao chỉ nêu hai góc đối bằng nhau là chưa đủ? <em>— Hình thoi có hai góc đối cùng bằng 60° nhưng tổng là 120°, không phải 180°.</em></p>
+        <p>Hai đỉnh cùng nhìn đoạn MN dưới góc vuông. Tâm đường tròn qua bốn điểm ở đâu? <em>— Trung điểm MN, vì MN là đường kính.</em></p>
       </details>
 
       <div class="examq">
@@ -520,26 +532,28 @@ const THI10_LESSONS = [
           <line x1="180" y1="20" x2="265" y2="105" stroke="#58C4DD" stroke-width="2"/>
           <line x1="180" y1="190" x2="95" y2="105" stroke="#58C4DD" stroke-width="2"/>
           <line x1="180" y1="190" x2="265" y2="105" stroke="#58C4DD" stroke-width="2"/>
-          <polygon points="176,28 168,32 172,40 180,36" fill="#FC6255"/>
-          <polygon points="176,182 172,190 180,194 184,186" fill="#FC6255"/>
+          <path d="M170 30 L180 40 L190 30 M170 180 L180 170 L190 180" fill="none" stroke="#FC6255" stroke-width="2"/>
           <text x="150" y="70" font-size="12" fill="#FC6255">∠HAC = 90°</text>
           <text x="206" y="150" font-size="12" fill="#FC6255">∠HDC = 90°</text>
         </svg>
-        <figcaption>HC là đường kính; A và D trên đường tròn nên ∠HAC và ∠HDC cùng nhìn HC và bằng 90° → tứ giác AHDC nội tiếp.</figcaption>
+        <figcaption>Sơ đồ riêng cho dấu hiệu đường kính: từ hai góc vuông suy ra bốn điểm thuộc đường tròn đường kính HC. Xem hình đầy đủ bên dưới.</figcaption>
       </figure>
 
       <div class="examq">
+        ${g9SolutionFigure('hn26a', 'Hà Nội 2026: đường kính của đường tròn phụ là HC, không phải BC.')}
         <p><strong>Hà Nội 2025, câu IV.2a.</strong> Tam giác \(ABC\) có ba góc nhọn, nội tiếp đường tròn \((O)\). Đường cao \(AD\) cắt đường tròn tại điểm thứ hai \(E\). \(K\) là chân đường vuông góc kẻ từ \(E\) xuống \(AB\). Chứng minh \(E, D, B, K\) cùng thuộc một đường tròn.</p>
-        <p>Chỗ cần nhìn: \(EK\) vuông góc với \(AB\), và \(AD\) là đường cao nên vuông góc với \(BC\). Tìm hai góc vuông, hoặc hai góc cùng chắn một đoạn. Đừng nhảy sang đường phân giác của ý b khi ý a chưa xong.</p>
+        <p>Vì \(EK\perp AB\) nên \(\widehat{EKB}=90^\circ\). Vì \(AD\perp BC\) nên \(\widehat{EDB}=90^\circ\). Vậy K và D cùng nằm trên đường tròn đường kính EB.</p>
+        ${g9SolutionFigure('hn25a', 'Hà Nội 2025: nối EB để thấy cạnh huyền chung của hai tam giác EKB và EDB.')}
       </div>
       <div class="examq">
         <p><strong>Hà Nội 2024, câu IV.1.</strong> Từ \(A\) ngoài đường tròn \((O)\) kẻ hai tiếp tuyến \(AB\), \(AC\), với \(B\) và \(C\) là tiếp điểm. Chứng minh tứ giác \(ABOC\) nội tiếp.</p>
         <p>Tiếp tuyến vuông góc bán kính, nên góc \(ABO\) và góc \(ACO\) đều bằng \(90^\circ\). Hai góc này đối nhau trong tứ giác \(ABOC\) và cộng thành \(180^\circ\). Đáp án chính thức kết luận tứ giác nội tiếp từ đó.</p>
       </div>
       <div class="memory">
-        <p><strong>Ba câu hay dùng.</strong> Góc nội tiếp bằng nửa cung. Góc nội tiếp chắn đường kính thì vuông. Hai tiếp tuyến từ một điểm ngoài thì bằng nhau, và bán kính tới tiếp điểm vuông góc với tiếp tuyến.</p>
+        <p><strong>Ba câu hay dùng.</strong> Số đo góc nội tiếp bằng nửa số đo cung bị chắn. Góc nội tiếp chắn đường kính thì vuông. Hai đoạn tiếp tuyến từ một điểm ngoài bằng nhau, và bán kính tới tiếp điểm vuông góc với tiếp tuyến.</p>
       </div>
-    `,
+      <p>Thử tiếp ý b, c trong <a href="#/g/thi10/lesson/tv10-hn2026">đề 2026</a> hoặc <a href="#/g/thi10/lesson/tv10-hn2025">đề 2025</a>. Hãy ghi rõ ở mỗi bước em đang dùng đường tròn nào.</p>
+    `; },
     exercises: [
       { type: "num", prompt: "Trong ý a đề 2026, góc tại A của tứ giác AHDC bằng bao nhiêu độ?", answer: 90, hint: "H nằm trên AB, và tam giác ABC vuông tại A.", explain: "Góc HAC chính là góc A của tam giác vuông, bằng 90°." },
       { type: "num", prompt: "Hai góc đối của một tứ giác nội tiếp cộng lại bằng bao nhiêu độ?", answer: 180, hint: "Đây là dấu hiệu dùng ở cả đề 2024 và 2026.", explain: "Hai góc đối cộng 180° thì tứ giác nội tiếp được." },
@@ -556,19 +570,19 @@ const THI10_LESSONS = [
     body: String.raw`
       <p>Câu V chỉ 0,5 điểm. Đáp số phải đúng điều kiện của đề: số xe, số người, số ngày. Đỉnh parabol không nguyên thì không được nộp chính hoành độ đỉnh.</p>
 <div class="warn">
-        <p><strong>Sai lầm thường gặp.</strong> Đáp số phải thỏa điều kiện số nguyên: số người, số xe, số ngày. Đỉnh parabol không nguyên thì không nộp chính hoành độ đỉnh — thử hai giá trị nguyên kề đỉnh rồi chọn. Nhớ \(x\) là ước của 200 để số ngày \(\dfrac{200}{x}\) nguyên.</p>
+        <p><strong>Sai lầm thường gặp.</strong> Đáp số phải thỏa điều kiện số nguyên: số người, số xe, số ngày. Đỉnh parabol không nguyên thì không nộp chính hoành độ đỉnh — thử hai giá trị nguyên kề đỉnh rồi chọn. Nếu thuê theo ngày trọn thì không làm tròn xuống số ngày khi công việc còn dang dở.</p>
       </div>
       <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Đỉnh parabol không nguyên thì nộp đáp số nào? <em>— Thử hai giá trị nguyên kề đỉnh rồi chọn, không nộp hoành độ đỉnh.</em></p>
-        <p>Số ngày phải nguyên, x phải là gì? <em>— Ước của 200, vì số ngày 200/x phải nguyên.</em></p>
+        <p>24 người làm 200 công-ngày cần thuê bao nhiêu ngày? <em>— 8 ngày mới có 192 công-ngày, nên phải thuê 9 ngày.</em></p>
       </details>
       <div class="memory"><p><strong>Nhớ nhanh.</strong> Đáp số phải thỏa điều kiện nguyên: số người, số xe, số ngày. Đỉnh parabol không nguyên thì thử hai giá trị nguyên kề đỉnh rồi chọn.</p></div>
 
       <div class="examq">
-        <p><strong>Hà Nội 2026, câu V.</strong> Hoàn thành 1000 sản phẩm. Mỗi công nhân làm 5 sản phẩm một ngày. Thuê kho 3 triệu đồng một ngày. Thưởng mỗi công nhân 1 triệu đồng khi xong việc. Gọi \(x\) là số công nhân, \(x\) nguyên dương và \(x\) là ước của 200, vì số ngày \(\dfrac{200}{x}\) phải nguyên.</p>
-        \[ C(x) = x + \dfrac{600}{x}. \]
-        <p>\(C(25) = 25 + 24 = 49\). \(C(20) = 50\). Đáp án chính thức: 25 công nhân và 8 ngày. Chi phí 49 triệu đồng.</p>
+        <p><strong>Hà Nội 2026, câu V.</strong> Hoàn thành 1000 sản phẩm. Mỗi công nhân làm 5 sản phẩm một ngày. Thuê kho 3 triệu đồng một ngày. Thưởng mỗi công nhân 1 triệu đồng khi xong việc. Gọi \(x,d\) là số công nhân và số ngày thuê (nguyên dương). Ta cần \(xd\ge200\) công-ngày. Chi phí \(C=x+3d\) triệu đồng là số nguyên.</p>
+        \[\begin{aligned}C^2&=(x-3d)^2+12xd\\&\ge2\,400>48^2.\end{aligned}\]
+        <p>Vậy \(C\ge49\). Với 25 người làm 8 ngày, \(25\cdot8=200\) và \(25+3\cdot8=49\). Đã đạt cận dưới nên không phương án nào rẻ hơn.</p>
       </div>
       <div class="examq">
         <p><strong>Hà Nội 2025, câu V.</strong> Đội có 35 xe, mỗi xe lãi 1 triệu đồng một ngày. Thêm một xe thì lãi mỗi xe giảm 20 nghìn đồng một ngày. Gọi \(x\) là số xe thêm, \(x\) nguyên, \(0 \leq x < 50\).</p>
@@ -578,15 +592,17 @@ const THI10_LESSONS = [
       <div class="examq">
         <p><strong>Hà Nội 2024, câu V.</strong> \(x > 0\), \(y > 0\), \(x + y + xy = 3\). Tìm giá trị nhỏ nhất của</p>
         \[ P = \dfrac{3}{x + y} - xy. \]
-        <p>Đặt \(s = x + y\). Khi đó \(xy = 3 - s\), và \(s\) chỉ chạy từ 2 đến dưới 3. \(P = s + \dfrac{3}{s} - 3\) tăng trên đoạn đó. Nhỏ nhất tại \(s = 2\), tức \(x = y = 1\), và \(P = \dfrac{1}{2}\). Đáp án chính thức đúng giá trị này.</p>
+        <p>Đặt \(s=x+y\), suy ra \(xy=3-s\). Vì \(s^2\ge4xy\), ta có \((s-2)(s+6)\ge0\), tức \(s\ge2\). Thử \(x=y=1\) được \(P=1/2\). Để chứng minh, xét hiệu:</p>
+        \[P-\frac12=\frac{(s-2)(2s-3)}{2s}\ge0.\]
+        <p>Do đó giá trị nhỏ nhất là \(1/2\), đạt được khi \(s=2\) và \(xy=1\), tức \(x=y=1\).</p>
       </div>
     `,
     exercises: [
-      { type: "num", prompt: "Đề 2026: nên điều động bao nhiêu công nhân?", answer: 25, hint: "Số ngày 200/x phải nguyên. Thử các ước gần √600.", explain: "Đáp án chính thức: 25 người, thuê kho 8 ngày." },
-      { type: "num", prompt: "Đề 2026: thuê kho trong bao nhiêu ngày?", answer: 8, hint: "200 sản phẩm-ngày chia cho 25 người.", explain: "200/25 = 8 ngày." },
+      { type: "num", prompt: "Đề 2026: nên điều động bao nhiêu công nhân?", answer: 25, hint: "Tổng chi phí ít nhất là 49 triệu. Tìm số người x và số ngày d sao cho x + 3d = 49 và xd ≥ 200.", explain: "Đáp án chính thức: 25 người, thuê kho 8 ngày." },
+      { type: "num", prompt: "Đề 2026: thuê kho trong bao nhiêu ngày?", answer: 8, hint: "200 công-ngày chia cho 25 người.", explain: "200/25 = 8 ngày." },
       { type: "num", prompt: "Đề 2025: lợi nhuận lớn nhất mỗi ngày là bao nhiêu nghìn đồng?", answer: 36120, hint: "Tính cả 7 xe thêm và 8 xe thêm.", explain: "P(7) = P(8) = 36120 nghìn đồng." },
       { type: "mc", prompt: "Đề 2025, đỉnh rơi vào x = 7,5. Kết luận đúng là:", choices: ["Thêm 7,5 xe", "Chỉ thêm 7 xe", "Chỉ thêm 8 xe", "Thêm 7 xe hoặc 8 xe, vì hai cách cho cùng lợi nhuận"], correct: 3, hint: "Tính cả hai số nguyên kề đỉnh.", explain: "P(7) = P(8). Cả hai đều đạt lớn nhất." },
-      { type: "text", prompt: "Đề 2024: giá trị nhỏ nhất của P là bao nhiêu? Viết phân số.", answer: "1/2", accept: ["1/2", "0,5", "0.5"], hint: "Đạt khi x = y = 1.", explain: "Đáp án chính thức là 1/2, khi x = y = 1." },
+      { type: "text", prompt: "Đề 2024: giá trị nhỏ nhất của P là bao nhiêu? Viết phân số tối giản.", answer: "1/2", hint: "Đạt khi x = y = 1.", explain: "Đáp án chính thức là 1/2, khi x = y = 1." },
     ],
   },
   {
@@ -598,16 +614,17 @@ const THI10_LESSONS = [
     body: String.raw`
       <p>Đề không giữ một thứ tự cố định. Năm 2024 để căn ở câu I và hình trụ ở câu II. Năm 2025 và 2026 để thống kê ở câu I, căn ở câu II, hình trụ ở đầu câu IV. Luyện theo kỹ năng, rồi kiểm tra bằng số dưới đây.</p>
 <div class="warn">
-        <p><strong>Sai lầm thường gặp.</strong> Đọc kĩ nhóm trước khi đếm tần số: giá trị bằng đầu mút phải vào nhóm đang xét, không vào nhóm trước. Cộng các cột phải ra cỡ mẫu rồi mới chia ra tần số tương đối. Mỗi số dưới đây thuộc một năm riêng — đừng dùng nhầm đáp số năm nọ cho năm kia.</p>
+        <p><strong>Sai lầm thường gặp.</strong> Đọc kĩ nhóm trước khi đếm tần số: với nhóm [a; b), giá trị a được tính, giá trị b không được tính. Cộng các cột phải ra cỡ mẫu rồi mới chia ra tần số tương đối. Mỗi số dưới đây thuộc một năm riêng — đừng dùng nhầm đáp số năm nọ cho năm kia.</p>
       </div>
       <details class="check">
         <summary>Tự kiểm tra</summary>
-        <p>Giá trị bằng đầu mút phải vào nhóm nào? <em>— Nhóm đang xét, không vào nhóm trước. [a; b) lấy a, không lấy b.</em></p>
+        <p>Giá trị bằng b thuộc nhóm [a; b) hay [b; c)? <em>— Thuộc [b; c) vì nhóm này lấy đầu mút trái b.</em></p>
         <p>Trước khi chia ra tần số tương đối phải làm gì? <em>— Cộng các cột ra đúng cỡ mẫu rồi mới chia.</em></p>
       </details>
 
-      <div class="examq">
-        <p><strong>Đáp số đã đối chiếu.</strong></p>
+      <p>Làm lại trước khi xem đáp số: <a href="#/g/thi10/lesson/tv10-hn2026">Hà Nội 2026</a> · <a href="#/g/thi10/lesson/tv10-hn2025">2025</a> · <a href="#/g/thi10/lesson/tv10-hn2024">2024</a>.</p>
+      <details class="check">
+        <summary>Đối chiếu đáp số các năm 2022–2026</summary>
         <ul>
           <li>2026: nhóm \([150;\ 155)\) có tần số 14, tức 28%. Xác suất số chẵn là \(\dfrac{1}{2}\). \(A = \dfrac{1}{5}\) khi \(x = 25\). \(P\) nguyên khi \(x = 16\) hoặc \(x = \dfrac{1}{4}\). May 30 chiếc một ngày. Mua 15 hồng và 10 cúc. \(Q = 18\). Diện tích xô khoảng 1884 cm², múc ít nhất 17 lần. Điều 25 người, thuê 8 ngày.</li>
           <li>2025: nhóm \([12;\ 16)\) có tần số 75, tức 25%. Xác suất chia hết cho 3 là \(\dfrac{1}{4}\). \(A = 5\) khi \(x = 9\). Số nguyên dương lớn nhất là 3. Quãng đường 120 km. Ba lô 365 nghìn, máy tính 520 nghìn. \(m = 1\). Diện tích thùng 47100 cm², nước đã dùng 314000 cm³. Thêm 7 hoặc 8 xe.</li>
@@ -615,7 +632,7 @@ const THI10_LESSONS = [
           <li>2023: \(A = \dfrac{11}{3}\) khi \(x = 9\). Mỗi ngày theo kế hoạch làm 60 sản phẩm. Thể tích khối gỗ 339120 cm³.</li>
           <li>2022: xe máy 40 km/h, ô tô 60 km/h. Diện tích mặt quả bóng \(4\pi R^2\) với \(R = 9{,}5\) cm.</li>
         </ul>
-      </div>
+      </details>
       <div class="memory">
         <p>Nếu một số trong danh sách này không tự làm ra được, quay lại bài cùng kỹ năng. Đừng học thuộc danh sách.</p>
       </div>
@@ -634,27 +651,36 @@ const THI10_LESSONS = [
     num: 10,
     chapter: 7,
     title: "Đề thử THCS Mỹ Đình 2",
-    summary: "Đề gốc hai trang, rồi lời giải ngắn.",
+    summary: "Đề thi thử năm học 2026–2027 · Hai trang đề gốc, lời giải tham khảo đủ năm bài và bài tập tự chấm.",
+    paperNote: "THCS Mỹ Đình 2 · 120 phút. Làm trên giấy trước. Phần tự chấm bên dưới chỉ dùng để ôn tập, không phải điểm thi.",
     pages: ["de/my-dinh-2-1.jpg", "de/my-dinh-2-2.jpg"],
     files: [{ href: "de/my-dinh-2-2026-de.pdf", label: "Mở PDF đề Mỹ Đình 2" }],
-    body: String.raw`
-      <p>Đây là câu hỏi của đề thi thử THCS Mỹ Đình 2, năm học 2026–2027. Chưa có đáp án. Lời giải nằm trong mục đóng.</p>
+    get body() { return String.raw`
+      <p>Đề thi thử THCS Mỹ Đình 2, năm học 2026–2027. Không có đáp án kèm theo. Các lời giải dưới đây là <strong>lời giải tham khảo</strong> do Học Toán biên soạn.</p>
       <div class="examq">
         <p><strong>Bài I.1.</strong> Thống kê tuổi thọ của 30 bóng đèn điện được lắp thử, đơn vị giờ:</p>
-        <table>
-          <tr><td>1180</td><td>1150</td><td>1190</td><td>1170</td><td>1180</td><td>1170</td><td>1160</td><td>1170</td><td>1160</td><td>1150</td></tr>
-          <tr><td>1190</td><td>1180</td><td>1170</td><td>1170</td><td>1170</td><td>1190</td><td>1170</td><td>1170</td><td>1170</td><td>1180</td></tr>
-          <tr><td>1170</td><td>1160</td><td>1160</td><td>1160</td><td>1170</td><td>1160</td><td>1180</td><td>1180</td><td>1150</td><td>1170</td></tr>
+        <table class="lamp-sample" aria-label="Tuổi thọ của 30 bóng đèn, tính theo giờ">
+          <tr><td>1180</td><td>1150</td><td>1190</td><td>1170</td><td>1180</td></tr>
+          <tr><td>1170</td><td>1160</td><td>1170</td><td>1160</td><td>1150</td></tr>
+          <tr><td>1190</td><td>1180</td><td>1170</td><td>1170</td><td>1170</td></tr>
+          <tr><td>1190</td><td>1170</td><td>1170</td><td>1170</td><td>1180</td></tr>
+          <tr><td>1170</td><td>1160</td><td>1160</td><td>1160</td><td>1170</td></tr>
+          <tr><td>1160</td><td>1180</td><td>1180</td><td>1150</td><td>1170</td></tr>
         </table>
         <p>a) Lập bảng tần số và tần số tương đối của mẫu số liệu trên.</p>
         <p>b) Có người nói: “Có trên 75% bóng đèn có tuổi thọ từ 1160 đến 1180 giờ”. Nhận định đó đúng hay sai?</p>
         <details class="check"><summary>Đáp án</summary>
-          <p>Đếm được: 1150 có 3, 1160 có 6, 1170 có 12, 1180 có 6, 1190 có 3. Tổng 30. Tần số tương đối lần lượt 10%, 20%, 40%, 20%, 10%.</p>
+          <p>Gạch một vạch cho mỗi bóng, rồi chia số vạch của từng loại cho 30. Ví dụ: 12 bóng trong 30 bóng chiếm 40%.</p>
+          <table><thead><tr><th>Giờ</th><th>Tần số</th><th>Tần số tương đối</th></tr></thead>
+            <tbody><tr><th>1150</th><td>3</td><td>10%</td></tr><tr><th>1160</th><td>6</td><td>20%</td></tr>
+            <tr><th>1170</th><td>12</td><td>40%</td></tr><tr><th>1180</th><td>6</td><td>20%</td></tr>
+            <tr><th>1190</th><td>3</td><td>10%</td></tr><tr><th>Tổng</th><td>30</td><td>100%</td></tr></tbody>
+          </table>
           <p>Từ 1160 đến 1180, kể cả hai đầu, có 6 + 12 + 6 = 24 bóng, tức 80%. 80% lớn hơn 75%, nên nhận định đúng.</p>
         </details>
         <p><strong>Bài I.2.</strong> Bình tung một đồng xu có hai mặt sấp (S) và ngửa (N) liên tiếp ba lần. Tính xác suất biến cố “mặt sấp xuất hiện đúng một lần”.</p>
         <details class="check"><summary>Đáp án</summary>
-          <p>Có thứ tự, nên \(\Omega\) có 8 kết quả. Thuận lợi: SNN, NSN, NNS. \(P = \dfrac{3}{8}\).</p>
+          <p>Giả sử đồng xu cân đối và các lần tung độc lập. Mỗi lần có hai khả năng, nên có \(2^3=8\) kết quả có thứ tự, đồng khả năng. Mặt sấp duy nhất có thể ở lần 1, 2 hoặc 3: SNN, NSN, NNS. Vậy \(P=3/8\).</p>
         </details>
       </div>
       <div class="examq">
@@ -664,22 +690,24 @@ const THI10_LESSONS = [
         <p>3) Tìm \(x\) để \(\dfrac{B}{A} = |x - 4|\).</p>
         <details class="check"><summary>Đáp án</summary>
           <p>1) \(B = \dfrac{7 + 2}{7 - 5} = \dfrac{9}{2}\).</p>
-          <p>2) Đặt \(t = \sqrt{x}\), \(t \geq 0\), \(t \neq 5\). Quy đồng được \(A = \dfrac{1}{\sqrt{x} - 5}\).</p>
-          <p>3) \(\dfrac{B}{A} = \sqrt{x} + 2\). Giải \(\sqrt{x} + 2 = |x - 4|\) được \(x = 1\) hoặc \(x = 9\). Cả hai thỏa điều kiện.</p>
+          <p>2) Đặt \(t=\sqrt{x}\ge0\), loại \(t=5\). Vì \(x-25=(t-5)(t+5)\), ta có</p>
+          \[\begin{aligned}A&=\frac{20-2t+3(t-5)}{(t-5)(t+5)}\\&=\frac{t+5}{(t-5)(t+5)}=\frac1{t-5}.\end{aligned}\]
+          <p>3) Vì \(A\ne0\), chia được \(B/A=t+2\). Nhưng \(|x-4|=|t-2|(t+2)\) do \(t+2>0\). Chia hai vế cho \(t+2\) được \(|t-2|=1\).</p>
+          <p>Vậy \(t=1\) hoặc \(t=3\), suy ra \(x=1\) hoặc \(x=9\). Hai vế lần lượt cùng bằng 3 và cùng bằng 5.</p>
         </details>
       </div>
       <div class="examq">
         <p><strong>Bài III.1.</strong> Một người mua hai loại hàng, trả 2,17 triệu đồng khi VAT loại thứ nhất là 10% và loại thứ hai là 8%. Nếu cả hai loại đều chịu VAT 9% thì phải trả 2,18 triệu đồng. Hỏi nếu không kể thuế, mỗi loại hàng giá bao nhiêu?</p>
         <details class="check"><summary>Đáp án</summary>
-          <p>Gọi giá chưa thuế là \(x\) và \(y\) triệu đồng. \(1{,}09(x + y) = 2{,}18\) cho \(x + y = 2\). Thế vào câu kia được \(x = 0{,}5\), \(y = 1{,}5\). Không kể thuế: 500 nghìn đồng và 1,5 triệu đồng.</p>
+          <p>Gọi giá chưa thuế là \(x\) và \(y\) triệu đồng. \(1{,}09(x + y) = 2{,}18\) cho \(x + y = 2\). Mặt khác, \(1{,}10x+1{,}08y=2{,}17\). Trừ đi \(1{,}08(x+y)=2{,}16\), được \(0{,}02x=0{,}01\). Vậy giá chưa thuế là 0,5 triệu và 1,5 triệu đồng. Kiểm tra: \(0{,}55+1{,}62=2{,}17\).</p>
         </details>
         <p><strong>Bài III.2.</strong> Theo kế hoạch, một tổ phải may 8400 khẩu trang. Thực tế mỗi ngày may hơn kế hoạch 102 chiếc, nên trước hạn 4 ngày đã may được 6416 chiếc. Hỏi theo kế hoạch mỗi ngày phải may bao nhiêu chiếc?</p>
         <details class="check"><summary>Đáp án</summary>
-          <p>Gọi số chiếc mỗi ngày theo kế hoạch là \(x\), nguyên dương. \(\dfrac{8400}{x} - \dfrac{6416}{x + 102} = 4\). Nghiệm dương \(x = 700\). Kiểm tra: kế hoạch 12 ngày, thực tế 8 ngày, \(8 \cdot 802 = 6416\).</p>
+          <p>Gọi số chiếc mỗi ngày theo kế hoạch là \(x\), nguyên dương. \(\dfrac{8400}{x} - \dfrac{6416}{x + 102} = 4\). Nhân hai vế với \(x(x+102)\) rồi chia cho 4 được \(x^2-394x-214\,200=0\), tức \((x-700)(x+306)=0\). Loại nghiệm âm, nhận 700 chiếc/ngày. Kiểm tra: kế hoạch 12 ngày, sau 8 ngày đã may \(8 \cdot 802 = 6416\) chiếc.</p>
         </details>
         <p><strong>Bài III.3.</strong> Phương trình \(x^2 - 3x - 1 = 0\) có hai nghiệm phân biệt \(x_1\), \(x_2\). Không giải phương trình, tính \(A = x_1^3 + 10x_2 - 30\).</p>
         <details class="check"><summary>Đáp án</summary>
-          <p>Tổng bằng 3, tích bằng \(-1\). Từ phương trình, \(x_1^3 = 10x_1 + 3\), nên \(A = 10(x_1 + x_2) - 27 = 3\).</p>
+          <p>Tổng bằng 3, tích bằng \(-1\). Từ phương trình, \(x_1^2=3x_1+1\). Nhân với \(x_1\), được \(x_1^3=3x_1^2+x_1=10x_1+3\), nên \(A = 10(x_1 + x_2) - 27 = 3\).</p>
         </details>
       </div>
       <div class="examq">
@@ -688,31 +716,61 @@ const THI10_LESSONS = [
         <p>b) 12 người, mỗi người uống 4 ly, mỗi lần rót bằng 60% thể tích ly. Mỗi chai có 0,85 lít. Cần ít nhất bao nhiêu chai?</p>
         <details class="check"><summary>Đáp án</summary>
           <p>a) \(V = \pi \cdot 3^2 \cdot 3 + \dfrac{2}{3}\pi \cdot 3^3 = 45\pi\) cm³.</p>
-          <p>b) Lượng cần là \(1296\pi\) cm³, khoảng 4,79 lít. Bốn chai không đủ, nên cần 5 chai.</p>
+          <p>b) Có \(12\cdot4=48\) lần rót, mỗi lần \(0{,}6\cdot45\pi=27\pi\) cm³. Tổng cộng \(1296\pi\) cm³, khoảng <strong>4,072 lít</strong>.</p>
+          <p>Chia cho 0,85 lít mỗi chai được khoảng <strong>4,79 chai</strong>, không phải 4,79 lít. Bốn chai có 3,4 lít, năm chai có 4,25 lít. Vậy cần ít nhất 5 chai.</p>
         </details>
-        <p><strong>Bài IV.2a.</strong> \(EM \perp DF\), \(FN \perp DE\), \(Q\) là hình chiếu vuông góc của \(E\) trên đường kính \(FP\). Chứng minh \(F\), \(N\), \(Q\), \(E\) cùng thuộc một đường tròn.</p>
-        <details class="check"><summary>Đáp án</summary>
-          <p>\(FN \perp DE\) và \(EQ \perp FP\), nên hai góc nhìn đoạn \(FE\) đều vuông. Bốn điểm cùng thuộc đường tròn đường kính \(FE\).</p>
+        <p><strong>Bài IV.2.</strong> Cho dây cố định \(DE\) không là đường kính của \((O)\). Điểm \(F\) trên cung lớn \(DE\) sao cho tam giác \(FDE\) nhọn, \(FD < FE\). Hạ \(EM\perp DF\), \(FN\perp DE\). Vẽ đường kính \(FP\), hạ \(EQ\perp FP\).</p>
+        <p><strong>a)</strong> Chứng minh bốn điểm \(F,N,Q,E\) cùng thuộc một đường tròn.</p>
+        <details class="hint"><summary>Gợi ý bước đầu</summary><p>Tìm hai tam giác vuông chung cạnh huyền. Điểm M có nằm trên cùng đường tròn không?</p></details>
+        <details class="check"><summary>Lời giải từng bước · IV.2a</summary>
+          <p>Vì \(FN\perp NE\) và \(EQ\perp QF\), hai góc \(FNE,FQE\) đều vuông. Vậy \(N,Q\) thuộc đường tròn đường kính \(FE\). Tương tự, \(EM\perp MF\) nên \(M\) cũng thuộc đường tròn này.</p>
+        </details>
+        <p><strong>b)</strong> Phân giác góc \(DFE\) cắt \(DE\) tại \(G\) và cắt lại \((O)\) tại \(H\). Chứng minh \(\triangle FDN\sim\triangle FPE\) và \(FN\cdot FP=FG\cdot FH\).</p>
+        <details class="hint"><summary>Gợi ý bước đầu</summary><p>Đổi tích thứ nhất thành tích hai cạnh của tam giác FDE. Tìm thêm hai tam giác có góc bằng nhau nhờ tia phân giác.</p></details>
+        <details class="check"><summary>Lời giải từng bước · IV.2b</summary>
+          ${g9SolutionFigure('md26b', 'Nối PE và HE. Các góc FDE, FPE và FHE cùng chắn cung FE không chứa D.')}
+          <p>Hai góc \(FND,FEP\) vuông vì \(FN\perp DE\) và \(FP\) là đường kính. Lại có \(\widehat{FDN}=\widehat{FDE}=\widehat{FPE}\) do cùng chắn cung \(FE\). Vậy \(\triangle FDN\sim\triangle FPE\), suy ra</p>
+          \[\frac{FN}{FE}=\frac{FD}{FP}.\]
+          <p>Nhân chéo: \(FN\cdot FP=FD\cdot FE\).</p>
+          <p>Tiếp theo, \(\widehat{DFG}=\widehat{HFE}\) do phân giác và \(\widehat{FDG}=\widehat{FHE}\) do cùng chắn cung \(FE\). Vậy \(\triangle FDG\sim\triangle FHE\), nên</p>
+          \[\frac{FD}{FH}=\frac{FG}{FE}.\]
+          <p>Nhân chéo: \(FD\cdot FE=FG\cdot FH\).</p>
+          <p>Hai tích cần so sánh cùng bằng \(FD\cdot FE\).</p>
+        </details>
+        <p><strong>c)</strong> Gọi \(K\) là trung điểm \(DE\). Chứng minh \(M,K,Q\) luôn thẳng hàng khi \(F\) di động thỏa các điều kiện trên.</p>
+        <details class="hint"><summary>Gợi ý bước đầu</summary><p>Trong tam giác vuông DME, K có cách đều M và E không? So sánh góc KME với góc QME.</p></details>
+        <details class="check"><summary>Lời giải từng bước · IV.2c</summary>
+          ${g9SolutionFigure('md26c', 'Đường tròn nét đứt có đường kính FE. K là trung điểm cạnh huyền DE của tam giác vuông DME.')}
+          <p><strong>1.</strong> Vì \(KM=KE=DE/2\), tam giác \(KME\) cân tại \(K\). Do đó \(\widehat{KME}=\widehat{KEM}=90^\circ-\widehat{FDE}\).</p>
+          <p><strong>2.</strong> Tam giác \(FDE\) nhọn nên tâm ngoại tiếp \(O\) nằm trong tam giác. Tia \(FQ\) nằm giữa \(FM\) và \(FE\). Trên đường tròn đường kính \(FE\) ở ý a, \(Q\) vì thế thuộc cung \(ME\) không chứa \(F\). Suy ra</p>
+          \[\begin{aligned}\widehat{QME}&=\widehat{QFE}=\widehat{PFE}\\&=90^\circ-\widehat{FPE}\\&=90^\circ-\widehat{FDE}.\end{aligned}\]
+          <p><strong>3.</strong> Đối với đường thẳng \(ME\), điểm \(Q\) ở phía đối diện \(F\). Điểm \(D\) cũng ở phía ấy vì \(M\) nằm giữa \(D,F\), và \(K\) nằm trong đoạn \(DE\). Vậy hai tia \(MK,MQ\) cùng phía và tạo với \(ME\) hai góc bằng nhau nên trùng nhau. Lập luận không phụ thuộc vị trí cụ thể của \(F\).</p>
         </details>
       </div>
       <div class="examq">
         <p><strong>Bài V.</strong> Hầm biogas hình hộp chữ nhật có thể tích 12 m³. Chiều sâu gấp rưỡi chiều rộng. Tìm chiều dài và chiều rộng của đáy để tiết kiệm nguyên vật liệu nhất. Không tính bề dày thành bể.</p>
         <details class="check"><summary>Đáp án</summary>
-          <p>Hầm kín để giữ khí, nên tính cả sáu mặt. Rộng \(x\), sâu \(\dfrac{3}{2}x\), dài \(\dfrac{8}{x^2}\). Diện tích nhỏ nhất khi \(x^3 = \dfrac{20}{3}\). Làm tròn đến hàng phần trăm: rộng 1,88 m, dài 2,26 m, sâu 2,82 m.</p>
+          <p>Giả sử hầm kín để giữ khí và mỗi mét vuông của cả sáu mặt tốn cùng lượng vật liệu. Gọi chiều rộng là \(x>0\) mét. Chiều sâu là \(3x/2\), nên chiều dài là \(12:(3x^2/2)=8/x^2\).</p>
+          <p>Diện tích hai đáy là \(16/x\); hai mặt bên dài có tổng diện tích \(24/x\); hai mặt bên còn lại có tổng diện tích \(3x^2\). Cần tìm giá trị nhỏ nhất của \(S(x)=3x^2+40/x\).</p>
+          <p>Tách \(40/x\) thành hai phần bằng nhau. Ba số hạng bằng nhau khi \(3x^2=20/x\), tức \(x=a=\sqrt[3]{20/3}\). Vì \(40=6a^3\), ta có \(S(a)=9a^2\).</p>
+          <p>Để chứng minh không thể dùng ít vật liệu hơn, xét hiệu \(S(x)-S(a)\). Nhân với \(x/3>0\) để khử mẫu, đặt \(T=\frac{x}{3}(S(x)-9a^2)\). Khi đó</p>
+          \[\begin{aligned}T&=x^3-3a^2x+2a^3\\&=(x-a)^2(x+2a)\ge0.\end{aligned}\]
+          <p>Suy ra \(S(x)\ge9a^2\).</p>
+          <p>Dấu bằng chỉ khi \(x=a\). Đáy rộng khoảng <strong>1,88 m</strong>, dài khoảng <strong>2,26 m</strong>. Kiểm tra trước khi làm tròn: \(a\cdot(8/a^2)\cdot(3a/2)=12\) m³.</p>
         </details>
       </div>
-    `,
+    `; },
     exercises: [
       { type: "num", prompt: "Đề Mỹ Đình 2: có bao nhiêu bóng đèn tuổi thọ 1170 giờ?", answer: 12, hint: "Đếm trong 30 số, rồi kiểm tra tổng tần số bằng 30.", explain: "1170 xuất hiện 12 lần. 3 + 6 + 12 + 6 + 3 = 30." },
       { type: "num", prompt: "Từ 1160 đến 1180 giờ, kể cả hai đầu, chiếm bao nhiêu phần trăm số bóng?", answer: 80, hint: "24 bóng trên 30.", explain: "6 + 12 + 6 = 24, 24/30 = 80%. Câu “trên 75%” là đúng." },
       { type: "num", prompt: "Tung đồng xu ba lần. Biến cố “sấp đúng một lần” có bao nhiêu kết quả thuận lợi?", answer: 3, hint: "SNN, NSN, NNS.", explain: "Ba kết quả trên tám, P(A) = 3/8." },
       { type: "num", prompt: "Khi x = 49, 2B bằng bao nhiêu?", answer: 9, hint: "B = 9/2.", explain: "(7 + 2)/(7 − 5) = 9/2, nên 2B = 9." },
-      { type: "num", prompt: "Phương trình B/A = |x − 4| có hai nghiệm. Tổng hai nghiệm bằng bao nhiêu?", answer: 10, hint: "Một nghiệm là 1, nghiệm kia là 9.", explain: "x = 1 và x = 9 đều thỏa x ≥ 0, x ≠ 25. Tổng bằng 10." },
-      { type: "num", prompt: "Không kể thuế, loại hàng thứ nhất giá bao nhiêu nghìn đồng?", answer: 500, hint: "x + y = 2 triệu, rồi x = 0,5 triệu.", explain: "0,5 triệu đồng là 500 nghìn đồng. Loại thứ hai là 1,5 triệu." },
+      { type: "num", prompt: "Phương trình B/A = |x − 4| có hai nghiệm. Tổng hai nghiệm bằng bao nhiêu?", answer: 10, hint: "Viết |x − 4| thành |√x − 2|(√x + 2). Thừa số nào luôn dương?", explain: "Chia cho √x + 2, còn |√x − 2| = 1. Vậy √x bằng 1 hoặc 3, nên x bằng 1 hoặc 9. Tổng bằng 10." },
+      { type: "num", prompt: "Không kể thuế, loại hàng thứ nhất giá bao nhiêu nghìn đồng?", answer: 500, hint: "Tính tổng giá chưa thuế. Nếu cả hai loại chịu thuế 8%, tổng tiền sẽ thấp hơn thực tế bao nhiêu?", explain: "Phần chênh 2,17 − 2,16 = 0,01 triệu là 2% giá loại thứ nhất. Giá đó là 0,5 triệu, tức 500 nghìn đồng." },
       { type: "num", prompt: "Theo kế hoạch, mỗi ngày may bao nhiêu chiếc khẩu trang?", answer: 700, hint: "8400/x − 6416/(x + 102) = 4.", explain: "x = 700. Kiểm tra: 12 ngày kế hoạch, 8 ngày thực tế, 8·802 = 6416." },
       { type: "num", prompt: "Biểu thức A = x1³ + 10x2 − 30 bằng bao nhiêu?", answer: 3, hint: "Đưa x1³ về 10x1 + 3, rồi dùng tổng hai nghiệm.", explain: "A = 10(x1 + x2) − 27 = 30 − 27 = 3." },
       { type: "num", prompt: "Thể tích rượu tối đa trong một ly là kπ cm³. Giá trị k bằng bao nhiêu?", answer: 45, hint: "Trụ 27π cộng nửa cầu 18π.", explain: "27π + 18π = 45π cm³." },
-      { type: "num", prompt: "Ông A cần chuẩn bị ít nhất bao nhiêu chai rượu vàng?", answer: 5, hint: "1296π cm³, mỗi chai 0,85 lít. Bốn chai không đủ.", explain: "Khoảng 4,79 lít, nên ít nhất 5 chai." },
+      { type: "num", prompt: "Ông A cần chuẩn bị ít nhất bao nhiêu chai rượu vang?", answer: 5, hint: "Một chai có 850 cm³. Chia lượng cần rót cho dung tích mỗi chai.", explain: "1296π cm³ là khoảng 4,072 lít, tương ứng 4,79 chai. Cần mua tròn 5 chai." },
     ],
   },
   {
@@ -797,11 +855,12 @@ const THI10_LESSONS = [
     num: 12,
     chapter: 7,
     title: "Đề thử Mỹ Đình 2, năm 2021",
-    summary: "Đề ngày 30/5/2021, 90 phút. Ảnh gốc ở trên, câu hỏi ở dưới, chưa có đáp án.",
+    summary: "Đề ngày 30/5/2021, 90 phút. Có lời giải tham khảo cho cả năm bài.",
+    paperNote: "THCS Mỹ Đình 2 · 90 phút. Làm trên giấy trước khi mở lời giải tham khảo từng bài ở cuối trang.",
     pages: ["de/my-dinh-2-2021-de.png"],
     files: [{ href: "de/my-dinh-2-2021-de.png", label: "Mở ảnh đề" }],
-    body: String.raw`
-      <p>Đề thi thử của THCS Mỹ Đình 2, ngày 30 tháng 5 năm 2021, 90 phút. Đây là câu hỏi, chưa có lời giải. Ảnh gốc nhỏ, mẫu số ở Bài 3 đọc là \(x - 2y\).</p>
+    get body() { return String.raw`
+      <p>Đề thi thử của THCS Mỹ Đình 2, ngày 30 tháng 5 năm 2021, 90 phút. Lời giải tham khảo ở cuối trang. Ảnh gốc nhỏ, mẫu số ở Bài 3 đọc là \(x - 2y\).</p>
       <div class="examq">
         <p><strong>Bài 1 (2,0 điểm).</strong> Cho \(A = \dfrac{4}{2\sqrt{x} - x}\) và \(B = \dfrac{\sqrt{x} - 4}{x - 2\sqrt{x}} + \dfrac{3}{\sqrt{x} - 2}\), với \(x > 0\), \(x \neq 4\).</p>
         <p>1) Tính \(A\) khi \(x = 2\).</p>
@@ -836,7 +895,7 @@ const THI10_LESSONS = [
       <div class="examq">
         <p><strong>Bài 5 (0,5 điểm).</strong> Cho \(x, y\) thỏa mãn \(x^2 + 2xy + 3y^2 = 6\). Tìm giá trị lớn nhất và giá trị nhỏ nhất của \(M = x + 2y\).</p>
       </div>
-    `,
+    ` + myDinh2021Solution(); },
     exercises: [],
   },
 ];

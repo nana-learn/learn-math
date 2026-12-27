@@ -174,6 +174,69 @@ const g9SolutionFigure = (() => {
   const {B:ntC,...ntProjection} = layouts.ngocLamProjection.points;
   layouts.nhatTanProjection = {...layouts.ngocLamProjection,points:{...ntProjection,C:ntC},lines:['C H M C','D H J'],right:['M H C','H J D'],offsets:{...layouts.ngocLamProjection.offsets,C:[9,-8]}};
 
+  // Hà Nội, tuyển sinh lớp 10. Add construction lines only at the step that uses them.
+  {
+    // 2026: AB = 15, AC = 20, BH = 10. Project C onto BE and BM, H onto BM.
+    const project = ([x,y], [u,v]) => {
+      const k = (x*u+y*v)/(u*u+v*v);
+      return [k*u,k*v];
+    };
+    const B=[0,0], C=[25,0], A=[9,12], H=[6,8], D=[6,0], E=[6,14.25], M=[3,12];
+    const F=project(C,E), K=project(C,M), P=project(H,M);
+    const common = {
+      circles:[[12.5,0,12.5]],
+      offsets:{A:[12,-7],B:[-12,9],C:[13,7],H:[13,-5],D:[1,18],E:[0,-10],M:[-13,-3],F:[-15,0],K:[-14,4],P:[-14,0],X:[14,8],N:[-2,18],O:[0,18]},
+    };
+    layouts.hn26a = {points:{A,B,C,H,D,E}, lines:['B A C B','E A','E D'], guide:['C H'],
+      guideCircles:[[15.5,4,Math.hypot(19,8)/2]], right:['H A C','H D C'], offsets:common.offsets};
+    layouts.hn26b = {...common, points:{A,B,C,D,E,F,H,M,O:[12.5,0]},
+      lines:['B A C B','E A','E D','C F','M D','A M'], guide:['B E','M E','M H','D A'], right:['H D C','B A C']};
+    layouts.hn26c = {points:{A,B,C,D,H,M,K,P,X:[3,4],N:[3,0]},
+      lines:['B A C B','B M A','C K','M H'], guide:['M N','H P','H K','H D'],
+      right:['M N B','B K C','H P M'], offsets:common.offsets};
+  }
+  {
+    // 2025: AD = 7, BD = 3, DC = 7. H and E reflect across BC.
+    const A=[3,7], B=[0,0], C=[10,0], D=[3,0], E=[3,-3], O=[5,2], K=[-18/29,-42/29], S=[5.8,0];
+    const common = {circles:[[5,2,Math.sqrt(29)]],
+      offsets:{A:[-6,-12],B:[-12,2],C:[11,6],D:[10,16],E:[0,18],K:[-12,9],O:[14,-2],S:[7,16],H:[12,5],I:[-12,-2]}};
+    layouts.hn25a = {...common, points:{A,B,C,D,E,K,O}, lines:['K A C B','A E K','B E C'],
+      guideCircles:[[1.5,-1.5,Math.sqrt(4.5)]], right:['B D E','E K B']};
+    layouts.hn25b = {...common, points:{A,B,C,D,E,K,O,S,H:[3,3],I:[1.5,3.5]},
+      lines:['K A C B','A E K','B E C','A S'], guide:['C H K D','S I'], right:['B D E','E K B']};
+  }
+  {
+    // 2024: unit circle; N is the foot of M on the tangent AB.
+    const y = Math.sqrt(.84), A=[-2.5,0], B=[-.4,y], C=[-.4,-y], O=[0,0], D=[.4,-y], H=[-.4,0];
+    const M=[-.4,-1.9], N=[B[0]+y*(M[1]-y)/2.5,B[1]+.16*(M[1]-y)], J=[(N[0]+M[0])/2,(N[1]+M[1])/2];
+    const E=[A[0]+2.9*5.25/9.25,-y*5.25/9.25];
+    const common = {circles:circle, offsets:{A:[-14,4],B:[-5,-12],C:[13,12],O:[12,5],H:[-12,-6],D:[9,13],E:[-12,-5],M:[4,17],N:[-6,-11],J:[-10,12]}};
+    layouts.hn24a = {...common, points:{A,B,C,O,D,E,H},lines:['A B D A C O A','B C','B E','H D'],
+      guideCircles:[[-1.25,0,1.25]],right:['A B O','A C O','B E A','A H B']};
+    layouts.hn24b = {...common, points:{A,B,C,O,D,E,H,M,N,J},lines:['A B D A C','B M N','A O','B J'],
+      guide:['H D','C D'],right:['M N B','B C D']};
+  }
+
+  // THCS Mỹ Đình 2. Split the bisector and midpoint arguments to keep the labels legible.
+  {
+    const D=[-4,0], E=[4,0], F=[-2,6], O=[0,2], P=[2,-2], N=[-2,0];
+    const radius = Math.sqrt(20);
+    const common = {circles:[[0,2,radius]],
+      offsets:{D:[-13,5],E:[14,6],F:[-8,-10],N:[-10,15],O:[12,2],P:[8,14],H:[-8,17],G:[-9,15],M:[-13,-5],Q:[12,2],K:[1,18]}};
+    layouts.md26b = {...common, points:{D,E,F,O,N,P,G:[-2+12/(4+radius),0],H:[0,2-radius]},
+      lines:['F D E F','F P E','F N','F H E'], right:['F N E','F E P']};
+    layouts.md26c = {...common, points:{D,E,F,O,N,P,M:[-3.2,2.4],Q:[1.6,-1.2],K:[0,0]},
+      lines:['F D E F','F P','F N','M E Q'], guide:['M K Q'],
+      guideCircles:[[1,3,Math.sqrt(18)]], right:['F N E','E M F','E Q F']};
+    layouts.md21 = {
+      points:{A:[.2,2.4],B:[-1,0],C:[1,0],D:[.8,.6],E:[-.6,.8],H:[.2,.4],O:[0,0],K:[-.2,-.4],I:[0,1],J:[.2,1.4]},
+      arcs:[['B','C',1,1]], guideCircles:[[.2,1.4,1]],
+      lines:['B A C B','B D O E C','B K C'], guide:['A H','J D','A K','B I C'],
+      right:['A D B','A E C','A B K','A C K'],
+      offsets:{A:[0,-10],B:[-13,6],C:[13,6],D:[14,0],E:[-15,0],H:[10,13],O:[10,15],I:[-11,-9],J:[12,-4],K:[-5,17]},
+    };
+  }
+
   function render(id, caption) {
     const s = layouts[id];
     if (!s) throw new Error(`Unknown exam diagram: ${id}`);

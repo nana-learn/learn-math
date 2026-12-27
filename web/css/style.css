@@ -237,6 +237,22 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
   border-radius: 0 12px 12px 0;
 }
 .examq p:last-child { margin-bottom: 0; }
+.exam-group h3 { margin: .25rem 0 .75rem; }
+.exam-task { padding: .8rem 0; border-top: 1px solid var(--line); }
+.exam-task h4 { margin: 0; }
+.exam-task > .hint > summary, .worked-example > .hint > summary { padding: .4rem 0; }
+.worked-answer > p:last-child { padding-top: .6rem; border-top: 1px solid var(--line); }
+.worked-example ol { padding-left: 1.25rem; }
+.worked-example li + li { margin-top: .45rem; }
+.article .lamp-sample td { padding-inline: clamp(.15rem, 1.1vw, .75rem); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .examq, .worked-example { padding-inline: .65rem; }
+  .examq details.check, .worked-example details.check { padding-inline: .6rem; }
+  .article .examq :is(th, td) { padding-inline: .23rem; font-size: .92rem; }
+}
+@media (max-width: 370px) {
+  .examq .katex-display > .katex, .check .katex-display > .katex { font-size: 1.05em; }
+}
 .paper-pages { margin: 1rem 0 1.4rem; }
 .paper-pages img {
   display: block;

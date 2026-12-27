@@ -2083,143 +2083,22 @@ const AnimationManager = {
         ]
       },
       
-      // g7-b1: Tập hợp số tự nhiên
-      'g7-b1-natural-numbers': {
+      // g7-b1: Tập hợp số hữu tỉ
+      'g7-b1-rational-numbers': {
         steps: [
           { selector: 'ellipse', initialState: 'hidden', animate: 'draw', duration: 0.5 },
-          { selector: 'text[font-size="14"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'circle', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text:not([fill="#333330"])', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text[fill="#333330"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b2: Phép cộng và nhân số tự nhiên
-      'g7-b2-operations': {
-        steps: [
-          { selector: 'path:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text[font-size="12"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b3: Phép trừ và chia số tự nhiên
-      'g7-b3-subtraction-division': {
-        steps: [
-          { selector: 'path:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b4: Luỹ thừa
-      'g7-b4-powers': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b5: Thứ tự thực hiện phép tính
-      'g7-b5-priority': {
-        steps: [
-          { selector: 'rect:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b6: Dấu hiệu chia hết
-      'g7-b6-divisibility': {
-        steps: [
-          { selector: 'rect:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b7: Số nguyên tố và hợp số
-      'g7-b7-prime-composite': {
-        steps: [
-          { selector: 'path:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'circle:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'circle:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
+          { selector: 'text[fill]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
           { selector: 'text:not([fill])', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
         ]
       },
       
-      // g7-b20: Phương trình bậc nhất một ẩn
-      'g7-b20-equations': {
+      // g7-b2: Phép cộng và nhân số hữu tỉ
+      'g7-b2-operations': {
         steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b21: Giải bài toán bằng cách lập phương trình
-      'g7-b21-word-problems': {
-        steps: [
-          { selector: 'rect:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b24: Tỉ lệ thức
-      'g7-b24-ratio': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b25: Tính chất của tỉ lệ thức
-      'g7-b25-properties': {
-        steps: [
-          { selector: 'rect:nth-child(1)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'rect:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b26: Đại lượng tỉ lệ thuận
-      'g7-b26-proportional': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b27: Đại lượng tỉ lệ nghịch
-      'g7-b27-inverse': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g7-b28: Hàm số
-      'g7-b28-function': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(3)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'path:nth-child(4)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
+          { selector: 'path', initialState: 'hidden', animate: 'draw', duration: 0.4 },
+          { selector: 'rect:first-of-type, text:first-of-type', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
+          { selector: 'rect:nth-of-type(2), text:nth-of-type(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
+          { selector: 'text:last-of-type', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
         ]
       },
     };

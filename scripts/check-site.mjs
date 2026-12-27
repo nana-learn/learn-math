@@ -71,6 +71,38 @@ for (const [lesson, episodes] of Object.entries(matches)) {
 }
 assert.equal(usedEpisodes.size, youtubeIds.size, 'Unassigned VTV7 episodes');
 
+// The 2024 paper predates the new format. Check individual marks, not only the
+// ten-point total: losing one part and duplicating another can leave it unchanged.
+const recent = [[1, .5], [.25, .75, .5], [1, 1, .5], [.5, .5, 1, 1.5, .5], [.5]];
+const hanoiRubrics = {
+  2024: [[.5, 1, .5], [1.5, .5], [1, .75, .75], [1, 1.5, .5], [.5]],
+  2025: recent,
+  2026: recent,
+};
+let parts = 0;
+for (const [year, rubric] of Object.entries(hanoiRubrics)) {
+  const path = `#/g/thi10/lesson/tv10-hn${year}`;
+  assert(routes.has(path), `Missing official paper: ${path}`);
+  const html = routes.get(path)();
+  assert.doesNotMatch(html, /<details\b[^>]*\bopen\b/, `${path}: answer open on arrival`);
+  const groups = html.split('<section class="examq exam-group"').slice(1);
+  assert.equal(groups.length, rubric.length, path);
+  let total = 0;
+  for (const [i, group] of groups.entries()) {
+    const label = `${path}, group ${i + 1}`;
+    const marks = [...group.matchAll(/data-points="([\d.]+)"/g)].map(m => Number(m[1]));
+    assert.deepEqual(marks, rubric[i], label);
+    const sum = marks.reduce((a, b) => a + b, 0);
+    assert.equal(Number(group.match(/data-total="([\d.]+)"/)?.[1]), sum, label);
+    assert.equal(group.match(/class="check worked-answer"/g)?.length, marks.length, `${label}: solutions`);
+    assert.equal(group.match(/<summary>Gợi ý bước đầu<\/summary>/g)?.length, marks.length, `${label}: hints`);
+    assert.equal(group.match(/class="check exam-drill"/g)?.length, 1, `${label}: practice`);
+    parts += marks.length;
+    total += sum;
+  }
+  assert.equal(total, 10, path);
+}
+
 const assets = new Set();
 const media = new Set();
 const checkPageMath = createPageMathCheck(site.katex);
@@ -80,6 +112,7 @@ for (const [path, view] of routes) {
   try {
     const html = view();
     formulas += checkPageMath(html);
+    assert.doesNotMatch(html, /<svg\b[^>]*(?:NaN|Infinity)|\b(?:points|cx|cy|d)="[^"]*\b(?:NaN|Infinity|undefined)\b/, 'Invalid diagram coordinates');
     for (const [, src] of html.matchAll(/\b(?:src|poster|href)="(media\/[^"]+)"/g)) {
       if (media.has(src)) continue;
       const file = statSync(new URL(src, web), { throwIfNoEntry: false });
@@ -101,4 +134,4 @@ for (const [path, view] of routes) {
 }
 const quizzes = checkQuizGrading(site, courses);
 const papers = checkProgress(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers and ${formulas} marked formulas (${fonts} local font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${parts} Hà Nội exam parts and ${formulas} marked formulas (${fonts} local font files).`);
