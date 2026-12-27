@@ -4,6 +4,31 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkDoDangTuyen(html,site) {
+  const choices=[...html.matchAll(/<strong>([A-D]|Đúng|Sai)\.<\/strong>/g)].map(m=>m[1]);
+  assert.deepEqual(choices,'C A B A B C Đúng Sai Đúng'.split(' '));
+  for(const s of ['37°','x ≥ −7/2','C = 4','x = −1 hoặc x = 2/3','x ≥ −1','x = 16','8,0 điểm',
+    '12.000 đồng/quyển','8.000 đồng/cây','4,59 cm','6,55 cm','5,9 m']) assert(html.includes(s),s);
+  for(let i=0;i<=100;i++) {
+    const out=site.g9WeightedMean(i);
+    const mean=(7.5+7+8.5+9+2*8+3*i/10)/9;
+    assert.equal(out.includes('Đạt ngưỡng'),mean>=8);
+    assert(out.endsWith(`${mean.toFixed(1).replace('.',',')}.`));
+  }
+  assert(site.g9WeightedMean(79).includes('Chưa đạt ngưỡng'));
+  assert(site.g9WeightedMean(79).endsWith('8,0.'));
+  const [tri,side,pole]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  near(dist(tri.P,tri.M)/dist(tri.M,tri.N),.75);
+  near(dist(side.B,side.C)/dist(side.A,side.B),Math.tan(55*Math.PI/180));
+  const scale=dist(pole.B,pole.D)/3;
+  near(dist(pole.E,pole.F)/scale,1.5);
+  near(dist(pole.P,pole.E)/dist(pole.A,pole.E),Math.tan(28*Math.PI/180));
+  near(dist(pole.P,pole.E)/dist(pole.C,pole.E),Math.tan(40*Math.PI/180));
+  assert.equal((dist(pole.P,pole.F)/scale).toFixed(1),'5.9');
+}
+
 function checkChuVanAnDN(html,site) {
   const choices=[...html.matchAll(/<strong>([A-D]|Đúng|Sai)\.<\/strong>/g)].map(m=>m[1]);
   assert.deepEqual(choices,'A C C D D B B B Đúng Sai Đúng Sai'.split(' '));
@@ -653,6 +678,7 @@ export function checkGrade9(site,web) {
     [38,'tang-nhon-phu-b',[1,1,1,1,1.5,.75,.5,.5,2.75],'1a 1b 1c 1d 2a 2b 3a 3b 4a 4b 5a 5b 5c 6 7 8 9a 9b 9c',checkTangNhonPhuB],
     [39,'nguyen-thi-minh-khai',[3,1.5,1,1,1.5,1,1],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13a 13b 13c 14 15.1a 15.1b 15.2a 15.2b 16 17',checkNguyenThiMinhKhai],
     [40,'chu-van-an-da-nang',[2,1,1.25,1.25,1,2,1.5],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 A.9a A.9b A.9c A.9d 10a 10b 11a 11b 12 13a 13b 14a 14b',checkChuVanAnDN],
+    [41,'do-dang-tuyen',[3,2,1,2.5,1.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7a I.7b I.7c I.8 I.9 I.10 11a 11b 11c 12a 12b 13a 13b 13c 14a 14b',checkDoDangTuyen],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);

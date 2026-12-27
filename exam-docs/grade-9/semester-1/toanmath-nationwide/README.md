@@ -187,3 +187,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút. Hai trang ảnh không có mã đề hoặc hướng dẫn chấm. 779.490 byte, SHA-256 `e7da90cb94c9e7fca5979926e70388ad83a2c42832a7a267fe71fe3ebae976f6`. Dùng đường dẫn riêng `chu-van-an-da-nang`, không thay đổi hai đề cùng tên ở Hà Nội và TP. Hồ Chí Minh.
 - A.9d là mệnh đề sai: tam giác vuông tại A; 0,6 là cos B, không phải số đo góc. Câu 11b phải kết luận P > 2 vì đề loại x = 1. Câu 12 hỏi sản lượng **năm nay**, không dừng ở nghiệm của hệ năm ngoái. Câu 13b dùng thứ tự P, Q, B trong hình.
+
+### #41 · THCS Đỗ Đăng Tuyển, Đà Nẵng
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-do-dang-tuyen-da-nang.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-do-dang-tuyen-da-nang.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-do-dang-tuyen).
+
+- Đề chính thức năm 2025–2026, 90 phút, hai trang ảnh, không có mã hoặc hướng dẫn chấm. 931.989 byte, SHA-256 `316604c1a36ddc4dcbd063c14f3b73add473f49d0e7b1d010b1d03750f5df173`. Trắc nghiệm 3 điểm ghi chung, gồm sáu câu chọn đáp án, ba ý đúng/sai và ba câu trả lời ngắn.
+- Câu 13b không nêu quy ước làm tròn. Cần 8,0 nếu so sánh trung bình chưa làm tròn với 8; nếu so sánh số hiển thị sau khi làm tròn một chữ số thập phân, điểm thi theo bước 0,1 thì 7,9 đã đủ. Đây là hai cách đọc đề, không phải hướng dẫn chấm của trường. Câu 14b phải cộng thêm 1,5 m chiều cao giác kế.
