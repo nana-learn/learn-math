@@ -152,3 +152,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; hai trang ảnh, không ghi mã, không kèm đáp án. 891.871 byte, SHA-256 `7b55033329b23c6c52687cc1d55699d2594e58ab5fe6f46bfefba49f2060bc42`. Phần A 2 điểm, phần B 8 điểm. Lời dẫn B.1 cuối trang 1; các ý a, b, c ở đầu trang 2.
 - Dựng lại cạnh huyền mờ ở A.7 và đường chéo ở B.4 theo số liệu in. B.5b giữ nguyên chiều dài thang 4√3 m, hạ đầu thang 30 cm, không dùng khoảng cách chân thang đã làm tròn. B.6b có cùng cấu hình với Vĩnh Yên 16c (#34); riêng B.6c dùng OM = 2R để tính diện tích CEP bằng (4√3/15)R².
+
+### #36 · Trung học Thực hành Sài Gòn, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ky-1-toan-9-nam-2025-2026-truong-thuc-hanh-sai-gon-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-hoc-ky-1-toan-9-nam-2025-2026-truong-thuc-hanh-sai-gon-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-thuc-hanh-sai-gon).
+
+- Đề chính thức năm 2025–2026, 90 phút, sáu câu tự luận. Hai trang ảnh, không ghi mã, không kèm đáp án. 667.165 byte, SHA-256 `a002262bff8ed27c11a715cf1207e21b8f8924186c0aa8343ddc60fc40b8a6ac`. Câu 5b và lưu ý làm tròn cho cả câu 5 ở đầu trang 2.
+- Câu 3 lấy mốc sau 15 km đầu đi cùng vận tốc. Câu 4 tính VAT cả phí hội viên. Câu 5 ghép quạt lớn 270° với tam giác ODC, không cộng trùng quạt nhỏ. Câu 6c dùng trực tâm của tam giác AEK, với hình phụ bỏ đường tròn để thấy hai đường cao.

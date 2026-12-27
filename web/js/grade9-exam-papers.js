@@ -77,6 +77,7 @@
       keyNote: "PDF: trang 1–7 là ma trận và bản đặc tả; trang 8–9 là đề. Hướng dẫn chấm ở trang 10–12, gồm điểm từng ý." },
     { slug: "vinh-yen", school: "THCS Vĩnh Yên", place: "Vĩnh Phúc, Phú Thọ", code: "868", pages: [1, 2, 3], guide: G9_VINH_YEN },
     { slug: "lam-son", school: "THCS Lam Sơn", place: "Bình Phú, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_LAM_SON },
+    { slug: "thuc-hanh-sai-gon", school: "Trung học Thực hành Sài Gòn", place: "TP. Hồ Chí Minh", pages: [1, 2], guide: G9_THUC_HANH_SAI_GON },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
