@@ -4,6 +4,25 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkThongNhat(html,site) {
+  const choices=[...html.matchAll(/<strong>([A-D](?: và [A-D])?)\.<\/strong>/g)].map(m=>m[1]);
+  assert.deepEqual(choices,['A','B','B và D','C','A','D','B','C','A','C','D','B']);
+  assert(html.includes('hai phương án đúng'));
+  for (let hits=0;hits<=15;hits++) {
+    const result=site.g9Basketball(hits);
+    assert(result.includes(`= ${3*hits-15} điểm`));
+    assert.equal(result.includes('Đạt mức tuyển'),hits>=10);
+  }
+  const [a,b]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8);
+  near(dist(a.A,a.C)**2+dist(a.B,a.C)**2,dist(a.A,a.B)**2);
+  near(dist(b.O,b.H),dist(b.B,b.H));
+  near(dist(b.E,b.C),dist(b.E,b.D));
+  near(dist(b.E,b.D)**2+dist(b.O,b.D)**2,dist(b.E,b.O)**2);
+  assert(html.includes(`${((64-9)*Math.PI/6).toFixed(1).replace('.',',')} m²`));
+}
+
 function checkHoangQuocViet(html,site) {
   for (const result of ['x\\ge5/2','6 m theo phương ngang','7,1 m','32 bạn tặng 3 quyển',
     '10 bạn tặng 5 quyển','x\\le3','170 m/phút','70 m/phút','5,5 cm²']) assert(html.includes(result),result);
@@ -304,6 +323,7 @@ export function checkGrade9(site,web) {
     [26,'kim-dong',[2,3,1,1,.5,2.5],'1a 1b 2a 2b 2c 3 4a 4b 5 6a 6b 6c',checkKimDong],
     [27,'tran-dai-nghia',[2,1,2,2,3],'1a 1b 2 3 4a 4b 5a 5b 5c',checkTranDaiNghia,'',[1],2],
     [28,'hoang-quoc-viet',[2.5,1.5,.5,.5,1,1,3],'1a 1b 1c 2 3 4 5 6 7a 7b 7c',checkHoangQuocViet],
+    [29,'thong-nhat',[3,1,2,1,2,1],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 II.1a II.1b II.2a II.2b II.2c II.2d II.3 II.4a II.4b II.5',checkThongNhat],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);

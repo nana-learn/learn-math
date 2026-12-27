@@ -103,3 +103,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; không ghi mã, không kèm hướng dẫn chấm. Bài 3 bắt đầu ở cuối trang 1, tiếp tục trên trang 2. PDF 976.289 byte; SHA-256 `f8dcd2a34e7ec268f6487fd92cd44cfda8f0c42a868555fb89c3525f5084ccca`.
 - Bài 1b lấy căn của toàn bộ thương h/4,9 theo ảnh. Bài 6 hiểu là lần gặp đầu tiên sau xuất phát với vận tốc không đổi trong mỗi tình huống. Mô phỏng so sánh hai chiều chuyển động dùng bước 0,1 phút.
+
+### #29 · THCS Thống Nhất, phường Trấn Biên, Đồng Nai
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ky-1-toan-9-nam-2025-2026-truong-thcs-thong-nhat-dong-nai.html) · [PDF lưu trữ](2025-2026/de-cuoi-ky-1-toan-9-nam-2025-2026-truong-thcs-thong-nhat-dong-nai.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-thong-nhat).
+
+- Năm 2025–2026, 90 phút; trang 1 có 12 câu trắc nghiệm, trang 2 có năm câu tự luận. Không ghi mã, không có đáp án trong PDF. 958.372 byte, SHA-256 `b73af5124a42a101566a6fa032d8b0fc2b87cc9eabd7410ce4eab2d0efd23b77`.
+- Câu I.3 có hai phương án đúng: với a < b thì −3a + 5 > −3b + 5 (B), đồng thời 2a < 2b nên 2a ≤ 2b (D). Ảnh đề giữ nguyên. Câu II.3 có công cụ thử điểm cho mọi số lần ném trúng từ 0 đến 15.
