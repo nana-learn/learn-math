@@ -1,6 +1,35 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 
+function checkPractice(site,course) {
+  const question=(n,i)=>course.lessons.find(o=>o.num===n).exercises[i-1];
+  for(const [n,i,yes,no] of [
+    [2,1,'(6; 4)','4;6'],[3,3,'8; 12','12;8'],[20,3,'(5; 7)','7;5'],
+    [6,5,'10','11'],[7,4,'0','7'],[8,5,'6','36'],[9,4,'5','3'],
+    [10,4,'−4','4'],[11,4,'1 / 2','2/4'],[12,4,'11,5','10'],
+    [14,3,'8','6'],[15,4,'150','30'],[16,5,'12','24'],[24,5,'10','25'],
+    [25,2,'4','3'],[25,4,'3','4'],[26,4,'3','6'],
+  ]) {
+    const q=question(n,i);
+    assert.equal(site.checkQuizAnswer(q,yes),true,`Bài ${n}.${i}: expected ${yes}`);
+    assert.equal(site.checkQuizAnswer(q,no),false,`Bài ${n}.${i}: rejected distractor ${no}`);
+  }
+  assert.equal(site.quizInputMode(question(9,4)),'decimal');
+  assert.equal(site.quizInputMode(question(10,4)),'text');
+  const positions=[0,0,0,0];
+  for(const l of course.lessons.filter(o=>Number.isInteger(o.num)&&o.exercises.length)) {
+    const mc=l.exercises.filter(q=>q.type==='mc');
+    if(mc.length>=2) assert(new Set(mc.map(q=>q.correct)).size>1,`${l.id}: one key position throughout`);
+    assert.equal(new Set(l.exercises.map(q=>q.prompt)).size,l.exercises.length,`${l.id}: repeated prompt`);
+    for(const q of mc) {
+      assert.equal(new Set(q.choices).size,q.choices.length,`${l.id}: duplicate choice`);
+      positions[q.correct]++;
+    }
+  }
+  const total=positions.reduce((a,b)=>a+b,0);
+  assert(positions.every(n=>n>=.15*total&&n<=.35*total),`Unbalanced Grade 9 keys: ${positions}`);
+}
+
 function checkPolygons(site,course) {
   const {g9AngleLab,g9CircumLab,g9RotationLab}=vm.runInContext('({g9AngleLab,g9CircumLab,g9RotationLab})',site);
   const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
@@ -159,6 +188,7 @@ function checkSystems(site,course) {
 // canvases. Count within each route, not across the concatenated source file.
 export function checkGrade9Lessons(site) {
   const course=site.courseById('9');
+  checkPractice(site,course);
   checkSystems(site,course);
   checkSolids(site,course);
   checkPolygons(site,course);
