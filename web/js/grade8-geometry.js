@@ -4,6 +4,7 @@ const G8_GEOMETRY = (() => {
   const {num,mc}=G8;
   const r=String.raw;
   const unit=G8.chapter(3), thales=G8.chapter(4);
+  const similar=G8.chapter(9), solid=G8.chapter(10);
   return [
     unit(9,'Tứ giác và tổng các góc',
       'Vì sao chỉ cần biết ba góc của một tứ giác lồi là tìm được góc còn lại?',
@@ -185,6 +186,127 @@ const G8_GEOMETRY = (() => {
         num('Tam giác ABC có AB = 5, AC = 7. Phân giác trong AD cắt BC tại D, BD = 4. Tính DC.',5.6,'Viết 4/DC = 5/7.', 'DC = 4 × 7/5 = 5,6. Kiểm tra BC = 9,6 nhỏ hơn 5 + 7.'),
         mc('Tam giác ABC có AB = 8, AC = 10, BC = 12. Phân giác trong AD cho tỉ số BD/DC bằng bao nhiêu?', ['5/4','4/9','5/9','4/5'],3,'BD cùng phía B với AB.', 'BD/DC = AB/AC = 8/10 = 4/5.'),
         num('Tam giác MNP có MN = 6, MP = 9, NP = 10. MQ là phân giác trong tại M. Tính QP.',6,'QP ứng với cạnh nào trong hai cạnh MN, MP?', 'QP ứng với MP, chiếm 9/(6 + 9) = 3/5 của NP. Kết quả là 6.'),
+      ]),
+    similar(33,'Hai tam giác đồng dạng',
+      'Thứ tự viết tên hai tam giác là một chỉ dẫn: đỉnh thứ nhất ghép với đỉnh thứ nhất, cạnh nối hai đỉnh nào ghép với cạnh nối hai đỉnh tương ứng.',
+      r`<p>Hai tam giác đồng dạng có các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ. Viết \(\triangle ABC\sim\triangle DEF\) nghĩa là A ứng với D, B với E, C với F.</p>
+        <p>Để tránh lẫn chiều, hãy nói rõ “ABC so với DEF”. Khi đó:</p>
+        \[k=\frac{AB}{DE}=\frac{BC}{EF}=\frac{CA}{FD}.\]
+        <p>Đổi chiều so sánh thì lấy nghịch đảo. Cộng ba độ dài của mỗi tam giác cho thấy chu vi cũng thay đổi theo k. Nếu k = 1, hai tam giác bằng nhau.</p>`,
+      'ABC đồng dạng DEF theo thứ tự đó. Biết AB = 9 cm, DE = 6 cm, EF = 8 cm. Tìm BC và tỉ số chu vi DEF so với ABC.',
+      'Lập hai hàng A, B, C và D, E, F. Câu hỏi về chu vi có cùng chiều với AB/DE không?',
+      ['AB/DE = 9/6 = 3/2 là tỉ số của ABC so với DEF.','BC ứng với EF nên BC = 8 × 3/2 = 12 cm.','Câu hỏi đảo chiều: chu vi DEF chia cho chu vi ABC bằng 2/3.'],
+      'DE/AB = 6/9 và EF/BC = 8/12, cả hai đều bằng 2/3.',
+      [['Tam giác cạnh 5, 10, 15 cm có thể dùng làm mẫu phóng to không?', 'Không. 5 + 10 = 15 nên ba độ dài chỉ cho hình suy biến. Đó cũng không phải ba cạnh bằng nhau.']],[
+        mc('Nếu ABC đồng dạng DEF theo thứ tự đó, cạnh AC ứng với cạnh nào?', ['DE','EF','DF','AB'],2,'Xem A và C lần lượt ứng với hai đỉnh nào.', 'A ứng với D và C ứng với F nên AC ứng với DF.'),
+        num('ABC có các cạnh 6, 8, 10; DEF có các cạnh tương ứng 3, 4, 5. Tính tỉ số của ABC so với DEF.',2,'Đặt cạnh của ABC ở tử.', '6/3 = 8/4 = 10/5 = 2.'),
+        num('Hai tam giác bằng nhau có tỉ số đồng dạng bằng bao nhiêu?',1,'So độ dài hai cạnh tương ứng.', 'Hai cạnh bằng nhau có thương bằng 1.'),
+        num('Tam giác nhỏ có ba cạnh 4, 6, 8. Tam giác lớn đồng dạng có ba cạnh tương ứng 6, 9 và x. Tìm x.',12,'Lấy cạnh mới chia cạnh cũ để tìm tỉ số.', '6/4 = 9/6 = 1,5 nên x = 1,5 × 8 = 12.'),
+        num('ABC đồng dạng MNP với AB/MN = 3. Chu vi MNP bằng 14 cm. Chu vi ABC bằng mấy cm?',42,'Ba cạnh của ABC đều dài gấp cùng một số lần.', 'Chu vi ABC bằng 3 × 14 = 42 cm.'),
+        mc('Cặp nào gồm hai tam giác tồn tại và đồng dạng?', ['(5, 10, 15) và (2, 4, 6)','(3, 4, 5) và (6, 8, 10)','(3, 4, 5) và (6, 8, 9)','(2, 3, 7) và (4, 6, 14)'],1,'Trước khi so tỉ số, kiểm tra tổng hai cạnh ngắn nhất.', '3 + 4 > 5 và 6 + 8 > 10; ba tỉ số đều bằng 1/2. Cặp thứ nhất và cuối vi phạm bất đẳng thức tam giác.'),
+      ]),
+    similar(34,'Ba trường hợp đồng dạng của tam giác',
+      'Không cần đo đủ sáu góc và sáu cạnh. Hãy xem các dữ kiện đủ cho trường hợp nào và có cùng thứ tự tương ứng không.',
+      `<p><strong>Góc – góc:</strong> hai cặp góc tương ứng bằng nhau. Cặp còn lại cũng bằng nhau do tổng ba góc là 180°.</p>
+       <p><strong>Cạnh – góc – cạnh:</strong> hai cặp cạnh tương ứng tỉ lệ và hai góc <em>xen giữa</em> bằng nhau. Góc xen giữa AB và AC phải là góc A.</p>
+       <p><strong>Cạnh – cạnh – cạnh:</strong> ba cặp cạnh tương ứng tỉ lệ. Có thể xếp cạnh từ ngắn đến dài để tìm cách ghép. Sau khi thu nhỏ tam giác lớn cho một cạnh bằng cạnh tương ứng, mỗi dấu hiệu đưa về một trường hợp bằng nhau của tam giác.</p>`,
+      'Tam giác ABC có AB = 5, AC = 7, góc A bằng 80°. Tam giác MNP có MN = 10, MP = 14, góc M bằng 80°. Có thể kết luận gì?',
+      'Kiểm tra góc 80° có nằm giữa đúng hai cạnh đã biết trong mỗi tam giác không.',
+      ['AB/MN = 5/10 = 1/2 và AC/MP = 7/14 = 1/2.','AB, AC gặp nhau tại A; MN, MP gặp nhau tại M. Hai góc xen giữa cùng bằng 80°.','Theo cạnh – góc – cạnh, ABC đồng dạng MNP. Do đó BC/NP cũng bằng 1/2.'],
+      'Nếu thay dữ kiện góc M bằng góc N, lập luận này không còn hợp lệ: N không phải đỉnh chung của MN và MP.',
+      [['Hai tam giác có các góc 50°, 60° và 60°, 70°. Có đồng dạng không?', 'Góc còn thiếu của tam giác thứ nhất là 70°, của tam giác thứ hai là 50°. Ghép các góc bằng nhau rồi dùng góc – góc.']],[
+        mc('Hai tam giác có hai cặp góc bằng nhau. Dùng dấu hiệu nào?', ['Góc – góc','Cạnh – góc – cạnh','Cạnh – cạnh – cạnh','Chưa đủ dữ kiện'],0,'Đếm số cặp góc đã biết.', 'Hai cặp góc bằng nhau đã đủ dùng góc – góc.'),
+        num('Tam giác có góc A = 50°, B = 60°. Một tam giác đồng dạng có góc tương ứng với C bằng mấy độ?',70,'Tìm góc C trước.', '180° − 50° − 60° = 70°.'),
+        mc('Đã có AB/MN = AC/MP. Muốn dùng cạnh – góc – cạnh, cần thêm điều gì?', ['Góc B bằng góc N','Góc C bằng góc P','Góc A bằng góc N','Góc A bằng góc M'],3,'Tìm đỉnh chung của hai cạnh trong mỗi tỉ số theo từng tam giác.', 'Hai cạnh ở tử gặp tại A, hai cạnh ở mẫu gặp tại M.'),
+        mc('Hai tam giác có độ dài các cạnh 4, 6, 8 và 6, 9, 13. Có đồng dạng không?', ['Có vì hai tỉ số đầu bằng nhau','Không vì tỉ số thứ ba khác','Có vì đều có ba cạnh khác nhau','Không thể biết nếu chưa đo góc'],1,'Ghép theo thứ tự độ dài rồi so cả ba cặp.', '4/6 = 6/9 = 2/3 nhưng 8/13 khác 2/3.'),
+        num('Tam giác mới đồng dạng với tam giác chu vi 24 cm. Mỗi cạnh mới gấp 3/2 cạnh cũ. Tìm chu vi mới theo cm.',36,'Cộng ba độ dài sau khi cùng nhân 3/2.', '24 × 3/2 = 36 cm.'),
+        mc('Chỉ biết hai tam giác có cùng chu vi. Kết luận nào đúng?', ['Chắc chắn bằng nhau','Chắc chắn đồng dạng','Chưa đủ để suy ra đồng dạng','Chắc chắn không đồng dạng'],2,'Thử hai tam giác có chu vi 12.', 'Hai bộ cạnh 3, 4, 5 và 4, 4, 4 cùng chu vi nhưng không tỉ lệ. Hai tam giác bằng nhau cũng có cùng chu vi.'),
+      ]),
+    similar(35,'Định lí Pythagore và ứng dụng',
+      'Định lí so sánh diện tích ba hình vuông dựng trên ba cạnh. Phải nhận đúng cạnh đối diện góc vuông trước khi tính.',
+      r`<p>Trong tam giác vuông, gọi a, b là hai cạnh góc vuông và c là cạnh huyền. Khi đó \(a^2+b^2=c^2\). Ngược lại, nếu ba cạnh của một tam giác thỏa hệ thức này thì góc đối diện cạnh c là góc vuông.</p>
+        <p><strong>Giải thích bằng ghép hình:</strong> đặt bốn tam giác vuông bằng nhau vào hình vuông cạnh a + b như hình dưới. Mỗi cạnh của phần giữa dài c. Mỗi góc của phần giữa là góc bẹt trừ hai góc nhọn phụ nhau nên bằng 90°. Vậy phần giữa là hình vuông.</p>
+        \[\begin{aligned}(a+b)^2&=4\cdot\tfrac12 ab+c^2,\\ a^2+2ab+b^2&=2ab+c^2.\end{aligned}\]
+        <p>Bớt phần 2ab ở cả hai vế được điều phải chứng minh.</p>`,
+      'Một chiếc thang dài 5 m tựa vào tường thẳng đứng. Chân thang cách tường 1,4 m trên nền ngang. Đầu thang cao bao nhiêu mét?',
+      'Thang nằm đối diện góc vuông tạo bởi tường và nền nên là cạnh nào?',
+      ['Gọi h là độ cao cần tìm, h > 0. Thang là cạnh huyền nên h² + 1,4² = 5².','h² = 25 − 1,96 = 23,04.','Vì 4,8² = 23,04 và h dương, đầu thang cao 4,8 m.'],
+      '4,8 m nhỏ hơn chiều dài thang. Lấy 4,8² + 1,4² được 25, đúng bằng 5².',
+      [['Ba cạnh 7, 8, 10 có tạo tam giác vuông không?', 'Không. Cạnh dài nhất là 10 nhưng 7² + 8² = 113, khác 10².']],[
+        num('Hai cạnh góc vuông dài 5 cm và 12 cm. Cạnh huyền dài mấy cm?',13,'Cộng hai bình phương, rồi tìm độ dài dương.', '25 + 144 = 169 = 13².'),
+        num('Cạnh huyền dài 25, một cạnh góc vuông dài 7. Tìm cạnh còn lại.',24,'Trừ bình phương cạnh đã biết khỏi bình phương cạnh huyền.', '625 − 49 = 576 = 24².'),
+        mc('AB = 9, AC = 40, BC = 41. Tam giác ABC có góc nào vuông?', ['B','C','Không có','A'],3,'Xét góc đối diện cạnh dài nhất.', '9² + 40² = 41². BC đối diện A nên A vuông.'),
+        mc('Khi nào được viết AB² + AC² = BC²?', ['Khi góc B vuông','Khi góc A vuông','Khi góc C vuông','Với mọi tam giác'],1,'Hai cạnh bên trái gặp nhau ở đâu?', 'AB và AC là hai cạnh góc vuông khi A vuông.'),
+        num('Một hình chữ nhật dài 12 cm có đường chéo 13 cm. Chiều rộng bằng mấy cm?',5,'Đường chéo là cạnh huyền.', '13² − 12² = 25 = 5².'),
+        mc('Bộ cạnh nào tạo tam giác vuông?', ['4, 5, 6','5, 6, 7','8, 15, 17','6, 7, 9'],2,'Thử bình phương cạnh lớn nhất và tổng hai bình phương còn lại.', '8² + 15² = 64 + 225 = 289 = 17². Ba bộ còn lại không thỏa.'),
+      ]),
+    similar(36,'Đồng dạng trong tam giác vuông',
+      'Hai tam giác vuông đã có một cặp góc bằng nhau. Chỉ cần thêm một cặp góc nhọn bằng nhau là đủ để đo gián tiếp.',
+      `<p>Ngoài góc – góc, có thể so hai cặp cạnh góc vuông: nếu chúng tỉ lệ thì góc xen giữa đều vuông. Nếu biết cạnh huyền và một cạnh góc vuông của mỗi tam giác tương ứng tỉ lệ, định lí Pythagore cho cặp cạnh còn lại cũng theo đúng tỉ lệ ấy.</p>
+       <p>Luôn ghép cạnh huyền với cạnh huyền. Hai góc 30° và 60° không bằng nhau, nhưng trong một tam giác vuông hai góc nhọn phụ nhau, nên đôi khi phải đổi thứ tự ghép các đỉnh.</p>`,
+      'Trên cùng mặt sân ngang, một cọc thẳng đứng cao 1,5 m có bóng dài 2 m. Cùng lúc, bóng của cây thẳng đứng dài 8 m. Giả sử các tia nắng song song, tính chiều cao cây.',
+      'Hai góc ở chân cọc và gốc cây bằng bao nhiêu? Vì sao hai góc tạo bởi tia nắng và mặt đất bằng nhau?',
+      ['Mỗi vật và bóng của nó tạo thành hai cạnh góc vuông. Các tia nắng song song tạo với mặt sân các góc nhọn bằng nhau.','Hai tam giác đồng dạng theo góc – góc. Tỉ số chiều cao bằng tỉ số độ dài bóng.','Bóng cây dài gấp 8 : 2 = 4 lần bóng cọc. Vậy cây cao 4 × 1,5 = 6 m.'],
+      '6/8 = 1,5/2. Không nên dùng bóng đo ở hai thời điểm khác nhau vì hướng nắng có thể đổi.',
+      [['Tam giác ABC vuông tại A, AH vuông góc BC. Giải thích vì sao AH² = BH × HC.', 'Hai tam giác ABH và CAH đều vuông tại H, góc ABH bằng góc CAH vì cùng phụ với góc C. Do đó BH/AH = AH/HC.']],[
+        mc('Hai tam giác vuông có thêm một cặp góc nhọn bằng nhau. Dùng dấu hiệu nào?', ['Cạnh – cạnh – cạnh','Góc – góc','Chưa đủ','Hai cạnh bằng nhau'],1,'Đã có sẵn một cặp góc vuông.', 'Hai cặp góc tương ứng bằng nhau nên dùng được góc – góc.'),
+        num('Hai cạnh góc vuông của tam giác nhỏ là 6 và 8. Ở tam giác đồng dạng, cạnh tương ứng với 6 dài 9. Cạnh ứng với 8 dài bao nhiêu?',12,'Tỉ số mới trên cũ là 9/6.', '8 × 9/6 = 12.'),
+        mc('Hai tam giác vuông có cạnh huyền 10, 15 và một cặp cạnh góc vuông 6, 9. Kết luận nào đúng?', ['Không đồng dạng','Bằng nhau','Đồng dạng vì 10/15 = 6/9','Thiếu góc nhọn nên không thể biết'],2,'Ghép cạnh huyền với cạnh huyền.', 'Hai tỉ số đều bằng 2/3. Hai cạnh còn lại là 8 và 12, cũng cùng tỉ lệ.'),
+        mc('Hai tam giác vuông, một tam giác có góc 30°, tam giác kia có góc 60°. Chúng có đồng dạng không?', ['Có, cả hai có bộ góc 30°, 60°, 90°','Không vì 30° khác 60°','Không biết nếu thiếu cạnh','Chắc chắn bằng nhau'],0,'Tìm góc nhọn còn lại của mỗi tam giác.', 'Hai góc nhọn phụ nhau nên có thể ghép các góc bằng nhau. Chưa đủ kết luận hai tam giác bằng nhau.'),
+        num('Hai tam giác vuông đồng dạng. Cạnh huyền tăng từ 13 lên 26 cm. Cạnh góc vuông 12 cm tăng thành bao nhiêu cm?',24,'Mọi cạnh cùng nhân với một tỉ số.', '26 : 13 = 2 nên 12 × 2 = 24 cm.'),
+        num('Trong tam giác vuông, đường cao xuống cạnh huyền chia cạnh huyền thành hai đoạn 4 và 9 cm. Đường cao dài mấy cm?',6,'Dùng hệ thức rút ra ở phần tự luyện.', 'Bình phương đường cao là 4 × 9 = 36 nên đường cao dài 6 cm.'),
+      ]),
+    similar(37,'Hình đồng dạng và phép phóng to',
+      'Phóng to một ảnh đúng tỉ lệ giữ nguyên hình dạng. Kéo dài ảnh chỉ theo chiều ngang thường làm méo hình.',
+      r`<p>Hai hình đồng dạng nếu từ một hình ta có thể phóng to hay thu nhỏ theo cùng một tỉ lệ rồi dịch chuyển, quay hoặc lật để trùng với hình kia. Chỉ có cùng diện tích hoặc cùng chu vi chưa đủ.</p>
+       <p>Trong cách dựng <strong>đồng dạng phối cảnh</strong> dưới đây, chọn tâm O. Với mỗi điểm M khác O, lấy M′ trên tia OM sao cho \(OM'=k\cdot OM\), với k dương không đổi. Nếu có điểm O trên hình thì nó giữ nguyên. Hình đồng dạng nói chung không bắt buộc đang ở cùng tư thế như hình phối cảnh.</p>
+       <p>Độ dài và chu vi nhân k, diện tích nhân \(k^2\): với hình chữ nhật, cả chiều dài và chiều rộng đều nhân k. Với tam giác, đáy và chiều cao tương ứng cũng vậy.</p>`,
+      'Ảnh gốc 12 cm × 8 cm. Muốn in rộng 18 cm mà không làm méo ảnh, chiều còn lại bằng bao nhiêu? Diện tích mới gấp mấy lần cũ?',
+      'Tìm k từ 18 và 12 rồi áp dụng cho chiều 8 cm. Đừng dùng cùng hệ số cho diện tích.',
+      ['Tỉ số k = 18/12 = 1,5.','Chiều còn lại là 8 × 1,5 = 12 cm.','Diện tích gấp 1,5² = 2,25 lần.'],
+      'Ảnh cũ có diện tích 96 cm²; ảnh mới 216 cm². Thương 216/96 = 2,25.',
+      [['Mở rộng: phép vị tự tâm O tỉ số −2 đặt M′ trên tia đối của OM và OM′ = 2OM. Đoạn dài 5 cm biến thành đoạn dài bao nhiêu?', 'Độ dài nhân với giá trị tuyệt đối của tỉ số, nên được 10 cm. Dấu âm chỉ đổi phía so với tâm.']],[
+        mc('Cặp hình nào luôn đồng dạng?', ['Hai hình chữ nhật bất kì','Hai hình thoi bất kì','Hai hình vuông bất kì','Hai hình thang bất kì'],2,'Xét xem góc và tỉ số hai cạnh kề có cố định không.', 'Mọi hình vuông có bốn góc vuông và bốn cạnh bằng nhau. Hai hình chữ nhật có thể khác tỉ lệ dài/rộng.'),
+        num('Thu nhỏ hình chữ nhật 8 cm × 5 cm theo tỉ số 1/2. Cạnh dài còn mấy cm?',4,'Độ dài nhân trực tiếp với tỉ số.', '8 × 1/2 = 4 cm.'),
+        num('Tam giác diện tích 32 cm² được thu nhỏ theo tỉ số độ dài 3/4. Diện tích mới bằng mấy cm²?',18,'Bình phương tỉ số trước khi nhân diện tích.', '32 × 9/16 = 18 cm².'),
+        mc('Hình tròn bán kính 6 cm so với hình tròn bán kính 18 cm có tỉ số độ dài nào?', ['3','1/3','1/9','9'],1,'Câu hỏi về độ dài chứ không phải diện tích.', 'Bán kính nhỏ chia bán kính lớn bằng 6/18 = 1/3.'),
+        num('Phóng hình với tâm O, biết OM = 4 cm, OM′ = 10 cm. Tìm tỉ số k dương.',2.5,'Chia khoảng cách mới cho khoảng cách cũ.', '10 : 4 = 2,5.'),
+        mc('Một ảnh 6 × 4 được đổi thành kích thước nào mà vẫn giữ đúng tỉ lệ?', ['9 × 6','9 × 4','12 × 10','8 × 6'],0,'So sánh tỉ số chiều ngang và chiều dọc.', '9/6 = 6/4 = 1,5. Các cặp còn lại dùng hai hệ số khác nhau.'),
+      ]),
+    solid(38,'Hình chóp tam giác đều',
+      'Cắt một hình khai triển có một tam giác đều ở giữa và ba tam giác cân bằng nhau chung quanh. Khi gấp lên, ba đỉnh ngoài gặp nhau tại đỉnh chóp.',
+      r`<p>Chóp tam giác đều S.ABC có đáy ABC là tam giác đều, các cạnh bên SA, SB, SC bằng nhau, chân đường cao là tâm O của đáy. Các mặt bên là ba tam giác cân bằng nhau, không nhất thiết đều. Chỉ khi mọi cạnh đều bằng nhau mới là tứ diện đều.</p>
+        <p>Gọi d là đường cao của một mặt bên hạ từ S xuống cạnh đáy (trung đoạn), h = SO là chiều cao khối chóp. Diện tích xung quanh bằng tổng diện tích ba mặt bên. Nếu P là chu vi đáy và B là diện tích đáy thì:</p>
+        \[\begin{aligned}S_{xq}&=\tfrac12 P d,\\ V&=\tfrac13 B h.\end{aligned}\]
+        <p>Diện tích toàn phần còn phải cộng diện tích đáy. Trước khi cắt giấy, vẽ thêm mép dán ngoài các cạnh cần ghép; phần mép không tính vào diện tích hình chóp.</p>`,
+      'Một mái che dạng chóp tam giác đều có cạnh đáy 6 m và đường cao mỗi mặt bên 5 m. Tính diện tích vải phủ ba mặt bên, không tính phần nối.',
+      'Ba miếng vải bằng nhau. Tính diện tích một tam giác trước, không cần tìm chiều cao khối chóp.',
+      ['Đáy mỗi mặt bên là 6 m, trung đoạn là 5 m.','Một mặt bên có diện tích 6 × 5 : 2 = 15 m².','Ba mặt cần 3 × 15 = 45 m² vải.'],
+      'Nửa chu vi đáy bằng 9 m. Nhân với trung đoạn 5 m cũng được 45 m².',
+      [['Muốn làm mô hình chỉ gồm các tam giác đều cạnh 5 cm, cần cắt mấy tam giác và ghép ra sao?', 'Cần bốn tam giác. Giữ một tam giác ở giữa, gấp ba tam giác còn lại theo ba cạnh của nó để ba đỉnh ngoài trùng nhau.']],[
+        mc('Đáy của chóp tam giác đều là hình gì?', ['Tam giác vuông bất kì','Tam giác đều','Hình vuông','Tam giác bất kì'],1,'Từ “đều” ràng buộc cả hình đáy và vị trí đỉnh.', 'Đáy phải có ba cạnh bằng nhau.'),
+        num('Chóp tam giác đều có tất cả bao nhiêu cạnh?',6,'Đếm cạnh đáy rồi đến cạnh bên.', 'Có 3 cạnh đáy và 3 cạnh bên.'),
+        num(r`Chóp có đáy tam giác đều cạnh 6 cm, cao 4 cm. Dùng diện tích đáy \(9\sqrt3\) cm² và thay \(\sqrt3\) bằng 1,73. Thể tích xấp xỉ bao nhiêu cm³?`,20.76,'Nhân diện tích đáy với chiều cao khối rồi chia 3.', '9 × 1,73 × 4 : 3 = 20,76 cm³ theo cách làm tròn đã cho.'),
+        mc('Với chóp tam giác đều S.ABC, điều nào chắc chắn đúng?', ['Mặt SAB luôn là tam giác đều','SO bằng SA với O là tâm đáy','SA = SB = SC','SA luôn bằng AB'],2,'So ba cạnh bên với nhau chứ không so cạnh bên với cạnh đáy.', 'Các cạnh bên bằng nhau. Vì vậy SAB cân tại S nhưng chưa chắc đều.'),
+        num('Cạnh đáy dài 8 cm, trung đoạn dài 6 cm. Diện tích xung quanh bằng mấy cm²?',72,'Dùng nửa chu vi đáy nhân trung đoạn.', '3 × 8 : 2 × 6 = 72 cm².'),
+        mc(r`Diện tích đáy là \(9\sqrt3\) cm², chiều cao khối 6 cm. Thể tích bằng bao nhiêu cm³?`,['18√3','54√3','9√3','6√3'],0,'Hệ số 1/3 xuất hiện trong công thức thể tích.', '9√3 × 6 : 3 = 18√3.'),
+      ]),
+    solid(39,'Hình chóp tứ giác đều',
+      'Khi dựng lều, chiều cao bên trong và chiều dài vải từ đỉnh xuống giữa mép đáy là hai đoạn khác nhau.',
+      r`<p>Chóp tứ giác đều S.ABCD có đáy là hình vuông. Bốn cạnh bên bằng nhau. Bốn mặt bên là các tam giác cân bằng nhau. Đường cao SO đi qua tâm O, giao điểm hai đường chéo đáy. Nếu M là trung điểm AB, SM là trung đoạn.</p>
+        <p>Đáy cạnh a thì OM = a/2. Tam giác SOM vuông tại O nên \(SM^2=SO^2+OM^2\). Diện tích xung quanh dùng đường cao mặt bên SM, thể tích dùng đường cao khối SO:</p>
+        \[\begin{aligned}S_{xq}&=2a\cdot SM,\\ V&=\tfrac13a^2\cdot SO.\end{aligned}\]`,
+      'Lều hình chóp tứ giác đều có đáy cạnh 4 m, cao 1,5 m. Bỏ qua cửa và mép dán, cần bao nhiêu mét vuông vải phủ bốn mặt bên? Thể tích bên trong bằng bao nhiêu?',
+      'Vẽ riêng tam giác vuông SOM. Cạnh OM bằng một nửa cạnh đáy, không phải một nửa đường chéo.',
+      ['OM = 2 m, SO = 1,5 m. Do đó SM² = 4 + 2,25 = 6,25 và SM = 2,5 m.','Bốn mặt bên cần 4 × (4 × 2,5 : 2) = 20 m² vải.','Đáy có diện tích 16 m². Thể tích lều là 16 × 1,5 : 3 = 8 m³.'],
+      'SM dài hơn SO vì SM là cạnh huyền. Nếu tính cả đáy thì phải thêm 16 m², nhưng đề chỉ hỏi bốn mặt bên.',
+      [['Gấp mô hình chóp tứ giác đều từ một tấm bìa. Cần vẽ những mặt nào?', 'Vẽ hình vuông và bốn tam giác cân bằng nhau, mỗi tam giác chung một cạnh với hình vuông. Chọn trung đoạn lớn hơn nửa cạnh đáy để chóp có chiều cao dương.']],[
+        num('Chóp tứ giác đều có bao nhiêu đỉnh, tính cả đỉnh chóp?',5,'Đếm các đỉnh hình vuông và thêm S.', '4 + 1 = 5 đỉnh.'),
+        num('Đáy cạnh 4 cm, cao 6 cm. Thể tích chóp tứ giác đều bằng mấy cm³?',32,'Diện tích đáy là bình phương cạnh.', '4² × 6 : 3 = 32 cm³.'),
+        mc('Muốn tính diện tích một mặt bên SAB, lấy AB làm đáy. Đường cao cần dùng là đoạn nào?', ['SO với O là tâm đáy','SA','SB','SM với M là trung điểm AB'],3,'Đường cao của tam giác SAB phải nằm trong chính mặt SAB.', 'Tam giác SAB cân tại S nên SM là đường cao hạ xuống AB.'),
+        mc('Chân đường cao của chóp tứ giác đều nằm ở đâu?', ['Một đỉnh đáy','Giao điểm hai đường chéo đáy','Trung điểm một cạnh đáy','Đỉnh chóp'],1,'Điểm nào ở đáy cách đều bốn đỉnh?', 'Tâm hình vuông là giao điểm hai đường chéo.'),
+        num('Chóp tứ giác đều có cạnh đáy 6 cm, chiều cao 4 cm. Trung đoạn dài mấy cm?',5,'Xét tam giác vuông có hai cạnh góc vuông bằng 3 cm và 4 cm.', 'SM² = 3² + 4² = 25 nên SM = 5 cm.'),
+        num('Diện tích đáy 25 cm², chiều cao khối 9 cm. Tính thể tích theo cm³.',75,'Đã biết diện tích đáy, không bình phương 25 lần nữa.', '25 × 9 : 3 = 75 cm³.'),
       ]),
   ];
 })();

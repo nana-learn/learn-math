@@ -144,6 +144,36 @@ function checkModels(site,find) {
   assert.equal((length+2)*(width+2)-length*width,44);
 }
 
+function checkSimilarity(site,find) {
+  const {g8Scale,g8Pyramid}=vm.runInContext('({g8Scale,g8Pyramid})',site);
+  for (let k=.5;k<=2.25;k+=.25) {
+    const {parts,readout}=g8Scale(k);
+    const [,x,y,w,h]=parts[2].match(/M([\d.]+) ([\d.]+)h([\d.]+)v([\d.]+)/).map(Number);
+    assert.equal((x-24)/64,k);
+    assert.equal((170-y)/67,k);
+    assert.equal(w/60,k);
+    assert.equal(h/36,k);
+    assert(readout.includes(`Diện tích mới: ${String(w*h/144).replace('.',',')},`));
+  }
+  for (let h=3;h<=10;h++) {
+    const {parts,readout}=g8Pyramid(h);
+    const apex=Number(parts[2].match(/M160 (\d+)L116 200/)[1]);
+    assert.equal((183-apex)/15,h);
+    assert(readout.includes(`Thể tích = ${6*6*h/3} cm³`));
+    const d=Math.hypot(3,h);
+    const lateral=Number(readout.match(/quanh [=≈] ([\d,]+)/)[1].replace(',','.'));
+    assert(Math.abs(lateral-4*6*d/2)<.0051);
+  }
+  const q=find('g8-b33').exercises.at(-1);
+  const valid=q.choices.filter(s=>{
+    const [a,b,c,x,y,z]=s.match(/\d+/g).map(Number);
+    return a+b>c && x+y>z && a*y===b*x && a*z===c*x;
+  });
+  assert.deepEqual([...valid],[q.choices[q.correct]]);
+  assert.equal(find('g8-b37').exercises[2].answer,32*(3/4)**2);
+  assert.equal(find('g8-b38').exercises[2].answer,9*1.73*4/3);
+}
+
 function checkProbability(site,find) {
   const exact=find('g8-b31').exercises[0];
   const observed=find('g8-b32').exercises[2];
@@ -215,9 +245,12 @@ export function checkGrade8(site) {
     assert.equal(lesson.exercises.length,size,`${id}: stable score total`);
   }
   assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
-  assert.equal(c.lessons.filter(l=>l.chapter===3).at(-1).id,'g8-exam-ch3');
+  const lessons=c.lessons.filter(l=>l.chapter!==c.examChapterId && !l.activityLabel);
+  assert.equal(lessons.length,42);
+  assert.equal(c.lessons.reduce((sum,l)=>sum+l.exercises.length,0),291);
+  for (let ch=1;ch<=10;ch++) assert.equal(c.lessons.filter(l=>l.chapter===ch).at(-1).id,`g8-exam-ch${ch}`);
   const refs=new Set();
-  for (const lesson of c.lessons.filter(l=>l.chapter<=8 && !l.activityLabel)) {
+  for (const lesson of lessons) {
     const {id,body,examExamples}=lesson;
     assert(body.includes(`data-animation="${id}"`) && body.includes('class="example worked-example"'),id);
     for (let n=1;n<=3;n++) assert(body.includes(`class="g8s${n}"`),`${id}: diagram layer ${n}`);
@@ -238,6 +271,7 @@ export function checkGrade8(site) {
   checkAlgebra(site,find);
   checkData(site,find);
   checkModels(site,find);
+  checkSimilarity(site,find);
   checkProbability(site,find);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
   checkThales(site,find);

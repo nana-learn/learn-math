@@ -1,6 +1,6 @@
 // Three layers per diagram. The same calculation supplies both the still
 // image and the live version when a student moves a slider.
-const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws, g8Hole, g8Lines} = (() => {
+const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws, g8Hole, g8Lines, g8Scale, g8Pyramid} = (() => {
   const blue='#62d5ef', green='#a4dc8e', gold='#ffca75', ink='#eee';
   const path=(d,c=ink,fill='none',dashed=false)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" fill-opacity=".19"${dashed?' stroke-dasharray="6 4"':''}/>`;
   const text=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${s}</text>`;
@@ -301,6 +301,64 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws, g
     }
     update(lab,state);
   });
+  figures[33]=figure(33,221,'ABC có ba cạnh 3, 4, 5; DEF có các cạnh tương ứng 6, 8, 10. Cạnh dài nhất luôn ứng với cạnh dài nhất.',[
+    path('M33 158V104L105 158Z M33 149H42V158',blue)+labels([24,174,'A'],[28,94,'B'],[110,174,'C'],[17,136,'3'],[67,179,'4'],[78,120,'5']),
+    path('M144 158V50L288 158Z M144 149H153V158',gold)+labels([136,174,'D'],[139,39,'E'],[295,174,'F'],[130,109,'6'],[216,180,'8'],[230,98,'10']),
+    text(160,207,'3/6 = 4/8 = 5/10',green),
+  ]);
+  figures[34]=figure(34,201,'Hai góc đánh dấu nằm giữa các cạnh có độ dài 3 và 4, 6 và 8. Các cặp cạnh tỉ lệ và góc xen giữa bằng nhau.',[
+    path('M28 148H100L55 101.235Z',blue)+labels([19,162,'A'],[108,162,'B'],[52,90,'C'],[63,168,'4'],[27,121,'3']),
+    path('M143 148H287L197 54.469Z',gold)+labels([136,162,'M'],[294,162,'N'],[197,44,'P'],[214,168,'8'],[154,91,'6']),
+    path('M46 148A18 18 0 0 0 37 132.412 M165 148A22 22 0 0 0 154 128.947',green)+text(160,192,'3/6 = 4/8',green),
+  ]);
+  figures[35]=figure(35,272,'Bốn tam giác vuông bằng nhau bao quanh hình vuông cạnh c. Cạnh hình vuông ngoài dài a + b.',[
+    path('M55 32H265V242H55Z')+labels([100,23,'a'],[205,23,'b'],[280,81,'a'],[280,187,'b']),
+    path('M55 32H145L55 152Z M265 32V122L145 32Z M265 242H175L265 122Z M55 242V152L175 242Z',blue,blue),
+    path('M145 32L265 122 175 242 55 152Z',gold,gold)+labels([160,142,'c²',gold],[212,70,'c',gold]),
+  ]);
+  figures[36]=figure(36,214,'Cọc và cây thẳng đứng, cùng thời điểm trên nền ngang. Hai tia nắng song song nên các góc ở đầu bóng bằng nhau.',[
+    path('M14 163H306')+path('M28 163V133 M28 156H35V163',blue)+labels([29,123,'1,5 m'],[48,185,'2 m']),
+    path('M133 163V43 M133 151H145V163',green)+labels([133,30,'? m'],[214,185,'8 m']),
+    path('M28 133L68 163 M133 43L293 163',gold)+path('M53 163A15 15 0 0 1 56 154 M273 163A20 20 0 0 1 277 151',gold),
+  ]);
+  const fmt=n=>String(n).replace('.',',');
+  // Every corner moves along a fixed ray from O. The original 5 by 3
+  // rectangle stays as a reference, even if the image lies inside it.
+  function scale(k) {
+    const rect=(factor,c,dashed)=>path(`M${24+64*factor} ${170-67*factor}h${60*factor}v${36*factor}h${-60*factor}Z`,c,c,dashed);
+    const readout=`k = ${fmt(k)}. Kích thước mới: ${fmt(5*k)} × ${fmt(3*k)}. Chu vi mới: ${fmt(16*k)}. Diện tích mới: ${fmt(15*k*k)}, bằng ${fmt(k*k)} lần ban đầu.`;
+    return {readout,parts:[
+      rect(1,blue,false)+centre(24,170)+text(19,192,'O'),
+      path('M24 170L168 19.25 M24 170L303 19.25 M24 170L303 100.25 M24 170L168 100.25','#aaa','none',true),
+      rect(k,gold,true)+text(160,207,`k = ${fmt(k)}   ·   k² = ${fmt(k*k)}`,gold),
+    ]};
+  }
+  const enlarged=scale(2);
+  figures[37]=figure(37,225,'Hình xanh 5 × 3 là hình gốc. Hình vàng nét đứt thay đổi theo k. Các đỉnh tương ứng nằm trên cùng tia gốc O.',enlarged.parts)
+    +`<div class="study-lab" data-g8-scale><label>Tỉ số độ dài k<input type="range" min="0.5" max="2.25" step="0.25" value="2"></label>
+      <output aria-live="polite">${enlarged.readout}</output></div>`;
+  figures[38]=figure(38,262,'Một hình khai triển đặc biệt: bốn tam giác đều bằng nhau. Giữ đáy ABC và gấp ba mặt bên theo nét đứt. Ba chữ S sẽ trùng nhau.',[
+    path('M104 120H216L160 217Z',blue,blue,true)+labels([91,117,'A'],[229,117,'B'],[160,236,'C'],[160,158,'Đáy',blue]),
+    path('M104 120L160 23 216 120 M104 120L48 217H160 M160 217H272L216 120',gold)+labels([160,16,'S'],[37,226,'S'],[285,226,'S']),
+    path('M160 23V120 M151 120V111H160',green)+labels([177,85,'d',green],[173,137,'M']),
+  ]);
+  function pyramid(h) {
+    const apex=183-15*h, d=Math.sqrt(h*h+9);
+    const show=n=>Number.isInteger(n)?`= ${n}`:`≈ ${n.toFixed(2).replace('.',',')}`;
+    const readout=`SO = ${h} cm. SM ${show(d)} cm. Diện tích xung quanh ${show(12*d)} cm². Thể tích = ${12*h} cm³.`;
+    return {readout,parts:[
+      path('M40 200H192L280 166',blue)+path('M40 200L128 166H280 M40 200L280 166 M128 166L192 200','#aaa','none',true)
+        +labels([29,212,'A'],[202,216,'B'],[292,171,'C'],[116,221,'M']),
+      path(`M40 200L160 ${apex} 192 200 M160 ${apex}L280 166`)+path(`M128 166L160 ${apex}`,'#aaa','none',true)
+        +path(`M160 ${apex}V183L116 200`,blue,'none',true)+centre(160,183)+text(160,apex-10,'S'),
+      path(`M160 ${apex}L116 200`,gold)+centre(116,200)+barLabel(111,184,'D')+barLabel(168,200,'O')
+        +labels([97,251,`SO = ${h} cm`,blue],[224,251,`SM ${show(d)} cm`,gold]),
+    ]};
+  }
+  const tent=pyramid(5);
+  figures[39]=figure(39,277,'Đáy vuông cạnh 6 cm, O là tâm đáy, M là trung điểm AB. Chiều cao SO nét đứt xanh; trung đoạn SM màu vàng. Hình chiếu không bảo toàn góc.',tent.parts)
+    +`<div class="study-lab" data-g8-pyramid><label>Chiều cao SO (cm)<input type="range" min="3" max="10" value="5"></label>
+      <output aria-live="polite">${tent.readout}</output></div>`;
   // The common midpoint O is fixed. B and D are opposite for every setting.
   function diagonals(length,angle) {
     const radians=angle*Math.PI/180;
@@ -337,7 +395,9 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws, g
     const value=event.target.valueAsNumber;
     const param=name=>lab.querySelector(`[name="${name}"]`)?.valueAsNumber;
     let state;
-    if (lab.hasAttribute('data-g8-bars')) state=bars(value);
+    if (lab.hasAttribute('data-g8-scale')) state=scale(value);
+    else if (lab.hasAttribute('data-g8-pyramid')) state=pyramid(value);
+    else if (lab.hasAttribute('data-g8-bars')) state=bars(value);
     else if (lab.hasAttribute('data-g8-hole')) state=hole(value);
     else if (lab.hasAttribute('data-g8-lines')) state=lines(param('slope'),param('intercept'));
     else if (a) state=algebra[a](value);
@@ -354,5 +414,5 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws, g
     diagram.querySelector('.g8s3').innerHTML=state.parts[2];
     lab.querySelector('output').textContent=state.readout;
   }
-  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars,g8Draws:draws,g8Hole:hole,g8Lines:lines};
+  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars,g8Draws:draws,g8Hole:hole,g8Lines:lines,g8Scale:scale,g8Pyramid:pyramid};
 })();
