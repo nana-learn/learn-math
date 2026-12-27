@@ -59,6 +59,7 @@
     { slug: "hoang-hoa-tham", school: "THCS Hoàng Hoa Thám", place: "Tân Bình, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_HOA_THAM },
     { slug: "phan-boi-chau", school: "THCS Phan Bội Châu", place: "Phú Thọ Hòa, TP. Hồ Chí Minh", code: "1", edition: "Đề chính thức 1", pages: [1], guide: G9_PHAN_BOI_CHAU },
     { slug: "dang-tran-con", school: "THCS Đặng Trần Côn", place: "Tân Sơn Nhì, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_DANG_TRAN_CON },
+    { slug: "tran-quang-khai", school: "THCS Trần Quang Khải", place: "Tân Sơn Nhì, TP. Hồ Chí Minh", code: "T9-01", pages: [1], guide: G9_TRAN_QUANG_KHAI },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -66,7 +67,7 @@
   const lessons = new Map(course.lessons.filter(l => Number.isInteger(l.num)).map(l => [l.num,l]));
   const examples = new Map();
   function studyPaper(paper,id) {
-    const {school,code,guide:{groups,drills,questionWord='Bài'}} = paper;
+    const {school,code,edition=code ? `Mã ${code}` : '',guide:{groups,drills,questionWord='Bài'}} = paper;
     const links = [];
     const sections = groups.map(([number,points,parts]) => {
       const tasks = parts.map(({label,lesson,topic,hint,answer}) => {
@@ -87,7 +88,7 @@
       <details class="check exam-drill"><summary>Đối chiếu câu ${i+1}</summary><p>${answer}</p></details></li>`).join('');
     return {
       body: schoolReviewMenu(links),
-      walkthrough: () => `<h2>Chữa đề từng bước · ${school}${paper.edition ? ' · '+paper.edition : ''}</h2>
+      walkthrough: () => `<h2>Chữa đề từng bước · ${school}${edition ? ' · '+edition : ''}</h2>
         <p>Điểm ghi theo từng bài trong ảnh đề. ${paper.key?'':'PDF không kèm hướng dẫn chấm. '}Lời giải dưới đây do Học Toán biên soạn để tham khảo.</p>
         ${sections}<section><h3>Che lời giải rồi thử lại</h3><ol>${practice}</ol></section>`,
     };

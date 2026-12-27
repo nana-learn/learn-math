@@ -4,6 +4,32 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkTranQuangKhai(html,site) {
+  for (const result of ['x = 3','x\\ge3','2\\sqrt3','B = −2 + 8 = 6','200.000 đồng/vé người lớn',
+    '100.000 đồng/vé trẻ em','70 km','49 m','783,2 m','188 giây','AB\\cdot AC=AK\\cdot AI','\\frac{3\\sqrt3}{16}']) {
+    assert(html.includes(result),result);
+  }
+  for (let h=45;h<=55;h++) {
+    const output=site.g9Horizon(h);
+    assert.equal(output.includes('Đạt ít nhất'),h>=50);
+    assert(output.includes((3.57*Math.sqrt(h)).toFixed(2).replace('.',',')));
+  }
+  const [river,a,b,c]=figurePoints(html);
+  assert(river);
+  const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  const near=(u,v)=>assert(Math.abs(u-v)<1e-8,`${u} ≠ ${v}`);
+  for (const p of [a.B,a.C,a.E,a.F]) near(dist(a.M,p),dist(a.M,a.B));
+  near(dist(b.A,b.B)*dist(b.A,b.C),dist(b.A,b.K)*dist(b.A,b.I));
+  near(dist(b.A,b.K)+dist(b.K,b.I),dist(b.A,b.I));
+  near(dist(b.D,b.C)**2+dist(b.O,b.C)**2,dist(b.D,b.O)**2);
+  const radius=dist(c.O,c.C),r=dist(c.M,c.C);
+  near(r/radius,Math.sqrt(3)/2);
+  near(dist(c.M,c.H),r);
+  near(dist(c.C,c.H),r);
+  near(dist(c.D,c.H)+r,dist(c.D,c.C));
+  near((Math.PI/6-Math.sqrt(3)/4)*r**2,(Math.PI/8-3*Math.sqrt(3)/16)*radius**2);
+}
+
 function checkDangTranCon(html) {
   for (const result of ['x=9/7','(1; −3)','11\\sqrt5','-3\\sqrt5','15 cây bút và 5 móc khóa',
     '19 bộ dụng cụ','28{,}71x+36','x = 10 m','986 m','H trùng F','AI = R','\\frac{7\\sqrt3}{4}']) {
@@ -113,6 +139,7 @@ export function checkGrade9(site,web) {
     [17,'hoang-hoa-tham',[1.75,1.75,1,1,1,3,.5],'1a 1b 2a 2b 2c 3 4 5a 5b 6a 6b 6c 7',checkHoangHoaTham],
     [18,'phan-boi-chau',[2.5,1,2,.75,1,2.75],'1a 1b 2 3a 3b 4 5 6a 6b 6c',checkPhanBoiChau,'-1'],
     [19,'dang-tran-con',[2,1.75,1,.75,1,.5,3],'1a 1b 2a 2b 3 4 5a 5b 6 7a 7b 7c',checkDangTranCon],
+    [20,'tran-quang-khai',[2,1,2,1,.5,1,2.5],'1a 1b 2 3a 3b 4 5a 5b 6a 6b 7a 7b 7c',checkTranQuangKhai,'-t9-01'],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`),`Wrong nationwide source #${ordinal}`);
@@ -142,7 +169,7 @@ export function checkGrade9(site,web) {
       assert(target?.body.includes(`href="#/g/9/lesson/${paper.id}"`) && target.body.includes(` · ${label} · `),label);
     }
     assert.equal(html.match(/class="check exam-drill"/g)?.length,3);
-    verify(html);
+    verify(html,site);
     count+=parts.length;
   }
   return count;

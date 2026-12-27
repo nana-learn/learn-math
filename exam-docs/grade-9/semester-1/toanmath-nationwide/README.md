@@ -40,3 +40,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút. Trang 1: Câu 1–5; trang 2: Câu 6–7. Không ghi mã, không kèm hướng dẫn chấm. 927.115 byte; SHA-256 `25b4d8ccc179f78a490b5f1f10520fc580590f4b31c25c6cf677616b0b90acc4`.
 - Câu 5 dùng π ≈ 3,14 theo đề và hai điểm tiếp xúc vẽ trên hình. Câu 7b: giả thiết AB < AC chưa loại trường hợp AB = BC. Khi góc A và C cùng 50°, H trùng F, không xác định được đường HF. Lời giải nêu trường hợp này và chứng minh kết luận song song khi H khác F. Câu 7c dùng thêm góc A bằng 60°.
+
+### #20 · THCS Trần Quang Khải, phường Tân Sơn Nhì, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2026/01/de-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-tran-quang-khai-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-tran-quang-khai-tp-hcm.pdf) · [Đề và lời giải T9-01](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-tran-quang-khai-t9-01).
+
+- Năm 2025–2026, 90 phút. PDF có một trang, mã T9 – 01, không có đáp án. 630.846 byte; SHA-256 `d75a8075267b0e2710ae4bd7495a295e5e956ae860eb5caffab2241a7dc23f74`.
+- Bài 5b yêu cầu làm tròn độ cao, không yêu cầu chọn độ cao nguyên nhỏ nhất bảo đảm tầm nhìn. Bài 6b yêu cầu dùng chính quãng đường đã làm tròn ở 6a. Bài 7c hiểu H là giao điểm thứ hai, khác C, trên đường tròn tâm M.
