@@ -47,9 +47,8 @@ const G9_VINH_YEN = (()=>{
       cells+text(79,32,'3 giờ')+text(169,32,'4 giờ')+text(79,111,'6/15')+text(169,111,'4/15')+text(250,111,'5/15'));
   }
   function tangent(step) {
-    const z=42*Math.sqrt(3);
-    const p={O:[114,113],A:[282,113],B:[156,113-z],C:[156,113+z],H:[156,113],
-      D:[72,113+z],E:[192,113+3*z/7],K:[132,113+5*z/7],F:[156,113+5*z/3]};
+    const {O,M:A,A:B,B:C,H,C:D,D:E,I:K,P:F}=g9TwiceRadiusTangents();
+    const p={O,A,B,C,H,D,E,K,F};
     const labels={O:[100,108],A:[298,119],B:[158,29],H:[169,105]};
     const line=names=>'M'+[...names].map(n=>p[n]).join('L');
     let drawing='<circle class="edge" cx="114" cy="113" r="84"/>'
@@ -168,7 +167,8 @@ const G9_VINH_YEN = (()=>{
           <li>Tam giác OHF và OKA vuông ở H và K, có góc tại O bằng nhau nên đồng dạng. Từ OH/OK = OF/OA suy ra \(OK\cdot OF=OH\cdot OA\).</li>
           <li>Trong tam giác vuông OBA, đường cao BH cho \(OH\cdot OA=OB^2\) (hai tam giác OHB và OBA đồng dạng). Mà OB = OD nên \(OK\cdot OF=OD^2\).</li>
           <li>Do đó OK/OD = OD/OF. Hai tam giác OKD và ODF có góc xen giữa bằng nhau tại O, nên đồng dạng theo cạnh – góc – cạnh.</li></ol>
-          <p>Góc ODF bằng góc OKD, tức 90°. Vậy <strong>FD là tiếp tuyến tại D</strong> vì D thuộc đường tròn và FD vuông góc OD.</p>`),
+          <p>Góc ODF bằng góc OKD, tức 90°. Vậy <strong>FD là tiếp tuyến tại D</strong> vì D thuộc đường tròn và FD vuông góc OD.</p>
+          <p>Thử <a href="#/g/9/lesson/g9-hk1-2025-2026-lam-son">Lam Sơn · B.6b,c</a>: hình tương tự với tên điểm khác và khoảng cách từ điểm ngoài đến tâm bằng hai lần bán kính.</p>`),
     ]],
     ['17',.5,[
       q('17',6,'Từ số điểm đến số trận thắng chẵn','Gọi số trận thắng là w. Từ 41 điểm suy ra số trận hòa, rồi lấy 20 trừ số trận thắng và hòa. Cả hai số vừa tìm phải không âm.',

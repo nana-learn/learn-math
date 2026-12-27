@@ -145,3 +145,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; ba trang ảnh cùng mã 868, không kèm hướng dẫn chấm. 1.015.655 byte, SHA-256 `abbe4b6c8ae713eb1afdb1736629843943d8c9ae703325dde0a56336386da460`. Hình và phương án câu 12 ở trang 2; câu 16b,c tiếp trên trang 3.
 - Dùng **2/3 bể** ở câu 15.2 theo trang 2 của PDF. Đoạn trích trên trang giới thiệu bị mất mẫu số 3. Câu 14b xét riêng P = 0 để giữ x = 7. Câu 15.1a theo hình: góc nâng tại A là 32°, tại B là 40°. Câu 17 cho thử mọi số trận thắng từ 0 đến 20.
+
+### #35 · THCS Lam Sơn, phường Bình Phú, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-lam-son-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-lam-son-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-lam-son).
+
+- Năm 2025–2026, 90 phút; hai trang ảnh, không ghi mã, không kèm đáp án. 891.871 byte, SHA-256 `7b55033329b23c6c52687cc1d55699d2594e58ab5fe6f46bfefba49f2060bc42`. Phần A 2 điểm, phần B 8 điểm. Lời dẫn B.1 cuối trang 1; các ý a, b, c ở đầu trang 2.
+- Dựng lại cạnh huyền mờ ở A.7 và đường chéo ở B.4 theo số liệu in. B.5b giữ nguyên chiều dài thang 4√3 m, hạ đầu thang 30 cm, không dùng khoảng cách chân thang đã làm tròn. B.6b có cùng cấu hình với Vĩnh Yên 16c (#34); riêng B.6c dùng OM = 2R để tính diện tích CEP bằng (4√3/15)R².

@@ -8,6 +8,15 @@ function g9PaperFigure(height,caption,points,labels,drawing) {
   return `<figure class="exam-diagram"><svg viewBox="0 0 320 ${height}" role="img" aria-label="${caption}">${drawing}</svg><figcaption>${caption}</figcaption></figure>`;
 }
 
+// The same construction occurs in Lam Sơn B.6 and Vĩnh Yên 16. Use Lam Sơn
+// names here, in a 320-unit SVG with OM=2R. For Vĩnh Yên this is one example,
+// not an assumption in the proof. I is the midpoint of the chord CD.
+function g9TwiceRadiusTangents() {
+  const z=42*Math.sqrt(3);
+  return {O:[114,113],M:[282,113],A:[156,113-z],B:[156,113+z],H:[156,113],
+    C:[72,113+z],D:[192,113+3*z/7],I:[132,113+5*z/7],P:[156,113+5*z/3],E:[156,113+3*z/5]};
+}
+
 // Coordinates are in the mathematical plane (y upwards). Segments in `guide`
 // highlight the construction used in the proof; they are also dashed for print.
 const g9SolutionFigure = (() => {

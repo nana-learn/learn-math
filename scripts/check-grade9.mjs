@@ -4,6 +4,36 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkLamSon(html,site) {
+  assert.equal([...html.matchAll(/<strong>([ABCD])\.<\/strong>/g)].map(m=>m[1]).join(''),'BCDBDCCD');
+  for(const s of ['x = 1/2 hoặc x = −4','(−1; 3)','x\\le-11/4','A hòa C','4\\sqrt3','−3',
+    '8,60 cm','12,29 cm','3,5 m','55,36°','PC là tiếp tuyến tại C','\\frac{4\\sqrt3}{15}R^2','vinh-yen-868']) assert(html.includes(s),s);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const [tri,teams,rect,first,,a,b,c]=figurePoints(html);
+  near(dist(tri.M,tri.N)/dist(tri.M,tri.P),.75);
+  assert.equal(Object.keys(teams).length,5);
+  near(dist(rect.A,rect.B)/dist(rect.A,rect.C),Math.sin(35*Math.PI/180));
+  const scale=dist(first.A,first.B)/6;
+  for(let cm=0;cm<=180;cm+=10) {
+    const {html,readout,angle}=site.g9Ladder(cm);
+    const [{A,B,C,H=B,D=C}]=figurePoints(html);
+    near(dist(H,D),dist(B,C));
+    near(dist(A,H)/scale,6-cm/100);
+    near(Math.atan(dist(A,H)/dist(A,D))*180/Math.PI,angle);
+    assert(readout.includes(angle.toFixed(2).replace('.',',')+'°'));
+  }
+  const R=dist(a.O,a.A);
+  near(dist(a.O,a.M),2*R);
+  near(dist(b.O,b.P)**2,R**2+dist(b.C,b.P)**2);
+  near(dist(b.O,b.I)*dist(b.O,b.P),R**2);
+  near(dist(c.M,c.C),dist(c.M,c.E)+dist(c.E,c.C));
+  near(dist(c.O,c.D),R);
+  near(dist(c.E,c.P),dist(c.E,c.B)+dist(c.B,c.P));
+  const area=Math.abs((c.E[0]-c.C[0])*(c.P[1]-c.C[1])-(c.E[1]-c.C[1])*(c.P[0]-c.C[0]))/2;
+  near(area/R**2,4*Math.sqrt(3)/15);
+}
+
 function checkVinhYen(html,site) {
   assert.equal([...html.matchAll(/<strong>([ABCD])\.<\/strong>/g)].map(m=>m[1]).join(''),'BADCADDBBCBB');
   for(const s of ['Mã 868','x = 8/3','x = 1 hoặc x = 7','2 447,5 m','52,36 cm²',
@@ -481,6 +511,7 @@ export function checkGrade9(site,web) {
     [32,'tay-son',[3,1.5,1.5,1.5,1.5,1],'I.1 I.2 I.3 I.4 I.5a I.5b I.5c I.5d I.6 I.7 I.8 I.9 II.1a II.1b II.1c II.2.1 II.2.2a II.2.2b II.3a II.3b II.4a II.4b II.5a II.5b',checkTaySon],
     [33,'nguyen-van-troi',[3,1,1,1,1,1,1,1],'1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 1.10 1.11 1.12 2.1a 2.1b 2.2 2.3a 2.3b 2.4 2.5 2.6 2.7',checkNguyenVanTroi,'',[8,9],10],
     [34,'vinh-yen',[3,1.5,1.5,.75,.75,2,.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13a 13b 13c 14a 14b 15.1a 15.1b 15.2 16a 16b 16c 17',checkVinhYen,'-868'],
+    [35,'lam-son',[2,2,1,1,1,1,2],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 B.1a B.1b B.1c B.2a B.2b B.3a B.3b B.4 B.5a B.5b B.6a B.6b B.6c',checkLamSon],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
