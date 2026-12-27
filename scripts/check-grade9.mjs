@@ -4,6 +4,38 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkDangTranCon(html) {
+  for (const result of ['x=9/7','(1; −3)','11\\sqrt5','-3\\sqrt5','15 cây bút và 5 móc khóa',
+    '19 bộ dụng cụ','28{,}71x+36','x = 10 m','986 m','H trùng F','AI = R','\\frac{7\\sqrt3}{4}']) {
+    assert(html.includes(result),result);
+  }
+  const figures=figurePoints(html);
+  assert.equal(figures.length,6);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const dot=([x,y],[u,v],[p,q])=>(x-u)*(p-u)+(y-v)*(q-v);
+  const cross=([x,y],[u,v],[p,q])=>(x-u)*(q-v)-(y-v)*(p-u);
+  const {A,B,C,D,H,F,J}=figures[3];
+  near(dot(B,C,D),0);
+  near(dot(B,H,C),0);
+  near(dot(B,F,C),0);
+  near(dist(B,H)*dist(D,B),dist(A,B)*dist(B,C));
+  near(dist(B,C)**2,dist(B,F)*dist(B,D));
+  near(cross(J,H,F),0);
+  near(dot(H,J,B),0);
+  const p=figures[4];
+  near(dot(p.C,p.K,p.A),0);
+  near(cross(p.I,p.B,p.H),0);
+  near(cross(p.I,p.C,p.K),0);
+  near(dist(p.A,p.I),dist(p.O,p.B));
+  const t=figures[5], radius=dist(t.O,t.B);
+  near(dot(t.O,t.B,t.T),0);
+  near(cross(t.D,t.C,t.T),0);
+  near(dist(t.C,t.T),3*radius);
+  const polygon=(Math.abs(cross(t.O,t.B,t.T))+Math.abs(cross(t.O,t.C,t.T)))/2;
+  near(polygon/radius**2,7*Math.sqrt(3)/4);
+}
+
 function checkPhanBoiChau(html) {
   for (const result of ['x=-2','22 bạn nam, 25 bạn nữ','-\\frac{23}4','26\\sqrt3','-1-\\sqrt5',
     '6,96 giây','15,00 m','BA = AN','IH = IC','10,96 cm²']) assert(html.includes(result),result);
@@ -80,6 +112,7 @@ export function checkGrade9(site,web) {
   for (const [ordinal,slug,marks,labels,verify,suffix=''] of [
     [17,'hoang-hoa-tham',[1.75,1.75,1,1,1,3,.5],'1a 1b 2a 2b 2c 3 4 5a 5b 6a 6b 6c 7',checkHoangHoaTham],
     [18,'phan-boi-chau',[2.5,1,2,.75,1,2.75],'1a 1b 2 3a 3b 4 5 6a 6b 6c',checkPhanBoiChau,'-1'],
+    [19,'dang-tran-con',[2,1.75,1,.75,1,.5,3],'1a 1b 2a 2b 3 4 5a 5b 6 7a 7b 7c',checkDangTranCon],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`),`Wrong nationwide source #${ordinal}`);
@@ -104,7 +137,7 @@ export function checkGrade9(site,web) {
     for (const [,label,part] of parts) {
       assert(part.includes(`<summary>Gợi ý bước đầu · ${label}</summary>`));
       assert(part.includes(`<summary>Xem cách giải · ${label}</summary>`));
-      const id=part.match(/href="#\/g\/9\/lesson\/([^"]+)"/)?.[1];
+      const id=part.match(/href="#\/g\/9\/lesson\/([^"]+)">Ôn bài /)?.[1];
       const target=course.lessons.find(l=>l.id===id);
       assert(target?.body.includes(`href="#/g/9/lesson/${paper.id}"`) && target.body.includes(` · ${label} · `),label);
     }

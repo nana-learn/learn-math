@@ -58,6 +58,7 @@
     { slug: "kien-thiet", school: "THCS Kiến Thiết", place: "TP. Hồ Chí Minh", pages: [1, 2], walkthrough: g9KienThietWalkthrough },
     { slug: "hoang-hoa-tham", school: "THCS Hoàng Hoa Thám", place: "Tân Bình, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_HOA_THAM },
     { slug: "phan-boi-chau", school: "THCS Phan Bội Châu", place: "Phú Thọ Hòa, TP. Hồ Chí Minh", code: "1", edition: "Đề chính thức 1", pages: [1], guide: G9_PHAN_BOI_CHAU },
+    { slug: "dang-tran-con", school: "THCS Đặng Trần Côn", place: "Tân Sơn Nhì, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_DANG_TRAN_CON },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -65,7 +66,7 @@
   const lessons = new Map(course.lessons.filter(l => Number.isInteger(l.num)).map(l => [l.num,l]));
   const examples = new Map();
   function studyPaper(paper,id) {
-    const {school,code,guide:{groups,drills}} = paper;
+    const {school,code,guide:{groups,drills,questionWord='Bài'}} = paper;
     const links = [];
     const sections = groups.map(([number,points,parts]) => {
       const tasks = parts.map(({label,lesson,topic,hint,answer}) => {
@@ -80,7 +81,7 @@
             <p><a href="${href}">Ôn bài ${lesson}: ${target.title}</a></p>
           </details></section>`;
       }).join('');
-      return `<section class="exam-group" data-total="${points}"><h3>Bài ${number} · ${String(points).replace('.',',')} điểm</h3>${tasks}</section>`;
+      return `<section class="exam-group" data-total="${points}"><h3>${questionWord} ${number} · ${String(points).replace('.',',')} điểm</h3>${tasks}</section>`;
     }).join('');
     const practice = drills.map(([prompt,answer],i)=>`<li>${prompt}
       <details class="check exam-drill"><summary>Đối chiếu câu ${i+1}</summary><p>${answer}</p></details></li>`).join('');

@@ -33,3 +33,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút. PDF có đúng một trang ảnh ghi «ĐỀ CHÍNH THỨC - 1», không có đề 2 hoặc hướng dẫn chấm. Sáu bài, 10 mục lời giải; các điểm số giữ theo từng bài.
 - 543.190 byte, SHA-256 `599fe6541ea252f914fbb250442f677cee3901e8cdb123880adf6e89f8180f96`. Hình cầu được dựng lại theo hai góc và chiều cao trụ. Bài 6b xoay hình để thấy hai cặp đường song song; chỉ ý 6c dùng số liệu OA = 8 cm, R = 4 cm.
+
+### #19 · THCS Đặng Trần Côn, phường Tân Sơn Nhì, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2026/01/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-dang-tran-con-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-dang-tran-con-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-dang-tran-con).
+
+- Năm 2025–2026, 90 phút. Trang 1: Câu 1–5; trang 2: Câu 6–7. Không ghi mã, không kèm hướng dẫn chấm. 927.115 byte; SHA-256 `25b4d8ccc179f78a490b5f1f10520fc580590f4b31c25c6cf677616b0b90acc4`.
+- Câu 5 dùng π ≈ 3,14 theo đề và hai điểm tiếp xúc vẽ trên hình. Câu 7b: giả thiết AB < AC chưa loại trường hợp AB = BC. Khi góc A và C cùng 50°, H trùng F, không xác định được đường HF. Lời giải nêu trường hợp này và chứng minh kết luận song song khi H khác F. Câu 7c dùng thêm góc A bằng 60°.
