@@ -61,3 +61,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút, không có mã hoặc hướng dẫn chấm trong PDF. Trang 1: Bài 1–4; trang 2: Bài 5–6. 647.233 byte; SHA-256 `d0be8097d4065ba2fec728b1a5157bd272555a935f5f1b633d8fcf31437c7f99`.
 - 2b dùng x = 1990 theo khoảng năm in trong đề. Bài 3 hiểu đúng ba thí sinh làm ba tờ mỗi người. Bài 4 bám hình tô: các trung điểm là đầu mút cung, tâm các cung ở bốn đỉnh hình vuông. Bài 6 dùng C là giao điểm thứ hai của SB với đường tròn, khác B.
+
+### #23 · THCS Chu Văn An, phường Cầu Ông Lãnh, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-chu-van-an-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-chu-van-an-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-chu-van-an-tp-hcm).
+
+- Ngày thi 24/12/2025, 90 phút, không có mã hoặc hướng dẫn chấm. Trang 1: Phần A và Phần B đến hết 2a; trang 2: từ 2b đến Bài 5. 846.263 byte; SHA-256 `6358f19c5f41d10e8d7884eb4928b83c01cb547335eeca6e2bbd78e29bdac465`.
+- Câu A.4 hiểu “sai” là không thể xảy ra khi thỏa giả thiết. Ở Bài B.4, hai điểm quan sát nằm cùng phía đối với chân núi. URL, tệp và khóa tiến độ `chu-van-an-tp-hcm` tách biệt với [THCS Chu Văn An, Tây Hồ, Hà Nội](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-chu-van-an).

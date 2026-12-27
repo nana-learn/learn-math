@@ -20,7 +20,7 @@
     { slug: "ha-dong", school: "Phường Hà Đông", pages: [1, 2], walkthrough: g9HaDongWalkthrough },
     { slug: "cau-dien", school: "THCS Cầu Diễn", pages: [1], walkthrough: g9CauDienWalkthrough },
     { slug: "newton-pascal", school: "Newton – Pascal", year: "2026-2027", minutes: 120, pages: [1, 2], key: 3, walkthrough: g9NewtonPascalWalkthrough },
-    { slug: "chu-van-an", school: "THCS Chu Văn An", pages: [1], walkthrough: g9ChuVanAnWalkthrough },
+    { slug: "chu-van-an", school: "THCS Chu Văn An", place: "Tây Hồ, Hà Nội", pages: [1], walkthrough: g9ChuVanAnWalkthrough },
     { slug: "dich-vong", school: "THCS Dịch Vọng", pages: [1, 2], walkthrough: g9DichVongWalkthrough },
     { slug: "ly-son", school: "THCS Lý Sơn", code: "901", pages: [1, 2], walkthrough: g9LySonWalkthrough },
     { slug: "hat-mon", school: "THCS Hát Môn", pages: [5], key: 6, walkthrough: g9HatMonWalkthrough },
@@ -62,6 +62,7 @@
     { slug: "tran-quang-khai", school: "THCS Trần Quang Khải", place: "Tân Sơn Nhì, TP. Hồ Chí Minh", code: "T9-01", pages: [1], guide: G9_TRAN_QUANG_KHAI },
     { slug: "minh-khai", school: "THCS Minh Khai", place: "Hạc Thành, Thanh Hóa", code: "chan", edition: "Đề chẵn", pages: [1, 2], guide: G9_MINH_KHAI },
     { slug: "nguyen-huu-tho", school: "THCS Nguyễn Hữu Thọ", place: "Tân Hưng, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_NGUYEN_HUU_THO },
+    { slug: "chu-van-an-tp-hcm", school: "THCS Chu Văn An – TP. Hồ Chí Minh", place: "Cầu Ông Lãnh, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_CHU_VAN_AN_HCM },
   ];
 
   // Structured papers retain the printed marks at problem level. Only

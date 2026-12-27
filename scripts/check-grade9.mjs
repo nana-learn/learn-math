@@ -4,6 +4,27 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkChuVanAnHCM(html,site) {
+  const hanoi=site.courseById('9').lessons.find(l=>l.id==='g9-hk1-2025-2026-chu-van-an');
+  assert.equal(hanoi.files[0].href,'de/hk1-toan9-2025-2026/chu-van-an.pdf#page=1');
+  assert.deepEqual([...hanoi.pages],['de/hk1-toan9-2025-2026/chu-van-an-1.jpg']);
+  assert(hanoi.summary.includes('Hà Nội') && html.includes('Cầu Ông Lãnh'));
+  assert.equal([...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join(''),'CCBBADDB');
+  for (const result of ['−405','(3; −4)','x\\le-4/5','x\\ge2/5','P = 0','280 sách Tiếng Anh','2.447,5 m','2\\pi-3\\sqrt3']) assert(html.includes(result),result);
+  const [mountain,a,b,c]=figurePoints(html);
+  const near=(u,v)=>assert(Math.abs(u-v)<1e-8,`${u} ≠ ${v}`);
+  const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  const height=dist(mountain.A,mountain.B);
+  for (const [p,angle] of [[mountain.C,40],[mountain.D,32]]) near(Math.atan(height/dist(p,mountain.A))*180/Math.PI,angle);
+  assert.equal((1000*height/dist(mountain.C,mountain.D)).toFixed(1),'2447.5');
+  for (const p of [a.A,a.B,a.C,a.O]) near(dist(p,a.I),dist(a.A,a.O)/2);
+  near(dist(b.A,b.C)**2,dist(b.A,b.H)*dist(b.A,b.O));
+  const R=dist(c.O,c.B);
+  assert(dist(c.O,c.A)>2*R);
+  near(dist(c.O,c.E),R);
+  near(dist(c.B,c.E),R);
+}
+
 function checkNguyenHuuTho(html) {
   for (const result of ['x=5/2','x\\ge1','\\boxed{3}','209{,}67','9 thí sinh dùng 1 tờ','12 thí sinh dùng 2 tờ',
     '193,5 cm²','8,04 m','\\frac{2R^2}{5}']) assert(html.includes(result),result);
@@ -178,9 +199,10 @@ export function checkGrade9(site,web) {
     [20,'tran-quang-khai',[2,1,2,1,.5,1,2.5],'1a 1b 2 3a 3b 4 5a 5b 6a 6b 7a 7b 7c',checkTranQuangKhai,'-t9-01'],
     [21,'minh-khai',[3,1.5,1.5,1,2.5,.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13.1 13.2a 13.2b 14.1 14.2 15 16.1 16.2 16.3 17',checkMinhKhai,'-chan'],
     [22,'nguyen-huu-tho',[2,2,1,1,1,3],'1a 1b 2a 2b 3 4 5 6a 6b 6c',checkNguyenHuuTho],
+    [23,'chu-van-an-tp-hcm',[2,2,1.5,1,1,2.5],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 B.1a B.1b B.1c B.2a B.2b B.3 B.4 B.5a B.5b B.5c',checkChuVanAnHCM],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
-    assert(file.includes(`-${slug}-`),`Wrong nationwide source #${ordinal}`);
+    assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
     const paper=papers.find(p=>p.id===`g9-hk1-${year}-${slug}${suffix}`);
     const prefix=`de/hk1-toan9-${year}/${slug}`;
     assert.deepEqual([...paper.pages],Array.from({length:+pages},(_,i)=>`${prefix}-${i+1}.jpg`));
