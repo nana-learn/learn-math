@@ -39,7 +39,7 @@ function g7NgoGiaTuWalkthrough() {
       <h3>Bài 1 · Thực hiện phép tính</h3>
       <h4>a) Bỏ ngoặc rồi cộng hai phân số cùng mẫu</h4>
       <p>Trước ngoặc là dấu cộng nên không đổi dấu các hạng tử bên trong. Gom hai phân số mẫu 3 trước:</p>
-      \[\frac73+\left(\frac23-2\right)=\frac{7+2}{3}-2=3-2=1.\]
+      \[\begin{aligned}\frac73+\left(\frac23-2\right)&=\frac{7+2}{3}-2\\&=3-2=1.\end{aligned}\]
       <h4>b) Đặt thừa số chung để tính nhanh</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Cả hai tích đều có thừa số \(-\frac29\); hãy dùng tính chất phân phối theo chiều ngược. Hai hỗn số có cùng phần phân số nên cộng trong ngoặc sẽ gọn hơn.</p></div>
       <p>Nhớ \(5\frac14\) là \(5+\frac14\), không phải \(5\cdot\frac14\). Tổng hai hỗn số là \(5+2+\frac14+\frac14=7\frac12=\frac{15}{2}\).</p>
@@ -47,7 +47,7 @@ function g7NgoGiaTuWalkthrough() {
       <p><strong>Kiểm tra dấu:</strong> Tổng trong ngoặc dương, thừa số chung âm, nên kết quả phải âm.</p>
       <h4>c) Tách ba hạng tử và giữ dấu</h4>
       <p>Vì \(-2025\ne0\), ta có \((-2025)^0=1\). Tích \(\left|-\frac53\right|\sqrt{81}=\frac53\cdot9=15\), nhưng trước tích có dấu <em>trừ</em>. Hạng tử cuối cũng âm vì chia số dương cho số âm:</p>
-      \[0{,}35:\left(-\frac1{10}\right)=\frac7{20}\cdot(-10)=-\frac72.\]
+      \[\begin{aligned}0{,}35:\left(-\frac1{10}\right)&=\frac7{20}\cdot(-10)\\&=-\frac72.\end{aligned}\]
       <p>Ghép lại: \(1-15+\left(-\frac72\right)=-14-\frac72=\boxed{-\frac{35}{2}}\). Có thể thử lại bằng số thập phân: \(1-15-3{,}5=-17{,}5\).</p>
     </section>
 
@@ -72,7 +72,7 @@ function g7NgoGiaTuWalkthrough() {
       <h3>Bài 3 · Chia tổng theo tỉ lệ 4 : 5 : 6</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Tổng 600 quyển ứng với \(4+5+6\) phần bằng nhau, không phải 3 phần. Tìm số vở trong một phần rồi nhân theo thứ tự các lớp.</p></div>
       <p>Gọi \(a,b,c\) lần lượt là số quyển của 7A, 7B, 7C. Theo đề, \(a+b+c=600\) và \(\frac a4=\frac b5=\frac c6\). Gọi tỉ số chung là \(k\), ta có \(a=4k\), \(b=5k\), \(c=6k\). Vì vậy:</p>
-      \[(4+5+6)k=600\quad\Rightarrow\quad k=600:15=40.\]
+      \[\begin{aligned}(4+5+6)k&=600,\\15k&=600,\\k&=600:15=40.\end{aligned}\]
       <p>Vậy 7A góp <strong>160 quyển</strong>, 7B góp <strong>200 quyển</strong>, 7C góp <strong>240 quyển</strong>. Kiểm tra cả hai dữ kiện: \(160+200+240=600\), và mỗi số chia cho 40 lần lượt được 4, 5, 6.</p>
       <p class="note"><strong>Lưu ý khi xem hướng dẫn chấm:</strong> Dòng lập tỉ số ban đầu ghi nhầm mẫu của phần 7C là 3. Đề gốc cho \(4:5:6\); phép tính tiếp theo và đáp số trong hướng dẫn chấm cũng dùng mẫu 6.</p>
     </section>

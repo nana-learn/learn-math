@@ -32,11 +32,11 @@ function g7AiMo702Walkthrough() {
       \[1-\frac5{12}+\frac9{12}-\frac{10}{12}=1-\frac6{12}=\frac12.\]
       <h4>b) Đặt thừa số âm ra ngoài</h4>
       <p>Cả hai tích có thừa số \(-\frac34\). Khi đặt thừa số chung, hai hỗn số còn lại được <em>trừ</em> nhau, nên các phần \(\frac15\) triệt tiêu:</p>
-      \[\left(-\frac34\right)\left(17\frac15-11\frac15\right)=\left(-\frac34\right)\cdot6=-\frac92.\]
+      \[\begin{aligned}&\left(-\frac34\right)\left(17\frac15-11\frac15\right)\\&=\left(-\frac34\right)\cdot6=-\frac92.\end{aligned}\]
       <p>Kiểm tra dấu: hiệu hai hỗn số dương, nhân với số âm nên kết quả âm.</p>
       <h4>c) Đổi dấu cả hai hạng tử trong ngoặc thứ hai</h4>
       <p>Trừ \(\left(\frac79-\frac57\right)\) nghĩa là trừ \(\frac79\) <em>và cộng</em> \(\frac57\). Ghép hai phân số mẫu 7 trước:</p>
-      \[\frac27-1-\frac79+\frac57=\frac{2+5}{7}-1-\frac79=-\frac79.\]
+      \[\begin{aligned}&\frac27-1-\frac79+\frac57\\&=\frac{2+5}{7}-1-\frac79\\&=1-1-\frac79=-\frac79.\end{aligned}\]
       <h4>d) Rút gọn thương của hai lũy thừa</h4>
       <p>\(\left|-\frac57\right|\cdot\frac{14}{9}=\frac{10}{9}\) và \(\sqrt{25}=5\). Hai lũy thừa có cùng cơ số \(-\frac13\ne0\) nên khi chia ta trừ số mũ:</p>
       \[\left(-\frac13\right)^{2025-2023}=\left(-\frac13\right)^2=\frac19.\]
@@ -118,7 +118,7 @@ function g7AiMo702Walkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Các mẫu 2021, 2023, 2025 cách đều 2 đơn vị. Đặt tỉ số chung rồi xem hiệu \(a-c\) và \(b-c\) có quan hệ gì.</p></div>
       <p>Đặt \(\frac a{2021}=\frac b{2023}=\frac c{2025}=k\). Khi đó \(a=2021k\), \(b=2023k\), \(c=2025k\). Vì thế \(a-c=-4k\), \(b-c=-2k\).</p>
       \[\frac{(a-c)^2}{2}=\frac{(-4k)^2}{2}=8k^2.\]
-      \[(a-c)(b-c)=(-4k)(-2k)=8k^2.\]
+      \[\begin{aligned}(a-c)(b-c)&=(-4k)(-2k)\\&=8k^2.\end{aligned}\]
       <p>Hai vế bằng nhau nên đẳng thức được chứng minh. Có thể nhận ra nhanh \(a-c=2(b-c)\), rồi nhân cả hai vế của \((a-c)/2=b-c\) với \(a-c\).</p>
       <p class="note">Hướng dẫn chấm ghi \(k\ne0\) khi đặt tỉ số chung, nhưng đề không loại \(a=b=c=0\). Ta không chia cho \(k\) hay \(a-c\), nên chứng minh vẫn đúng khi \(k=0\) (cả hai vế bằng 0).</p>
     </section>

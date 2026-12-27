@@ -31,7 +31,7 @@ function g7AiMo701Walkthrough() {
       \[-\frac52+4=\frac{-5+8}{2}=\frac32.\]
       <h4>b) Ghép những phân số cùng mẫu</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Có hai phân số mẫu 17 và hai phân số mẫu 3. Giữ dấu trước từng hạng tử rồi ghép chúng lại thay vì quy đồng cả bốn.</p></div>
-      \[\left(\frac{23}{17}-\frac6{17}\right)+\left(\frac{10}{3}+\frac23\right)=1+4=5.\]
+      \[\begin{aligned}&\left(\frac{23}{17}-\frac6{17}\right)+\left(\frac{10}{3}+\frac23\right)\\&=\frac{17}{17}+\frac{12}{3}=1+4=5.\end{aligned}\]
       <h4>c) Đặt thừa số chung rồi quy đồng trong ngoặc</h4>
       <p>Hai tích đều có \(\frac37\). Đổi \(-\frac23=-\frac69\), rồi tính:</p>
       \[\frac37\left(-\frac19-\frac69\right)=\frac37\cdot\left(-\frac79\right)=-\frac13.\]
@@ -119,7 +119,7 @@ function g7AiMo701Walkthrough() {
       <h3>Bài V · Đặt tỉ số chung để hai vế cùng rút gọn</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Ba mẫu số liên tiếp cách nhau 1. Viết \(a,b,c\) theo cùng một tỉ số \(k\), rồi lấy hiệu trước khi nhân hay bình phương.</p></div>
       <p>Đặt \(\frac{a}{2024}=\frac{b}{2025}=\frac{c}{2026}=k\). Khi đó \(a=2024k\), \(b=2025k\), \(c=2026k\). Suy ra \(a-b=-k\), \(b-c=-k\), còn \(c-a=2k\).</p>
-      \[4(a-b)(b-c)=4(-k)(-k)=4k^2.\]
+      \[\begin{aligned}4(a-b)(b-c)&=4(-k)(-k)\\&=4k^2.\end{aligned}\]
       \[(c-a)^2=(2k)^2=4k^2.\]
       <p>Hai vế cùng bằng \(4k^2\), vậy đẳng thức được chứng minh. Cách làm không chia cho \(k\) nên vẫn đúng khi \(k=0\).</p>
     </section>

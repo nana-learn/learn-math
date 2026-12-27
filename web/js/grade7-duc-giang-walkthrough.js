@@ -28,11 +28,10 @@ function g7DucGiangWalkthrough() {
       <h3>Bài 1 · Nhóm các hạng tử để tính gọn</h3>
       <h4>a) Đặt thừa số chung</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Hai tích cùng có \(\frac9{13}\); cộng hai phân số mẫu 11 sau khi đã đưa thừa số đó ra ngoài.</p></div>
-      \[\frac9{13}\left(-\frac5{11}-\frac6{11}\right)-\frac4{13}
-        =-\frac9{13}-\frac4{13}=-1.\]
+      \[\begin{aligned}&\frac9{13}\left(-\frac5{11}-\frac6{11}\right)-\frac4{13}\\&=-\frac9{13}-\frac4{13}=-1.\end{aligned}\]
       <h4>b) Dấu trừ trước ngoặc làm đổi dấu mọi hạng tử</h4>
       <p>Khi bỏ ngoặc thứ hai, \(1{,}75\) mang dấu trừ, \(-\frac25\) thành \(+\frac25\), và \(+\frac{16}{23}\) thành \(-\frac{16}{23}\). Ghép các phân số cùng mẫu:</p>
-      \[\frac{3+2}{5}-\frac{7+16}{23}-1{,}75=1-1-1{,}75=-1{,}75.\]
+      \[\begin{aligned}&\frac{3+2}{5}-\frac{7+16}{23}-1{,}75\\&=1-1-1{,}75=-1{,}75.\end{aligned}\]
       <p>Hai nhóm phân số triệt tiêu nhau. Nếu còn một phân số lẻ, hãy kiểm tra lại dấu lúc bỏ ngoặc.</p>
       <h4>c) Tính căn và lũy thừa trước</h4>
       <p>\(\sqrt{\frac{64}{49}}=\frac87\), \(|-0{,}5|=\frac12\), và \(\left(-\frac18\right)^2=\frac1{64}\). Do đó tích bị trừ bằng \(\frac{64}{7}\cdot\frac1{64}=\frac17\).</p>
@@ -125,7 +124,7 @@ function g7DucGiangWalkthrough() {
       <p><strong>Bước 1. Biến hai điều kiện đầu thành tỉ lệ.</strong> Từ \(7x-5y=0\) suy ra \(x/5=y/7\); từ \(2z-3x=0\) suy ra \(x/2=z/3\). Quy hai mẫu của x về 10:</p>
       \[\frac x{10}=\frac y{14}=\frac z{15}=k.\]
       <p><strong>Bước 2. Dùng điều kiện còn lại.</strong> Thay \(x=10k\), \(y=14k\), \(z=15k\) vào \(xy+yz+zx=2000\):</p>
-      \[(140+210+150)k^2=2000\quad\Rightarrow\quad k^2=4.\]
+      \[\begin{aligned}(140+210+150)k^2&=2000,\\500k^2&=2000,\\k^2&=4.\end{aligned}\]
       <p>Vậy \(k=2\) hoặc \(k=-2\), cho hai bộ \((20,28,30)\) và \((-20,-28,-30)\).</p>
       <p><strong>Bước 3. Kiểm tra dấu bằng.</strong> Với bộ dương, \(7\cdot20=5\cdot28=140\), \(2\cdot30=3\cdot20=60\), và \(20\cdot28+28\cdot30+30\cdot20=2000\). Đổi dấu cả ba số vẫn giữ hai đẳng thức đầu và không đổi các tích. Cả hai bộ đều làm ba lũy thừa bằng 0, nên <strong>giá trị nhỏ nhất của M là 2025</strong>.</p>
     </section>

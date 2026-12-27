@@ -12,7 +12,7 @@ function g7ThanhCongWalkthrough() {
       <p>Vậy \(-\frac14+0{,}25=-\frac14+\frac14=\boxed{0}\). Kiểm tra thương: \((-\frac14)(-\frac35)=\frac3{20}\).</p>
       <h4>b) Đưa về cùng một thừa số</h4>
       <p>\(\left|-\frac4{25}\right|=\frac4{25}\), \(\left(\frac25\right)^2=\frac4{25}\) và \(\sqrt{\frac14}=\frac12\). Vì hai tích đầu cùng có \(\frac4{25}\), ta đặt thừa số chung:</p>
-      \[\frac4{25}\left(\frac{40}{19}-\frac{21}{19}\right)+\frac12=\frac4{25}+\frac12=\frac{33}{50}.\]
+      \[\begin{aligned}&\frac4{25}\left(\frac{40}{19}-\frac{21}{19}\right)+\frac12\\&=\frac4{25}+\frac12\\&=\frac{8+25}{50}=\frac{33}{50}.\end{aligned}\]
       <p>Hiệu trong ngoặc đúng bằng 1. Kết quả là \(0{,}66\), lớn hơn \(\frac12\) đúng \(0{,}16\).</p>
     </section>
 
@@ -119,7 +119,7 @@ function g7ThanhCongWalkthrough() {
     <section>
       <h3>Bài 6 · Rút thừa số chính phương rồi thử từ số mũ nhỏ nhất</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Ba số hạng cùng chia hết cho \(2^6=8^2\) vì \(n&gt;6\). Đưa \(8^2\) ra ngoài để chỉ phải xét các số nhỏ.</p></div>
-      \[2^6+2^9+2^n=8^2\left(1+2^3+2^{n-6}\right)=8^2\left(9+2^{n-6}\right).\]
+      \[\begin{aligned}&2^6+2^9+2^n\\&=2^6\left(1+2^3+2^{n-6}\right)\\&=8^2\left(9+2^{n-6}\right).\end{aligned}\]
       <p>Tích này là số chính phương khi và chỉ khi phần trong ngoặc là số chính phương. Thật vậy, nếu tích bằng \(m^2\), thì \(2^6\) chia hết vào \(m^2\) nên m phải chứa ít nhất ba thừa số 2 (khi bình phương, số thừa số 2 tăng gấp đôi). Khi đó \(m/8\) nguyên và phần trong ngoặc bằng \((m/8)^2\). Chiều ngược lại đúng vì tích hai số chính phương là số chính phương.</p>
       <ul>
         <li>\(n=7\): được 11, nằm giữa \(3^2=9\) và \(4^2=16\).</li>

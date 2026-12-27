@@ -48,7 +48,7 @@ function g7NguyenBinhKhiemWalkthrough() {
       <p>Trong ngoặc bằng 1, nên kết quả là \(\frac{2024-1}{2023}=\boxed{1}\).</p>
       <h4>c) Tính căn, giá trị tuyệt đối và lũy thừa trước</h4>
       <p>\(\sqrt{\frac1{10000}}=\frac1{100}\) vì \(\left(\frac1{100}\right)^2=\frac1{10000}\). Đồng thời \(|-10|=10\) và \(2024^0=1\) vì cơ số khác 0. Giữ dấu trừ trước tích:</p>
-      \[\frac1{100}-10\cdot\frac5{100}+1=\frac{1-50+100}{100}=\frac{51}{100}.\]
+      \[\begin{aligned}&\frac1{100}-10\cdot\frac5{100}+1\\&=\frac{1-50+100}{100}=\frac{51}{100}.\end{aligned}\]
       <p>Kiểm tra bằng số thập phân: \(0{,}01-0{,}5+1=0{,}51\).</p>
     </section>
 
@@ -56,7 +56,7 @@ function g7NguyenBinhKhiemWalkthrough() {
       <h3>Bài 2 · Giữ đúng dấu khi tìm x</h3>
       <h4>a) Cô lập tích chứa x rồi chia</h4>
       <p>Cộng \(\frac37\) vào hai vế để còn hạng tử chứa x ở vế trái:</p>
-      \[\frac25 x=-\frac45+\frac37=\frac{-28+15}{35}=-\frac{13}{35}.\]
+      \[\begin{aligned}\frac25 x&=-\frac45+\frac37\\&=\frac{-28+15}{35}=-\frac{13}{35}.\end{aligned}\]
       <p>Chia cho \(\frac25\) là nhân với \(\frac52\), được <strong>\(x=-\frac{13}{14}\)</strong>. Thử lại: \(\frac25 x-\frac37=-\frac{13}{35}-\frac{15}{35}=-\frac45\).</p>
       <h4>b) Giá trị tuyệt đối cho hai trường hợp</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Cộng \(\frac12\) vào hai vế. Khi \(\left|x-\frac32\right|=\frac32\), số trong dấu giá trị tuyệt đối có thể là \(\frac32\) <em>hoặc</em> \(-\frac32\).</p></div>
@@ -73,7 +73,7 @@ function g7NguyenBinhKhiemWalkthrough() {
       <h3>Bài 3 · Chỉ cộng số phần của Hùng và Dũng</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> 100 điểm là tổng của <em>hai</em> bạn. Dùng \(10+15\) phần để tìm giá trị mỗi phần, không dùng \(10+12+15\).</p></div>
       <p>Gọi \(k\) là số điểm ứng với một phần. Theo đúng thứ tự trong đề, điểm của Hùng, Cường, Dũng là \(10k,12k,15k\). Từ tổng điểm của Hùng và Dũng:</p>
-      \[10k+15k=100\quad\Rightarrow\quad k=100:25=4.\]
+      \[\begin{aligned}10k+15k&=100,\\25k&=100,\\k&=100:25=4.\end{aligned}\]
       <p>Vậy Hùng được <strong>40 điểm</strong>, Cường <strong>48 điểm</strong>, Dũng <strong>60 điểm</strong>. Thử lại: \(40+60=100\), còn \(40:48:60=10:12:15\).</p>
     </section>
 
@@ -115,7 +115,7 @@ function g7NguyenBinhKhiemWalkthrough() {
       <p>AB nằm trên a, CD nằm trên b. Hai đường thẳng phân biệt a và b cùng vuông góc với AC nên song song. Vậy <strong>\(AB\parallel CD\)</strong>.</p>
       <h4>b) Hai góc trong cùng phía bù nhau</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Chọn BD làm đường cắt. Góc ABD và góc CDB đều nằm giữa a và b, về cùng một phía của BD. Chúng có tổng \(180^\circ\), không phải bằng nhau.</p></div>
-      \[\angle ABD=180^\circ-\angle CDB=180^\circ-72^\circ=108^\circ.\]
+      \[\begin{aligned}\angle ABD&=180^\circ-\angle CDB\\&=180^\circ-72^\circ\\&=108^\circ.\end{aligned}\]
       <h4>c) Chia đôi góc ABD rồi dùng hai tia đối nhau</h4>
       <p>BE là tia phân giác nên \(\angle ABE=\angle EBD=108^\circ:2=54^\circ\).</p>
       <p class="note"><strong>Cách đọc kí hiệu trong đề:</strong> c là tên đường thẳng, không phải tên một điểm. Kí hiệu \(cBE\) trên đề được hiểu là góc giữa BE và tia trên c đi từ B về phía chữ c trong hình, tức tia BT, không phải tia BD.</p>
@@ -136,8 +136,8 @@ function g7NguyenBinhKhiemWalkthrough() {
       <h3>Bài 5.2 · Đặt tỉ số chung rồi khử thừa số chung</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Đặt \(\frac x5=\frac y7=\frac z4=k\). Bình phương ở tử và các tích ở mẫu đều tạo ra \(k^2\); vì thế không cần biết từng giá trị x, y, z.</p></div>
       <p>Ta có \(x=5k\), \(y=7k\), \(z=4k\) và \(k\ne0\) vì x, y, z khác 0. Tính riêng tử và mẫu:</p>
-      \[(x+3y-4z)^2=(5+21-16)^2k^2=100k^2.\]
-      \[xy-yz+zx=(35-28+20)k^2=27k^2.\]
+      \[\begin{aligned}&(x+3y-4z)^2\\&=(5+21-16)^2k^2\\&=(10k)^2=100k^2.\end{aligned}\]
+      \[\begin{aligned}xy-yz+zx&=(35-28+20)k^2\\&=27k^2.\end{aligned}\]
       <p>Mẫu khác 0 vì \(k\ne0\), nên khử được \(k^2\) và có <strong>\(A=\frac{100}{27}\)</strong>. Thử nhanh với \(k=1\): bộ \((5,7,4)\) cho tử 100 và mẫu 27, đúng với kết quả.</p>
     </section>
 

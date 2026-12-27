@@ -65,7 +65,7 @@ function g7NgocLam701Walkthrough() {
       <p>Dấu cộng trước ngoặc không đổi dấu bên trong. Ta có \(\frac23+\left(\frac43-1\right)=\frac{2+4}{3}-1=2-1=\boxed{1}\).</p>
       <h4>b) Đặt thừa số chung, giữ dấu trừ</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Hai tích có chung \(-\frac72\). Đưa số này ra ngoài rồi mới tính hiệu bên trong ngoặc.</p></div>
-      \[\left(-\frac72\right)\left(-\frac67-\frac17-5\right)=\left(-\frac72\right)(-6)=21.\]
+      \[\begin{aligned}&\left(-\frac72\right)\left(-\frac67-\frac17-5\right)\\&=\left(-\frac72\right)(-1-5)\\&=\left(-\frac72\right)(-6)=21.\end{aligned}\]
       <p>Kiểm tra dấu: số trong ngoặc âm và thừa số bên ngoài âm, nên tích dương.</p>
       <h4>c) Tách phép nhân, phép chia và lũy thừa</h4>
       <p>\(\left|-\frac9{40}\right|\sqrt{100}=\frac9{40}\cdot10=\frac94\). Mặt khác \(0{,}5:\frac47=\frac12\cdot\frac74=\frac78\), và \(2023^0=1\).</p>
@@ -164,7 +164,7 @@ function g7NgocLam702Walkthrough() {
       <p>Giữ nguyên dấu của các hạng tử, rồi gom mẫu 4: \(\frac94+\left(\frac74-3\right)=\frac{9+7}{4}-3=4-3=\boxed{1}\).</p>
       <h4>b) Đổi thứ tự trong tích rồi đặt thừa số chung</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Cả hai tích đều có \(-\frac72\), dù ở vị trí khác nhau. Đặt thừa số đó ra ngoài, giữ dấu trừ giữa hai tích.</p></div>
-      \[\left(-\frac72\right)\left(\frac{36}{5}-\frac{11}{5}\right)=\left(-\frac72\right)\cdot5=-\frac{35}{2}.\]
+      \[\begin{aligned}&\left(-\frac72\right)\left(\frac{36}{5}-\frac{11}{5}\right)\\&=\left(-\frac72\right)\frac{25}{5}\\&=\left(-\frac72\right)\cdot5=-\frac{35}{2}.\end{aligned}\]
       <h4>c) Đổi số thập phân để thực hiện phép chia</h4>
       <p>\(\left|-\frac7{20}\right|\sqrt{36}=\frac7{20}\cdot6=\frac{21}{10}\). Vì \(0{,}25=\frac14\), ta có \(0{,}25:\frac54=\frac14\cdot\frac45=\frac15\); còn \(2024^0=1\).</p>
       \[\frac{21}{10}-\frac15+1=\frac{21-2+10}{10}=\frac{29}{10}.\]

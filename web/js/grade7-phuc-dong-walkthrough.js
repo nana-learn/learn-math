@@ -43,10 +43,10 @@ function g7PhucDong701Walkthrough() {
       <h3>Bài 1 · Tính gọn nhưng giữ dấu</h3>
       <h4>a) Ghép hai tích có cùng thừa số</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Đặt \(\frac5{12}\) ra ngoài. Hai số thập phân âm có tổng tròn, nên không cần nhân riêng từng số.</p></div>
-      \[\frac5{12}(-3{,}25-6{,}75)=\frac5{12}(-10)=-\frac{25}{6}.\]
+      \[\begin{aligned}&\frac5{12}(-3{,}25-6{,}75)\\&=\frac5{12}(-10)=-\frac{25}{6}.\end{aligned}\]
       <h4>b) Tính căn, giá trị tuyệt đối và lũy thừa trước</h4>
       <p>\((-2025)^0=1\) vì cơ số khác 0; \(\sqrt{25/16}=\frac54\); \(|2{,}5|=\frac52\); \(\left(-\frac32\right)^3=-\frac{27}{8}\) vì số mũ lẻ. Giữ dấu trừ trước căn và cộng số âm cuối:</p>
-      \[1-\frac54+\frac52-\frac{27}{8}=\frac{8-10+20-27}{8}=-\frac98.\]
+      \[\begin{aligned}&1-\frac54+\frac52-\frac{27}{8}\\&=\frac{8-10+20-27}{8}\\&=-\frac98.\end{aligned}\]
     </section>
 
     <section>
@@ -152,7 +152,7 @@ function g7PhucDong702Walkthrough() {
       <h3>Bài 1 · Nhận ra thừa số chung và số hạng triệt tiêu</h3>
       <h4>a) Hỗn số âm mang dấu trừ cho cả hỗn số</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> \(-2\frac56=-\left(2+\frac56\right)\), còn \(\sqrt{25/36}=\frac56\). Cả hai tích đều có thừa số \(\frac72\).</p></div>
-      \[\left(-2-\frac56+\frac56\right)\cdot\frac72=-2\cdot\frac72=-7.\]
+      \[\begin{aligned}&\left(-2-\frac56+\frac56\right)\cdot\frac72\\&=-2\cdot\frac72=-7.\end{aligned}\]
       <p>Tự kiểm tra: hai phần phân số triệt tiêu; nếu kết quả còn mẫu 6, hãy xem lại dấu của hỗn số âm.</p>
       <h4>b) Tính lũy thừa và căn trước</h4>
       <p>\(\left(-\frac52\right)^2=\frac{25}{4}\), nên \(5:\frac{25}{4}=5\cdot\frac4{25}=\frac45\). Còn \(\frac{2}{15}\sqrt{\frac94}=\frac{2}{15}\cdot\frac32=\frac15\), và \(2023^0=1\).</p>
@@ -261,7 +261,7 @@ function g7PhucDong703Walkthrough() {
       <h3>Bài 1 · Nhóm số thập phân và các số đối nhau</h3>
       <h4>a) Đổi thứ tự trong một tích rồi đặt thừa số chung</h4>
       <p>Đưa \(-\frac32\) ra ngoài ở cả hai tích. Vì \(9{,}6+0{,}4=10\), ta có:</p>
-      \[\left(-\frac32\right)(9{,}6+0{,}4)=\left(-\frac32\right)\cdot10=-15.\]
+      \[\begin{aligned}&\left(-\frac32\right)(9{,}6+0{,}4)\\&=\left(-\frac32\right)\cdot10=-15.\end{aligned}\]
       <h4>b) Tìm hai cặp triệt tiêu</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> \((-1)^3=-1\), còn hỗn số khác 0 nâng lên lũy thừa 0 bằng 1. Hai hạng tử giữa có cùng độ lớn nhưng trái dấu.</p></div>
       <p>\(\left|-\frac{13}{12}\right|=\frac{13}{12}\) và \(\sqrt{169/144}=\frac{13}{12}\). Thay vào, ta được \(-1+\frac{13}{12}-\frac{13}{12}+1=\boxed{0}\).</p>

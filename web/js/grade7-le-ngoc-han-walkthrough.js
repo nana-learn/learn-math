@@ -30,7 +30,7 @@ function g7LeNgocHanWalkthrough() {
       <p>Chia cho \(-\frac2{27}\) là nhân với \(-\frac{27}{2}\), nên \(\frac19:\left(-\frac2{27}\right)=-\frac32\). Mặt khác, \(\frac14\cdot6=\frac32\). Vậy kết quả là \(-\frac32-\frac32=\boxed{-3}\).</p>
       <h4>b) Đổi phép chia thành nhân để có thừa số chung</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Số nghịch đảo của \(\frac{13}{11}\) là \(\frac{11}{13}\). Sau khi đổi phép chia, cả hai tích có cùng thừa số \(\frac{59}{9}\).</p></div>
-      \[\frac{59}{9}\left(-\frac2{13}-\frac{11}{13}\right)=\frac{59}{9}(-1)=-\frac{59}{9}.\]
+      \[\begin{aligned}&\frac{59}{9}\left(-\frac2{13}-\frac{11}{13}\right)\\&=\frac{59}{9}\left(-\frac{13}{13}\right)\\&=\frac{59}{9}(-1)=-\frac{59}{9}.\end{aligned}\]
       <p>Trong ngoặc hai phân số cùng mẫu 13. Dòng đặt thừa số chung trong hướng dẫn chấm ghi nhầm mẫu 11 ở phân số thứ nhất; kết quả cuối \(-59/9\) vẫn đúng.</p>
       <h4>c) Tính riêng hai phần rồi trừ</h4>
       <p><strong>Phần thứ nhất:</strong> \(-3^2=-(3^2)=-9\), \(\sqrt9=3\) và \(\left(-\frac37\right)^0=1\). Vì thế \(\frac{-3^2}{\sqrt9}\cdot\left(-\frac37\right)^0=-3\).</p>

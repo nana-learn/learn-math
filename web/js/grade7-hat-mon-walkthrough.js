@@ -60,7 +60,8 @@ function g7HatMonWalkthrough() {
     <section>
       <h3>Câu 15 · Phần nối chung chỉ được tính một lần</h3>
       <p>Khi cộng chiều dài hai ống, phần chồng lên nhau bị đếm hai lần. Muốn đo từ đầu này đến đầu kia của ống mới, phải trừ phần chồng đi <em>một lần</em>.</p>
-      \[\frac2{25}=\frac8{100}=0{,}08;\qquad 0{,}8+1{,}35-0{,}08=2{,}07.\]
+      \[\frac2{25}=\frac8{100}=0{,}08.\]
+      \[\begin{aligned}&0{,}8+1{,}35-0{,}08\\&=2{,}15-0{,}08=2{,}07.\end{aligned}\]
       <p>Ống mới dài <strong>2,07 m</strong>, nhỏ hơn tổng ban đầu \(2{,}15\) m đúng \(0{,}08\) m.</p>
     </section>
 
@@ -68,12 +69,12 @@ function g7HatMonWalkthrough() {
       <h3>Bài 1 · Chọn cách nhóm trước khi quy đồng</h3>
       <h4>a) Tính tích có số thập phân trước</h4>
       <p>Đổi \(0{,}3=\frac3{10}\), rồi rút gọn \(\frac3{10}\cdot\frac59=\frac16\). Giữ dấu trừ trước tích:</p>
-      \[\frac19-\frac16+\frac13+5=\frac{2-3+6}{18}+5=\frac{95}{18}.\]
+      \[\begin{aligned}&\frac19-\frac16+\frac13+5\\&=\frac{2-3+6}{18}+5\\&=\frac{5+90}{18}=\frac{95}{18}.\end{aligned}\]
       <p>Kiểm tra: ba phân số đầu cộng được \(5/18\), nên đáp số phải lớn hơn 5 nhưng nhỏ hơn 6.</p>
       <h4>b) Ghép các phân số triệt tiêu hoặc có tổng bằng 1</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Tách hỗn số \(5\frac5{27}=5+\frac5{27}\). Tính giá trị tuyệt đối trước rồi tìm các phân số có cùng mẫu để ghép.</p></div>
       <p>\(\left|-\frac5{27}\right|=\frac5{27}\), nên hai hạng tử mẫu 27 triệt tiêu. Hai phân số mẫu 23 cộng thành \((7+16)/23=1\).</p>
-      \[\left(\frac5{27}-\frac5{27}\right)+\frac{7+16}{23}+(5+0{,}5)=6{,}5.\]
+      \[\begin{aligned}&\left(\frac5{27}-\frac5{27}\right)+\frac{7+16}{23}\\&\quad+(5+0{,}5)\\&=0+1+5{,}5=6{,}5.\end{aligned}\]
     </section>
 
     <section>
@@ -132,7 +133,7 @@ function g7HatMonWalkthrough() {
       <h4>b) Tìm cạnh huyền và góc nhọn tương ứng</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Hai tam giác IHB và IKC vuông ở H và K. Nhìn cạnh đối diện góc vuông: đó là IB và IC, không phải IH và IK.</p></div>
       <p>Ta có \(IB=IC\) vì I là trung điểm BC. Tam giác ABC cân tại A nên \(\angle IBH=\angle ICK\) (hai góc ở đáy ABC). Vậy <strong>\(\triangle IHB=\triangle IKC\)</strong> theo trường hợp cạnh huyền – góc nhọn. Suy ra \(BH=CK\), nên:</p>
-      \[AH=AB-BH=AC-CK=AK.\]
+      \[\begin{aligned}AH&=AB-BH\\&=AC-CK=AK.\end{aligned}\]
       <p class="note">Ở ý b, hướng dẫn chấm ghi “cạnh góc vuông – góc nhọn kề”, nhưng hai cạnh bằng nhau đem xét là IB và IC, tức hai <em>cạnh huyền</em>.</p>
       <h4>c) Chứng minh AEF cân bằng cách so sánh AE và AF</h4>
       <p><strong>Chọn hai tam giác vuông có AE và AF làm cạnh huyền.</strong> Tam giác AKE vuông tại K vì E nằm trên KI; tam giác AHF vuông tại H vì F nằm trên HI.</p>
@@ -140,7 +141,7 @@ function g7HatMonWalkthrough() {
       <p>Ta có hai góc tại K và H cùng vuông, góc tại A bằng nhau và \(AK=AH\) (ý b), là cạnh xen giữa hai góc. Suy ra \(\triangle AKE=\triangle AHF\) theo góc – cạnh – góc. Vậy \(AE=AF\), tức <strong>\(\triangle AEF\) cân tại A</strong>.</p>
       <h4>d) Dùng hai góc đồng vị bằng nhau</h4>
       <p>Vì \(AH=AK\), tam giác AHK cũng cân tại A và có cùng góc ở đỉnh A với tam giác AEF. Trong mỗi tam giác cân, <em>hai</em> góc đáy chia đều số đo còn lại:</p>
-      \[\angle AHK=\angle AEF=\frac{180^\circ-\angle BAC}{2}.\]
+      \[\begin{aligned}\angle AHK&=\angle AEF\\&=\frac{180^\circ-\angle BAC}{2}.\end{aligned}\]
       <p>H và E ở trên cùng tia AB, K và F ở trên cùng tia AC. H nằm giữa A và E vì \(AE&gt;AK=AH\) (cạnh huyền dài hơn cạnh góc vuông); tương tự K nằm giữa A và F. Hai góc AHK và AEF đồng vị khi AB cắt HK và EF, nên <strong>\(HK\parallel EF\)</strong>.</p>
       <p class="note"><strong>Kiểm tra công thức:</strong> Hướng dẫn chấm ở ý d thiếu phép chia 2. Chẳng hạn, nếu góc A là \(60^\circ\), mỗi góc đáy bằng \((180^\circ-60^\circ):2=60^\circ\), không phải \(120^\circ\).</p>
     </section>
@@ -150,7 +151,7 @@ function g7HatMonWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> \(806=31\cdot26\). Muốn tổng chia hết cho 806, trước hết nó phải chia hết cho 26. Khi ghép các lũy thừa, kiểm tra xem số hạng cuối đã được tính đúng một lần chưa.</p></div>
       <p><strong>Vì sao chia hết cho 31?</strong> Ghép ba lũy thừa liên tiếp: \(5^n+5^{n+1}+5^{n+2}=5^n(1+5+25)=31\cdot5^n\). Có \(2022=3\cdot674\) số hạng nên không thừa số hạng nào.</p>
       <p><strong>Vì sao không chia hết cho 26?</strong> Trong một nhóm <em>bốn</em> số hạng liên tiếp, ghép số thứ nhất với thứ ba, thứ hai với thứ tư:</p>
-      \[5^n+5^{n+2}=26\cdot5^n,\qquad 5^{n+1}+5^{n+3}=26\cdot5^{n+1}.\]
+      \[\begin{aligned}5^n+5^{n+2}&=(1+25)5^n\\&=26\cdot5^n,\\5^{n+1}+5^{n+3}&=26\cdot5^{n+1}.\end{aligned}\]
       <p>Vậy 2020 số hạng đầu tạo đủ 505 nhóm chia hết cho 26, nhưng còn \(5^{2021}+5^{2022}=30\cdot5^{2020}\). Vì \(5^4=625=26\cdot24+1\), mỗi thừa số \(5^4\) chia cho 26 dư 1. Nhân các số cùng dư 1 vẫn cho dư 1, nên \(5^{2020}=(5^4)^{505}\) cũng dư 1 khi chia cho 26.</p>
       <p>Hai số hạng cuối do đó cho cùng số dư với 30, tức <strong>dư 4</strong>. Cả tổng A cũng dư 4 khi chia cho 26. <strong>Kết luận: mệnh đề trong đề gốc sai; A không chia hết cho 806.</strong> Cách ghép cặp trong hướng dẫn chấm đã bỏ qua việc \(2022\) chia cho 4 còn dư 2.</p>
     </section>

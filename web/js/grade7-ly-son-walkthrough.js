@@ -43,7 +43,7 @@ function g7LySonWalkthrough() {
       <h3>Bài 2 · Thực hiện phép tính</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Viết số thập phân thành phân số khi cần cộng. Nếu có ngoặc, tính trong ngoặc trước; tính lũy thừa, căn và giá trị tuyệt đối trước khi ghép các kết quả.</p></div>
       <h4>a) Đưa về cùng mẫu</h4>
-      \[0{,}25+\frac14=\frac{25}{100}+\frac14=\frac14+\frac14=\frac12.\]
+      \[\begin{aligned}0{,}25+\frac14&=\frac{25}{100}+\frac14\\&=\frac14+\frac14=\frac12.\end{aligned}\]
       <h4>b) Tìm hai căn bậc hai số học</h4>
       <p>\(\sqrt{36}=6\) và \(\sqrt{\frac14}=\frac12\), vì \(\frac12\) không âm và bình phương của nó bằng \(\frac14\).</p>
       \[6-3\cdot\frac12+\frac32=6-\frac32+\frac32=6.\]
@@ -77,7 +77,7 @@ function g7LySonWalkthrough() {
       <h3>Bài 4 · Tìm giá trị của một phần tỉ lệ</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Ba lớp góp theo tỉ lệ \(3:4:5\), tức lần lượt góp 3, 4 và 5 phần <em>bằng nhau</em>. Vì đề cho tổng, hãy cộng số phần trước.</p></div>
       <p>Gọi \(k\) là số quyển sách ứng với một phần (\(k&gt;0\)). Ba lớp 7A, 7B, 7C góp lần lượt \(3k,4k,5k\) quyển.</p>
-      \[3k+4k+5k=132\quad\Rightarrow\quad k=132:12=11.\]
+      \[\begin{aligned}3k+4k+5k&=132,\\12k&=132,\\ k&=132:12=11.\end{aligned}\]
       <p>Vậy 7A góp <strong>33 quyển</strong>, 7B góp <strong>44 quyển</strong>, 7C góp <strong>55 quyển</strong>. Kiểm tra: \(33+44+55=132\); chia từng số cho 11 được đúng thứ tự \(3:4:5\).</p>
     </section>
 

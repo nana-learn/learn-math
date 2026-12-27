@@ -14,11 +14,11 @@ function g7NgocThuyWalkthrough() {
       \[\frac47-\frac18-\frac78=\frac47-1=-\frac37.\]
       <h4>c) Đặt thừa số chung</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Cả hai tích có thừa số \(\frac{13}{25}\), còn \(39{,}1+60{,}9=100\). Đặt thừa số chung để tận dụng tổng tròn này.</p></div>
-      \[(-39{,}1-60{,}9)\cdot\frac{13}{25}=-100\cdot\frac{13}{25}=-52.\]
+      \[\begin{aligned}&(-39{,}1-60{,}9)\cdot\frac{13}{25}\\&=-100\cdot\frac{13}{25}\\&=-4\cdot13=-52.\end{aligned}\]
       <p>Kiểm tra dấu: tích thứ nhất âm, rồi còn trừ một tích dương, nên kết quả phải âm.</p>
       <h4>d) Tính trong dấu giá trị tuyệt đối trước</h4>
       <p>\(-\frac34+1=\frac14&gt;0\), vậy \(\left|-\frac34+1\right|=\frac14\). Ghép \(\frac14\) với \(\frac1{20}\) trước vì 20 chia hết cho 4:</p>
-      \[\frac14+\frac1{20}-\frac17=\frac3{10}-\frac17=\frac{21-10}{70}=\frac{11}{70}.\]
+      \[\begin{aligned}&\frac14+\frac1{20}-\frac17\\&=\frac{5+1}{20}-\frac17=\frac3{10}-\frac17\\&=\frac{21-10}{70}=\frac{11}{70}.\end{aligned}\]
     </section>
 
     <section>
@@ -107,7 +107,7 @@ function g7NgocThuyWalkthrough() {
         <li>Trừ \(c+a=5k\) khỏi tổng, còn \(b=k\).</li>
         <li>Trừ \(a+b=3k\) khỏi tổng, còn \(c=3k\).</li>
       </ul>
-      \[M=10\cdot2k+k-7\cdot3k+2017=(20+1-21)k+2017=2017.\]
+      \[\begin{aligned}M&=10\cdot2k+k-7\cdot3k+2017\\&=(20+1-21)k+2017\\&=0\cdot k+2017=2017.\end{aligned}\]
       <p>Vậy <strong>\(M=2017\)</strong>. Không cần tìm k: hệ số của k bằng 0. Thử với \(k=1\), bộ \((2,1,3)\) thỏa tỉ lệ và cho \(20+1-21+2017=2017\).</p>
     </section>
 
