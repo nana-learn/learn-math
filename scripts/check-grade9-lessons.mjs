@@ -131,6 +131,34 @@ function checkSolids(site,course) {
   assert.equal(cones.exercises[3].answer,2*3*7+3**2);
 }
 
+function checkInequalities(site,course) {
+  const {g9EquationModel,g9OrderModel,g9BoundModel}=vm.runInContext('({g9EquationModel,g9OrderModel,g9BoundModel})',site);
+  for(const n of [4,5,6]) {
+    const {body}=course.lessons.find(o=>o.num===n);
+    assert(body.includes(`data-g9-order="${n}"`) && body.includes('class="example worked-example"'));
+    assert(!body.includes('không còn gì để kết luận'));
+    assert.doesNotMatch(body,/<details\b[^>]*\bopen\b/);
+  }
+  for(let m=-3;m<=7;m++) {
+    const {root,svg}=g9EquationModel(m);
+    assert.equal(root===null,m===3);
+    if(root!==null) assert.equal((root-2)*(root+1)/(root-2),m);
+    assert.equal(svg.match(/<circle /g).length,m===3?1:2);
+  }
+  for(let i=-6;i<=6;i++) {
+    const {a,b,readout}=g9OrderModel(i/2);
+    assert.equal(b-a,7*i/2);
+    assert(readout.includes(a===b?'bằng':a<b?'nhỏ hơn':'lớn hơn'));
+  }
+  for(let i=-4;i<=10;i++) for(const strict of [true,false]) {
+    const {ok,svg}=g9BoundModel(i/2,strict);
+    assert.equal(ok,strict?i<4:i<=4);
+    assert.equal(svg.includes('fill="white"'),strict);
+  }
+  const b5=course.lessons.find(o=>o.num===5);
+  assert(b5.body.includes('a+3\\lt b+3\\lt b+5'));
+}
+
 function checkSystems(site,course) {
   const lesson=n=>course.lessons.find(o=>o.id===`c1-b${n}`);
   for(const [i,lab] of ['data-systems="fruit"','data-systems="lines"','data-journey="lesson3"'].entries()) {
@@ -190,6 +218,7 @@ export function checkGrade9Lessons(site) {
   const course=site.courseById('9');
   checkPractice(site,course);
   checkSystems(site,course);
+  checkInequalities(site,course);
   checkSolids(site,course);
   checkPolygons(site,course);
   const manager=vm.runInContext('AnimationManager',site);

@@ -689,12 +689,12 @@ const LESSONS = [
         <p><strong>Phương trình quy về phương trình bậc nhất một ẩn</strong> là phương trình chưa ở dạng \(ax + b = 0\) nhưng có thể đưa về dạng đó bằng biến đổi. Hai dạng hay gặp: phương trình tích \((ax+b)(cx+d)=0\) (bằng 0 khi một nhân tử bằng 0) và phương trình chứa ẩn ở mẫu, với <strong>điều kiện xác định</strong> là mọi mẫu đều khác 0.</p>
       </div>
 <div class="idea">
-        <p><strong>Vì sao tích bằng 0 thì một thừa số bằng 0?</strong> Nếu cả hai số đều khác 0, tích của chúng khác 0. Muốn tích bằng 0, ít nhất một thừa số phải bằng 0. Phương trình \((ax + b)(cx + d) = 0\) vì vậy tách thành hai phương trình bậc nhất: \(ax + b = 0\) hoặc \(cx + d = 0\). Lấy cả hai nghiệm, không bỏ nghiệm âm.</p>
+        <p><strong>Vì sao tích bằng 0 thì một thừa số bằng 0?</strong> Nếu cả hai số đều khác 0, tích của chúng khác 0. Muốn tích bằng 0, ít nhất một thừa số phải bằng 0. Khi a và c khác 0, phương trình \((ax + b)(cx + d) = 0\) tách thành hai phương trình bậc nhất: \(ax + b = 0\) hoặc \(cx + d = 0\). Gộp nghiệm của hai nhánh, nếu trùng nhau thì chỉ ghi một lần. Không bỏ nghiệm chỉ vì nó âm.</p>
       </div>
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
-          <li>Khử mẫu xong quên luôn ĐKXĐ — lấy \(x = 2\) làm nghiệm là sai (chính là Ví dụ 4).</li>
+          <li>Khử mẫu xong quên điều kiện xác định (ĐKXĐ). Ví dụ, nếu có mẫu x − 2 thì không bao giờ được nhận x = 2.</li>
           <li>Ghi ĐKXĐ dạng "x ≠ −1 hoặc x ≠ 2" — phải là <em>và</em>: \(x \neq -1\) và \(x \neq 2\).</li>
           <li>Chuyển vế quên đổi dấu: \(x^2 - x = -2x + 2\) phải thành \(x^2 - x + 2x - 2 = 0\).</li>
         </ul>
@@ -711,7 +711,7 @@ const LESSONS = [
         <p>Vậy \(x = -2\) hoặc \(x = 1\). Kiểm tra vào phương trình gốc. \(x = -2\): vế trái \(4 - (-2) = 6\), vế phải \(4 + 2 = 6\). \(x = 1\): hai vế đều bằng 0. Đúng cả hai.</p>
       </div>
       <div class="idea">
-        <p><strong>Ẩn ở mẫu là chuyện khác.</strong> Phân số chỉ có nghĩa khi mẫu khác 0. Điều kiện xác định phải viết <em>trước</em> khi khử mẫu, và phải là "và": mọi mẫu đều khác 0 cùng lúc. Viết "\(x \neq -1\) hoặc \(x \neq 2\)" là sai, vì câu đó gần như luôn đúng.</p>
+        <p><strong>Ẩn ở mẫu là chuyện khác.</strong> Phân số chỉ có nghĩa khi mẫu khác 0. Điều kiện xác định phải viết <em>trước</em> khi khử mẫu, và phải là "và": mọi mẫu đều khác 0 cùng lúc. Viết "\(x \neq -1\) hoặc \(x \neq 2\)" là sai, vì điều kiện dùng chữ “hoặc” ở đây đúng với mọi số thực, kể cả −1 và 2.</p>
         <p>Khử mẫu là nhân hai vế với một biểu thức chứa \(x\). Nếu biểu thức ấy bằng 0 tại một giá trị, phép nhân có thể biến một câu vô nghĩa thành một phương trình có nghiệm. Giá trị làm mẫu bằng 0 phải bị loại, dù nó lọt ra sau khi giải.</p>
       </div>
       <div class="example">
@@ -724,7 +724,7 @@ const LESSONS = [
       <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Vì sao phải loại \(x=2\) khi giải phương trình có ẩn ở mẫu, dù phép tính ra số 2? <em>— Vì \(x=2\) làm mẫu bằng 0, phương trình gốc mất nghĩa. Nghiệm giả phải bị loại; luôn đối chiếu với điều kiện xác định sau khi khử mẫu.</em></p>
-        <p>Điều kiện xác định viết dạng "\(x \neq -1\) hoặc \(x \neq 2\)" có đúng không? <em>— Không. Phải là "và": \(x \neq -1\) và \(x \neq 2\) cùng lúc. Viết "hoặc" gần như luôn đúng nên không chặn được giá trị nào.</em></p>
+        <p>Điều kiện xác định viết dạng "\(x \neq -1\) hoặc \(x \neq 2\)" có đúng không? <em>— Không. Phải là "và": \(x \neq -1\) và \(x \neq 2\) cùng lúc. Với x = −1 thì x ≠ 2 vẫn đúng, và ngược lại. Chữ “hoặc” không loại được số nào.</em></p>
       </details>
 <div class="example">
         <p><strong>Ví dụ làm chậm.</strong> Giải \((x - 4)(2x + 6) = 0\). Tích bằng 0 khi ít nhất một nhân tử bằng 0.</p>
@@ -732,14 +732,20 @@ const LESSONS = [
         <p>Kiểm tra. \(x = 4\): nhân tử thứ nhất bằng 0, tích bằng 0. \(x = -3\): nhân tử thứ hai bằng 0, tích bằng 0.</p>
         <p>Một phương trình có mẫu, làm đủ bốn bước: \(\dfrac{3}{x - 1} = 2\). Điều kiện xác định: \(x \neq 1\). Nhân hai vế với \(x - 1\): \(3 = 2(x - 1)\), \(x = \dfrac{5}{2}\). Giá trị này khác 1, nên nhận. Kiểm tra: \(\dfrac{3}{\frac{5}{2} - 1} = \dfrac{3}{\frac{3}{2}} = 2\).</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> \((x - 2)(x + 5) = 0\). Một thừa số bằng 0: \(x = 2\) hoặc \(x = -5\). Kiểm tra: cả hai làm tích bằng 0. Không bỏ nghiệm âm.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> \(\dfrac{2}{x - 1} = 4\). Điều kiện \(x \neq 1\). Nhân hai vế với \(x - 1\): \(2 = 4(x - 1)\), \(x = \dfrac{3}{2}\). \(\dfrac{3}{2} \neq 1\), nhận. Kiểm tra: \(\dfrac{2}{0{,}5} = 4\).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> \(\dfrac{5}{x - 2} = 1\). Điều kiện \(x \neq 2\). Nhân mẫu: \(5 = x - 2\), \(x = 7\). Kiểm tra \(\dfrac{5}{5} = 1\). Nếu phép tính ra \(x = 2\), phải loại: mẫu bằng 0, phương trình gốc không có nghĩa.</p>
+      <h2>Khử được thừa số, có khử được điều kiện không?</h2>
+      <p>Giữ biểu thức bên trái, thay số m ở vế phải:</p>
+      \[\frac{(x-2)(x+1)}{x-2}=m.\]
+      <p>Khi x ≠ 2, vế trái bằng x + 1. Đồ thị là đường thẳng màu xanh bỏ đi điểm (2; 3). Thử m = 2, 3 và 4. Đường ngang màu nâu có luôn cắt đồ thị ở một điểm được nhận không?</p>
+      ${g9InequalityLab(4)}
+      <p>Ứng viên x = m − 1 chỉ là nghiệm khi m khác 3. Với m = 3, điểm duy nhất có thể giao là điểm đã bỏ. Không thể thay x = 2 vào phân thức ban đầu vì 0/0 không có nghĩa.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Giải \(\dfrac{x^2-9}{x-3}=6\). Nếu thay vế phải bằng 5 thì kết quả thay đổi thế nào?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Ghi điều kiện rồi viết tử thành hiệu hai bình phương. Thử nghiệm vào mẫu gốc.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Với x ≠ 3, tử bằng (x − 3)(x + 3) nên vế trái rút gọn thành x + 3. Vế phải 6 cho x = 3, bị loại. Phương trình vô nghiệm.</p>
+          <p>Đổi vế phải thành 5 cho x = 2, hợp lệ. Thử lại (4 − 9)/(2 − 3) = 5. Chỉ đổi vế phải đã làm số nghiệm thay đổi.</p>
+        </details>
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Tích bằng 0 thì xét từng thừa số, kể cả nghiệm âm. Có mẫu thì viết điều kiện trước, giải xong loại giá trị làm mẫu bằng 0.</p></div>
       <div class="idea">
@@ -749,7 +755,7 @@ const LESSONS = [
         <p><strong>Luyện dạng sách bài tập.</strong> \((x-4)^2 - 9x^2 = 0\). Hiệu hai bình phương: \((x-4-3x)(x-4+3x)=0\), \((-2x-4)(4x-4)=0\). \(x=-2\) hoặc \(x=1\). Kiểm tra: cả hai đều không làm biểu thức gốc mất nghĩa.</p>
       </div>
 <div class="examq">
-        <p><strong>Trong đề vào 10 Hà Nội, 2024.</strong> Hệ</p>
+        <p><strong>Mở rộng · <a href="#/g/thi10/lesson/tv10-hn2024">Đề vào 10 Hà Nội 2024, III.1</a>.</strong> Hệ</p>
         \[
           \begin{cases} \sqrt{3x+1}+2y=4 \\ 3\sqrt{3x+1}-y=5. \end{cases}
         \]
@@ -801,7 +807,7 @@ const LESSONS = [
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
           <li>Nhân hai vế với số âm mà quên đổi chiều: từ \(a < b\) kết luận \(-3a < -3b\) là <strong>sai</strong>.</li>
-          <li>Cộng <em>hai số khác nhau</em> vào hai vế rồi bảo "giữ nguyên chiều" — chỉ đúng khi cộng <em>cùng một</em> số.</li>
+          <li>Cộng hai số khác nhau vào hai vế rồi mặc định giữ nguyên chiều. Lúc này cần so sánh hai số được cộng thêm hoặc xét hiệu mới.</li>
           <li>Với \(a < b\), kết luận \(-a < -b\): sai, vì \(-1\) là số âm (đúng là \(-a > -b\)).</li>
         </ul>
       </div>
@@ -811,8 +817,12 @@ const LESSONS = [
         <p>Nhân với số dương thì chiều giữ. Nhân với số âm thì chiều đổi: nếu \(a < b\) và \(c < 0\) thì \(ac > bc\). Nhân số âm là soi gương qua 0, trái thành phải.</p>
       </div>
       <div class="memory">
-        <p><strong>Cách nhớ.</strong> Cộng số nào, chiều hay giữ. Nhân dương giữ, nhân âm đổi. Chỉ được cộng <em>cùng một</em> số. Cộng 3 vào vế trái và 5 vào vế phải thì không còn gì để kết luận.</p>
+        <p><strong>Dùng hiệu để kiểm tra.</strong> Nếu a nhỏ hơn b thì b − a dương. Sau khi cùng nhân với k, hiệu mới bằng \(kb-ka=k(b-a)\), nên dấu của hiệu mới là dấu của k.</p>
       </div>
+      <h2>Điều gì xảy ra khi nhân với 0?</h2>
+      <p>Trục trên có chấm tròn tại −2 và ô vuông tại 5. Trục dưới cho hai tích sau khi cùng nhân với k. Thử k = 2, 0 rồi −2. Theo dõi hình tròn và hình vuông đổi chỗ.</p>
+      ${g9InequalityLab(5)}
+      <p>Khi k = 0, thông tin về thứ tự bị mất vì mọi số đều cho tích 0. Không thể đảo phép biến đổi bằng cách chia cho 0.</p>
       <div class="example">
         <p><strong>So hai phân số mà không cần quy đồng lớn.</strong> \(\dfrac{2024}{2023} = 1 + \dfrac{1}{2023} > 1\). \(\dfrac{2021}{2022} = 1 - \dfrac{1}{2022} < 1\). Một số đứng bên phải 1, một số đứng bên trái 1, nên số thứ nhất lớn hơn số thứ hai.</p>
       </div>
@@ -820,21 +830,25 @@ const LESSONS = [
       <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Từ \(a < b\), bạn viết \(-3a < -3b\). Đúng hay sai? <em>— Sai. Nhân cả hai vế với số âm \(-3\) phải đổi chiều: \(-3a > -3b\).</em></p>
-        <p>Cộng 3 vào vế trái và 5 vào vế phải của \(a < b\), kết luận được chiều không? <em>— Không. Chỉ được cộng cùng một số vào hai vế thì chiều mới giữ nguyên.</em></p>
+        <p>Cộng 3 vào vế trái và 5 vào vế phải của \(a\lt b\), kết luận được chiều không? <em>— Có. Ta có \(a+3\lt b+3\lt b+5\), nên \(a+3\lt b+5\). Vế vốn lớn hơn lại được cộng thêm nhiều hơn.</em></p>
       </details>
 <div class="example">
         <p><strong>Ví dụ làm chậm.</strong> Bắt đầu từ \(-3 < 1\). Trên trục số, \(-3\) đứng bên trái \(1\).</p>
         <p>Cộng 4 vào cả hai vế: \(1 < 5\). Chiều giữ, vì cả hai người đi cùng một đoạn.</p>
-        <p>Nhân hai vế với 2: \(-6 < 2\). Chiều vẫn giữ, vì 2 dương.</p>
+        <p>Quay lại \(-3\lt1\) rồi nhân cả hai vế với 2: \(-6\lt2\). Chiều vẫn giữ vì 2 dương.</p>
         <p>Nhân hai vế của \(-3 < 1\) với \(-2\): \(6 > -2\). Chiều đổi, vì nhân số âm là soi gương qua 0. Sau phép soi, 6 đứng bên phải \(-2\).</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> \(-4 < 1\). Cộng 6 vào hai vế: \(2 < 7\). Nhân với 3: \(-12 < 3\). Chiều giữ, vì 6 và 3 không làm đảo trái phải.</p>
-        <p>Nhân bất đẳng thức gốc với \(-1\): \(4 > -1\). Chiều đổi. Thử trên số: \(-4\) đứng bên trái 1; sau khi nhân \(-1\), 4 đứng bên phải \(-1\).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Biết \(a < b\). Bạn An viết \(-2a < -2b\). Sai. Nhân với \(-2\) phải đổi chiều: \(-2a > -2b\).</p>
-        <p>Thử \(a = 1\), \(b = 4\). \(-2 \cdot 1 = -2\), \(-2 \cdot 4 = -8\). \(-2\) đứng bên phải \(-8\), nên \(-2 > -8\), không phải nhỏ hơn.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: đổi chỗ hai số được cộng</h2>
+        <p>Biết \(a\lt b\). Lần này cộng 5 vào a, chỉ cộng 3 vào b. Phải chăng \(a+5\lt b+3\) luôn đúng?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Lấy vế phải mới trừ vế trái mới. Khoảng cách b − a thay đổi bao nhiêu?</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Hiệu mới là \((b+3)-(a+5)=b-a-2\). Ta cần biết b − a lớn hơn, bằng hay nhỏ hơn 2.</p>
+          <ul><li>a = 1, b = 4: 6 &lt; 7, thứ tự giữ nguyên.</li>
+          <li>a = 1, b = 3: hai bên đều bằng 6.</li>
+          <li>a = 1, b = 2: 6 > 5, thứ tự đảo ngược.</li></ul>
+          <p>Chỉ biết a nhỏ hơn b thì chưa đủ cho trường hợp này. Trái lại, nếu cộng 3 vào a và 5 vào b thì hiệu mới là b − a + 2, luôn dương.</p>
+        </details>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> \(-3 < 2\) và \(-4 < 1\). Nhân từng vế với nhau được \(12 < 2\), sai. Không được nhân hai bất đẳng thức khi chưa biết dấu. Cộng cùng một số, hoặc nhân cả hai vế với cùng một số, mới là quy tắc của bài này.</p>
@@ -942,11 +956,23 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Đưa về \(ax+b<0\). Nếu \(a>0\) thì \(x < -b/a\). Nếu \(a<0\) thì đổi chiều. Thử một điểm trong tập nghiệm.</p>
       </div>
-      <div class="example">
-        <p><strong>Luyện dạng sách bài tập.</strong> \(5-2x \geq 1\). \(-2x \geq -4\). Chia \(-2\), đổi chiều: \(x \leq 2\). Thử \(x=0\): \(5\geq 1\) đúng. Thử \(x=3\): \(5-6\geq 1\) sai.</p>
+      <h2>Khi nào lấy điểm biên?</h2>
+      <p>Với bất phương trình 5 − 2x ≥ 1, để x = 2 rồi đổi dấu ≥ thành >. Sau đó thử 1,5 và 2,5. Mũi tên nâu chỉ số đang thử; phần tô xanh kéo dài mãi về bên trái.</p>
+      ${g9InequalityLab(6)}
+      <p>Cả hai bất phương trình đều nhận các số nhỏ hơn 2. Chỉ có x = 2 làm hai vế bằng nhau, nên đây là điểm duy nhất thay đổi khi đổi dấu. Thanh trượt chỉ lấy một số ví dụ, không liệt kê hết nghiệm thực.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: cần ít nhất bao nhiêu tuần?</h2>
+        <p>Lan đã có 50 nghìn đồng. Cuối mỗi tuần Lan tiết kiệm thêm 35 nghìn đồng. Cần ít nhất bao nhiêu tuần để có đủ 300 nghìn đồng?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Viết tổng tiền sau n tuần. “Có đủ” cho phép bằng hoặc vượt mục tiêu. Số tuần phải là số nguyên không âm.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Tính theo nghìn đồng, cần \(50+35n\ge300\), tức \(n\ge250/35=50/7\). Số nguyên nhỏ nhất thỏa mãn là <strong>8 tuần</strong>.</p>
+          <p>Kiểm tra: 7 tuần có 295 nghìn, chưa đủ; 8 tuần có 330 nghìn, đã đủ. Mua vở trong giới hạn tiền thì chọn số nguyên phía dưới, còn ở đây phải đạt ngưỡng nên chọn số nguyên phía trên.</p>
+        </details>
       </div>
-<div class="examq">
-        <p><strong>Trong đề vào 10 Hà Nội.</strong> Sau khi rút gọn căn, ý cuối câu II là một bất phương trình. Năm 2025: tìm số nguyên dương \(x\) lớn nhất để \(\dfrac{A}{B}<\dfrac{1}{2}\). Năm 2024: tìm mọi \(x\) để \(A-B<0\). Phải xét dấu mẫu trước khi nhân hai vế. Kết quả còn phải nằm trong điều kiện của căn.</p>
+      <div class="examq">
+        <p><strong>Đề vào 10 Hà Nội · luyện sau chương căn thức.</strong> Phải xét dấu mẫu trước khi nhân hai vế và đối chiếu với điều kiện ban đầu.</p>
+        <ul><li><a href="#/g/thi10/lesson/tv10-hn2024">2024 · I.3</a>: tìm mọi x sao cho \(A-B\lt0\). Nếu tử bằng 0 thì có được nhận không?</li>
+        <li><a href="#/g/thi10/lesson/tv10-hn2025">2025 · II.3</a>: tìm số nguyên dương x lớn nhất sao cho \(A/B\lt1/2\). Kiểm tra cả giá trị biên và miền xác định.</li></ul>
       </div>
     `,
     exercises: [
