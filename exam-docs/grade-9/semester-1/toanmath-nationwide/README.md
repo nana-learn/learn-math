@@ -180,3 +180,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút; hai trang ảnh không ghi mã, không kèm đáp án. 991.152 byte, SHA-256 `e189dd7491783c51e90ed02a9bd4de8cfbf54415ece8c878274bec882395787d`. Không gộp với THCS Minh Khai (Thanh Hóa, #21). Phương án của câu I.11 nằm ở đầu trang 2.
 - Câu 13b: loại nghiệm làm mẫu bằng 0. Câu 15.2: loại x = 1 do mẫu và x = 4 do số chia bằng 0; 0 là số chính phương, nên nhận cả 0 và 16. Câu 17 yêu cầu vẽ hình và dùng π ≈ 3,14 (62,8 cm²), khác quy tắc làm tròn ở Đặng Tấn Tài (#37).
+
+### #40 · THCS Chu Văn An, phường Thanh Khê, Đà Nẵng
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-chu-van-an-da-nang.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-chu-van-an-da-nang.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-chu-van-an-da-nang).
+
+- Đề chính thức năm 2025–2026, 90 phút. Hai trang ảnh không có mã đề hoặc hướng dẫn chấm. 779.490 byte, SHA-256 `e7da90cb94c9e7fca5979926e70388ad83a2c42832a7a267fe71fe3ebae976f6`. Dùng đường dẫn riêng `chu-van-an-da-nang`, không thay đổi hai đề cùng tên ở Hà Nội và TP. Hồ Chí Minh.
+- A.9d là mệnh đề sai: tam giác vuông tại A; 0,6 là cos B, không phải số đo góc. Câu 11b phải kết luận P > 2 vì đề loại x = 1. Câu 12 hỏi sản lượng **năm nay**, không dừng ở nghiệm của hệ năm ngoái. Câu 13b dùng thứ tự P, Q, B trong hình.

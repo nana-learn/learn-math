@@ -25,6 +25,8 @@ export function checkCatalog(site, courses) {
     ['8', 'lê-quý-đôn 802', 'g8-gk1-2026-2027-le-quy-don-802'],
     ['9', 'Chu Văn An tphcm', 'g9-hk1-2025-2026-chu-van-an-tp-hcm'],
     ['9', 'chu van an ha noi', 'g9-hk1-2025-2026-chu-van-an'],
+    ['9', 'chu van an da nang', 'g9-hk1-2025-2026-chu-van-an-da-nang'],
+    ['9', 'minh khai thanh khe', 'g9-hk1-2025-2026-nguyen-thi-minh-khai'],
     ['9', 'dong 902 phuc', 'g9-hk1-2025-2026-phuc-dong-902'],
     ['9', 'dong giang 000', 'g9-hk1-2025-2026-dong-giang-000'],
     ['9', 'T9 – 01', 'g9-hk1-2025-2026-tran-quang-khai-t9-01'],
