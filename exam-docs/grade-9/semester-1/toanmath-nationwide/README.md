@@ -89,3 +89,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; một trang, sáu bài, không có mã hoặc hướng dẫn chấm. 501.344 byte; SHA-256 `e0ce8be63085279c119d0e8d0a0fd8fc53a1c64c1299b2700e24df0d53026ebb`.
 - Bài 5: giá bán cần đạt là 252.000 đồng. Mức niêm yết 336.000 đồng đòi hỏi tiếp tục bán bằng 3/4 giá niêm yết. Đề không nói rõ chính sách này có giữ nguyên ở lần định giá mới hay không.
+
+### #27 · THPT chuyên Trần Đại Nghĩa, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ky-1-toan-9-nam-2025-2026-truong-chuyen-tran-dai-nghia-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-hoc-ky-1-toan-9-nam-2025-2026-truong-chuyen-tran-dai-nghia-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-tran-dai-nghia).
+
+- Kiểm tra ngày 26/12/2025, 90 phút. PDF có 10 trang vật lý nhưng chỉ **trang 1** là đề trường. Trang 2–10 là lời giải tham khảo ghi tên Mai Thành Luân (đánh số riêng 1/9–9/9), không phải bản chấm chính thức. Liên kết đối chiếu mở ở `#page=2`.
+- 551.212 byte, SHA-256 `58f5fef7091af650970b96b01eee77271d1afbe8da2a4076ace68c20e645a486`. Lời giải trên web được viết riêng; ý 5b dùng trung điểm dây DE và hiệu hai bình phương, không cần giả định thứ tự điểm khi đọc hình.

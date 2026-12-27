@@ -66,6 +66,8 @@
     { slug: "le-quy-don", school: "THCS Lê Quý Đôn", place: "Xuân Hòa, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_LE_QUY_DON },
     { slug: "doan-thi-diem", school: "THCS Đoàn Thị Điểm", place: "Nhiêu Lộc, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_DOAN_THI_DIEM },
     { slug: "kim-dong", school: "THCS Kim Đồng", place: "An Đông, TP. Hồ Chí Minh", pages: [1], guide: G9_KIM_DONG },
+    { slug: "tran-dai-nghia", school: "THPT chuyên Trần Đại Nghĩa", place: "TP. Hồ Chí Minh", pages: [1], key: 2, guide: G9_TRAN_DAI_NGHIA,
+      reference: "Trang 2–10 của PDF là lời giải tham khảo ghi tên Mai Thành Luân, không phải hướng dẫn chấm chính thức của trường." },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -115,6 +117,7 @@
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
       ...(paper.guide ? studyPaper(paper,id) : { walkthrough: paper.walkthrough, body: '' }),
       solutionPDF: key ? `${pdf}#page=${key}` : null,
+      ...(paper.reference ? { solutionPDFNote: paper.reference, solutionPDFLabel: `Xem lời giải tham khảo · trang ${key}` } : {}),
       exercises: [],
     });
   }

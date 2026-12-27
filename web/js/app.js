@@ -660,7 +660,7 @@ function examSolutionBlock(lesson) {
   return `<details class="check exam-solution"><summary>${escapeHtml(heading)}</summary>
     ${content}
     ${lesson.solutionPDFNote ? `<p class="note">${escapeHtml(lesson.solutionPDFNote)}</p>` : ""}
-    ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: "Đối chiếu với đáp án trong PDF" }]) : ""}
+    ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: lesson.solutionPDFLabel || lesson.solutionPDFHeading || "Đối chiếu với đáp án trong PDF" }]) : ""}
   </details>`;
 }
 

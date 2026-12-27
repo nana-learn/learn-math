@@ -4,6 +4,25 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkTranDaiNghia(html) {
+  for (const result of ['1-2\\sqrt3','-\\frac{\\sqrt x}3','x\\le20/13','42 học sinh','44 học sinh',
+    '308 m²','2.584 m','152 cm²','Mai Thành Luân','Xem lời giải tham khảo · trang 2']) assert(html.includes(result),result);
+  const [,mountain,a,b,c]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const near=(u,v)=>assert(Math.abs(u-v)<1e-8,`${u} ≠ ${v}`);
+  const height=dist(mountain.C,mountain.D);
+  assert.equal(Math.round(height*550/dist(mountain.A,mountain.B)),2584);
+  for (const [pt,deg] of [[mountain.A,33],[mountain.B,37]]) near(Math.atan(height/dist(pt,mountain.C))*180/Math.PI,deg);
+  near(a.A[0],a.H[0]);
+  near(dist(b.N,b.D),dist(b.N,b.E));
+  const product=dist(b.M,b.D)*dist(b.M,b.E);
+  near(product,dist(b.M,b.B)*dist(b.M,b.C));
+  near(product,dist(b.O,b.M)**2-dist(b.O,b.B)**2);
+  near(dist(c.A,c.B),2*dist(c.A,c.D));
+  near(dist(c.A,c.C),2*dist(c.A,c.E));
+  assert(dist(c.A,c.B)<dist(c.A,c.C));
+}
+
 function checkKimDong(html) {
   for (const result of ['\\boxed{0}','-\\sqrt5','x &gt; 2','76 m','50 ngày','0,2','1,14 cm²',
     '252.000 đồng','336.000 đồng','3\\sqrt{21}']) assert(html.includes(result),result);
@@ -249,7 +268,7 @@ export function checkGrade9(site,web) {
     if (fields[2]==='pdf' && !sources.has(fields[8])) sources.set(fields[8],fields);
   }
   let count=0;
-  for (const [ordinal,slug,marks,labels,verify,suffix=''] of [
+  for (const [ordinal,slug,marks,labels,verify,suffix='',scanPages,key] of [
     [17,'hoang-hoa-tham',[1.75,1.75,1,1,1,3,.5],'1a 1b 2a 2b 2c 3 4 5a 5b 6a 6b 6c 7',checkHoangHoaTham],
     [18,'phan-boi-chau',[2.5,1,2,.75,1,2.75],'1a 1b 2 3a 3b 4 5 6a 6b 6c',checkPhanBoiChau,'-1'],
     [19,'dang-tran-con',[2,1.75,1,.75,1,.5,3],'1a 1b 2a 2b 3 4 5a 5b 6 7a 7b 7c',checkDangTranCon],
@@ -260,14 +279,18 @@ export function checkGrade9(site,web) {
     [24,'le-quy-don',[2,1.25,1.5,1,1,1,2.25],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.1c II.2a II.2b II.2c II.3 II.4a II.4b II.5a II.5b II.6a II.6b II.6c',checkLeQuyDon],
     [25,'doan-thi-diem',[2,1,2,1,.5,1,2.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.2a II.2b II.2c II.2d II.3a II.3b II.4 II.5 II.6a II.6b II.6c',checkDoanThiDiem],
     [26,'kim-dong',[2,3,1,1,.5,2.5],'1a 1b 2a 2b 2c 3 4a 4b 5 6a 6b 6c',checkKimDong],
+    [27,'tran-dai-nghia',[2,1,2,2,3],'1a 1b 2 3 4a 4b 5a 5b 5c',checkTranDaiNghia,'',[1],2],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
     const paper=papers.find(p=>p.id===`g9-hk1-${year}-${slug}${suffix}`);
     const prefix=`de/hk1-toan9-${year}/${slug}`;
-    assert.deepEqual([...paper.pages],Array.from({length:+pages},(_,i)=>`${prefix}-${i+1}.jpg`));
-    assert.equal(paper.files[0].href,`${prefix}.pdf#page=1`);
-    assert.equal(paper.solutionPDF,null,'No published marking guide in this PDF');
+    const scans=scanPages??Array.from({length:+pages},(_,i)=>i+1);
+    assert(scans.every(n=>n>0 && n<=+pages));
+    if (key) assert(!scans.includes(key) && key<=+pages);
+    assert.deepEqual([...paper.pages],scans.map(n=>`${prefix}-${n}.jpg`));
+    assert.equal(paper.files[0].href,`${prefix}.pdf#page=${scans[0]}`);
+    assert.equal(paper.solutionPDF,key?`${prefix}.pdf#page=${key}`:null,`${slug}: guide page`);
     const pdf=readFileSync(new URL(`${prefix}.pdf`,web));
     assert.equal(pdf.length,+bytes);
     assert.equal(createHash('sha256').update(pdf).digest('hex'),digest);
