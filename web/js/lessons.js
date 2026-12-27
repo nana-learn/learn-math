@@ -145,10 +145,10 @@ const LESSONS = [
     num: 1,
     chapter: 1,
     title: "Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn",
-    summary: "Một điều kiện cho hai số thì còn vô số cặp nghiệm, vẽ thành một đường thẳng. Hệ là hai điều kiện cùng lúc.",
+    summary: "Mỗi phương trình bậc nhất hai ẩn biểu diễn một đường thẳng. Nghiệm của hệ là điểm chung của hai đường.",
     body: String.raw`
       <p><strong>Vì sao cần hai ẩn?</strong> Phương trình một ẩn như \(2x + 5 = 11\) thường khoá chết một số: chỉ có \(x = 3\) làm hai vế bằng nhau. Nhiều bài toán không như thế. Có <em>hai</em> số chưa biết, mà ta mới biết <em>một</em> mối liên hệ giữa chúng.</p>
-      <p>Mai mua quýt và cam. Quýt 15 nghìn một quả, cam 20 nghìn một quả, trả đúng 90 nghìn. Gọi \(x\) là số quýt, \(y\) là số cam. Câu chuyện tiền chỉ cho một hệ thức:</p>
+      <p>Mai chọn mua quýt hoặc cam, có thể mua cả hai loại. Quýt 15 nghìn một quả, cam 20 nghìn một quả, trả đúng 90 nghìn. Gọi \(x\) là số quýt, \(y\) là số cam. Câu chuyện tiền chỉ cho một hệ thức:</p>
       \[
         15x + 20y = 90.
       \]
@@ -170,7 +170,7 @@ const LESSONS = [
           <li>Cặp đúng với phương trình thứ nhất đã gọi là nghiệm của hệ. Phải kiểm tra nốt phương trình thứ hai.</li>
         </ul>
       </div>
-      <p>Điểm cần nắm trước định nghĩa: <strong>một phương trình hai ẩn không khoá cả hai số</strong>. Ta được chọn một số, số kia bị kéo theo. Đổi số đã chọn thì được nghiệm khác. Vì vậy thường có vô số nghiệm. Đừng đi tìm "một nghiệm duy nhất" như với phương trình một ẩn.</p>
+      <p>Trên tập số thực, <strong>một phương trình bậc nhất hai ẩn luôn có vô số cặp nghiệm</strong>. Nếu y có hệ số khác 0, ta chọn x rồi tính y. Nếu hệ số của y bằng 0, phương trình xác định x và ta chọn y tùy ý. Khi đếm trái cây, chỉ các cặp số nguyên không âm mới dùng được.</p>
       <div class="definition">
         <p><strong>Phương trình bậc nhất hai ẩn</strong> \(x\) và \(y\) là hệ thức dạng</p>
         \[
@@ -192,7 +192,7 @@ const LESSONS = [
       </div>
       <div class="example">
         <p><strong>Làm với</strong> \(x + 2y = 3\). Câu này nói: lấy \(x\), cộng thêm gấp đôi \(y\), phải ra 3.</p>
-        <table>
+        <table class="dispersion">
           <tr><th>Chọn</th><th>Phương trình còn lại</th><th>Cặp nghiệm</th></tr>
           <tr><td>\(y = 0\)</td><td>\(x = 3\)</td><td>\((3;\ 0)\)</td></tr>
           <tr><td>\(y = 1\)</td><td>\(x + 2 = 3\)</td><td>\((1;\ 1)\)</td></tr>
@@ -201,52 +201,7 @@ const LESSONS = [
         </table>
         <p>Bốn cặp đều đúng. Không cặp nào "đúng hơn" cặp kia.</p>
       </div>
-      <figure class="figure">
-        <figure class="figure" data-animation="c4-b12">
-        <figure class="figure" data-animation="c5-b14">
-        <figure class="figure" data-animation="c5-b15">
-        <figure class="figure" data-animation="c5-b17">
-        <figure class="figure" data-animation="c6-b19">
-        <figure class="figure" data-animation="c6-b20">
-        <figure class="figure" data-animation="c6-b21">
-        <figure class="figure" data-animation="c8-b25">
-        <figure class="figure" data-animation="c8-b26">
-        <figure class="figure" data-animation="c1-b2">
-        <figure class="figure" data-animation="c1-b3">
-        <figure class="figure" data-animation="c3-b8">
-        <figure class="figure" data-animation="c3-b9">
-        <figure class="figure" data-animation="c3-b10">
-        <figure class="figure" data-animation="c7-b23">
-        <figure class="figure" data-animation="c7-b24">
-        <svg viewBox="0 0 320 200" role="img" aria-label="Tập nghiệm của x + 2y = 3 là một đường thẳng">
-          <line x1="22" y1="124" x2="306" y2="124" stroke="#BBBBBB" stroke-width="1.5"/>
-          <line x1="100" y1="16" x2="100" y2="186" stroke="#BBBBBB" stroke-width="1.5"/>
-          <g stroke="#BBBBBB" stroke-width="1.2">
-            <line x1="64" y1="120" x2="64" y2="128"/>
-            <line x1="136" y1="120" x2="136" y2="128"/>
-            <line x1="172" y1="120" x2="172" y2="128"/>
-            <line x1="208" y1="120" x2="208" y2="128"/>
-            <line x1="96" y1="88" x2="104" y2="88"/>
-            <line x1="96" y1="52" x2="104" y2="52"/>
-          </g>
-          <g font-size="11">
-            <text x="64" y="140" text-anchor="middle">-1</text>
-            <text x="136" y="140" text-anchor="middle">1</text>
-            <text x="172" y="140" text-anchor="middle">2</text>
-            <text x="208" y="140" text-anchor="middle">3</text>
-            <text x="90" y="92" text-anchor="end">1</text>
-            <text x="108" y="56">2</text>
-          </g>
-          <line x1="40" y1="40" x2="280" y2="160" stroke="#58C4DD" stroke-width="2"/>
-          <circle cx="64" cy="52" r="4.5" fill="#FC6255"/>
-          <text x="56" y="70" font-size="13" text-anchor="end">(-1; 2)</text>
-          <circle cx="136" cy="88" r="4.5" fill="#58C4DD"/>
-          <text x="146" y="78" font-size="13">(1; 1)</text>
-          <text x="294" y="116" font-size="12">x</text>
-          <text x="108" y="24" font-size="12">y</text>
-        </svg>
-        <figcaption>\((-1;\ 2)\) và \((1;\ 1)\) đều thoả \(x + 2y = 3\). Đường thẳng còn cắt trục \(x\) tại \((3;\ 0)\).</figcaption>
-      </figure>
+      ${g9LessonFigure(1)}
       <p>Vì sao là đường thẳng, không phải đường cong? Giải \(y\) theo \(x\): \(2y = 3 - x\), nên \(y = -\dfrac{1}{2}x + \dfrac{3}{2}\). Mỗi lần \(x\) tăng 2, \(y\) giảm đúng 1. Mức đổi không đổi, nên các điểm nằm thẳng hàng. Mọi nghiệm là một điểm trên đường đó; mọi điểm trên đường đó là một nghiệm.</p>
             <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Sách bài tập mở đầu bằng kiểm tra một cặp có phải nghiệm không, rồi mới vẽ đường thẳng. Làm hai việc ấy trước khi nghĩ tới hệ. Một phương trình hai ẩn: vô số nghiệm, hình là một đường. Hệ: nghiệm là giao hai đường — một điểm, không điểm, hoặc trùng nhau cả đường.</p>
@@ -304,7 +259,7 @@ const LESSONS = [
       <div class="memory">
         <p><strong>Bốn câu mang theo.</strong></p>
         <ul>
-          <li>Một phương trình hai ẩn là một điều kiện: thường vô số cặp, vẽ thành một đường thẳng.</li>
+          <li>Một phương trình bậc nhất hai ẩn có vô số cặp nghiệm thực, biểu diễn thành một đường thẳng.</li>
           <li>Nghiệm luôn là cặp \((x;\ y)\), không phải hai số viết rời.</li>
           <li>Kiểm tra: thế cả hai số. Tìm thêm nghiệm: chọn một ẩn, giải ẩn kia.</li>
           <li>Hệ là hai điều kiện cùng lúc. Đúng một phương trình chưa đủ.</li>
@@ -334,20 +289,7 @@ const LESSONS = [
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> \(x + y = 6\) có nghiệm \((1;\ 5)\). Dừng ở đó thì sai. \((2;\ 4)\) và \((0;\ 6)\) cũng đúng. Một phương trình hai ẩn không có một nghiệm duy nhất.</p>
       </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Một điều kiện, vô số cặp. Hệ là hai điều kiện. Đúng một phương trình chưa đủ để là nghiệm của hệ.</p></div>
-
-      <figure class="figure" data-animation="c1-b1">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Phương trình và hệ hai phương trình bậc nhất hai ẩn">
-          <line x1="100" y1="100" x2="260" y2="100" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="180" y1="30" x2="180" y2="170" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <text x="100" y="100" font-size="12" fill="#58C4DD">2x + y = 3</text>
-          <text x="100" y="120" font-size="12" fill="#58C4DD">x - y = 1</text>
-          <text x="260" y="95" font-size="11" fill="#83C167">x</text>
-          <text x="170" y="25" font-size="11" fill="#83C167">y</text>
-          <text x="180" y="20" font-size="11" fill="#9A72AC">Hệ phương trình bậc nhất 2 ẩn</text>
-          <text x="180" y="40" font-size="10" fill="#58C4DD">Dạng: ax + by = c, a'x + b'y = c'</text>
-        </svg>
-      </figure>
+      <div class="memory"><p><strong>Nhìn lại.</strong> Một phương trình bậc nhất hai ẩn cho vô số cặp nghiệm thực. Muốn là nghiệm của hệ, một cặp phải thỏa cả hai phương trình.</p></div>
     `,
     exercises: [
       {
@@ -383,11 +325,11 @@ const LESSONS = [
       },
       {
         type: "mc",
-        prompt: "Trên mặt phẳng toạ độ, tập nghiệm của một phương trình bậc nhất hai ẩn thường là:",
+        prompt: "Trên mặt phẳng toạ độ, tập nghiệm của một phương trình bậc nhất hai ẩn là:",
         choices: ["Một điểm", "Một đường thẳng", "Một nửa mặt phẳng", "Một đường tròn"],
         correct: 1,
         hint: "Chọn một ẩn tự do, ẩn kia bị kéo theo với mức đổi không đổi.",
-        explain: "Mỗi nghiệm là một điểm, và các điểm ấy nằm trên một đường thẳng. Một điểm mới là nghiệm của cả hệ, khi có thêm điều kiện thứ hai.",
+        explain: "Nếu b khác 0, đồ thị là đường thẳng y = (c − ax)/b. Nếu b = 0 thì a khác 0, ta có đường thẳng đứng x = c/a.",
       },
       {
         type: "mc",
@@ -395,7 +337,7 @@ const LESSONS = [
         choices: [String.raw`\((4;\ 1)\)`, String.raw`\((2;\ 3)\)`, String.raw`\((3;\ 2)\)`, String.raw`\((5;\ 0)\)`],
         correct: 2,
         hint: "Phải đúng cả hai phương trình, không chỉ phương trình tổng.",
-        explain: String.raw`\((3;\ 2)\): \(3 + 2 = 5\) và \(3 - 2 = 1\). \((4;\ 1)\) và \((2;\ 3)\) đúng tổng nhưng sai hiệu. \((5;\ 0)\) sai cả hai.`,
+        explain: String.raw`\((3;\ 2)\): \(3 + 2 = 5\) và \(3 - 2 = 1\). Ba cặp còn lại đều có tổng 5 nhưng hiệu lần lượt là 3, −1 và 5, không phải 1.`,
       },
       { type: "mc", prompt: "Phương trình 2x + 3y = 6 có bao nhiêu nghiệm thực?", choices: ["Một","Hai","Vô số","Không có"], correct: 2, hint: "Một phương trình hai ẩn.", explain: "Vô số cặp, nằm trên một đường thẳng." },
       { type: "num", prompt: "x + y = 5. Khi x = 2, y bằng bao nhiêu?", answer: 3, hint: "Thế x = 2.", explain: "y = 3. Cặp (2; 3) là một nghiệm." },
@@ -439,6 +381,7 @@ const LESSONS = [
         <p>Kéo \(y\) theo: \(y = 2 \cdot 2 - 3 = 1\). Cặp ứng viên là \((2;\ 1)\).</p>
         <p>Kiểm tra cả hai phương trình gốc. Thứ nhất: \(2 \cdot 2 - 1 = 3\), đúng. Thứ hai: \(2 + 2 \cdot 1 = 4\), đúng. Vậy nghiệm của hệ là \((2;\ 1)\).</p>
       </div>
+      ${g9LessonFigure(2)}
       <div class="definition">
         <p><strong>Phương pháp cộng đại số.</strong> Hai câu đều đúng với cùng một cặp, nên cộng từng vế — hoặc trừ từng vế — vẫn được một câu đúng. Nếu hệ số của một ẩn bằng nhau hoặc đối nhau, ẩn đó biến mất, còn một phương trình một ẩn.</p>
         <p>Nếu hệ số chưa bằng nhau và chưa đối nhau, nhân cả một phương trình với một số khác 0 trước. Nhân như vậy không đổi tập nghiệm của phương trình đó, cùng lí do bài trước chia hoá đơn của Mai cho 5. Chọn số nhân sao cho một ẩn có hệ số đối nhau, rồi cộng.</p>
@@ -447,7 +390,7 @@ const LESSONS = [
         <p><strong>Hệ số đã đối nhau.</strong> Giải \(\begin{cases} -2x + 5y = 12 \\ 2x + 3y = 4. \end{cases}\)</p>
         <p>Hệ số của \(x\) là \(-2\) và \(2\). Cộng từng vế:</p>
         \[
-          (-2x + 2x) + (5y + 3y) = 12 + 4, \quad 8y = 16, \quad y = 2.
+          \begin{aligned}-2x+2x&=0,\\5y+3y&=12+4,\\8y&=16,\\y&=2.\end{aligned}
         \]
         <p>Thế \(y = 2\) vào phương trình thứ hai: \(2x + 6 = 4\), \(2x = -2\), \(x = -1\). Cặp \((-1;\ 2)\).</p>
         <p>Kiểm tra. Thứ nhất: \(-2 \cdot (-1) + 5 \cdot 2 = 12\). Thứ hai: \(2 \cdot (-1) + 3 \cdot 2 = 4\). Đúng.</p>
@@ -532,28 +475,13 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội.</strong> Khi đề đã cho sẵn hệ, việc còn lại là giải. Năm 2024 cho hệ có \(\sqrt{3x+1}\) ở cả hai phương trình. Đặt ẩn phụ rồi cộng hoặc thế, như bài này. Năm 2026, sau khi lập xong, hệ hoa hồng và hoa cúc cũng giải bằng cộng đại số: \(x+y=25\), \(8x+6y=180\).</p>
       </div>
-      
-        <svg viewBox="0 0 360 210" role="img" aria-label="Giải hệ hai phương trình bậc nhất hai ẩn">
-          <line x1="100" y1="100" x2="260" y2="100" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="180" y1="30" x2="180" y2="170" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="80" y1="150" x2="280" y2="50" stroke="#58C4DD" stroke-width="2"/>
-          <line x1="80" y1="50" x2="280" y2="150" stroke="#FC6255" stroke-width="2"/>
-          <circle cx="180" cy="100" r="2.5" fill="#9A72AC"/>
-          <text x="170" y="90" font-size="11" fill="#9A72AC">O</text>
-          <text x="180" y="20" font-size="11" fill="#83C167">x</text>
-          <text x="170" y="185" font-size="11" fill="#83C167">y</text>
-          <text x="180" y="130" font-size="11" fill="#FC6255">d₁: 2x + y = 3</text>
-          <text x="180" y="150" font-size="11" fill="#58C4DD">d₂: x - y = 1</text>
-          <text x="180" y="40" font-size="11" fill="#9A72AC">Giao điểm (2, 1) là nghiệm</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
         type: "text",
-        prompt: String.raw`Nghiệm của \(\begin{cases} x+y=10 \\ x-y=2 \end{cases}\) là cặp (x; y). Viết dạng 6;4`,
+        prompt: String.raw`Nghiệm của \(\begin{cases} x+y=10 \\ x-y=2 \end{cases}\) là cặp (x; y). Nhập x trước, rồi dấu chấm phẩy và y.`,
         accept: ["6;4", "6; 4", "(6;4)", "(6; 4)"],
-        hint: "Hệ số của y đối nhau: cộng từng vế để triệt tiêu y, rồi tìm nốt x.",
+        hint: "Cộng hai phương trình để triệt tiêu y và tìm x. Thế x vào dòng đầu để tìm y.",
         explain: String.raw`Cộng từng vế: \(2x = 12\), nên \(x = 6\). Thế vào \(x + y = 10\): \(y = 4\). Cặp \((6;\ 4)\). Kiểm tra: \(6 + 4 = 10\), \(6 - 4 = 2\).`,
       },
       {
@@ -626,6 +554,7 @@ const LESSONS = [
         <p>Câu thứ nhất là số con. Câu thứ hai là số chân. Rút \(y = 10 - x\), thế vào câu chân: \(2x + 4(10 - x) = 28\), tức \(2x + 40 - 4x = 28\), \(-2x = -12\), \(x = 6\). Vậy \(y = 4\).</p>
         <p>Kiểm tra điều kiện: 6 và 4 đều là số tự nhiên. Kiểm tra đề: \(6 + 4 = 10\) con, \(2 \cdot 6 + 4 \cdot 4 = 28\) chân. Đáp số: 6 gà và 4 thỏ.</p>
       </div>
+      ${g9LessonFigure(3)}
       <div class="memory">
         <p><strong>Cách đọc đề.</strong> Một câu về "bao nhiêu con, bao nhiêu người, tổng hai số" thường là phương trình không nhân. Một câu về "bao nhiêu chân, bao nhiêu tiền, bao nhiêu kilôgam" thường nhân mỗi ẩn với một đơn giá rồi cộng. Đừng trộn hai câu ấy vào một phương trình.</p>
       </div>
@@ -644,7 +573,7 @@ const LESSONS = [
       
       <details class="check">
         <summary>Tự kiểm tra</summary>
-        <p>Vì sao bài gà và thỏ cần hai phương trình, không viết một phương trình \(2x + 4y + x + y = 38\)? <em>— Gộp như vậy mất một điều kiện. \(3x + 5y = 38\) có vô số cặp; đề cho hai câu riêng, phải giữ hai phương trình.</em></p>
+        <p>Vì sao không thay cả hệ bằng \(3x+5y=38\)? Phép cộng chỉ cho một điều kiện cần. Chẳng hạn 1 gà và 7 thỏ cho \(3+5\cdot7=38\) nhưng chỉ có 8 con với 30 chân. Trên tập số thực có vô số nghiệm; nếu đếm con vật thì chỉ có ba cặp (1; 7), (6; 4) và (11; 1), và chỉ (6; 4) thỏa cả hai dòng ban đầu.</p>
       </details>
       <div class="example">
         <p><strong>Ví dụ làm chậm.</strong> Hai số có tổng 15 và hiệu 3. Tìm số lớn.</p>
@@ -671,19 +600,6 @@ const LESSONS = [
         <p><strong>Trong đề vào 10 Hà Nội, câu III.2.</strong> Năm 2026: mua 25 bông hoa hồng và cúc hết 180 nghìn đồng. Hồng 8 nghìn một bông, cúc 6 nghìn. Hỏi mỗi loại bao nhiêu. Hai câu trong đề là hai phương trình. Gọi \(x, y\), ghi điều kiện nguyên dương, giải, rồi kiểm tra.</p>
         <p>Năm 2025 cùng dạng: ba lô và máy tính niêm yết tổng 885 nghìn đồng, giảm 20% và 25%, trả 682 nghìn đồng. Vẫn là một hệ hai ẩn, không phải một phương trình.</p>
       </div>
-      
-      
-        <svg viewBox="0 0 360 210" role="img" aria-label="Giải bài toán bằng cách lập hệ phương trình">
-          <text x="180" y="60" font-size="12" fill="#83C167" text-anchor="middle">Bài toán: Hai người làm chung công việc</text>
-          <text x="180" y="80" font-size="11" fill="#58C4DD" text-anchor="middle">Gọi: x = thời gian người 1 làm một mình</text>
-          <text x="180" y="100" font-size="11" fill="#58C4DD" text-anchor="middle">y = thời gian người 2 làm một mình</text>
-          <text x="180" y="120" font-size="11" fill="#FC6255" text-anchor="middle">1/x + 1/y = 1/6 (cùng làm)</text>
-          <text x="180" y="140" font-size="11" fill="#FC6255" text-anchor="middle">1/x = 1/12 (người 1 làm một mình)</text>
-          <text x="180" y="160" font-size="11" fill="#9A72AC" text-anchor="middle">Hệ phương trình: giải tìm x, y</text>
-          <line x1="80" y1="170" x2="280" y2="170" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="80" y1="40" x2="80" y2="170" stroke="#DDDDDD" stroke-width="1.5"/>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -703,7 +619,7 @@ const LESSONS = [
       },
       {
         type: "text",
-        prompt: "Hai số có tổng 20 và hiệu 4. Viết hai số (số nhỏ trước), dạng 8;12",
+        prompt: "Hai số có tổng 20 và hiệu 4. Nhập số nhỏ trước, ngăn cách hai số bằng dấu chấm phẩy.",
         accept: ["8;12", "8; 12", "(8;12)", "(8; 12)"],
         hint: "Gọi số nhỏ là x, số lớn là y: x + y = 20 và y − x = 4.",
         explain: String.raw`\(x + y = 20\), \(y - x = 4\). Cộng: \(2y = 24\), \(y = 12\), \(x = 8\).`,
@@ -756,6 +672,7 @@ const LESSONS = [
         <p>Trường hợp 1: \(2x + 1 = 0\), \(x = -\dfrac{1}{2}\). Trường hợp 2: \(3x - 1 = 0\), \(x = \dfrac{1}{3}\).</p>
         <p>Kiểm tra. Với \(x = -\dfrac{1}{2}\), thừa số thứ nhất bằng 0 nên tích bằng 0. Với \(x = \dfrac{1}{3}\), thừa số thứ hai bằng 0. Cả hai đều là nghiệm.</p>
       </div>
+      ${g9LessonFigure(4)}
       <div class="example">
         <p><strong>Khi đề chưa viết sẵn dạng tích.</strong> Giải \(x^2 - x = -2x + 2\).</p>
         <p>Chuyển hết sang một vế, nhớ đổi dấu: \(x^2 - x + 2x - 2 = 0\), tức \(x^2 + x - 2 = 0\). Nhóm: \(x(x - 1) + 2(x - 1) = 0\), nên \((x + 2)(x - 1) = 0\).</p>
@@ -794,7 +711,7 @@ const LESSONS = [
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Tích bằng 0 thì xét từng thừa số, kể cả nghiệm âm. Có mẫu thì viết điều kiện trước, giải xong loại giá trị làm mẫu bằng 0.</p></div>
       <div class="idea">
-        <p><strong>Kĩ năng cần luyện.</strong> Tích bằng 0 thì từng thừa số bằng 0. Phương trình có mẫu: điều kiện trước, khử mẫu, đối chiếu sau. Sai lầm hay gặp: nhận nghiệm làm mẫu bằng 0.</p>
+        <p><strong>Kĩ năng cần luyện.</strong> Tích bằng 0 thì ít nhất một thừa số bằng 0, không nhất thiết cả hai. Phương trình có mẫu: điều kiện trước, khử mẫu, đối chiếu sau. Sai lầm hay gặp: nhận nghiệm làm mẫu bằng 0.</p>
       </div>
       <div class="example">
         <p><strong>Luyện dạng sách bài tập.</strong> \((x-4)^2 - 9x^2 = 0\). Hiệu hai bình phương: \((x-4-3x)(x-4+3x)=0\), \((-2x-4)(4x-4)=0\). \(x=-2\) hoặc \(x=1\). Kiểm tra: cả hai đều không làm biểu thức gốc mất nghĩa.</p>
@@ -806,20 +723,6 @@ const LESSONS = [
         \]
         <p>Đặt \(t=\sqrt{3x+1}\), \(t\geq 0\). Hệ trở thành bậc nhất theo \(t\) và \(y\). Giải ra \(t\), rồi bình phương để tìm \(x\). Đó là quy về phương trình bậc nhất, không giải căn trực tiếp.</p>
       </div>
-      
-      <figure class="figure" data-animation="c2-b4">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Phương trình quy về phương trình bậc nhất một ẩn">
-          <line x1="100" y1="100" x2="260" y2="100" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="180" y1="30" x2="180" y2="170" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <text x="100" y="100" font-size="12" fill="#58C4DD">ax + b = 0 (a ≠ 0)</text>
-          <text x="100" y="120" font-size="12" fill="#58C4DD">x = -b/a</text>
-          <text x="260" y="95" font-size="11" fill="#83C167">x</text>
-          <text x="170" y="25" font-size="11" fill="#83C167">y</text>
-          <text x="180" y="20" font-size="11" fill="#9A72AC">Phương trình bậc nhất một ẩn</text>
-          <text x="180" y="40" font-size="10" fill="#58C4DD">Quy tắc: chuyển vế - đổi dấu</text>
-          <text x="180" y="60" font-size="10" fill="#58C4DD">Quy tắc: nhân/chia cả hai vế</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -857,34 +760,7 @@ const LESSONS = [
     summary: "Lớn hơn là đứng bên phải trên trục số. Cộng cùng một số thì thứ tự giữ. Nhân số âm thì thứ tự đảo.",
     body: String.raw`
       <p>Phương trình hỏi "bằng bao nhiêu". Bất đẳng thức hỏi "nhiều hơn, ít hơn, ít nhất, nhiều nhất". Biển "tốc độ tối thiểu 60 km/h" không bắt vận tốc bằng 60. Nó bắt \(a \geq 60\): 60 được, 80 được, 59 thì không.</p>
-      
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Trục số: -2 nhỏ hơn 5; nhân cả hai vế với -1 thì trái phải đảo, thành 2 lớn hơn -5">
-          <line x1="60" y1="60" x2="320" y2="60" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="60" y1="60" x2="320" y2="60" stroke="#DDDDDD" stroke-width="2"/>
-          <circle cx="190" cy="60" r="3" fill="#DDDDDD"/>
-          <text x="184" y="46" font-size="12">0</text>
-          <circle cx="146" cy="60" r="3.5" fill="#58C4DD"/>
-          <text x="132" y="48" font-size="12" fill="#58C4DD">-2</text>
-          <circle cx="300" cy="60" r="3.5" fill="#83C167"/>
-          <text x="304" y="48" font-size="12" fill="#83C167">5</text>
-          <path d="M 146 60 L 300 60" stroke="#58C4DD" stroke-width="2"/>
-          <polygon points="300,54 312,60 300,66" fill="#58C4DD"/>
-          <text x="214" y="52" font-size="12" fill="#58C4DD">-2 &lt; 5</text>
-          <line x1="60" y1="150" x2="320" y2="150" stroke="#DDDDDD" stroke-width="2"/>
-          <circle cx="190" cy="150" r="3" fill="#DDDDDD"/>
-          <text x="184" y="136" font-size="12">0</text>
-          <circle cx="80" cy="150" r="3.5" fill="#83C167"/>
-          <text x="66" y="138" font-size="12" fill="#83C167">-5</text>
-          <circle cx="234" cy="150" r="3.5" fill="#58C4DD"/>
-          <text x="238" y="138" font-size="12" fill="#58C4DD">2</text>
-          <path d="M 80 150 L 234 150" stroke="#83C167" stroke-width="2"/>
-          <polygon points="234,144 246,150 234,156" fill="#83C167"/>
-          <text x="152" y="142" font-size="12" fill="#83C167">-5 &lt; 2</text>
-          <text x="180" y="184" font-size="12" fill="#FC6255" text-anchor="middle">Nhân với -1: soi gương qua 0, trái thành phải</text>
-        </svg>
-        <figcaption>Từ -2 &lt; 5, nhân cả hai vế với -1 được 2 > -5. Số âm làm đảo chiều vì mọi điểm soi gương qua 0.</figcaption>
-      </figure>
+      ${g9LessonFigure(5)}
 <div class="idea">
         <p><strong>Nhìn trên trục số.</strong> Số lớn hơn đứng bên phải. \(-2 < 5\) vì \(-2\) ở bên trái 5. \(a \geq b\) nghĩa là \(a\) trùng \(b\) hoặc đứng bên phải \(b\). \(a \leq b\) là trùng hoặc đứng bên trái.</p>
         <p>Hai bất đẳng thức <em>cùng chiều</em> khi dấu cùng hướng, như \(1 < 2\) và \(-3 < -2\). <em>Ngược chiều</em> khi một dấu mở sang phải, một dấu mở sang trái, như \(1 < 2\) và \(-2 > -3\). Hai câu ấy nói cùng một sự thật, chỉ viết ngược nhau.</p>
@@ -935,20 +811,6 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Cộng cùng một số thì chiều không đổi. Nhân số dương: giữ chiều. Nhân số âm: đổi chiều. Không nhân hai bất đẳng thức với nhau khi chưa biết dấu.</p>
       </div>
-
-      <figure class="figure" data-animation="c2-b5-inequality">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Bất đẳng thức và tính chất">
-          <line x1="100" y1="100" x2="260" y2="100" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="180" y1="30" x2="180" y2="170" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <text x="100" y="100" font-size="12" fill="#58C4DD">a > b or a < b</text>
-          <text x="100" y="120" font-size="12" fill="#58C4DD">a ≥ b or a ≤ b</text>
-          <text x="260" y="95" font-size="11" fill="#83C167">x</text>
-          <text x="170" y="25" font-size="11" fill="#83C167">y</text>
-          <text x="180" y="20" font-size="11" fill="#9A72AC">Bất đẳng thức</text>
-          <text x="180" y="40" font-size="10" fill="#58C4DD">Tính chất: cộng, nhân, transitive</text>
-          <text x="180" y="60" font-size="10" fill="#FC6255">a > b ⇔ a - b > 0</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -995,7 +857,7 @@ const LESSONS = [
       <div class="definition">
         <p><strong>Bất phương trình bậc nhất một ẩn \(x\)</strong> là bất phương trình chỉ có một ẩn \(x\), ẩn này có bậc nhất, và có dạng</p>
         \[
-          ax + b > 0 \quad (\text{hoặc } ax + b < 0,\ ax + b \geq 0,\ ax + b \leq 0),
+          \begin{array}{ll}ax+b>0,&ax+b\lt0,\\ax+b\ge0,&ax+b\le0,\end{array}
         \]
         <p>trong đó \(a\), \(b\) là hai số đã biết với \(a \neq 0\).</p>
       </div>
@@ -1013,23 +875,7 @@ const LESSONS = [
           <li>Quên rằng \(a \neq 0\): \(0x + 3 > 0\) không phải bất phương trình bậc nhất một ẩn.</li>
         </ul>
       </div>
-      <figure class="figure">
-        <svg viewBox="0 0 340 110" role="img" aria-label="Biểu diễn tập nghiệm trên trục số">
-          <line x1="30" y1="35" x2="310" y2="35" stroke="#BBBBBB" stroke-width="1.5"/>
-          <circle cx="190" cy="35" r="5" fill="#FFFF00"/>
-          <line x1="190" y1="35" x2="45" y2="35" stroke="#FC6255" stroke-width="2.5"/>
-          <polygon points="45,35 55,30 55,40" fill="#FC6255"/>
-          <text x="184" y="24" font-size="12">−3</text>
-          <text x="230" y="39" font-size="13">x ≤ −3</text>
-          <line x1="30" y1="85" x2="310" y2="85" stroke="#BBBBBB" stroke-width="1.5"/>
-          <circle cx="190" cy="85" r="5" fill="#FFFFFF" stroke="#FFFF00" stroke-width="1.5"/>
-          <line x1="190" y1="85" x2="45" y2="85" stroke="#58C4DD" stroke-width="2.5"/>
-          <polygon points="45,85 55,80 55,90" fill="#58C4DD"/>
-          <text x="184" y="74" font-size="12">3</text>
-          <text x="230" y="89" font-size="13">x &lt; 3</text>
-        </svg>
-        <figcaption>Chấm đặc cho \(\leq, \geq\); chấm rỗng cho \(&lt;, &gt;\).</figcaption>
-      </figure>
+      ${g9LessonFigure(6)}
       <div class="idea">
         <p><strong>Chia cho số âm là chỗ dễ sai.</strong> \(ax + b < 0\) đưa về \(ax < -b\). Nếu \(a > 0\), chia giữ chiều: \(x < -\dfrac{b}{a}\). Nếu \(a < 0\), chia phải đổi chiều: \(x > -\dfrac{b}{a}\). Dấu \(>,\ \leq,\ \geq\) làm giống vậy. Giải xong, thử một điểm trong tập nghiệm và một điểm ngoài.</p>
       </div>
@@ -1070,20 +916,6 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội.</strong> Sau khi rút gọn căn, ý cuối câu II là một bất phương trình. Năm 2025: tìm số nguyên dương \(x\) lớn nhất để \(\dfrac{A}{B}<\dfrac{1}{2}\). Năm 2024: tìm mọi \(x\) để \(A-B<0\). Phải xét dấu mẫu trước khi nhân hai vế. Kết quả còn phải nằm trong điều kiện của căn.</p>
       </div>
-      
-      <figure class="figure" data-animation="c2-b6-linear-inequality">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Bất phương trình bậc nhất một ẩn">
-          <line x1="100" y1="100" x2="260" y2="100" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="180" y1="30" x2="180" y2="170" stroke="#83C167" stroke-width="2" stroke-dasharray="5 3"/>
-          <text x="100" y="100" font-size="12" fill="#58C4DD">ax + b > 0</text>
-          <text x="100" y="120" font-size="12" fill="#58C4DD">ax + b < 0</text>
-          <text x="260" y="95" font-size="11" fill="#83C167">x</text>
-          <text x="170" y="25" font-size="11" fill="#83C167">y</text>
-          <text x="180" y="20" font-size="11" fill="#9A72AC">Bất phương trình bậc nhất</text>
-          <text x="180" y="40" font-size="10" fill="#58C4DD">Dạng: ax + b > 0 (a ≠ 0)</text>
-          <text x="180" y="60" font-size="10" fill="#FC6255">Nghiệm: x > -b/a (nếu a > 0)</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -1123,21 +955,7 @@ const LESSONS = [
     summary: "Bình phương không bao giờ âm, nên số âm không có căn bậc hai. Dấu √ chỉ lấy căn không âm.",
     body: String.raw`
       <p>Hình vuông diện tích 49 m². Cạnh là một số không âm mà bình phương bằng 49. \(7^2 = 49\) và \((-7)^2 = 49\), nhưng cạnh không âm, nên cạnh là 7. Phép hỏi ngược của bình phương gọi là khai căn bậc hai.</p>
-      
-      <figure class="figure" data-animation="c3-b7-square">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Hình vuông diện tích 49 mét vuông, cạnh 7 mét" id="fig-c3-b7">
-          <rect x="110" y="30" width="140" height="140" fill="#58C4DD" fill-opacity="0.12" stroke="#58C4DD" stroke-width="2" stroke-dasharray="480" stroke-dashoffset="480"/>
-          <line x1="110" y1="30" x2="250" y2="30" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="140" stroke-dashoffset="140" opacity="0"/>
-          <text x="180" y="20" font-size="12" fill="#58C4DD" text-anchor="middle" opacity="0">7 m</text>
-          <line x1="250" y1="30" x2="250" y2="170" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="140" stroke-dashoffset="140" opacity="0"/>
-          <text x="258" y="104" font-size="12" fill="#58C4DD" opacity="0">7 m</text>
-          <line x1="110" y1="170" x2="250" y2="170" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="140" stroke-dashoffset="140" opacity="0"/>
-          <text x="180" y="188" font-size="12" fill="#58C4DD" text-anchor="middle" opacity="0">7 m</text>
-          <text x="180" y="104" font-size="13" fill="#FC6255" text-anchor="middle" opacity="0">49 m²</text>
-          <text x="180" y="124" font-size="12" fill="#FC6255" text-anchor="middle" opacity="0">7 × 7 = 49</text>
-        </svg>
-        <figcaption>Hình vuông diện tích 49 m² có cạnh √49 = 7 m. Căn bậc hai của một số không âm a là số x sao cho x² = a.</figcaption>
-      </figure>
+      ${g9LessonFigure(7)}
 <div class="definition">
         <p><strong>Căn bậc hai</strong> của số không âm \(a\) là số \(x\) sao cho \(x^2 = a\).</p>
       </div>
@@ -1235,6 +1053,7 @@ const LESSONS = [
         <p><strong>Vì sao được tách tích?</strong> Nếu \(A \geq 0\) và \(B \geq 0\) thì \(\sqrt{A} \cdot \sqrt{B}\) không âm, và bình phương của nó là \(A \cdot B\). Số không âm mà bình phương bằng \(AB\) chính là \(\sqrt{AB}\). Vậy \(\sqrt{AB} = \sqrt{A} \cdot \sqrt{B}\).</p>
         <p>Cộng thì không. \((\sqrt{9} + \sqrt{16})^2 = 9 + 16 + 2 \cdot 3 \cdot 4 = 49\), không phải 25. Nên \(\sqrt{9 + 16} = 5\), trong khi \(\sqrt{9} + \sqrt{16} = 7\). Căn không đi xuyên qua dấu cộng.</p>
       </div>
+      ${g9LessonFigure(8)}
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
@@ -1284,16 +1103,6 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội.</strong> Khi rút gọn câu II, đề tách tích và thương dưới căn. Năm 2024, mẫu \(x-3\sqrt{x}=\sqrt{x}(\sqrt{x}-3)\). Đó là đưa thừa số \(\sqrt{x}\) ra ngoài, đúng phép của bài này. Không tách căn qua dấu cộng.</p>
       </div>
-      
-        <svg viewBox="0 0 360 210" role="img" aria-label="Khai căn bậc hai với phép nhân và phép chia">
-          <text x="180" y="60" font-size="12" fill="#83C167" text-anchor="middle">Căn bậc hai của số không âm a: √a</text>
-          <text x="180" y="80" font-size="12" fill="#58C4DD" text-anchor="middle">√(a·b) = √a · √b (a ≥ 0, b ≥ 0)</text>
-          <text x="180" y="100" font-size="12" fill="#58C4DD" text-anchor="middle">√(a/b) = √a / √b (a ≥ 0, b > 0)</text>
-          <text x="180" y="120" font-size="11" fill="#FC6255" text-anchor="middle">Ví dụ: √(4·9) = √4 · √9 = 2·3 = 6</text>
-          <line x1="60" y1="140" x2="300" y2="140" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="60" y1="40" x2="60" y2="140" stroke="#DDDDDD" stroke-width="1.5"/>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -1341,6 +1150,7 @@ const LESSONS = [
         \]
         <p>Có \(|a|\) vì kết quả của dấu căn không âm. \(\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}\). \(3\sqrt{27} = 3\sqrt{9 \cdot 3} = 9\sqrt{3}\). \(5\sqrt{48} = 5\sqrt{16 \cdot 3} = 20\sqrt{3}\).</p>
       </div>
+      ${g9LessonFigure(9)}
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
@@ -1352,7 +1162,7 @@ const LESSONS = [
       <div class="example">
         <p><strong>Khử mẫu dưới căn.</strong> \(\sqrt{\dfrac{4}{7}}\) còn mẫu trong căn. Nhân tử và mẫu với 7 để mẫu thành số chính phương:</p>
         \[
-          \sqrt{\dfrac{4}{7}} = \sqrt{\dfrac{4 \cdot 7}{7^2}} = \sqrt{\left(\dfrac{2}{7}\right)^2 \cdot 7} = \dfrac{2\sqrt{7}}{7}.
+          \begin{aligned}\sqrt{\frac47}&=\sqrt{\frac{4\cdot7}{7^2}}\\&=\sqrt{\left(\frac27\right)^2\cdot7}\\&=\frac{2\sqrt7}7.\end{aligned}
         \]
         <p>Giá trị không đổi, chỉ dạng gọn hơn. Kiểm tra thô: \(\sqrt{4/7} \approx 0{,}76\) và \(2\sqrt{7}/7 \approx 0{,}76\).</p>
       </div>
@@ -1392,17 +1202,6 @@ const LESSONS = [
         \]
         <p>chứng minh \(B = \dfrac{\sqrt{x}}{\sqrt{x}+3}\). Đặt \(t=\sqrt{x}\), mẫu \(x-9=(t-3)(t+3)\), rồi khử thừa số chung. Năm 2025 và 2024 cùng dạng: rút gọn một biểu thức có căn ở mẫu, rồi mới dùng kết quả cho ý bất phương trình.</p>
       </div>
-      
-        <svg viewBox="0 0 360 210" role="img" aria-label="Biến đổi đơn giản biểu thức chứa căn">
-          <text x="180" y="50" font-size="12" fill="#83C167" text-anchor="middle">Dạng 1: a√b = √(a²·b)</text>
-          <text x="180" y="70" font-size="12" fill="#58C4DD" text-anchor="middle">Ví dụ: 3√2 = √(9·2) = √18</text>
-          <text x="180" y="90" font-size="12" fill="#FC6255" text-anchor="middle">Dạng 2: khử căn ở mẫu</text>
-          <text x="180" y="110" font-size="11" fill="#FC6255" text-anchor="middle">a/√b = (a√b)/b</text>
-          <text x="180" y="130" font-size="11" fill="#9A72AC" text-anchor="middle">Ví dụ: 5/√3 = (5√3)/3</text>
-          <line x1="60" y1="150" x2="300" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="60" y1="40" x2="60" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -1440,24 +1239,7 @@ const LESSONS = [
     summary: "Lập phương giữ nguyên dấu, nên mọi số thực có đúng một căn bậc ba. Không lấy giá trị tuyệt đối.",
     body: String.raw`
       <p>Khối lập phương thể tích 27 cm³ có cạnh bao nhiêu? Cần số \(x\) sao cho \(x^3 = 27\). \(3^3 = 27\). \((-3)^3 = -27\), không phải 27. Chỉ có một số lập phương ra 27, là 3. Đó là căn bậc ba.</p>
-      
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Khối lập phương thể tích 27 cm khối, cạnh 3 cm">
-          <polygon points="120,60 230,60 230,140 120,140" fill="#58C4DD" fill-opacity="0.15" stroke="#58C4DD" stroke-width="2"/>
-          <polygon points="155,85 265,85 265,165 155,165" fill="#83C167" fill-opacity="0.15" stroke="#83C167" stroke-width="2"/>
-          <polygon points="120,60 155,85 265,85 230,60" fill="#9A72AC" fill-opacity="0.15" stroke="#9A72AC" stroke-width="2"/>
-          <line x1="155" y1="165" x2="120" y2="140" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="265" y1="165" x2="230" y2="140" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="155" y1="85" x2="120" y2="60" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="265" y1="85" x2="230" y2="60" stroke="#DDDDDD" stroke-width="1.5"/>
-          <text x="175" y="80" font-size="12" fill="#58C4DD">3 cm</text>
-          <text x="175" y="96" font-size="12" fill="#58C4DD">3 cm</text>
-          <text x="175" y="112" font-size="12" fill="#58C4DD">3 cm</text>
-          <text x="175" y="152" font-size="13" fill="#FC6255" text-anchor="middle">27 cm³</text>
-          <text x="175" y="172" font-size="12" fill="#FC6255" text-anchor="middle">3 × 3 × 3 = 27</text>
-        </svg>
-        <figcaption>Khối lập phương thể tích 27 cm³ có cạnh ∛27 = 3 cm. Số âm lập phương ra âm, nên ∛(−27) = −3.</figcaption>
-      </figure>
+      ${g9LessonFigure(10)}
 <div class="idea">
         <p><strong>Khác căn bậc hai ở chỗ dấu.</strong> Bình phương xoá dấu, nên số âm không có căn bậc hai, và số dương có hai căn. Lập phương giữ dấu: số dương lập phương ra dương, số âm lập phương ra âm. Mỗi số thực, kể cả số âm, có đúng một căn bậc ba. \(\sqrt[3]{-27} = -3\), và biểu thức này có nghĩa.</p>
       </div>
@@ -1506,17 +1288,6 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Căn bậc ba của số âm có nghĩa: \(\sqrt[3]{-8}=-2\). Không lấy trị tuyệt đối. \((\sqrt[3]{a})^3=a\).</p>
       </div>
-
-        <svg viewBox="0 0 360 210" role="img" aria-label="Căn bậc ba và căn thức bậc ba">
-          <text x="180" y="50" font-size="12" fill="#83C167" text-anchor="middle">Căn bậc ba của a: ∛a (số x sao cho x³ = a)</text>
-          <text x="180" y="70" font-size="12" fill="#58C4DD" text-anchor="middle">Tính chất: ∛(a·b) = ∛a · ∛b</text>
-          <text x="180" y="90" font-size="12" fill="#58C4DD" text-anchor="middle">Tính chất: ∛(a/b) = ∛a / ∛b (b ≠ 0)</text>
-          <text x="180" y="110" font-size="11" fill="#FC6255" text-anchor="middle">Ví dụ: ∛(8·27) = ∛8 · ∛27 = 2·3 = 6</text>
-          <text x="180" y="130" font-size="11" fill="#FC6255" text-anchor="middle">Ví dụ: ∛(-27) = -3</text>
-          <line x1="60" y1="150" x2="300" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="60" y1="40" x2="60" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -1557,21 +1328,7 @@ const LESSONS = [
     body: String.raw`
       <p><strong>Tình huống.</strong> Làm sao biết "độ dốc" của một con đèo mà không cần leo lên đo từng mét? Người ta so sánh <em>chiều cao</em> với <em>độ dài đoạn dốc</em> — đó chính là một tỉ số giữa các cạnh của tam giác vuông. Tỉ số ấy đặc trưng cho góc dốc: góc như nhau thì tỉ số như nhau, dù tam giác to hay nhỏ.</p>
       <p>Cho tam giác \(ABC\) vuông tại \(A\). Xét góc nhọn \(B\): cạnh \(AC\) gọi là <em>cạnh đối</em> của góc \(B\) (đối diện, không chạm vào \(B\)), cạnh \(AB\) gọi là <em>cạnh kề</em> của góc \(B\) (nằm kề bên góc), cạnh \(BC\) là <em>cạnh huyền</em> (đối diện góc vuông).</p>
-      <figure class="figure" data-animation="c4-b11-triangle">
-        <svg viewBox="0 0 360 205" role="img" aria-label="Tam giác vuông với cạnh đối, cạnh kề, cạnh huyền" id="fig-c4-b11">
-          <polygon points="50,170 300,170 300,35" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="450" stroke-dashoffset="450"/>
-          <rect x="50" y="150" width="18" height="18" fill="none" stroke="#DDDDDD" stroke-width="1.5" opacity="0"/>
-          <path d="M 266 170 A 34 34 0 0 1 272 152" fill="none" stroke="#FC6255" stroke-width="2" stroke-dasharray="45" stroke-dashoffset="45" opacity="0"/>
-          <text x="243" y="161" font-size="15" fill="#FC6255" opacity="0">α</text>
-          <text x="160" y="188" font-size="13" fill="#58C4DD" opacity="0">cạnh kề</text>
-          <text x="306" y="105" font-size="13" fill="#83C167" opacity="0">cạnh đối</text>
-          <text x="120" y="82" font-size="13" fill="#9A72AC" transform="rotate(-28 150 95)" opacity="0">cạnh huyền</text>
-          <text x="40" y="188" font-size="13" opacity="0">A</text>
-          <text x="306" y="188" font-size="13" opacity="0">B</text>
-          <text x="306" y="30" font-size="13" opacity="0">C</text>
-        </svg>
-        <figcaption>Cạnh huyền luôn dài nhất, đứng đối diện góc vuông.</figcaption>
-      </figure>
+      ${g9LessonFigure(11)}
       <div class="definition">
         <p>Cho góc nhọn \(\alpha\). Trong tam giác vuông có góc nhọn \(\alpha\):</p>
         <ul>
@@ -1611,7 +1368,7 @@ const LESSONS = [
       <div class="definition">
         <p><strong>Tỉ số lượng giác của hai góc phụ nhau.</strong> Nếu hai góc phụ nhau thì sin góc này bằng côsin góc kia, tang góc này bằng cốtang góc kia:</p>
         \[
-          \sin\alpha = \cos\beta,\quad \cos\alpha = \sin\beta,\quad \tan\alpha = \cot\beta,\quad \cot\alpha = \tan\beta.
+          \begin{aligned}\sin\alpha&=\cos\beta,\\\cos\alpha&=\sin\beta,\\\tan\alpha&=\cot\beta,\\\cot\alpha&=\tan\beta.\end{aligned}
         \]
       </div>
       <div class="example">
@@ -1702,25 +1459,11 @@ const LESSONS = [
           <li>Dùng máy tính ở chế độ radian thay vì độ (DEG) — kết quả sẽ lệch hoàn toàn.</li>
         </ul>
       </div>
-      <figure class="figure">
-        <svg viewBox="0 0 360 205" role="img" aria-label="Tam giác vuông với các cạnh a, b, c">
-          <polygon points="50,170 300,170 300,35" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-          <rect x="50" y="150" width="18" height="18" fill="none" stroke="#DDDDDD" stroke-width="1.5"/>
-          <path d="M 266 170 A 34 34 0 0 1 272 152" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="243" y="161" font-size="15" fill="#FC6255">B</text>
-          <text x="40" y="188" font-size="13">A</text>
-          <text x="306" y="188" font-size="13">B</text>
-          <text x="306" y="30" font-size="13">C</text>
-          <text x="170" y="188" font-size="15" fill="#FC6255">c</text>
-          <text x="306" y="105" font-size="15" fill="#83C167">b</text>
-          <text x="150" y="88" font-size="15" fill="#58C4DD" transform="rotate(-28 160 95)">a</text>
-        </svg>
-        <figcaption>\(b = a\sin B = a\cos C\) và \(c = a\sin C = a\cos B\); &nbsp; \(b = c\tan B = c\cot C\), \(c = b\tan C = b\cot B\).</figcaption>
-      </figure>
+      ${g9LessonFigure(12)}
       <div class="example">
-        <p><strong>Máy bay.</strong> Bay 500 km/h, đường bay nghiêng \(30^\circ\) so với mặt ngang. Sau 1,2 phút. Đổi giờ trước: \(1{,}2\) phút \(= \dfrac{1{,}2}{60} = \dfrac{1}{50}\) giờ. Quãng đường bay \(AB = 500 \cdot \dfrac{1}{50} = 10\) km. Đó là cạnh huyền. Độ cao là cạnh đối của góc \(30^\circ\):</p>
+        <p><strong>Máy bay.</strong> Bay 500 km/h, đường bay nghiêng \(30^\circ\) so với mặt ngang. Sau 1,2 phút. Đổi giờ trước: \(1{,}2\) phút \(= \dfrac{1{,}2}{60} = \dfrac{1}{50}\) giờ. Quãng đường bay \(BC = 500 \cdot \dfrac{1}{50} = 10\) km. Đó là cạnh huyền. Độ cao là cạnh đối của góc \(30^\circ\):</p>
         \[
-          h = 10 \cdot \sin 30^\circ = 10 \cdot \dfrac{1}{2} = 5\ \text{km}.
+          \begin{aligned}h=AC&=10\sin30^\circ\\&=10\cdot\tfrac12=5\ \text{km}.\end{aligned}
         \]
         <p>Không nhân 500 với 1,2: vận tốc tính theo giờ, thời gian đang tính theo phút.</p>
       </div>
@@ -1736,7 +1479,7 @@ const LESSONS = [
       
       <details class="check">
         <summary>Tự kiểm tra</summary>
-        <p>Cạnh huyền 10 cm, góc \(B = 30^\circ\). Cạnh đối của góc \(B\) tính thế nào? <em>— \(b = a \sin B = 10 \cdot \sin 30^\circ = 5\) cm. Lấy \(\cos 30^\circ\) sẽ ra \(5\sqrt{3}\), sai vì dùng sin của góc kề.</em></p>
+        <p>Cạnh huyền 10 cm, góc \(B = 30^\circ\). Cạnh đối của góc \(B\) tính thế nào? <em>— \(b = a \sin B = 10 \cdot \sin 30^\circ = 5\) cm. Lấy \(\cos 30^\circ\) sẽ ra \(5\sqrt{3}\), sai vì dùng cos thay cho sin của góc B.</em></p>
         <p>Thời gian 1,2 phút mà vận tốc tính theo giờ phải đổi thế nào? <em>— Thành \(\frac{1}{50}\) giờ trước khi nhân, không nhân 500 với 1,2.</em></p>
       </details>
 <div class="example">
@@ -1757,23 +1500,6 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Biết cạnh huyền và góc nhọn: dùng sin hoặc cos. Biết hai cạnh góc vuông: dùng tan. Đọc đúng góc đối hay góc kề.</p>
       </div>
-
-        <svg viewBox="0 0 360 210" role="img" aria-label="Hệ thức giữa cạnh và góc trong tam giác vuông">
-          <polygon points="50,170 250,170 50,70" fill="none" stroke="#83C167" stroke-width="2"/>
-          <rect x="50" y="150" width="20" height="20" fill="none" stroke="#83C167" stroke-width="1.5"/>
-          <circle cx="50" cy="170" r="2.5" fill="#58C4DD"/>
-          <circle cx="250" cy="170" r="2.5" fill="#58C4DD"/>
-          <circle cx="50" cy="70" r="2.5" fill="#58C4DD"/>
-          <text x="38" y="188" font-size="12" fill="#58C4DD">B</text>
-          <text x="262" y="188" font-size="12" fill="#58C4DD">C</text>
-          <text x="42" y="55" font-size="12" fill="#58C4DD">A</text>
-          <text x="55" y="120" font-size="12" fill="#83C167">b</text>
-          <text x="150" y="185" font-size="12" fill="#83C167">a</text>
-          <text x="100" y="135" font-size="12" fill="#83C167">c</text>
-          <text x="150" y="45" font-size="11" fill="#9A72AC">b = a·sin(B) = a·cos(C)</text>
-          <text x="150" y="65" font-size="11" fill="#58C4DD">c = a·sin(C) = a·cos(B)</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -1826,22 +1552,7 @@ const LESSONS = [
           <li>Viết \((O; R)\) với \(R < 0\) — bán kính phải dương.</li>
         </ul>
       </div>
-      <figure class="figure" data-animation="c5-b13-circle">
-        <svg viewBox="0 0 260 220" role="img" aria-label="Vị trí điểm so với đường tròn" id="fig-c5-b13">
-          <circle cx="120" cy="110" r="80" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="300"/>
-          <circle cx="120" cy="110" r="3" fill="#FFFF00" opacity="0"/>
-          <text x="104" y="126" font-size="13" opacity="0">O</text>
-          <line x1="120" y1="110" x2="177" y2="53" stroke="#FC6255" stroke-width="2" stroke-dasharray="60" stroke-dashoffset="60"/>
-          <text x="140" y="70" font-size="14" fill="#FC6255" opacity="0">R</text>
-          <circle cx="177" cy="53" r="4" fill="#83C167" opacity="0"/>
-          <text x="185" y="48" font-size="13" opacity="0">A ∈ (O)</text>
-          <circle cx="140" cy="88" r="4" fill="#58C4DD" opacity="0"/>
-          <text x="148" y="92" font-size="13" opacity="0">C trong</text>
-          <circle cx="222" cy="150" r="4" fill="#9A72AC" opacity="0"/>
-          <text x="196" y="168" font-size="13" opacity="0">B ngoài</text>
-        </svg>
-        <figcaption>\(OM = R\): trên; \(OM &lt; R\): trong; \(OM &gt; R\): ngoài.</figcaption>
-      </figure>
+      ${g9LessonFigure(13)}
       <p><strong>Nhận xét (SGK).</strong> Cho đường tròn \((O;\ R)\) và điểm \(M\): \(M\) nằm <em>trên</em> đường tròn nếu \(OM = R\); nằm <em>trong</em> đường tròn nếu \(OM < R\); nằm <em>ngoài</em> đường tròn nếu \(OM > R\). Nếu \(O\) là trung điểm của đoạn \(AB\) thì \((O)\) còn gọi là <em>đường tròn đường kính</em> \(AB\).</p>
       <div class="definition">
         <p>Hai điểm \(M\) và \(M'\) gọi là <em>đối xứng</em> với nhau qua điểm \(I\) nếu \(I\) là trung điểm của đoạn thẳng \(MM'\); gọi là <em>đối xứng</em> với nhau qua đường thẳng \(d\) nếu \(d\) là đường trung trực của đoạn thẳng \(MM'\).</p>
@@ -1934,26 +1645,7 @@ const LESSONS = [
         <p>Cho hai điểm \(A\) và \(B\) cùng thuộc một đường tròn. Hai điểm ấy chia đường tròn thành hai phần, mỗi phần gọi là một <strong>cung tròn</strong> (hay <strong>cung</strong>); \(A\), \(B\) gọi là hai mút của mỗi cung.</p>
         <p><strong>Góc ở tâm</strong> là góc có đỉnh trùng với tâm của đường tròn.</p>
       </div>
-      <figure class="figure">
-        <svg viewBox="0 0 280 230" role="img" aria-label="Dây, đường kính, góc ở tâm và cung">
-          <circle cx="140" cy="115" r="88" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-          <circle cx="140" cy="115" r="3" fill="#FFFF00"/>
-          <text x="145" y="131" font-size="13">O</text>
-          <line x1="52" y1="115" x2="228" y2="115" stroke="#9A72AC" stroke-width="2"/>
-          <text x="44" y="120" font-size="13">A</text>
-          <text x="233" y="120" font-size="13">B</text>
-          <text x="132" y="108" font-size="12" fill="#9A72AC">đường kính AB = 2R</text>
-          <line x1="140" y1="115" x2="196" y2="40" stroke="#58C4DD" stroke-width="2"/>
-          <line x1="140" y1="115" x2="72" y2="48" stroke="#58C4DD" stroke-width="2"/>
-          <path d="M 115 92 A 34 34 0 0 1 162 92" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="128" y="82" font-size="13" fill="#FC6255">α</text>
-          <line x1="72" y1="48" x2="196" y2="40" stroke="#FC6255" stroke-width="2" stroke-dasharray="5 4"/>
-          <text x="200" y="32" font-size="12">D</text>
-          <text x="52" y="42" font-size="12">C</text>
-          <text x="108" y="30" font-size="12" fill="#FC6255">góc α chắn cung CD</text>
-        </svg>
-        <figcaption>Góc ở tâm \(\alpha\) chắn cung; cung nhỏ có số đo \(&lt; 180^\circ\), cung lớn \(&gt; 180^\circ\).</figcaption>
-      </figure>
+      ${g9LessonFigure(14)}
       <p><strong>Chú ý (SGK).</strong> Khi góc \(AOB\) không bẹt thì cung nằm trong góc \(AOB\) gọi là <em>cung nhỏ</em> (kí hiệu gọn \(\widehat{AB}\)); cung còn lại gọi là <em>cung lớn</em>. Khi góc \(AOB\) bẹt thì mỗi cung \(AB\) được gọi là một <em>nửa đường tròn</em>. Ta còn nói góc \(AOB\) <em>chắn</em> cung \(AB\) hay cung \(AB\) <em>bị chắn</em> bởi góc \(AOB\).</p>
       <div class="idea">
         <p><strong>Vì sao số đo cung bằng số đo góc ở tâm?</strong> Cung không có thước đo riêng. Ta mượn góc ở tâm chắn cung ấy. Góc \(120^\circ\) chắn cung nhỏ \(120^\circ\). Cung lớn là phần còn lại của vòng tròn, nên bằng \(360^\circ - 120^\circ = 240^\circ\), không phải gấp đôi.</p>
@@ -1988,24 +1680,6 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Đường kính là dây dài nhất. Cung nhỏ bằng góc ở tâm chắn nó. Cung lớn \(=360^\circ\) trừ cung nhỏ.</p>
       </div>
-
-      <figure class="figure" data-animation="c5-b14-arc-chord">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Cung và dây của một đường tròn">
-          <circle cx="180" cy="110" r="70" fill="none" stroke="#83C167" stroke-width="2"/>
-          <line x1="110" y1="60" x2="250" y2="60" stroke="#58C4DD" stroke-width="2"/>
-          <path d="M 110 60 A 70 70 0 0 1 250 60" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <line x1="180" y1="110" x2="110" y2="60" stroke="#9A72AC" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="180" y1="110" x2="250" y2="60" stroke="#9A72AC" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <circle cx="110" cy="60" r="2.5" fill="#58C4DD"/>
-          <circle cx="250" cy="60" r="2.5" fill="#58C4DD"/>
-          <circle cx="180" cy="110" r="2.5" fill="#9A72AC"/>
-          <text x="95" y="50" font-size="11" fill="#58C4DD">A</text>
-          <text x="262" y="50" font-size="11" fill="#58C4DD">B</text>
-          <text x="192" y="128" font-size="11" fill="#9A72AC">O</text>
-          <text x="180" y="40" font-size="12" fill="#FC6255">Cung AB</text>
-          <text x="180" y="130" font-size="11" fill="#9A72AC">Dây AB</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -2069,31 +1743,7 @@ const LESSONS = [
         <p><strong>Hình quạt tròn</strong> là phần hình tròn giới hạn bởi một cung tròn và hai bán kính đi qua hai đầu mút của cung đó.</p>
         <p><strong>Hình vành khuyên</strong> (còn gọi là hình vành khăn) là phần nằm giữa hai đường tròn có cùng tâm và bán kính khác nhau (hai <em>đường tròn đồng tâm</em>).</p>
       </div>
-      <figure class="figure">
-        <div class="panels">
-          <div class="panel">
-            <svg viewBox="0 0 200 200" width="150" role="img" aria-label="Hình quạt tròn">
-              <circle cx="100" cy="105" r="75" fill="none" stroke="#DDDDDD" stroke-width="1.5"/>
-              <path d="M 100 105 L 100 30 A 75 75 0 0 1 165 141 Z" fill="#FFFF00" fill-opacity="0.28" stroke="#FC6255" stroke-width="2"/>
-              <text x="104" y="78" font-size="13" fill="#FC6255">n°</text>
-              <text x="128" y="60" font-size="13">R</text>
-              <text x="112" y="122" font-size="13">O</text>
-            </svg>
-            <p>Hình quạt tròn: \(S_q = \dfrac{n}{360}\pi R^2 = \dfrac{l \cdot R}{2}\)</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 200 200" width="150" role="img" aria-label="Hình vành khuyên">
-              <path d="M 100 15 a 85 85 0 1 0 0.001 0 Z M 100 55 a 45 45 0 1 1 -0.001 0 Z" fill="#58C4DD" fill-opacity="0.28" fill-rule="evenodd" stroke="#DDDDDD" stroke-width="1.5"/>
-              <line x1="100" y1="100" x2="178" y2="55" stroke="#FC6255" stroke-width="2"/>
-              <text x="140" y="70" font-size="13">R</text>
-              <line x1="100" y1="100" x2="132" y2="82" stroke="#83C167" stroke-width="2"/>
-              <text x="115" y="84" font-size="13" fill="#83C167">r</text>
-            </svg>
-            <p>Hình vành khuyên: \(S_v = \pi(R^2 - r^2)\)</p>
-          </div>
-        </div>
-        <figcaption>Vành khuyên = hình tròn lớn trừ hình tròn nhỏ (đồng tâm).</figcaption>
-      </figure>
+      ${g9LessonFigure(15)}
       <div class="definition">
         <p>Diện tích \(S_q\) của hình quạt tròn bán kính \(R\) ứng với cung \(n^\circ\) (với \(l\) là độ dài cung):</p>
         \[
@@ -2138,26 +1788,6 @@ const LESSONS = [
       <div class="example">
         <p><strong>Luyện dạng sách bài tập.</strong> \(R=9\) cm, cung \(40^\circ\). \(l=\dfrac{40}{180}\pi\cdot 9=2\pi\) cm. Quạt \(\dfrac{40}{360}\pi\cdot 81=9\pi\) cm². Kiểm tra \(\dfrac{lR}{2}=9\pi\).</p>
       </div>
-
-      <figure class="figure" data-animation="c5-b15-arc-sector">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Độ dài cung tròn và diện tích hình quạt">
-          <circle cx="180" cy="110" r="70" fill="none" stroke="#83C167" stroke-width="2"/>
-          <path d="M 180 110 L 180 40 A 70 70 0 0 1 226 153 Z" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <path d="M 180 110 L 180 40 A 70 70 0 0 1 226 153 Z" fill="#58C4DD" opacity="0.3"/>
-          <line x1="180" y1="110" x2="180" y2="40" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <line x1="180" y1="110" x2="226" y2="153" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <circle cx="180" cy="110" r="2.5" fill="#9A72AC"/>
-          <circle cx="180" cy="40" r="2.5" fill="#58C4DD"/>
-          <circle cx="226" cy="153" r="2.5" fill="#58C4DD"/>
-          <text x="170" y="128" font-size="11" fill="#9A72AC">O</text>
-          <text x="192" y="30" font-size="11" fill="#58C4DD">A</text>
-          <text x="238" y="165" font-size="11" fill="#58C4DD">B</text>
-          <text x="180" y="30" font-size="11" fill="#83C167">R</text>
-          <text x="155" y="75" font-size="10" fill="#83C167">α°</text>
-          <text x="180" y="20" font-size="12" fill="#9A72AC">Cung AB: l = 2πR·α/360</text>
-          <text x="180" y="40" font-size="12" fill="#58C4DD">Sector OAB: S = πR²·α/360</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -2206,48 +1836,7 @@ const LESSONS = [
           <li>Hai tiếp tuyến cắt nhau: nhớ cả ba hệ quả (cách đều, phân giác góc tiếp tuyến, phân giác góc bán kính), đừng chỉ nhớ MA = MB.</li>
         </ul>
       </div>
-      <figure class="figure" data-animation="c5-b16-positions">
-        <div class="panels">
-          <div class="panel">
-            <svg viewBox="0 0 130 130" width="120" role="img" aria-label="Đường thẳng cắt đường tròn" id="fig-c5-b16-1">
-              <circle cx="65" cy="55" r="40" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="251" stroke-dashoffset="251"/>
-              <circle cx="65" cy="55" r="2.5" fill="#FFFF00" opacity="0"/>
-              <line x1="8" y1="70" x2="122" y2="70" stroke="#58C4DD" stroke-width="2" stroke-dasharray="114" stroke-dashoffset="114"/>
-              <circle cx="28" cy="70" r="4" fill="#FC6255" opacity="0"/>
-              <circle cx="102" cy="70" r="4" fill="#FC6255" opacity="0"/>
-              <line x1="65" y1="55" x2="65" y2="70" stroke="#9A72AC" stroke-width="1.8" stroke-dasharray="15" stroke-dashoffset="15" opacity="0"/>
-              <text x="70" y="67" font-size="11" opacity="0">d</text>
-              <text x="38" y="93" font-size="11" fill="#83C167" opacity="0">d &lt; R</text>
-            </svg>
-            <p>Cắt nhau: 2 điểm chung</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 130 130" width="120" role="img" aria-label="Đường thẳng tiếp xúc đường tròn" id="fig-c5-b16-2">
-              <circle cx="65" cy="55" r="40" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="251" stroke-dashoffset="251"/>
-              <circle cx="65" cy="55" r="2.5" fill="#FFFF00" opacity="0"/>
-              <line x1="8" y1="95" x2="122" y2="95" stroke="#58C4DD" stroke-width="2" stroke-dasharray="114" stroke-dashoffset="114"/>
-              <circle cx="65" cy="95" r="4" fill="#FC6255" opacity="0"/>
-              <line x1="65" y1="55" x2="65" y2="95" stroke="#9A72AC" stroke-width="1.8" stroke-dasharray="40" stroke-dashoffset="40" opacity="0"/>
-              <text x="70" y="80" font-size="11" opacity="0">d = R</text>
-              <text x="70" y="108" font-size="11" opacity="0">H</text>
-              <rect x="65" y="88" width="8" height="7" fill="none" stroke="#DDDDDD" stroke-width="1" opacity="0"/>
-            </svg>
-            <p>Tiếp xúc: 1 tiếp điểm, \(OH \perp a\)</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 130 130" width="120" role="img" aria-label="Đường thẳng không giao đường tròn" id="fig-c5-b16-3">
-              <circle cx="65" cy="52" r="40" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="251" stroke-dashoffset="251"/>
-              <circle cx="65" cy="52" r="2.5" fill="#FFFF00" opacity="0"/>
-              <line x1="8" y1="112" x2="122" y2="112" stroke="#58C4DD" stroke-width="2" stroke-dasharray="114" stroke-dashoffset="114"/>
-              <line x1="65" y1="52" x2="65" y2="112" stroke="#9A72AC" stroke-width="1.8" stroke-dasharray="60" stroke-dashoffset="60" opacity="0"/>
-              <text x="70" y="90" font-size="11" opacity="0">d</text>
-              <text x="38" y="104" font-size="11" fill="#83C167" opacity="0">d &gt; R</text>
-            </svg>
-            <p>Không giao nhau: 0 điểm chung</p>
-          </div>
-        </div>
-        <figcaption>Khoảng cách \(d\) từ tâm tới đường thẳng quyết định mọi thứ.</figcaption>
-      </figure>
+      ${g9LessonFigure(16)}
       <div class="definition">
         <p><strong>Định lí 1 (dấu hiệu nhận biết tiếp tuyến).</strong> Nếu một đường thẳng đi qua một điểm nằm trên một đường tròn và vuông góc với bán kính đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn.</p>
       </div>
@@ -2351,59 +1940,18 @@ const LESSONS = [
           <li>Khi tính, luôn đặt \(R \geq R'\) trước để tránh trừ ra số âm gây rối.</li>
         </ul>
       </div>
-      <figure class="figure">
-        <div class="panels">
-          <div class="panel">
-            <svg viewBox="0 0 140 110" width="120" role="img" aria-label="Hai đường tròn cắt nhau">
-              <circle cx="50" cy="55" r="40" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-              <circle cx="88" cy="55" r="32" fill="none" stroke="#58C4DD" stroke-width="2"/>
-              <line x1="50" y1="55" x2="88" y2="55" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <circle cx="50" cy="55" r="2" fill="#FFFF00"/>
-              <circle cx="88" cy="55" r="2" fill="#FFFF00"/>
-              <text x="76" y="49" font-size="11">OO′</text>
-            </svg>
-            <p>Cắt nhau<br>\(R - R' &lt; OO' &lt; R + R'\)</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 140 110" width="120" role="img" aria-label="Hai đường tròn tiếp xúc ngoài">
-              <circle cx="45" cy="55" r="27" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-              <circle cx="95" cy="55" r="23" fill="none" stroke="#58C4DD" stroke-width="2"/>
-              <line x1="45" y1="55" x2="95" y2="55" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <circle cx="70" cy="55" r="3.5" fill="#FC6255"/>
-              <text x="61" y="70" font-size="11">tiếp điểm</text>
-            </svg>
-            <p>Tiếp xúc ngoài<br>\(OO' = R + R'\)</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 140 110" width="120" role="img" aria-label="Hai đường tròn tiếp xúc trong">
-              <circle cx="58" cy="55" r="44" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-              <circle cx="82" cy="55" r="20" fill="none" stroke="#58C4DD" stroke-width="2"/>
-              <line x1="58" y1="55" x2="82" y2="55" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <circle cx="102" cy="55" r="3.5" fill="#FC6255"/>
-              <text x="86" y="44" font-size="11">tiếp điểm</text>
-            </svg>
-            <p>Tiếp xúc trong<br>\(OO' = R - R'\)</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 140 110" width="120" role="img" aria-label="Hai đường tròn ngoài nhau">
-              <circle cx="38" cy="55" r="30" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-              <circle cx="103" cy="55" r="24" fill="none" stroke="#58C4DD" stroke-width="2"/>
-              <line x1="38" y1="55" x2="103" y2="55" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <text x="58" y="48" font-size="11">OO′</text>
-            </svg>
-            <p>Ngoài nhau<br>\(OO' &gt; R + R'\)</p>
-          </div>
-        </div>
-        <figcaption>Bốn "kiểu chạm" — còn kiểu thứ năm là \((O)\) đựng \((O')\): \(OO' &lt; R - R'\).</figcaption>
-      </figure>
+      ${g9LessonFigure(17)}
       <div class="definition">
         <p>Nếu hai đường tròn không có điểm chung nào thì ta nói đó là <strong>hai đường tròn không giao nhau</strong>: hai đường tròn <em>ngoài nhau</em> khi \(OO' > R + R'\); đường tròn \((O;\ R)\) <em>đựng</em> đường tròn \((O';\ R')\) khi \(R > R'\) và \(OO' < R - R'\). Đặc biệt, khi \(O\) trùng với \(O'\) và \(R \neq R'\) thì ta có hai đường tròn <em>đồng tâm</em>.</p>
       </div>
-      <table>
-        <tr><th>Vị trí tương đối của \((O;\ R)\) và \((O';\ R')\) \((R \geq R')\)</th><th>Số điểm chung</th><th>Hệ thức giữa \(OO'\) với \(R, R'\)</th></tr>
-        <tr><td>Cắt nhau</td><td>2</td><td>\(R - R' < OO' < R + R'\)</td></tr>
-        <tr><td>Tiếp xúc ngoài / tiếp xúc trong</td><td>1</td><td>\(OO' = R + R'\) / \(OO' = R - R' > 0\)</td></tr>
-        <tr><td>Không giao nhau: ngoài nhau / \((O)\) đựng \((O')\)</td><td>0</td><td>\(OO' > R + R'\) / \(OO' < R - R'\)</td></tr>
+      <p>Đặt \(d = OO'\) và \(R\ge R'\). Nếu d = 0 và hai bán kính bằng nhau, hai đường tròn trùng nhau, có vô số điểm chung. Với hai đường tròn phân biệt:</p>
+      <table class="dispersion">
+        <tr><th>Vị trí</th><th>Điểm chung</th><th>Điều kiện</th></tr>
+        <tr><td>Đựng nhau</td><td>0</td><td>\(d\lt R-R'\)</td></tr>
+        <tr><td>Tiếp xúc trong</td><td>1</td><td>\(d=R-R'>0\)</td></tr>
+        <tr><td>Cắt nhau</td><td>2</td><td>\(R-R'\lt d\lt R+R'\)</td></tr>
+        <tr><td>Tiếp xúc ngoài</td><td>1</td><td>\(d=R+R'\)</td></tr>
+        <tr><td>Ngoài nhau</td><td>0</td><td>\(d>R+R'\)</td></tr>
       </table>
       <div class="example">
         <p><strong>Ví dụ 1 (SGK).</strong> Với \(OO' = 5\) cm, hai đường tròn \((O;\ 4\ \text{cm})\) và \((O';\ 3\ \text{cm})\): đặt \(R = 4, R' = 3\), ta thấy \(1 < 5 < 7\), tức \(R - R' < OO' < R + R'\), nên hai đường tròn cắt nhau.</p>
@@ -2437,29 +1985,6 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Kĩ năng cần luyện.</strong> Đặt \(R\geq R'\). Mốc ngoài \(R+R'\), mốc trong \(R-R'\). Bằng mốc thì tiếp xúc. Nằm giữa thì cắt hai điểm.</p>
       </div>
-
-      <figure class="figure" data-animation="c5-b17-circle-positions">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Vị trí tương đối của hai đường tròn">
-          <!-- Case 1: cắt nhau -->
-          <circle cx="110" cy="110" r="50" fill="none" stroke="#83C167" stroke-width="2"/>
-          <circle cx="200" cy="110" r="50" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <circle cx="155" cy="76" r="2" fill="#FC6255"/>
-          <circle cx="155" cy="144" r="2" fill="#FC6255"/>
-          <text x="60" y="180" font-size="10" fill="#83C167">(1)</text>
-          <text x="50" y="190" font-size="9" fill="#83C167">Cắt nhau: d < R + r</text>
-          <!-- Case 2: tiếp xúc ngoài -->
-          <circle cx="310" cy="60" r="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <circle cx="380" cy="60" r="30" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <circle cx="340" cy="60" r="2" fill="#FC6255"/>
-          <text x="315" y="110" font-size="10" fill="#83C167">(2)</text>
-          <text x="305" y="120" font-size="9" fill="#83C167">Tiếp xúc ngoài: d = R + r</text>
-          <!-- Case 3: không giao nhau -->
-          <circle cx="110" cy="180" r="30" fill="none" stroke="#83C167" stroke-width="2"/>
-          <circle cx="220" cy="180" r="40" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <text x="85" y="230" font-size="10" fill="#83C167">(3)</text>
-          <text x="75" y="240" font-size="9" fill="#83C167">Không giao nhau: d > R + r</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -2578,33 +2103,7 @@ const LESSONS = [
         </ul>
       </div>
       <p>Vẽ: lập bảng vài giá trị, chấm điểm, nối bằng đường cong trơn, không nối bằng đoạn thẳng gấp khúc.</p>
-      <figure class="figure" data-animation="c6-b18-parabola">
-        <div class="panels">
-          <div class="panel">
-            <svg viewBox="0 0 120 112" width="125" role="img" aria-label="a lớn hơn 0" id="fig-c6-b18-1">
-              <line x1="10" y1="55" x2="112" y2="55" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="102" stroke-dashoffset="102" opacity="0"/>
-              <line x1="60" y1="6" x2="60" y2="108" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="102" stroke-dashoffset="102" opacity="0"/>
-              <path d="M 25 100 Q 60 10 95 100" fill="none" stroke="#58C4DD" stroke-width="2.5" stroke-dasharray="140" stroke-dashoffset="140" opacity="0"/>
-              <circle cx="60" cy="55" r="3.5" fill="#FC6255" opacity="0"/>
-              <text x="66" y="64" font-size="10" opacity="0">O</text>
-              <text x="14" y="18" font-size="12" fill="#FFFF00" opacity="0">a &gt; 0</text>
-            </svg>
-            <p>Hướng lên: \(a &gt; 0\)</p>
-          </div>
-          <div class="panel">
-            <svg viewBox="0 0 120 112" width="125" role="img" aria-label="a nhỏ hơn 0" id="fig-c6-b18-2">
-              <line x1="10" y1="55" x2="112" y2="55" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="102" stroke-dashoffset="102" opacity="0"/>
-              <line x1="60" y1="6" x2="60" y2="108" stroke="#BBBBBB" stroke-width="1.5" stroke-dasharray="102" stroke-dashoffset="102" opacity="0"/>
-              <path d="M 25 10 Q 60 100 95 10" fill="none" stroke="#58C4DD" stroke-width="2.5" stroke-dasharray="140" stroke-dashoffset="140" opacity="0"/>
-              <circle cx="60" cy="55" r="3.5" fill="#FFFF00" opacity="0"/>
-              <text x="66" y="66" font-size="10" opacity="0">O</text>
-              <text x="14" y="100" font-size="12" fill="#FC6255" opacity="0">a &lt; 0</text>
-            </svg>
-            <p>Hướng xuống: \(a &lt; 0\)</p>
-          </div>
-        </div>
-        <figcaption>Đồ thị \(y = ax^2\): parabol đỉnh \(O\), trục đối xứng \(Oy\).</figcaption>
-      </figure>
+      ${g9LessonFigure(18)}
       <div class="definition">
         <p><strong>Đồ thị hàm số \(y = ax^2\) \((a \neq 0)\)</strong> là một đường cong, gọi là <em>đường parabol</em>, có các tính chất sau:</p>
         <ul>
@@ -2702,6 +2201,7 @@ const LESSONS = [
         <p>Vế phải là \(\dfrac{\Delta}{4a^2}\), với \(\Delta = b^2 - 4ac\). Muốn có căn bậc hai, \(\Delta\) phải không âm.</p>
         <p>\(\Delta > 0\): hai căn, hai nghiệm \(x = \dfrac{-b \pm \sqrt{\Delta}}{2a}\). \(\Delta = 0\): một bình phương bằng 0, nghiệm kép \(x = -\dfrac{b}{2a}\). \(\Delta < 0\): không có căn bậc hai, vô nghiệm. Đừng khai căn một số âm.</p>
       </div>
+      ${g9LessonFigure(19)}
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
@@ -2768,23 +2268,6 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội.</strong> Đề ít khi bảo giải một phương trình bậc hai trần. Nó đưa phương trình rồi hỏi biểu thức của hai nghiệm. Năm 2026 dùng \(x^2-3x+1=0\). Năm 2025 dùng \(x^2+8x-6=0\). Vẫn phải nhận ra đây là bậc hai, \(a\neq 0\), và \(\Delta>0\) trước khi nói có hai nghiệm.</p>
       </div>
-      
-      <figure class="figure" data-animation="c6-b19-quadratic">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Phương trình bậc hai một ẩn">
-          <line x1="50" y1="100" x2="310" y2="100" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="180" y1="50" x2="180" y2="170" stroke="#DDDDDD" stroke-width="1.5"/>
-          <path d="M 80 150 Q 180 60 280 150" fill="none" stroke="#83C167" stroke-width="2"/>
-          <circle cx="80" cy="150" r="2.5" fill="#58C4DD"/>
-          <circle cx="280" cy="150" r="2.5" fill="#58C4DD"/>
-          <circle cx="180" cy="100" r="2.5" fill="#9A72AC"/>
-          <text x="170" y="90" font-size="11" fill="#9A72AC">O</text>
-          <text x="180" y="40" font-size="10" fill="#DDDDDD">x</text>
-          <text x="170" y="185" font-size="10" fill="#DDDDDD">y</text>
-          <text x="180" y="30" font-size="12" fill="#83C167">y = ax² + bx + c (a ≠ 0)</text>
-          <text x="180" y="10" font-size="11" fill="#58C4DD">Đồ thị là parabol</text>
-          <text x="180" y="200" font-size="11" fill="#FC6255">ax² + bx + c = 0</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -2825,15 +2308,16 @@ const LESSONS = [
       <div class="idea">
         <p><strong>Vì sao có công thức ấy?</strong> Phương trình có hai nghiệm thì viết được</p>
         \[
-          ax^2 + bx + c = a(x - x_1)(x - x_2) = a\bigl(x^2 - (x_1 + x_2)x + x_1 x_2\bigr).
+          \begin{aligned}&ax^2+bx+c\\&=a(x-x_1)(x-x_2)\\&=ax^2-a(x_1+x_2)x\\&\quad+ax_1x_2.\end{aligned}
         \]
         <p>So hệ số: \(b = -a(x_1 + x_2)\) và \(c = a x_1 x_2\). Chia cho \(a\):</p>
         \[
-          x_1 + x_2 = -\dfrac{b}{a}, \qquad x_1 x_2 = \dfrac{c}{a}.
+          \begin{aligned}x_1+x_2&=-\frac ba,\\ x_1x_2&=\frac ca.\end{aligned}
         \]
         <p>Dấu trừ ở tổng là chỗ hay quên. Và chỉ dùng khi \(\Delta \geq 0\): không có nghiệm thì không có tổng để nói.</p>
         <p>Thế \(x = 1\) vào phương trình được \(a + b + c\). Nếu tổng ấy bằng 0 thì \(x = 1\) là một nghiệm, nghiệm kia bằng tích \(\dfrac{c}{a}\). Thế \(x = -1\) được \(a - b + c\). Nếu bằng 0 thì \(x = -1\) là một nghiệm, nghiệm kia là \(-\dfrac{c}{a}\).</p>
       </div>
+      ${g9LessonFigure(20)}
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
@@ -2891,17 +2375,6 @@ const LESSONS = [
         <p>Tổng bằng 3, tích bằng 1. Từ phương trình, \(3x_2-1=x_2^2\). Quy đồng rồi thế, được \(Q=18\). Không cần tìm từng nghiệm.</p>
         <p>Năm 2025: \(x^2+8x-6=0\), tìm \(m\) để \(\dfrac{70-mx_1^2}{x_2}=x_1+mx_2\). Cũng đưa về tổng và tích, đáp án \(m=1\). Năm 2024 hỏi \(x_1+5x_2=0\) với hoành độ giao điểm của đường thẳng và parabol. Đáp án \(m=-2\) hoặc \(m=6\).</p>
       </div>
-      
-      <figure class="figure" data-animation="c6-b20-viete">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Định lí Viète và ứng dụng">
-          <text x="180" y="60" font-size="14" fill="#9A72AC" text-anchor="middle">Phương trình: ax² + bx + c = 0</text>
-          <text x="180" y="90" font-size="12" fill="#83C167" text-anchor="middle">Có hai nghiệm x₁, x₂</text>
-          <text x="180" y="120" font-size="14" fill="#58C4DD" text-anchor="middle">x₁ + x₂ = -b/a</text>
-          <text x="180" y="140" font-size="14" fill="#58C4DD" text-anchor="middle">x₁·x₂ = c/a</text>
-          <text x="180" y="170" font-size="12" fill="#FC6255" text-anchor="middle">Ứng dụng: tính nhẩm nghiệm</text>
-          <text x="180" y="190" font-size="11" fill="#FC6255" text-anchor="middle">Nếu a + b + c = 0 thì x₁ = 1, x₂ = c/a</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -2921,7 +2394,7 @@ const LESSONS = [
       },
       {
         type: "text",
-        prompt: "Hai số có tổng 12 và tích 35. Viết hai số (số nhỏ trước), dạng 5;7",
+        prompt: "Hai số có tổng 12 và tích 35. Nhập số nhỏ trước, ngăn cách hai số bằng dấu chấm phẩy.",
         accept: ["5;7", "5; 7", "7;5", "7; 5", "(5;7)", "(5; 7)"],
         hint: "Lập X² − 12X + 35 = 0 rồi giải.",
         explain: "X² − 12X + 35 = 0 có Δ = 4, nghiệm 5 và 7.",
@@ -2938,20 +2411,7 @@ const LESSONS = [
     summary: "Một mối liên hệ thì một ẩn đủ. Giải xong phải loại nghiệm không phải độ dài, số người, hay số dương.",
     body: String.raw`
       <p>Bài 3 lập hệ vì đề kể hai câu. Nếu chỉ có một mối liên hệ, một ẩn là đủ. Diện tích hình chữ nhật là dài nhân rộng. Viết dài theo rộng, phương trình thành bậc hai.</p>
-      
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Sân bóng hình chữ nhật: chiều rộng x mét, chiều dài x + 30 mét, diện tích 1800 mét vuông">
-          <rect x="60" y="40" width="240" height="80" fill="#83C167" fill-opacity="0.12" stroke="#83C167" stroke-width="2"/>
-          <text x="180" y="84" font-size="12" fill="#FC6255" text-anchor="middle">Diện tích 1 800 m²</text>
-          <text x="180" y="102" font-size="12" fill="#FC6255" text-anchor="middle">x(x + 30) = 1800</text>
-          <line x1="60" y1="40" x2="300" y2="40" stroke="#58C4DD" stroke-width="1.5"/>
-          <text x="180" y="30" font-size="12" fill="#58C4DD" text-anchor="middle">chiều dài x + 30</text>
-          <line x1="60" y1="40" x2="60" y2="120" stroke="#58C4DD" stroke-width="1.5"/>
-          <text x="52" y="86" font-size="12" fill="#58C4DD">x</text>
-          <text x="52" y="100" font-size="12" fill="#58C4DD">(chiều rộng)</text>
-        </svg>
-        <figcaption>Chiều rộng x, chiều dài x + 30, diện tích x(x + 30) = 1800 → x² + 30x − 1800 = 0; x = 30, chiều dài 60.</figcaption>
-      </figure>
+      ${g9LessonFigure(21)}
 <div class="definition">
         <p><strong>Giải bài toán bằng cách lập phương trình</strong> là quy trình: đặt ẩn và ghi điều kiện, viết mọi đại lượng theo ẩn đó, lập một phương trình, giải rồi đối chiếu nghiệm với điều kiện và kết luận.</p>
       </div>
@@ -3007,19 +2467,6 @@ const LESSONS = [
         <p><strong>Trong đề vào 10 Hà Nội, câu III.1.</strong> Một mối liên hệ, một ẩn. Năm 2026: 3 ngày may đúng kế hoạch, 7 ngày sau mỗi ngày hơn kế hoạch 5 áo, cả 10 ngày được 335 áo. Gọi \(x\) là số áo mỗi ngày theo kế hoạch: \(3x+7(x+5)=335\).</p>
         <p>Năm 2025: cùng quãng đường, đi 60 km/h, về 40 km/h, chiều đi ít hơn 1 giờ. Một phương trình về thời gian. Năm 2024: chở 15 tấn, đổi từ xe nhỏ sang xe lớn thì giảm 2 xe, mỗi xe lớn chở hơn 2 tấn. Đề cho phép lập một phương trình hoặc một hệ.</p>
       </div>
-      
-      <figure class="figure" data-animation="c6-b21-word-problem">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Giải bài toán bằng cách lập phương trình">
-          <rect x="80" y="120" width="60" height="60" fill="none" stroke="#83C167" stroke-width="2"/>
-          <rect x="220" y="120" width="60" height="60" fill="none" stroke="#58C4DD" stroke-width="2"/>
-          <line x1="140" y1="150" x2="220" y2="150" stroke="#9A72AC" stroke-width="2"/>
-          <text x="95" y="190" font-size="11" fill="#83C167">x (m)</text>
-          <text x="235" y="190" font-size="11" fill="#58C4DD">x + 5 (m)</text>
-          <text x="175" y="145" font-size="11" fill="#9A72AC">Diện tích: x(x+5) = 150</text>
-          <text x="160" y="100" font-size="12" fill="#83C167">Bài toán hình chữ nhật</text>
-          <text x="160" y="80" font-size="11" fill="#FC6255">Phương trình: x² + 5x - 150 = 0</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -3075,38 +2522,12 @@ const LESSONS = [
       </div>
       <div class="example">
         <p><strong>22 bạn nam.</strong> Cỡ 36 xuất hiện 5 lần, 37 bốn lần, 38 tám lần, 39 hai lần, 40 ba lần. \(5 + 4 + 8 + 2 + 3 = 22\). Bảng đúng. Cỡ 38 cao nhất, mua nhiều đôi cỡ ấy nhất.</p>
-        <table>
+        <table class="dispersion">
           <tr><th>Cỡ giày</th><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td></tr>
           <tr><td>Tần số</td><td>5</td><td>4</td><td>8</td><td>2</td><td>3</td></tr>
         </table>
       </div>
-      <figure class="figure" data-animation="c7-b22-chart">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ cột tần số cỡ giày của 22 bạn" id="fig-c7-b22">
-          <line x1="60" y1="30" x2="60" y2="170" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="140" stroke-dashoffset="140" opacity="0"/>
-          <line x1="60" y1="170" x2="345" y2="170" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="285" stroke-dashoffset="285" opacity="0"/>
-          <text x="30" y="56" font-size="12" fill="#9A72AC" opacity="0">Tần số</text>
-          <line x1="60" y1="95" x2="345" y2="95" stroke="#DDDDDD" stroke-opacity="0.25" stroke-width="1" opacity="0"/>
-          <text x="54" y="98" font-size="12" text-anchor="end" opacity="0">4</text>
-          <text x="54" y="50" font-size="12" text-anchor="end" opacity="0">8</text>
-          <rect x="90" y="95" width="40" height="75" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5" opacity="0"/>
-          <rect x="145" y="110" width="40" height="60" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5" opacity="0"/>
-          <rect x="200" y="50" width="40" height="120" fill="#FC6255" fill-opacity="0.35" stroke="#FC6255" stroke-width="1.5" opacity="0"/>
-          <rect x="255" y="140" width="40" height="30" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5" opacity="0"/>
-          <rect x="310" y="125" width="40" height="45" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5" opacity="0"/>
-          <text x="110" y="92" font-size="12" text-anchor="middle" opacity="0">5</text>
-          <text x="165" y="107" font-size="12" text-anchor="middle" opacity="0">4</text>
-          <text x="220" y="47" font-size="12" text-anchor="middle" opacity="0">8</text>
-          <text x="275" y="137" font-size="12" text-anchor="middle" opacity="0">2</text>
-          <text x="330" y="122" font-size="12" text-anchor="middle" opacity="0">3</text>
-          <text x="110" y="186" font-size="12" text-anchor="middle" opacity="0">36</text>
-          <text x="165" y="186" font-size="12" text-anchor="middle" opacity="0">37</text>
-          <text x="220" y="186" font-size="12" text-anchor="middle" opacity="0">38</text>
-          <text x="275" y="186" font-size="12" text-anchor="middle" opacity="0">39</text>
-          <text x="330" y="186" font-size="12" text-anchor="middle" opacity="0">40</text>
-          <text x="180" y="202" font-size="12" fill="#9A72AC" text-anchor="middle" opacity="0">Cỡ giày</text>
-        </svg>
-        <figcaption>Biểu đồ cột vẽ lại bảng tần số: cột 38 cao nhất (8), cần mua nhiều cỡ 38 nhất.</figcaption>
-      </figure>
+      ${g9LessonFigure(22)}
       <div class="idea">
         <p><strong>Hiểu nhanh.</strong> Biểu đồ tần số giúp "nhìn thấy" tần số: <em>biểu đồ cột</em> vẽ các cột cao bằng tần số tương ứng; <em>biểu đồ đoạn thẳng</em> nối các điểm cao tương ứng. Tổng tất cả các tần số luôn bằng cỡ mẫu \(n\) — kiểm tra nhanh bảng có lập đúng không.</p>
       </div>
@@ -3193,29 +2614,7 @@ const LESSONS = [
       <div class="example">
         <p><strong>Ba mươi ngày.</strong> Tốt 8, Trung bình 13, Kém 5, Xấu 4. Tổng lần \(8 + 13 + 5 + 4 = 30\), đúng cỡ mẫu. Tỉ lệ: \(\dfrac{8}{30} \approx 26{,}7\%\), \(\dfrac{13}{30} \approx 43{,}3\%\), \(\dfrac{5}{30} \approx 16{,}7\%\), \(\dfrac{4}{30} \approx 13{,}3\%\). Cộng \(26{,}7 + 43{,}3 + 16{,}7 + 13{,}3 = 100\). Tốt không phải 8%: 8 là số ngày, không phải phần trăm.</p>
       </div>
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ cột tần số tương đối của 30 ngày">
-          <line x1="60" y1="30" x2="60" y2="170" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="60" y1="170" x2="345" y2="170" stroke="#DDDDDD" stroke-width="2"/>
-          <text x="28" y="56" font-size="12" fill="#9A72AC">%</text>
-          <text x="54" y="40" font-size="12" text-anchor="end">45</text>
-          <text x="54" y="82" font-size="12" text-anchor="end">25</text>
-          <text x="54" y="124" font-size="12" text-anchor="end">10</text>
-          <rect x="80" y="68" width="55" height="102" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5"/>
-          <rect x="155" y="38" width="55" height="132" fill="#FC6255" fill-opacity="0.35" stroke="#FC6255" stroke-width="1.5"/>
-          <rect x="230" y="92" width="55" height="78" fill="#83C167" fill-opacity="0.35" stroke="#83C167" stroke-width="1.5"/>
-          <rect x="305" y="104" width="55" height="66" fill="#9A72AC" fill-opacity="0.35" stroke="#9A72AC" stroke-width="1.5"/>
-          <text x="107" y="60" font-size="12" text-anchor="middle">26,7%</text>
-          <text x="182" y="30" font-size="12" text-anchor="middle">43,3%</text>
-          <text x="257" y="84" font-size="12" text-anchor="middle">16,7%</text>
-          <text x="332" y="96" font-size="12" text-anchor="middle">13,3%</text>
-          <text x="107" y="186" font-size="12" text-anchor="middle">Tốt</text>
-          <text x="182" y="186" font-size="12" text-anchor="middle">TB</text>
-          <text x="257" y="186" font-size="12" text-anchor="middle">Kém</text>
-          <text x="332" y="186" font-size="12" text-anchor="middle">Xấu</text>
-        </svg>
-        <figcaption>Mỗi cột cao theo phần trăm của nhóm đó; tổng các phần trăm bằng 100%.</figcaption>
-      </figure>
+      ${g9LessonFigure(23)}
 
       
       <details class="check">
@@ -3247,23 +2646,6 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội.</strong> Năm 2025, 300 học sinh, nhóm \([12;\ 16)\) có 75 em. Tần số tương đối là \(\dfrac{75}{300}\cdot 100\% = 25\%\). Năm 2026, nhóm \([150;\ 155)\) có 14 em trong 50 em: \(\dfrac{14}{50}\cdot 100\% = 28\%\). Đừng viết 14% hay 75%.</p>
       </div>
-      
-      <figure class="figure" data-animation="c7-b23-relative-frequency">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Bảng tần số tương đối và biểu đồ">
-          <line x1="50" y1="180" x2="310" y2="180" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="50" y1="50" x2="50" y2="180" stroke="#DDDDDD" stroke-width="1.5"/>
-          <rect x="80" y="140" width="30" height="40" fill="#83C167"/>
-          <rect x="130" y="110" width="30" height="70" fill="#58C4DD"/>
-          <rect x="180" y="90" width="30" height="90" fill="#FC6255"/>
-          <rect x="230" y="100" width="30" height="80" fill="#9A72AC"/>
-          <text x="85" y="195" font-size="9" fill="#555">A</text>
-          <text x="135" y="195" font-size="9" fill="#555">B</text>
-          <text x="185" y="195" font-size="9" fill="#555">C</text>
-          <text x="235" y="195" font-size="9" fill="#555">D</text>
-          <text x="180" y="40" font-size="11" fill="#9A72AC">Bảng tần số tương đối</text>
-          <text x="180" y="60" font-size="10" fill="#83C167">Tần số tương đối = tần số / tổng số</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -3324,6 +2706,7 @@ const LESSONS = [
           <tr><th scope="row">[164; 167)</th><td>20%</td></tr>
         </table>
       </div>
+      ${g9LessonFigure(24)}
       <div class="idea">
         <p><strong>Hiểu nhanh.</strong> Dấu ngoặc có ý nghĩa: [155; 158) lấy <em>155</em>, không lấy <em>158</em> — 158 rơi vào nhóm kế tiếp. Từ bảng tần số tương đối ghép nhóm, ta vẽ <strong>biểu đồ tần số tương đối ghép nhóm</strong> bằng các cột cao theo tỉ lệ phần trăm của từng nhóm.</p>
       </div>
@@ -3361,50 +2744,10 @@ const LESSONS = [
           <tr><th scope="row">\([155;\ 160)\)</th><td>6</td></tr>
           <tr><th scope="row">\([160;\ 165)\)</th><td>2</td></tr>
         </table>
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Biểu đồ cột tần số tương đối ghép nhóm chiều cao">
-          <line x1="60" y1="30" x2="60" y2="170" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="60" y1="170" x2="345" y2="170" stroke="#DDDDDD" stroke-width="2"/>
-          <text x="30" y="50" font-size="12" fill="#9A72AC">%</text>
-          <text x="54" y="42" font-size="12" text-anchor="end">40</text>
-          <text x="54" y="72" font-size="12" text-anchor="end">30</text>
-          <text x="54" y="112" font-size="12" text-anchor="end">10</text>
-          <rect x="75" y="120" width="60" height="50" fill="#58C4DD" fill-opacity="0.35" stroke="#58C4DD" stroke-width="1.5"/>
-          <rect x="140" y="62" width="60" height="108" fill="#FC6255" fill-opacity="0.35" stroke="#FC6255" stroke-width="1.5"/>
-          <rect x="205" y="45" width="60" height="125" fill="#83C167" fill-opacity="0.35" stroke="#83C167" stroke-width="1.5"/>
-          <rect x="270" y="95" width="60" height="75" fill="#9A72AC" fill-opacity="0.35" stroke="#9A72AC" stroke-width="1.5"/>
-          <text x="105" y="116" font-size="12" text-anchor="middle">12,5%</text>
-          <text x="170" y="58" font-size="12" text-anchor="middle">30%</text>
-          <text x="235" y="41" font-size="12" text-anchor="middle">37,5%</text>
-          <text x="300" y="91" font-size="12" text-anchor="middle">20%</text>
-          <text x="105" y="186" font-size="12" text-anchor="middle">[155;158)</text>
-          <text x="170" y="186" font-size="12" text-anchor="middle">[158;161)</text>
-          <text x="235" y="186" font-size="12" text-anchor="middle">[161;164)</text>
-          <text x="300" y="186" font-size="12" text-anchor="middle">[164;167)</text>
-        </svg>
-        <figcaption>Biểu đồ tần số tương đối ghép nhóm: cột cao theo phần trăm của nhóm [161;164) là 37,5%.</figcaption>
-      </figure>
 
         <p>Hỏi tần số và tần số tương đối của nhóm \([150;\ 155)\). Cộng hàng dưới được \(10+18+14+6+2=50\). Tần số là 14. Tần số tương đối là 28%.</p>
         <p>Năm 2025 hỏi cùng dạng với thời gian tự học của 300 học sinh. Nhóm \([12;\ 16)\) có 75 em, tần số tương đối 25%. Giá trị 16 không thuộc nhóm đó.</p>
       </div>
-      
-      <figure class="figure" data-animation="c7-b24-grouped-frequency">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Bảng tần số ghép nhóm và biểu đồ">
-          <line x1="50" y1="180" x2="310" y2="180" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="50" y1="50" x2="50" y2="180" stroke="#DDDDDD" stroke-width="1.5"/>
-          <rect x="70" y="150" width="40" height="30" fill="#83C167"/>
-          <rect x="120" y="130" width="40" height="50" fill="#58C4DD"/>
-          <rect x="170" y="100" width="40" height="80" fill="#FC6255"/>
-          <rect x="220" y="120" width="40" height="60" fill="#9A72AC"/>
-          <text x="80" y="195" font-size="9" fill="#555">[10-20)</text>
-          <text x="130" y="195" font-size="9" fill="#555">[20-30)</text>
-          <text x="180" y="195" font-size="9" fill="#555">[30-40)</text>
-          <text x="230" y="195" font-size="9" fill="#555">[40-50)</text>
-          <text x="180" y="40" font-size="11" fill="#9A72AC">Bảng tần số ghép nhóm</text>
-          <text x="180" y="60" font-size="10" fill="#83C167">Ghép dữ liệu vào các khoảng</text>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -3443,37 +2786,7 @@ const LESSONS = [
     summary: "Không biết trước kết quả, nhưng liệt kê được hết. Danh sách ấy là không gian mẫu. Có thứ tự thì SN khác NS.",
     body: String.raw`
       <p>Rút thăm hai phần quà cho 2 trong 4 người: không biết trước ai được, nhưng viết được mọi cách có thể xảy ra. Phép thử là việc ấy. Tập mọi kết quả có thể là không gian mẫu \(\Omega\).</p>
-      
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Bảng liên kết gieo xúc xắc và tung đồng xu: 6 nhân 2 bằng 12 kết quả">
-          <line x1="60" y1="40" x2="60" y2="180" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="60" y1="180" x2="340" y2="180" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="60" y1="40" x2="340" y2="40" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="60" y1="180" x2="340" y2="180" stroke="#DDDDDD" stroke-width="2"/>
-          <line x1="200" y1="40" x2="200" y2="180" stroke="#DDDDDD" stroke-width="2"/>
-          <text x="130" y="30" font-size="12" fill="#9A72AC" text-anchor="middle">Xúc xắc 1–6</text>
-          <text x="270" y="30" font-size="12" fill="#9A72AC" text-anchor="middle">Đồng xu</text>
-          <line x1="60" y1="63" x2="340" y2="63" stroke="#DDDDDD" stroke-opacity="0.3" stroke-width="1"/>
-          <line x1="60" y1="86" x2="340" y2="86" stroke="#DDDDDD" stroke-opacity="0.3" stroke-width="1"/>
-          <line x1="60" y1="109" x2="340" y2="109" stroke="#DDDDDD" stroke-opacity="0.3" stroke-width="1"/>
-          <line x1="60" y1="132" x2="340" y2="132" stroke="#DDDDDD" stroke-opacity="0.3" stroke-width="1"/>
-          <line x1="60" y1="155" x2="340" y2="155" stroke="#DDDDDD" stroke-opacity="0.3" stroke-width="1"/>
-          <text x="130" y="55" font-size="12" text-anchor="middle">(1; S)</text>
-          <text x="270" y="55" font-size="12" text-anchor="middle">(1; N)</text>
-          <text x="130" y="78" font-size="12" text-anchor="middle">(2; S)</text>
-          <text x="270" y="78" font-size="12" text-anchor="middle">(2; N)</text>
-          <text x="130" y="101" font-size="12" text-anchor="middle">(3; S)</text>
-          <text x="270" y="101" font-size="12" text-anchor="middle">(3; N)</text>
-          <text x="130" y="124" font-size="12" text-anchor="middle">(4; S)</text>
-          <text x="270" y="124" font-size="12" text-anchor="middle">(4; N)</text>
-          <text x="130" y="147" font-size="12" text-anchor="middle">(5; S)</text>
-          <text x="270" y="147" font-size="12" text-anchor="middle">(5; N)</text>
-          <text x="130" y="170" font-size="12" text-anchor="middle">(6; S)</text>
-          <text x="270" y="170" font-size="12" text-anchor="middle">(6; N)</text>
-          <text x="200" y="200" font-size="12" fill="#9A72AC" text-anchor="middle">6 hàng × 2 cột = 12 phần tử</text>
-        </svg>
-        <figcaption>Bảng liên kết giúp liệt kê không thiếu, không trùng: 6 × 2 = 12 kết quả trong Ω.</figcaption>
-      </figure>
+      ${g9LessonFigure(25)}
 <div class="definition">
         <p><strong>Phép thử ngẫu nhiên</strong> là hành động chưa biết trước kết quả nhưng liệt kê được mọi kết quả có thể xảy ra. <strong>Không gian mẫu</strong> \(\Omega\) là tập các kết quả đó, ghi không thiếu và không trùng; mỗi phần tử là một kết quả.</p>
       </div>
@@ -3527,17 +2840,6 @@ const LESSONS = [
 <div class="examq">
         <p><strong>Trong đề vào 10 Hà Nội.</strong> Câu I.2 là một phép thử: rút một lần. Năm 2026, hộp 6 bóng ghi 1 đến 6, \(\Omega = \{1,2,3,4,5,6\}\). Năm 2025, hộp 8 thẻ ghi 1 đến 8, \(\Omega\) có 8 phần tử. Đề chưa hỏi xác suất ở bước liệt kê. Viết \(\Omega\) trước, rồi mới đếm.</p>
       </div>
-      
-        <svg viewBox="0 0 360 210" role="img" aria-label="Phép thử ngẫu nhiên và không gian mẫu">
-          <text x="180" y="50" font-size="12" fill="#83C167" text-anchor="middle">Phép thử ngẫu nhiên: kết quả không đoán trước</text>
-          <text x="180" y="70" font-size="12" fill="#58C4DD" text-anchor="middle">Ví dụ: gieo xúc xắc, tung đồng xu</text>
-          <text x="180" y="90" font-size="12" fill="#FC6255" text-anchor="middle">Không gian mẫu Ω: tập tất cả kết quả</text>
-          <text x="180" y="110" font-size="11" fill="#9A72AC" text-anchor="middle">Ví dụ: gieo xúc xắc 6 mặt → Ω = {1,2,3,4,5,6}</text>
-          <text x="180" y="130" font-size="11" fill="#FC6255" text-anchor="middle">Biến cố: tập con của Ω</text>
-          <line x1="60" y1="150" x2="300" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="60" y1="40" x2="60" y2="150" stroke="#DDDDDD" stroke-width="1.5"/>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -3579,7 +2881,7 @@ const LESSONS = [
         \[
           P(E) = \dfrac{n(E)}{n(\Omega)},
         \]
-        <p>với \(n(E)\) số kết quả thuận lợi. Luôn có \(0 \leq P(E) \leq 1\): biến cố không thể có \(P = 0\), biến cố chắc chắn có \(P = 1\).</p>
+        <p>với \(n(E)\) là số kết quả thuận lợi. Luôn có \(0 \leq P(E) \leq 1\). Biến cố không thể xảy ra có xác suất 0. Biến cố chắc chắn xảy ra có xác suất 1.</p>
       </div>
 <div class="idea">
         <p><strong>Chỉ chia khi các kết quả ngang nhau.</strong> Xúc xắc cân đối: mỗi mặt một cơ hội. Khi ấy</p>
@@ -3602,31 +2904,9 @@ const LESSONS = [
         <p>Biến cố "Bảo không ngồi ngoài cùng bên phải" loại hai cách cuối. Còn 4 cách, \(P = \dfrac{4}{6} = \dfrac{2}{3}\).</p>
         <p>Biến cố "Châu và Dương không ngồi cạnh": trong BCD, BDC, CDB, DCB thì Châu và Dương đứng liền. Chỉ CBD và DBC cách nhau bởi Bảo. \(P = \dfrac{2}{6} = \dfrac{1}{3}\). Đếm trên danh sách, đừng đoán "khoảng một nửa".</p>
       </div>
-      
-      <figure class="figure">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Xúc xắc với các kết quả thuận lợi 2, 4, 5, 6 cho biến cố chẵn hoặc lớn hơn 4">
-          <circle cx="180" cy="105" r="75" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-          <circle cx="180" cy="105" r="2.5" fill="#DDDDDD"/>
-          <circle cx="180" cy="105" r="70" fill="#58C4DD" fill-opacity="0.12"/>
-          <circle cx="180" cy="30" r="3" fill="#83C167"/>
-          <text x="172" y="44" font-size="12" fill="#83C167">1</text>
-          <circle cx="255" cy="105" r="3" fill="#83C167"/>
-          <text x="260" y="118" font-size="12" fill="#83C167">6</text>
-          <circle cx="105" cy="105" r="3" fill="#83C167"/>
-          <text x="96" y="118" font-size="12" fill="#83C167">2</text>
-          <circle cx="180" cy="180" r="3" fill="#83C167"/>
-          <text x="172" y="194" font-size="12" fill="#83C167">3</text>
-          <circle cx="222" cy="60" r="3" fill="#83C167"/>
-          <text x="226" y="72" font-size="12" fill="#83C167">4</text>
-          <circle cx="138" cy="60" r="3" fill="#83C167"/>
-          <text x="126" y="72" font-size="12" fill="#83C167">5</text>
-          <text x="200" y="150" font-size="12" fill="#FC6255">2, 4, 5, 6</text>
-          <text x="200" y="166" font-size="12" fill="#FC6255">P = 4/6</text>
-        </svg>
-        <figcaption>Biến cố "chẵn hoặc lớn hơn 4" có kết quả thuận lợi 2, 4, 5, 6 — đừng đếm 6 hai lần, P = 4/6 = 2/3.</figcaption>
-      </figure>
+      ${g9LessonFigure(26)}
 <div class="idea">
-        <p><strong>Hiểu nhanh.</strong> Xác suất là <em>phần bánh</em>: chia cái bánh \(\Omega\) cho các kết quả đồng khả năng, biến cố \(E\) chiếm mấy miếng? Luôn có \(0 \leq P(E) \leq 1\): biến cố không thể có \(P = 0\), biến cố chắc chắn có \(P = 1\).</p>
+        <p><strong>Hiểu nhanh.</strong> Xác suất là <em>phần bánh</em>: chia cái bánh \(\Omega\) cho các kết quả đồng khả năng, biến cố \(E\) chiếm mấy miếng? Không có miếng nào thì xác suất bằng 0, chiếm cả chiếc bánh thì xác suất bằng 1.</p>
       </div>
       
       <details class="check">
@@ -3643,7 +2923,7 @@ const LESSONS = [
         <p><strong>Ví dụ dễ.</strong> Xúc xắc cân đối. “Ra số chẵn”: 2, 4, 6, xác suất \(\dfrac{3}{6} = \dfrac{1}{2}\). “Lớn hơn 4”: 5 và 6, \(\dfrac{2}{6} = \dfrac{1}{3}\). Không đếm 4.</p>
       </div>
       <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Hai đồng xu cân đối, có thứ tự. “Cả hai ngửa”: chỉ NN, \(P = \dfrac{1}{4}\). “Ít nhất một ngửa”: NN, NS, SN, ba kết quả, \(P = \dfrac{3}{4}\). Không phải \(\dfrac{1}{2}\). Biến cố “không thể ra mặt 7” trên một xúc xắc có \(P = 0\).</p>
+        <p><strong>Ví dụ thêm một bước.</strong> Tung độc lập hai đồng xu cân đối, có phân biệt thứ tự. “Cả hai ngửa”: chỉ NN, \(P = \dfrac{1}{4}\). “Ít nhất một ngửa”: NN, NS, SN, ba kết quả, \(P = \dfrac{3}{4}\). Không phải \(\dfrac{1}{2}\). Với xúc xắc ghi các số từ 1 đến 6, biến cố “ra mặt 7” có \(P = 0\), còn “không ra mặt 7” có \(P = 1\).</p>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Xúc xắc cân đối. “Chẵn hoặc lớn hơn 4”: chẵn là 2, 4, 6; lớn hơn 4 là 5, 6. Hợp là 2, 4, 5, 6, bốn kết quả, \(P = \dfrac{4}{6}\). Cộng \(\dfrac{3}{6} + \dfrac{2}{6}\) sẽ đếm 6 hai lần.</p>
@@ -3659,18 +2939,6 @@ const LESSONS = [
         <p><strong>Trong đề vào 10 Hà Nội, câu I.2.</strong> Năm 2026: rút một bóng trong 6 bóng ghi 1 đến 6. Tính xác suất số chẵn. Thuận lợi là 2, 4, 6. \(P(A) = \dfrac{3}{6} = \dfrac{1}{2}\).</p>
         <p>Năm 2025: rút một thẻ trong 8 thẻ ghi 1 đến 8. Tính xác suất số chia hết cho 3. Thuận lợi là 3 và 6, không có 9. \(P(A) = \dfrac{2}{8} = \dfrac{1}{4}\).</p>
       </div>
-      
-        <svg viewBox="0 0 360 210" role="img" aria-label="Xác suất của biến cố liên quan tới phép thử">
-          <text x="180" y="50" font-size="12" fill="#83C167" text-anchor="middle">Xác suất của biến cố E: P(E) = m/n</text>
-          <text x="180" y="70" font-size="11" fill="#58C4DD" text-anchor="middle">m = số kết quả thuận lợi cho E</text>
-          <text x="180" y="90" font-size="11" fill="#58C4DD" text-anchor="middle">n = tổng số kết quả có thể</text>
-          <text x="180" y="110" font-size="12" fill="#FC6255" text-anchor="middle">Tính chất: 0 ≤ P(E) ≤ 1</text>
-          <text x="180" y="130" font-size="11" fill="#FC6255" text-anchor="middle">P(∅) = 0, P(Ω) = 1</text>
-          <text x="180" y="150" font-size="11" fill="#9A72AC" text-anchor="middle">Ví dụ: tung đồng xu → P(sấp) = 1/2</text>
-          <line x1="60" y1="170" x2="300" y2="170" stroke="#DDDDDD" stroke-width="1.5"/>
-          <line x1="60" y1="40" x2="60" y2="170" stroke="#DDDDDD" stroke-width="1.5"/>
-        </svg>
-      </figure>
     `,
     exercises: [
       {
@@ -3719,29 +2987,7 @@ const LESSONS = [
         \]
         <p>Ở đây “sđ” là số đo; cung bị chắn là cung \(BC\) không chứa đỉnh \(A\).</p>
       </div>
-      
-      <figure class="figure" data-animation="c9-b27-inscribed">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Góc nội tiếp BAC bằng nửa góc ở tâm BOC, cùng chắn cung BC" id="fig-c9-b27">
-          <circle cx="180" cy="100" r="85" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="534" stroke-dashoffset="534"/>
-          <circle cx="180" cy="100" r="2.5" fill="#DDDDDD" opacity="0"/>
-          <text x="164" y="116" font-size="13" opacity="0">O</text>
-          <circle cx="180" cy="15" r="3" fill="#58C4DD" opacity="0"/>
-          <text x="172" y="28" font-size="13" fill="#58C4DD" opacity="0">B</text>
-          <circle cx="254" cy="143" r="3" fill="#58C4DD" opacity="0"/>
-          <text x="258" y="156" font-size="13" fill="#58C4DD" opacity="0">C</text>
-          <circle cx="95" cy="100" r="3" fill="#83C167" opacity="0"/>
-          <text x="76" y="112" font-size="13" fill="#83C167" opacity="0">A</text>
-          <line x1="95" y1="100" x2="180" y2="15" stroke="#83C167" stroke-width="2" stroke-dasharray="92" stroke-dashoffset="92" opacity="0"/>
-          <line x1="95" y1="100" x2="254" y2="143" stroke="#83C167" stroke-width="2" stroke-dasharray="97" stroke-dashoffset="97" opacity="0"/>
-          <line x1="180" y1="100" x2="180" y2="15" stroke="#FC6255" stroke-width="2" stroke-dasharray="85" stroke-dashoffset="85" opacity="0"/>
-          <line x1="180" y1="100" x2="254" y2="143" stroke="#FC6255" stroke-width="2" stroke-dasharray="78" stroke-dashoffset="78" opacity="0"/>
-          <path d="M 236 44 A 34 34 0 0 1 248 64" fill="none" stroke="#FC6255" stroke-width="2" stroke-dasharray="16" stroke-dashoffset="16" opacity="0"/>
-          <text x="240" y="40" font-size="13" fill="#FC6255" opacity="0">120°</text>
-          <path d="M 140 62 A 24 24 0 0 1 156 56" fill="none" stroke="#9A72AC" stroke-width="2" stroke-dasharray="13" stroke-dashoffset="13" opacity="0"/>
-          <text x="124" y="74" font-size="13" fill="#9A72AC" opacity="0">60°</text>
-        </svg>
-        <figcaption>Góc nội tiếp BAC (đỉnh A trên đường tròn) chắn cung BC bằng 60°, bằng nửa góc ở tâm BOC = 120°.</figcaption>
-      </figure>
+      ${g9LessonFigure(27)}
 <p><strong>Nhận xét.</strong> Với các góc nội tiếp của một đường tròn hoặc của hai đường tròn bằng nhau:</p>
       <ul>
         <li>Các góc nội tiếp bằng nhau chắn các cung bằng nhau;</li>
@@ -3836,31 +3082,7 @@ const LESSONS = [
         <p><strong>Đường tròn ngoại tiếp tam giác vuông</strong> có tâm là trung điểm của cạnh huyền và bán kính bằng một nửa cạnh huyền.</p>
         <p><strong>Đường tròn nội tiếp tam giác đều</strong> cạnh \(a\) có tâm là trọng tâm của tam giác và bán kính \(r = \dfrac{\sqrt{3}}{6}a\).</p>
       </div>
-      
-<figure class="figure" data-animation="c9-b28-triangle">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Tam giác với đường tròn ngoại tiếp qua ba đỉnh và đường tròn nội tiếp chạm ba cạnh" id="fig-c9-b28">
-          <circle cx="180" cy="105" r="88" fill="none" stroke="#58C4DD" stroke-width="2" stroke-dasharray="6 4" stroke-dashoffset="6" opacity="0"/>
-          <circle cx="195" cy="80" r="39.35" fill="none" stroke="#FC6255" stroke-width="2" stroke-dasharray="6 4" stroke-dashoffset="6" opacity="0"/>
-          <polygon points="165,192 150,22 256,61" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="250" stroke-dashoffset="250"/>
-          <circle cx="165" cy="192" r="3" fill="#83C167" opacity="0"/>
-          <text x="169" y="202" font-size="13" fill="#83C167" opacity="0">A</text>
-          <circle cx="150" cy="22" r="3" fill="#83C167" opacity="0"/>
-          <text x="146" y="36" font-size="13" fill="#83C167" opacity="0">B</text>
-          <circle cx="256" cy="61" r="3" fill="#83C167" opacity="0"/>
-          <text x="258" y="70" font-size="13" fill="#83C167" opacity="0">C</text>
-          <circle cx="180" cy="105" r="2.5" fill="#9A72AC" opacity="0"/>
-          <text x="184" y="112" font-size="13" fill="#9A72AC" opacity="0">O</text>
-          <circle cx="195" cy="80" r="2.5" fill="#9A72AC" opacity="0"/>
-          <text x="200" y="87" font-size="13" fill="#9A72AC" opacity="0">I</text>
-          <line x1="180" y1="105" x2="165" y2="192" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="4 3" stroke-dashoffset="4" opacity="0"/>
-          <line x1="180" y1="105" x2="150" y2="22" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="4 3" stroke-dashoffset="4" opacity="0"/>
-          <line x1="180" y1="105" x2="256" y2="61" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="4 3" stroke-dashoffset="4" opacity="0"/>
-          <line x1="195" y1="80" x2="165" y2="192" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3" stroke-dashoffset="4" opacity="0"/>
-          <line x1="195" y1="80" x2="150" y2="22" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3" stroke-dashoffset="4" opacity="0"/>
-          <line x1="195" y1="80" x2="256" y2="61" stroke="#FC6255" stroke-width="1.5" stroke-dasharray="4 3" stroke-dashoffset="4" opacity="0"/>
-        </svg>
-        <figcaption>Đường tròn ngoại tiếp (xanh) đi qua ba đỉnh, tâm O giao ba đường trung trực. Đường tròn nội tiếp (đỏ) chạm ba cạnh, tâm I giao ba đường phân giác.</figcaption>
-      </figure>
+      ${g9LessonFigure(28)}
 <div class="idea">
         <p><strong>Hiểu nhanh.</strong> Đường trung trực cách đều hai đầu mút nên điểm giao ba đường trung trực cách đều ba đỉnh — đó là tâm đường tròn đi qua cả ba đỉnh. Đường phân giác cách đều hai cạnh nên giao ba phân giác cách đều ba cạnh — tâm đường tròn chạm cả ba cạnh. Với tam giác vuông, góc nội tiếp chắn nửa đường tròn là góc vuông (Bài 27!) nên đường tròn đường kính huyền đi qua đỉnh vuông.</p>
       </div>
@@ -3945,32 +3167,10 @@ const LESSONS = [
       <div class="definition">
         <p><strong>Định lí.</strong> Trong một tứ giác nội tiếp, tổng số đo hai góc đối nhau bằng \(180^\circ\):</p>
         \[
-          \widehat{A} + \widehat{C} = 180^\circ; \qquad \widehat{B} + \widehat{D} = 180^\circ.
+          \begin{aligned}\widehat A+\widehat C&=180^\circ,\\\widehat B+\widehat D&=180^\circ.\end{aligned}
         \]
       </div>
-      
-      <figure class="figure">
-        <figure class="figure" data-animation="c9-b29-cyclic">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Tứ giác nội tiếp ABCD với hai góc đối cộng 180 độ">
-          <circle cx="180" cy="105" r="95" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-          <circle cx="180" cy="105" r="2.5" fill="#DDDDDD"/>
-          <text x="166" y="121" font-size="13">O</text>
-          <polygon points="180,10 275,105 180,200 85,105" fill="none" stroke="#83C167" stroke-width="2"/>
-          <circle cx="180" cy="10" r="3" fill="#58C4DD"/>
-          <text x="172" y="26" font-size="13" fill="#58C4DD">A</text>
-          <circle cx="275" cy="105" r="3" fill="#58C4DD"/>
-          <text x="279" y="118" font-size="13" fill="#58C4DD">B</text>
-          <circle cx="180" cy="200" r="3" fill="#58C4DD"/>
-          <text x="184" y="214" font-size="13" fill="#58C4DD">C</text>
-          <circle cx="85" cy="105" r="3" fill="#58C4DD"/>
-          <text x="69" y="118" font-size="13" fill="#58C4DD">D</text>
-          <text x="150" y="52" font-size="12" fill="#FC6255">∠A</text>
-          <text x="226" y="138" font-size="12" fill="#FC6255">∠C</text>
-          <text x="104" y="138" font-size="12" fill="#9A72AC">∠B</text>
-          <text x="210" y="52" font-size="12" fill="#9A72AC">∠D</text>
-        </svg>
-        <figcaption>Bốn đỉnh cùng nằm trên một đường tròn. Hai góc đối nhau: ∠A + ∠C = 180°, ∠B + ∠D = 180°.</figcaption>
-      </figure>
+      ${g9LessonFigure(29)}
 <div class="idea">
         <p><strong>Vì sao?</strong> Hai đỉnh \(B, D\) chia đường tròn thành hai cung có tổng số đo \(360^\circ\). Góc \(A\) chắn một cung, góc \(C\) chắn cung kia, mỗi góc bằng nửa cung bị chắn (Bài 27) nên tổng hai góc bằng nửa \(360^\circ\).</p>
         <p><strong>Đảo cũng đúng:</strong> nếu tổng hai góc đối của một tứ giác bằng \(180^\circ\) thì tứ giác đó nội tiếp được một đường tròn. Ví dụ hình chữ nhật (hai góc đối đều là cặp góc vuông) luôn nội tiếp được.</p>
@@ -4077,33 +3277,7 @@ const LESSONS = [
         \]
         <p>Nối lần lượt các điểm chia ta được đa giác đều \(n\) cạnh (ví dụ ngũ giác đều: mỗi góc ở tâm \(72^\circ\)).</p>
       </div>
-      
-<figure class="figure">
-        <figure class="figure" data-animation="c9-b30-regular">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Lục giác đều nội tiếp đường tròn với góc ở tâm 60 độ">
-          <circle cx="180" cy="105" r="95" fill="none" stroke="#DDDDDD" stroke-width="2"/>
-          <circle cx="180" cy="105" r="2.5" fill="#DDDDDD"/>
-          <text x="166" y="121" font-size="13">O</text>
-          <polygon points="275,105 228,187 133,187 85,105 132,23 228,23" fill="none" stroke="#83C167" stroke-width="2"/>
-          <line x1="180" y1="105" x2="275" y2="105" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="180" y1="105" x2="228" y2="187" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="180" y1="105" x2="133" y2="187" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="180" y1="105" x2="85" y2="105" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="180" y1="105" x2="132" y2="23" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <line x1="180" y1="105" x2="228" y2="23" stroke="#58C4DD" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <path d="M 226 48 A 30 30 0 0 1 240 62" fill="none" stroke="#FC6255" stroke-width="2"/>
-          <text x="232" y="44" font-size="12" fill="#FC6255">60°</text>
-          <line x1="180" y1="105" x2="228" y2="23" stroke="#83C167" stroke-width="1.5"/>
-          <text x="196" y="40" font-size="12" fill="#83C167">R</text>
-          <circle cx="275" cy="105" r="3" fill="#58C4DD"/>
-          <circle cx="228" cy="187" r="3" fill="#58C4DD"/>
-          <circle cx="133" cy="187" r="3" fill="#58C4DD"/>
-          <circle cx="85" cy="105" r="3" fill="#58C4DD"/>
-          <circle cx="132" cy="23" r="3" fill="#58C4DD"/>
-          <circle cx="228" cy="23" r="3" fill="#58C4DD"/>
-        </svg>
-        <figcaption>Lục giác đều: chia đường tròn thành 6 cung bằng nhau, mỗi góc ở tâm 60°. Cạnh bằng bán kính R của đường tròn ngoại tiếp.</figcaption>
-      </figure>
+      ${g9LessonFigure(30)}
 <div class="idea">
         <p><strong>Hiểu nhanh.</strong> Chia bánh tròn đều \(n\) miếng, nối các vết cắt: được đa giác đều. Lục giác đều đặc biệt thân thiện: <strong>cạnh bằng bán kính</strong> — chỉ cần xoay compa quanh đường tròn là vẽ được. Các đa giác đều có khắp nơi: tổ ong (lục giác), ốc vít (lục giác), biển báo (tam giác, bát giác đều)…</p>
       </div>
@@ -4197,40 +3371,10 @@ const LESSONS = [
           <li>Chiều cao \(h = SO\) (đường cao của hình nón).</li>
         </ul>
       </div>
-      <figure class="figure" data-animation="c10-b31-3d">
-        <svg viewBox="0 0 370 205" role="img" aria-label="Hình trụ và hình nón: bán kính đáy R, chiều cao h, đường sinh l" id="fig-c10-b31">
-          <ellipse cx="105" cy="42" rx="55" ry="15" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="178" stroke-dashoffset="178" opacity="0"/>
-          <ellipse cx="105" cy="158" rx="55" ry="15" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="178" stroke-dashoffset="178" opacity="0"/>
-          <line x1="50" y1="42" x2="50" y2="158" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="116" stroke-dashoffset="116" opacity="0"/>
-          <line x1="160" y1="42" x2="160" y2="158" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="116" stroke-dashoffset="116" opacity="0"/>
-          <circle cx="105" cy="42" r="2.5" fill="#DDDDDD" opacity="0"/>
-          <text x="90" y="41" font-size="13" opacity="0">O′</text>
-          <line x1="105" y1="42" x2="160" y2="42" stroke="#83C167" stroke-width="2" stroke-dasharray="55" stroke-dashoffset="55" opacity="0"/>
-          <text x="122" y="56" font-size="13" fill="#83C167" opacity="0">R</text>
-          <line x1="28" y1="42" x2="28" y2="158" stroke="#FC6255" stroke-width="2" stroke-dasharray="116" stroke-dashoffset="116" opacity="0"/>
-          <text x="14" y="105" font-size="13" fill="#FC6255" opacity="0">h</text>
-          <ellipse cx="270" cy="158" rx="55" ry="15" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="178" stroke-dashoffset="178" opacity="0"/>
-          <line x1="270" y1="32" x2="215" y2="158" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="135" stroke-dashoffset="135" opacity="0"/>
-          <line x1="270" y1="32" x2="325" y2="158" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="135" stroke-dashoffset="135" opacity="0"/>
-          <line x1="270" y1="32" x2="270" y2="158" stroke="#FC6255" stroke-width="2" stroke-dasharray="126" stroke-dashoffset="126" opacity="0"/>
-          <text x="278" y="100" font-size="13" fill="#FC6255" opacity="0">h</text>
-          <text x="258" y="26" font-size="13" opacity="0">S</text>
-          <line x1="270" y1="158" x2="325" y2="158" stroke="#83C167" stroke-width="2" stroke-dasharray="55" stroke-dashoffset="55" opacity="0"/>
-          <text x="297" y="184" font-size="13" fill="#83C167" opacity="0">R</text>
-          <text x="302" y="92" font-size="13" fill="#58C4DD" opacity="0">l</text>
-          <circle cx="270" cy="158" r="2.5" fill="#DDDDDD" opacity="0"/>
-          <text x="252" y="156" font-size="13" opacity="0">O</text>
-        </svg>
-        <figcaption>Trụ: cao h, bán kính đáy R. Nón: đường sinh l, cao h — dùng l cho diện tích xung quanh, dùng h cho thể tích.</figcaption>
-      </figure>
+      ${g9LessonFigure(31)}
       <div class="definition">
-        <p><strong>Công thức (SGK):</strong></p>
-        \[
-          \text{Hình trụ: } S_{xq} = 2\pi Rh; \qquad V = \pi R^2 h.
-        \]
-        \[
-          \text{Hình nón: } S_{xq} = \pi r l; \qquad V = \frac{1}{3}\pi r^2 h.
-        \]
+        <p><strong>Hình trụ:</strong> \(S_{xq}=2\pi Rh\), \(V=\pi R^2h\).</p>
+        <p><strong>Hình nón:</strong> \(S_{xq}=\pi r l\), \(V=\tfrac13\pi r^2h\).</p>
         <p>Trong đó \(R\) (hoặc \(r\)) là bán kính đáy, \(h\) là chiều cao, \(l\) là độ dài đường sinh của hình nón. Vì \(SOA\) vuông tại \(O\): \(l^2 = r^2 + h^2\).</p>
       </div>
       <div class="idea">
@@ -4331,23 +3475,7 @@ const LESSONS = [
         </ul>
         <p>Gọi \(d\) là khoảng cách từ tâm đến mặt phẳng cắt, \(d < R\). Tam giác từ tâm tới chân đường vuông góc rồi tới một điểm trên mép mặt cắt là tam giác vuông. Bán kính mặt cắt bằng \(\sqrt{R^2 - d^2}\). \(d = 0\) thì ra \(R\). \(d\) càng gần \(R\), mặt cắt càng nhỏ.</p>
       </div>
-      <figure class="figure" data-animation="c10-b32-sphere">
-        <svg viewBox="0 0 360 205" role="img" aria-label="Hình cầu bị mặt phẳng cách tâm d cắt thành hình tròn bán kính r" id="fig-c10-b32">
-          <circle cx="150" cy="102" r="75" fill="none" stroke="#DDDDDD" stroke-width="2" stroke-dasharray="471" stroke-dashoffset="471" opacity="0"/>
-          <circle cx="150" cy="102" r="2.5" fill="#DDDDDD" opacity="0"/>
-          <text x="158" y="116" font-size="13" opacity="0">O</text>
-          <line x1="81" y1="72" x2="219" y2="72" stroke="#58C4DD" stroke-width="2.5" stroke-dasharray="138" stroke-dashoffset="138" opacity="0"/>
-          <line x1="150" y1="102" x2="150" y2="72" stroke="#FC6255" stroke-width="2" stroke-dasharray="30" stroke-dashoffset="30" opacity="0"/>
-          <text x="132" y="94" font-size="13" fill="#FC6255" opacity="0">d</text>
-          <rect x="150" y="72" width="10" height="10" fill="none" stroke="#DDDDDD" stroke-width="1.5" opacity="0"/>
-          <line x1="150" y1="102" x2="219" y2="72" stroke="#83C167" stroke-width="2" stroke-dasharray="87" stroke-dashoffset="87" opacity="0"/>
-          <text x="196" y="94" font-size="13" fill="#83C167" opacity="0">R</text>
-          <text x="181" y="64" font-size="13" fill="#58C4DD" opacity="0">r</text>
-          <circle cx="219" cy="72" r="3" fill="#58C4DD" opacity="0"/>
-          <text x="226" y="64" font-size="13" opacity="0">P</text>
-        </svg>
-        <figcaption>Mặt cắt cách tâm d có bán kính r = √(R² − d²); d = 0 thì ra đường tròn lớn bán kính R.</figcaption>
-      </figure>
+      ${g9LessonFigure(32)}
       <div class="definition">
         <p><strong>Công thức (SGK)</strong> — diện tích mặt cầu và thể tích hình cầu bán kính \(R\):</p>
         \[

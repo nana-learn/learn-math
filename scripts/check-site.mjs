@@ -9,6 +9,7 @@ import { checkCatalog } from './check-catalog.mjs';
 import { checkGrade6 } from './check-grade6.mjs';
 import { checkGrade8 } from './check-grade8.mjs';
 import { checkGrade9 } from './check-grade9.mjs';
+import { checkGrade9Lessons } from './check-grade9-lessons.mjs';
 import { checkGuidedPapers } from './check-guided-papers.mjs';
 import { checkGrade10 } from './check-grade10.mjs';
 import { checkGrade11 } from './check-grade11.mjs';
@@ -193,6 +194,7 @@ for (const [path, view] of routes) {
 const grade6Parts = checkGrade6(site, web);
 checkGrade8(site);
 const guidedGroups = checkGuidedPapers(site);
+checkGrade9Lessons(site);
 const grade9Parts = checkGrade9(site,web);
 const schoolParts = checkGrade10(site, web) + checkGrade11(site, web) + checkGrade12(site, web);
 const quizzes = checkQuizGrading(site, courses);
