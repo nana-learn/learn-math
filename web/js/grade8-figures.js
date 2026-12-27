@@ -1,6 +1,6 @@
-// The common midpoint O is fixed. Endpoints B and D are always opposite,
-// so moving a slider cannot break the parallelogram hypothesis.
-const {g8Figure, g8Diagonals, g8Section} = (() => {
+// Three layers per diagram. The same calculation supplies both the still
+// image and the live version when a student moves a slider.
+const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square} = (() => {
   const blue='#62d5ef', green='#a4dc8e', gold='#ffca75', ink='#eee';
   const path=(d,c=ink,fill='none',dashed=false)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" fill-opacity=".19"${dashed?' stroke-dasharray="6 4"':''}/>`;
   const text=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${s}</text>`;
@@ -12,7 +12,35 @@ const {g8Figure, g8Diagonals, g8Section} = (() => {
         ${parts.map((part,i)=>`<g class="g8s${i+1}">${part}</g>`).join('')}
       </svg><figcaption>${caption}</figcaption></figure>`;
   }
+  function rows(n,caption,a,b,c) {
+    return figure(n,145,caption,[text(160,28,a,blue),text(160,72,b,gold),text(160,116,c,green)]);
+  }
   const figures={
+    1:figure(1,159,'Nhân phần số, cộng số mũ của từng biến rồi ghép các kết quả.',[
+      text(160,26,'(−3x²y) × (2xy²)')+path('M160 35V46H58V57 M160 46V57 M160 46H262V57'),
+      labels([58,80,'−3 × 2',gold],[160,80,'x² × x',blue],[262,80,'y × y²',green]),
+      labels([58,106,'−6',gold],[160,106,'x³',blue],[262,106,'y³',green],[160,144,'−6x³y³']),
+    ]),
+    2:figure(2,157,'Hai hạng tử bậc 4 triệt tiêu. Chỉ xét bậc sau khi bỏ chúng.',[
+      labels([53,35,'5x⁴',gold],[139,35,'+ 3x²',blue],[222,35,'− 5x⁴',gold],[282,35,'+ 7']),
+      path('M33 40L74 21M193 40L251 21M53 47V60H222V47',gold)+text(137,81,'5x⁴ − 5x⁴ = 0',gold),
+      text(160,128,'3x² + 7   →   bậc 2',green),
+    ]),
+    3:figure(3,170,'Phép trừ là cộng với đa thức đối. Cả ba hạng tử ở hàng thứ hai đều đổi dấu.',[
+      labels([160,26,'(4x² − 2x + 5) − (x² − 3x − 1)'],[86,66,'4x²',blue],[162,66,'−2x',blue],[239,66,'+5',blue]),
+      labels([35,103,'+'],[86,103,'−x²',gold],[162,103,'+3x',gold],[239,103,'+1',gold])+path('M49 117H269'),
+      labels([86,146,'3x²',green],[162,146,'+x',green],[239,146,'+6',green]),
+    ]),
+    5:rows(5,'Cùng chia cho 3xy. Nhân thương với 3xy để xem có thu lại đủ hai hạng tử không.',
+      '(9x²y − 6xy²) : (3xy)','9x²y : (3xy) − 6xy² : (3xy)','3x − 2y'),
+    7:figure(7,171,'Ba cách chọn b từ ba ngoặc tạo ba tích giống nhau, mỗi tích bằng a²b.',[
+      text(160,27,'(a + b)(a + b)(a + b)'),
+      labels([61,67,'b · a · a',gold],[160,67,'a · b · a',gold],[259,67,'a · a · b',gold])
+        +labels([61,96,'a²b',blue],[160,96,'a²b',blue],[259,96,'a²b',blue]),
+      path('M61 108V119H259V108 M160 119V130',green)+text(160,152,'3a²b',green),
+    ]),
+    8:rows(8,'Nhóm để tạo ra cùng một ngoặc. Đọc từ dưới lên là phép nhân kiểm tra.',
+      'ax + ay + bx + by','a(x + y) + b(x + y)','(a + b)(x + y)'),
     9:figure(9,201,'Kẻ AC. Mỗi góc tại A và C được tách thành hai phần, không mất góc nào.',[
       path('M53 62L217 28 273 132 82 158Z')+labels([40,59,'A'],[223,21,'B'],[286,140,'C'],[76,177,'D']),
       path('M53 62L217 28 273 132Z',blue,blue)+text(177,70,'180°',blue),
@@ -29,6 +57,41 @@ const {g8Figure, g8Diagonals, g8Section} = (() => {
       path('M281 35L39 147 M216 59l5 11 M221 57l5 11 M94 115l5 11 M99 113l5 11',gold)+centre(160,91)+labels([159,74,'O'],[232,186,'OB = OD',gold]),
     ]),
   };
+  const signed=n=>n<0?`−${-n}`:String(n);
+  const term=(n,variable='')=>n===0?'':` ${n<0?'−':'+'} ${Math.abs(n)===1 && variable?'':Math.abs(n)}${variable}`;
+  function product(k) {
+    const result=`2x²${term(8+k,'x')}${term(4*k)}`;
+    const kx=k===0?'0':k===1?'x':k===-1?'−x':`${signed(k)}x`;
+    const parts=[
+      path('M27 48H293V169H27Z M27 88H293 M27 128H293 M109 48V169 M201 48V169')
+        +labels([68,73,'×'],[155,73,'x',blue],[247,73,'4',blue],[68,113,'2x',gold]),
+      labels([160,28,`(2x${term(k)})(x + 4)`],[68,154,signed(k),gold],[155,113,'2x²'],[247,113,'8x',green],[155,154,kx,green],[247,154,signed(4*k)]),
+      text(160,202,result,green),
+    ];
+    return {parts,readout:`k = ${signed(k)}. Hai ô xanh lá cho hệ số của x là 8 + (${signed(k)}) = ${signed(8+k)}. Tích thu gọn: ${result}.`};
+  }
+  function square(b) {
+    const width=16*b, end=160+width, bottom=123+width;
+    const box=(x,y,w,h,c)=>path(`M${x} ${y}h${w}v${h}h${-w}Z`,c,c);
+    const parts=[
+      box(64,27,96,96,blue)+labels([112,19,'6'],[48,80,'6'],[112,80,'36',blue]),
+      box(160,27,width,96,gold)+box(64,123,96,width,gold)
+        +labels([(160+end)/2,19,b],[48,(123+bottom)/2+5,b],[(160+end)/2,80,6*b,gold],[112,(123+bottom)/2+5,6*b,gold]),
+      box(160,123,width,width,green)+text((160+end)/2,(123+bottom)/2+5,b*b,green)
+        +text(160,246,`(6 + ${b})² = 36 + ${12*b} + ${b*b}`),
+    ];
+    return {parts,readout:`b = ${b}. Hai hình chữ nhật màu vàng có tổng diện tích ${6*b} + ${6*b} = ${12*b}. Cả hình vuông có diện tích ${(6+b)**2} đơn vị vuông.`};
+  }
+  const algebra={4:product,6:square};
+  for (const [n,h,caption,label,min,max] of [
+    [4,222,'Đổi k trong (2x + k)(x + 4). Khi nào hai ô xanh lá triệt tiêu nhau?','Số hạng k',-9,4],
+    [6,262,'Giữ a = 6. Tìm hai phần có diện tích bằng nhau trong hình vuông cạnh a + b.','Độ dài b',2,6],
+  ]) {
+    const state=algebra[n](2);
+    figures[n]=figure(n,h,caption,state.parts)+`<div class="study-lab" data-g8-algebra="${n}">
+      <label>${label}<input type="range" min="${min}" max="${max}" value="2"></label>
+      <output aria-live="polite">${state.readout}</output></div>`;
+  }
   // Fractions of AB and AC measured from A in tenths. In the converse
   // activity the student moves only E, so an almost-parallel line can fail.
   const triangle=path('M150 31L40 181H270Z')+labels([150,21,'A'],[28,194,'B'],[282,194,'C']);
@@ -76,6 +139,7 @@ const {g8Figure, g8Diagonals, g8Section} = (() => {
     path(`M${apex}L136 174`,gold)+labels([136,196,'D',gold],[84,196,'?'],[208,196,'?']),
     perpendicular(40)+perpendicular(280)+text(160,220,'BC = 10 cm',green),
   ]);
+  // The common midpoint O is fixed. B and D are opposite for every setting.
   function diagonals(length,angle) {
     const radians=angle*Math.PI/180;
     // 12 SVG units per cm. Leave room for vertex labels at both extremes.
@@ -105,12 +169,14 @@ const {g8Figure, g8Diagonals, g8Section} = (() => {
       <output aria-live="polite">${state.readout}</output></div>`;
   }
   document.addEventListener('input',event=>{
-    const lab=event.target.closest?.('[data-g8-diagonals],[data-g8-section]');
+    const lab=event.target.closest?.('[data-g8-diagonals],[data-g8-section],[data-g8-algebra]');
     if (!lab) return;
-    const n=lab.dataset.g8Section;
+    const {g8Section:n,g8Algebra:a}=lab.dataset;
     const value=event.target.valueAsNumber;
-    const state=n ? section(n==='12'?value:6,value) : diagonals(
-      lab.querySelector('[name=length]')?.valueAsNumber ?? 12,
+    let state;
+    if (a) state=algebra[a](value);
+    else if (n) state=section(n==='12'?value:6,value);
+    else state=diagonals(lab.querySelector('[name=length]')?.valueAsNumber ?? 12,
       lab.querySelector('[name=angle]')?.valueAsNumber ?? 90);
     const diagram=lab.previousElementSibling;
     const animation=AnimationManager.animations[diagram.dataset.animation];
@@ -119,5 +185,5 @@ const {g8Figure, g8Diagonals, g8Section} = (() => {
     diagram.querySelector('.g8s3').innerHTML=state.parts[2];
     lab.querySelector('output').textContent=state.readout;
   });
-  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section};
+  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square};
 })();

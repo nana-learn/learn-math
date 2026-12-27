@@ -54,6 +54,34 @@ function checkThales(site,find) {
   });
 }
 
+function checkAlgebra(site,find) {
+  const {g8Product,g8Square}=vm.runInContext('({g8Product,g8Square})',site);
+  for (let k=-9;k<=4;k++) {
+    const {parts,readout}=g8Product(k);
+    // Recover the coefficients from the displayed result, including the
+    // cases with a missing x-term, a missing constant or coefficient −1.
+    const poly=parts[2].match(/>([^<]+)<\/text>/)[1];
+    assert(readout.endsWith(`${poly}.`));
+    const [,linear,constant]=poly.replaceAll(' ','').replaceAll('−','-').match(/^2x²([+-]\d*x)?([+-]\d+)?$/);
+    const b=linear==='-x' ? -1 : linear==='+x' ? 1 : Number(linear?.slice(0,-1)??0);
+    for (const x of [-3,0,1,7]) assert.equal(2*x*x+b*x+Number(constant??0),(2*x+k)*(x+4),poly);
+  }
+  for (let b=2;b<=6;b++) {
+    const {parts,readout}=g8Square(b);
+    const areas=[...parts.join('').matchAll(/h(\d+)v(\d+)h-/g)].map(([,w,h])=>w*h/256);
+    assert.deepEqual(areas,[36,6*b,6*b,b*b]);
+    assert(readout.includes(`${(6+b)**2} đơn vị vuông`));
+  }
+  const product=find('g8-b4').exercises[3];
+  assert.equal(product.choices[product.correct],'2x² + 7x − 4');
+  assert.equal(find('g8-b7').exercises.at(-1).answer,1001**3-1);
+  for (let n=1;n<=8;n++) for (const q of find(`g8-b${n}`).exercises) {
+    assert(q.hint && q.explain && q.hint!==q.explain,q.prompt);
+    if (q.type==='mc') assert.equal(new Set(q.choices).size,4,q.prompt);
+    else assert(site.hasScalarQuizAnswer(q),q.prompt);
+  }
+}
+
 function checkTayHo(site,find) {
   const paper=find('g8-gk1-2026-2027-tay-ho');
   assert.equal(paper.solutionPDF,'de/gk1-toan8-2026-2027/tay-ho.pdf#page=2');
@@ -105,12 +133,12 @@ export function checkGrade8(site) {
   assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
   assert.equal(c.lessons.filter(l=>l.chapter===3).at(-1).id,'g8-exam-ch3');
   const refs=new Set();
-  for (const lesson of c.lessons.filter(l=>[3,4].includes(l.chapter) && !l.activityLabel)) {
+  for (const lesson of c.lessons.filter(l=>[1,2,3,4].includes(l.chapter) && !l.activityLabel)) {
     const {id,body,examExamples}=lesson;
     assert(body.includes(`data-animation="${id}"`) && body.includes('class="example worked-example"'),id);
     for (let n=1;n<=3;n++) assert(body.includes(`class="g8s${n}"`),`${id}: diagram layer ${n}`);
     assert.doesNotMatch(body,/<details\b[^>]*\bopen\b|đề cuối kỳ/i,id);
-    if (lesson.chapter===3 || lesson.num===16) assert(examExamples.length && body.includes('đề giữa kỳ I'),`${id}: missing practice`);
+    if (lesson.chapter<=3 || lesson.num===16) assert(examExamples.length && body.includes('đề giữa kỳ I'),`${id}: missing practice`);
     for (const e of examExamples) {
       const paper=find(e.id);
       assert.equal(paper.chapter,c.examChapterId,id);
@@ -122,7 +150,8 @@ export function checkGrade8(site) {
     }
   }
   for (const code of ['826','827']) assert(refs.has(`g8-gk1-2026-2027-lam-son-${code} II.3`));
-  assert.equal(refs.size,32);
+  assert.equal(refs.size,65);
+  checkAlgebra(site,find);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
   checkThales(site,find);
   checkTayHo(site,find);

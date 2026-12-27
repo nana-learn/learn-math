@@ -61,27 +61,35 @@
   const studies = {
     'tay-ho': G8_TAY_HO.map(p=>[p.label,p.lesson,p.topic]),
     'doi-ngo': [
+      ['I.1–2',1,'Hệ số và bậc của đơn thức'], ['I.3',3,'Tìm đa thức chưa biết'], ['I.4–5',2,'Bậc và giá trị của đa thức'],
+      ['I.6–7',4,'Phân phối từng tích'], ['I.8–9',5,'Kiểm tra phép chia hết'], ['I.10',4,'Chỉ tìm hệ số của x²'],
+      ['I.11',6,'Dấu của hạng tử giữa'], ['I.12',7,'Khai triển rồi triệt tiêu'],
       ['I.13',9,'Góc còn thiếu'], ['I.14–15',10,'Nhận biết hình thang cân'], ['I.16',11,'Tìm mệnh đề sai'],
       ['I.17–18',40,'Tính nửa đường chéo'], ['I.19',42,'Tính chất hai đường chéo'], ['I.20',41,'Phân giác góc ở B'],
-      ['II.3b',40,'Nhận biết hình chữ nhật'], ['II.3c',42,'Chứng minh cả hai chiều'],
+      ['II.3b',40,'Nhận biết hình chữ nhật'], ['II.3c',42,'Chứng minh cả hai chiều'], ['II.4',6,'Đưa về tổng các bình phương'],
     ],
     'lam-son': [['II.2',11,'Hai góc kề'], ['II.3',41,'Chứng minh hai góc bằng nhau']],
-    'tien-duong': [['5a',40,'Hai đường chéo bằng nhau'], ['5b',16,'Từ song song đến trung điểm'], ['5c',10,'Nhận biết hình thang cân']],
-    'thien-loc': [['4.1',40,'Trung tuyến ứng với cạnh huyền'], ['4.2a',40,'Chứng minh ba góc vuông'], ['4.2b',16,'Cách khác để tìm trung điểm'], ['4.2c',11,'Giao điểm hai đường chéo']],
-    'phu-dien': [['4a',40,'Nhận ra hình chữ nhật'], ['4b',11,'Ghép một cặp cạnh đối'], ['4c',40,'Liên hệ trung tuyến và đường chéo']],
+    'tien-duong': [
+      ['1a',4,'Nhân một đơn thức với một tổng'], ['1b',6,'Hiệu hai bình phương'], ['1c',5,'Chia hai hạng tử'], ['2a–b',3,'So sánh tổng và hiệu'],
+      ['5a',40,'Hai đường chéo bằng nhau'], ['5b',16,'Từ song song đến trung điểm'], ['5c',10,'Nhận biết hình thang cân'],
+    ],
+    'thien-loc': [
+      ['1.1',1,'Thu gọn tích nhiều biến'], ['1.2a',2,'Khử hai hạng tử bậc cao'], ['1.2b',3,'Tìm số hạng còn thiếu'],
+      ['2.1a',5,'Chia cho đơn thức'], ['2.1b',7,'Tổng hai lập phương'], ['5b',6,'Diện tích lớn nhất khi rào bốn cạnh'],
+      ['4.1',40,'Trung tuyến ứng với cạnh huyền'], ['4.2a',40,'Chứng minh ba góc vuông'], ['4.2b',16,'Cách khác để tìm trung điểm'], ['4.2c',11,'Giao điểm hai đường chéo'],
+    ],
+    'phu-dien': [
+      ['1a',2,'Thay số âm vào đa thức'], ['1b',5,'Chia trước khi thu gọn'], ['1c',3,'Cộng sau khi nhân với 2'], ['2.1b',6,'Phân biệt hai hằng đẳng thức'],
+      ['4a',40,'Nhận ra hình chữ nhật'], ['4b',11,'Ghép một cặp cạnh đối'], ['4c',40,'Liên hệ trung tuyến và đường chéo'],
+    ],
     'tan-binh': [['5.1',9,'Tách góc trong tứ giác'], ['5.2a',40,'Ba góc vuông'], ['5.2b',41,'Hai đường chéo vuông góc và chia đôi nhau']],
   };
   const lessons = new Map(course.lessons.map(l => [l.num,l]));
-  const staticLessons = new Map();
   function reviewLinks(slug, id, school, code) {
     if (!studies[slug]) return '';
     const links = studies[slug].map(([label,n,topic]) => {
       const lesson = lessons.get(n);
-      // New worked lessons render their own links. Older lessons have a
-      // static HTML body: collect all of their references before rendering.
-      if (!lesson.examExamples && !staticLessons.has(lesson)) staticLessons.set(lesson,[]);
-      const examples = lesson.examExamples ?? staticLessons.get(lesson);
-      examples.push({id, school, code, label, topic, session:'giữa kỳ I'});
+      lesson.examExamples.push({id, school, code, label, topic, session:'giữa kỳ I'});
       return `<li>${label} · ${topic}: <a href="#/g/8/lesson/${lesson.id}">Bài ${n} · ${lesson.title}</a></li>`;
     });
     return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary><ul>${links.join('')}</ul></details>`;
@@ -113,5 +121,4 @@
       });
     }
   }
-  for (const [lesson,examples] of staticLessons) lesson.body += studyExamLinks(8,examples);
 }
