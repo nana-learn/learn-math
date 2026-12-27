@@ -166,11 +166,25 @@ const assets = new Set();
 const media = new Set();
 const checkPageMath = createPageMathCheck(site.katex);
 checkMathExamples(checkPageMath);
-let formulas = 0;
+let formulas = 0, jumpPapers = 0, jumpTargets = 0;
 for (const [path, view] of routes) {
   try {
     const html = view();
     formulas += checkPageMath(html);
+    const tasks = html.match(/<section class="exam-task\b/g) ?? [];
+    if (tasks.length) {
+      const headings = [...html.matchAll(/<section class="exam-task\b[^>]*>\s*<h4>(.*?)<\/h4>/gs)]
+        .map(m => m[1].replace(/<[^>]*>/g, '').trim());
+      assert.equal(headings.length, tasks.length, 'Every guided question needs a direct heading');
+      assert(headings.every(Boolean) && new Set(headings).size === headings.length, 'Ambiguous question picker');
+      const picker = html.indexOf('class="exam-jump"');
+      const start = html.indexOf(path.startsWith('#/g/thi10/') ? '<h2>Tự chữa đề' : 'class="check exam-solution"');
+      assert(start >= 0 && picker > start && picker < html.indexOf('class="exam-task'), 'Picker must stay inside the walkthrough');
+      assert.equal(html.match(/id="paper-target"/g)?.length, 1);
+      assert(html.includes('for="paper-target"') && html.includes('type="submit" class="btn">Đi tới'));
+      jumpPapers++;
+      jumpTargets += tasks.length;
+    } else assert(!html.includes('class="exam-jump"'), 'No empty question picker');
     assert.doesNotMatch(html, /<svg\b[^>]*(?:NaN|Infinity)|\b(?:points|cx|cy|d)="[^"]*\b(?:NaN|Infinity|undefined)\b/, 'Invalid diagram coordinates');
     for (const [, src] of html.matchAll(/\b(?:src|poster|href)="(media\/[^"]+)"/g)) {
       if (media.has(src)) continue;
@@ -200,4 +214,4 @@ const schoolParts = checkGrade10(site, web) + checkGrade11(site, web) + checkGra
 const quizzes = checkQuizGrading(site, courses);
 const papers = checkProgress(site, courses);
 checkCatalog(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${parts} Hà Nội entrance exam parts, ${grade6Parts} Grade 6 final exam parts, ${guidedGroups} Grade 7–8 guided groups, ${grade9Parts} structured Grade 9 final parts, ${schoolParts} Grade 10–12 final exam parts and ${formulas} marked formulas (${fonts} local font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${jumpTargets} question links in ${jumpPapers} walkthroughs, ${parts} Hà Nội entrance exam parts, ${grade6Parts} Grade 6 final exam parts, ${guidedGroups} Grade 7–8 guided groups, ${grade9Parts} structured Grade 9 final parts, ${schoolParts} Grade 10–12 final exam parts and ${formulas} marked formulas (${fonts} local font files).`);

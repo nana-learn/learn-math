@@ -261,6 +261,19 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
   border-radius: 0 12px 12px 0;
 }
 .examq p:last-child { margin-bottom: 0; }
+.exam-jump { margin: 1rem 0; }
+.exam-jump label { font-weight: 650; }
+.exam-jump div { display: flex; align-items: center; gap: .45rem; margin-top: .35rem; }
+.exam-jump select {
+  flex: 1; min-width: 0; width: 100%; min-height: 44px;
+  padding: .35rem .45rem; border: 1px solid #6c8691; border-radius: 8px;
+  background: white; color: var(--ink); font: inherit; text-overflow: ellipsis;
+}
+.exam-jump .btn, .exam-jump-back { flex: none; min-height: 44px; padding: .4rem .8rem; }
+.exam-jump-back { margin-top: .5rem; }
+.exam-jump :focus-visible, .exam-jump-back:focus-visible, .exam-task > h4:focus {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
 .exam-group h3 { margin: .25rem 0 .75rem; }
 .exam-task { padding: .8rem 0; border-top: 1px solid var(--line); }
 .exam-task h4 { margin: 0; }

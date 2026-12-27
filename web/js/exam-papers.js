@@ -45,7 +45,7 @@
       get body() {
         return `<h2>Tự chữa đề Hà Nội ${year}</h2>
           <p>Đề thi ngày ${date} của Sở GDĐT Hà Nội. Các câu dưới đây được viết gọn theo đề gốc. Điểm từng ý theo thang điểm của Sở; gợi ý, hình minh họa, lời giải tham khảo và bài luyện thêm do Học Toán biên soạn.</p>
-          <p>Thử viết bước đầu trước khi mở lời giải. Nếu sai, tìm dòng đầu tiên khác với bài của em, sửa rồi thử câu luyện thêm.</p>${body()}`;
+          <p>Thử viết bước đầu trước khi mở lời giải. Nếu sai, tìm dòng đầu tiên khác với bài của em, sửa rồi thử câu luyện thêm.</p>${paperJumpForm()}${body()}`;
       },
       exercises: [],
     };

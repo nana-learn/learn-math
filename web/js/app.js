@@ -652,13 +652,62 @@ function examSolutionGuide(solution) {
     ${sections}`;
 }
 
+function paperJumpForm() {
+  return `<form class="exam-jump" hidden>
+    <label for="paper-target">Chọn câu trong đề</label>
+    <div><select id="paper-target"></select><button type="submit" class="btn">Đi tới</button></div>
+  </form>`;
+}
+
+// The hash belongs to the course router. Move focus within the existing
+// walkthrough instead of navigating, rebuilding the page or opening answers.
+function bindPaperJump(app) {
+  const form = app.querySelector('.exam-jump');
+  if (!form) return;
+  // School papers nest tasks in .exam-solution. Hà Nội papers show the
+  // questions directly, with separate hidden hints and answers.
+  const headings = [...form.closest('.body').querySelectorAll('.exam-task > h4')];
+  if (headings.length < 2) return;
+  const select = form.querySelector('select');
+  headings.forEach((heading, index) => {
+    const option = document.createElement('option');
+    option.value = String(index);
+    option.textContent = heading.textContent.trim();
+    select.append(option);
+  });
+  form.hidden = false;
+
+  function go(target, block = target) {
+    // The sticky bar can wrap when using large text or a narrow viewport.
+    const height = document.querySelector('.top')?.getBoundingClientRect().height || 0;
+    block.style.scrollMarginTop = `${Math.ceil(height) + 14}px`;
+    target.focus({ preventScroll: true });
+    block.scrollIntoView({ block: 'start' });
+  }
+  // Keep a single return button, after the selected task's disclosures.
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'btn ghost exam-jump-back';
+  back.textContent = '↑ Chọn câu khác';
+  back.addEventListener('click', () => go(select, form));
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const heading = headings[select.selectedIndex];
+    if (!heading) return;
+    heading.tabIndex = -1;
+    heading.parentElement.append(back);
+    go(heading);
+  });
+}
+
 function examSolutionBlock(lesson) {
   const hasWalkthrough = Boolean(lesson.walkthrough || lesson.solution);
   if (!hasWalkthrough && !lesson.solutionPDF) return "";
   const content = lesson.walkthrough ? lesson.walkthrough() : lesson.solution ? examSolutionGuide(lesson.solution) : "";
   const heading = hasWalkthrough ? "Xem lời giải từng bước" : (lesson.solutionPDFHeading || "Xem hướng dẫn chấm");
+  const jump = content.includes('class="exam-task') ? paperJumpForm() : '';
   return `<details class="check exam-solution"><summary>${escapeHtml(heading)}</summary>
-    ${content}
+    ${jump}${content}
     ${lesson.solutionPDFNote ? `<p class="note">${escapeHtml(lesson.solutionPDFNote)}</p>` : ""}
     ${lesson.solutionPDF ? paperLinks([{ href: lesson.solutionPDF, label: lesson.solutionPDFLabel || lesson.solutionPDFHeading || "Đối chiếu với đáp án trong PDF" }]) : ""}
   </details>`;
@@ -920,6 +969,7 @@ function render() {
 
   setChrome(course);
   if (chapterMatch && course) bindPaperFilter(app, course);
+  if (lessonMatch) bindPaperJump(app);
   typeset(app);
 
   if (typeof AnimationManager !== "undefined" && AnimationManager.init) {

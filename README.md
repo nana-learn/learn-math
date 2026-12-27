@@ -21,6 +21,10 @@ On **Đề thi** pages, search for a school, location, year or exam code, with o
 
 Routes: `#/` grades · `#/g/thi10` Hanoi grade-10 exam · `#/g/{grade}` course · `#/g/{grade}/ch/{n}` chapter lessons · `#/g/{grade}/lessons` · `#/g/{grade}/lesson/{id}`.
 
+## Finding a question in a walkthrough
+
+Open **Xem lời giải từng bước** below the original pages (for the Hà Nội entrance exams go to **Tự chữa đề**), choose a question in **Chọn câu trong đề**, then press **Đi tới**. The heading receives focus; hints and answers stay closed until requested. **↑ Chọn câu khác** returns to the picker. This does not navigate away, mark a paper complete, or reset other open sections. Structured walkthroughs use the direct `h4` inside each `.exam-task` for these labels. Keep those headings unique and free of answers.
+
 ## Lesson and exam sources
 
 - **Toán 6:** [GDPT 2018 Grade 6 objectives](https://navi.edu.vn/thu-vien/wp-content/uploads/2024/08/chuong-trinh-moi-gdpt-2018-mon-toan-lop-6.pdf) · [Ái Mộ semester I papers and marking notes](exam-docs/grade-6/semester-1/). The 43 original lesson IDs and eight review IDs retain their quiz sizes. Lessons 44–58 fill gaps including integer operations, geometry and experimental probability. `grade6-practice.js` contains the original lessons’ quizzes and extra paper practice; `grade6-reviews.js` adds the new questions and chapter reviews. Try the [protractor](https://nana-learn.github.io/learn-math/#/g/6/lesson/g6-b57) and [coin experiment](https://nana-learn.github.io/learn-math/#/g/6/lesson/g6-b58). Experiments do not change saved scores.
