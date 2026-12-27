@@ -88,6 +88,7 @@
       reference: "Trang 1 là đề của trường. Trang 2–11 của PDF là lời giải tham khảo ghi tên Mai Thành Luân, không phải hướng dẫn chấm chính thức của trường." },
     { slug: "dong-da", school: "THCS Đống Đa", pages: [1], guide: G9_DONG_DA },
     { slug: "ta-quang-buu", school: "THCS và THPT Tạ Quang Bửu", pages: [1], guide: G9_TA_QUANG_BUU },
+    { slug: "marie-curie", school: "THCS Marie Curie", pages: [1], guide: G9_MARIE_CURIE },
   ];
 
   // Structured papers retain the printed marks at problem level. Only

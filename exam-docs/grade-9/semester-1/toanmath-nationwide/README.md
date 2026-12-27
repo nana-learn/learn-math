@@ -222,3 +222,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức ngày 09/12/2025, năm học 2025–2026, 90 phút; một trang ảnh, không ghi mã, không kèm hướng dẫn chấm. 473.657 byte, SHA-256 `3d6c57d8ec28aedd793a32c4221b15bbbe4be244e2253f0eff6e085603a76432`.
 - III.3 rút gọn thương trước khi so sánh để không nhân với mẫu chưa rõ dấu. IV.2c dùng hai cặp tam giác đồng dạng và xét vị trí tia HB. Bài V cho đổi AE từ 0 đến 30 m theo bước 0,5 m và chứng minh cực tiểu bằng bình phương không âm.
+
+### #46 · THCS Marie Curie, Hà Nội
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ky-1-toan-9-nam-2025-2026-truong-marie-curie-ha-noi.html) · [PDF lưu trữ](2025-2026/de-hoc-ky-1-toan-9-nam-2025-2026-truong-marie-curie-ha-noi.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-marie-curie).
+
+- Năm 2025–2026, 90 phút; một trang ảnh, không ghi mã, không kèm hướng dẫn chấm. 601.339 byte, SHA-256 `d88d9b675c385d1e5103d881b1d878a8e06d8dc4a0142fea3e8a2c29d3c2af97`. Bài 5 chỉ chọn **một** trong hai ý, tổng cộng 0,5 điểm; web giải cả hai để tự học.
+- 2a in “khi = 25”, lời giải hiểu là x = 25. 4c cần loại OA = R√2 khi nói đến đường thẳng IN: lúc đó góc AOB bằng 45° và I, N, K cùng trùng C. Thanh trượt có cả vị trí này. 5.2 tính theo mô hình đường truyền thẳng và bán kính 6 400 km của đề.

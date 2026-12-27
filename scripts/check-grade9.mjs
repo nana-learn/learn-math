@@ -4,6 +4,32 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkMarieCurie(html,site) {
+  for(const s of ['-11\\sqrt5','x = 3','x ≤ −23','khi = 25','4/5','1, 2, 3, 4, 5, 6, 7, 8',
+    '440 tấn','300 tấn','1,3 m','OA\\ne R\\sqrt2','Chỉ chọn một trong hai ý','a = b = c = 1/3','41 698 km']) assert(html.includes(s),s);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const dot=([x,y],[u,v],[p,q])=>(x-u)*(p-u)+(y-v)*(q-v);
+  const [ladder,,,,,sat]=figurePoints(html);
+  near(dist(ladder.B,ladder.C)/dist(ladder.A,ladder.C),Math.cos(65*Math.PI/180));
+  near(dot(sat.S,sat.T,sat.O),0);
+  assert.equal(Math.round(6400*dist(sat.T,sat.S)/dist(sat.O,sat.T)),41698);
+  for(let deg=30;deg<=60;deg+=5) {
+    const {A,B,C,O,I,N,K}=site.g9MarieCuriePoints(deg);
+    near(dot(K,O,B),0);near(dot(K,A,B),0);near(dot(A,C,O),0);
+    near(dist(A,K),dist(O,B));
+    const {readout}=site.g9MarieCurieView(deg);
+    assert.equal(readout.includes('I = N = K = C'),deg===45);
+    if(deg===45) {
+      near(dist(O,A)/dist(O,B),Math.SQRT2);
+      for(const p of [I,N,K]) near(dist(C,p),0);
+    } else {
+      assert(dist(I,N)>0);
+      near(I[0],N[0]);
+    }
+  }
+}
+
 function checkTaQuangBuu(html,site) {
   for(const s of ['x = 26','15 giáo viên và 235 học sinh','19/2','B=\\sqrt x/(\\sqrt x-2)',
     'A/B > 2','5,8 m','HB là phân giác góc CHD','450 m²','E là trung điểm AB']) assert(html.includes(s),s);
@@ -784,6 +810,7 @@ export function checkGrade9(site,web) {
     [43,'ha-noi-amsterdam',[2,1.5,2,4,.5],'1a 1b 2 3a 3b 3c 4.1 4.2a 4.2b 4.2c 4.2d 5',checkHanoiAmsterdam,'',[1],2],
     [44,'dong-da',[1.5,2.5,2,3.5,.5],'I.1 I.2 I.3 II.1 II.2 II.3 III IV.1 IV.2a IV.2b IV.2c V',checkDongDa],
     [45,'ta-quang-buu',[1.5,2,2,4,.5],'I.1a I.1b I.2 II III.1 III.2 III.3 IV.1 IV.2a IV.2b IV.2c V',checkTaQuangBuu],
+    [46,'marie-curie',[2,2,2.5,3,.5],'1a 1b 1c 2a 2b 2c 3.1 3.2 4a 4b 4c 5.1 5.2',checkMarieCurie],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
