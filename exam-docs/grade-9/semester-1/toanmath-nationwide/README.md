@@ -26,3 +26,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 - Năm 2025–2026, 90 phút, một đề không ghi mã. Trang 1: Bài 1–5; trang 2: Bài 6–7. Không có đáp án hay hướng dẫn chấm trong PDF.
 - 803.720 byte, SHA-256 `918801ec42aaf9c85c46e87f00df542cf58b72a2aa2821cec1e23d78c612a1df`. Hai ảnh hiển thị là bản kết xuất nguyên trang từ PDF.
 - 13 mục lời giải tham khảo; chỉ ghi điểm theo 7 bài như đề in, không tự chia điểm các ý. Bài 6c dùng độ dài chính xác của BH, không dùng số đã làm tròn ở 6a. Bài 7 hiểu phần nhà là hình chữ nhật theo cách chia vuông vức trong hình.
+
+### #18 · THCS Phan Bội Châu, phường Phú Thọ Hòa, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2026/01/de-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-phan-boi-chau-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-phan-boi-chau-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-phan-boi-chau-1).
+
+- Năm 2025–2026, 90 phút. PDF có đúng một trang ảnh ghi «ĐỀ CHÍNH THỨC - 1», không có đề 2 hoặc hướng dẫn chấm. Sáu bài, 10 mục lời giải; các điểm số giữ theo từng bài.
+- 543.190 byte, SHA-256 `599fe6541ea252f914fbb250442f677cee3901e8cdb123880adf6e89f8180f96`. Hình cầu được dựng lại theo hai góc và chiều cao trụ. Bài 6b xoay hình để thấy hai cặp đường song song; chỉ ý 6c dùng số liệu OA = 8 cm, R = 4 cm.

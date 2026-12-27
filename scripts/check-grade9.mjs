@@ -4,14 +4,40 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkPhanBoiChau(html) {
+  for (const result of ['x=-2','22 bạn nam, 25 bạn nữ','-\\frac{23}4','26\\sqrt3','-1-\\sqrt5',
+    '6,96 giây','15,00 m','BA = AN','IH = IC','10,96 cm²']) assert(html.includes(result),result);
+  const [bridge,,midpoints,area]=figurePoints(html);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const {A,B,C,D}=bridge;
+  near(A[1],B[1]);
+  near(C[0],D[0]);
+  const height=D[1]-C[1];
+  near(Math.atan2(height,D[0]-A[0])*180/Math.PI,48);
+  near(Math.atan2(height,B[0]-D[0])*180/Math.PI,32);
+  assert.equal((6*(B[0]-A[0])/height).toFixed(2),'15.00');
+  const p=midpoints;
+  for (const i of [0,1]) {
+    near((p.B[i]+p.N[i])/2,p.A[i]);
+    near((p.C[i]+p.H[i])/2,p.I[i]);
+    near((p.E[i]+p.B[i])/2,p.O[i]);
+  }
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  near(cross(p.E,p.C,p.N),0);
+  near(cross(p.E,p.I,p.A),0);
+  for (const {A,B,C,O} of [p,area]) {
+    for (const T of [B,C]) near((T[0]-A[0])*(T[0]-O[0])+(T[1]-A[1])*(T[1]-O[1]),0);
+  }
+  assert.equal((16*Math.sqrt(3)-16*Math.PI/3).toFixed(2),'10.96');
+}
+
 function checkHoangHoaTham(html) {
   for (const result of ['3\\sqrt5-2','\\boxed{-6}','x = 4','x\\lt2','1.200.000','1.350.000','1.021,02',
     '48.026.000','47.175.000','851.000',"70^\\circ32'",'1,9 cm','\\frac{8\\sqrt2}3','10 m, đáy lớn 15 m']) {
     assert(html.includes(result),`Hoàng Hoa Thám: ${result}`);
   }
   // Reconstruct the physical lengths from the SVG instead of relying on its labels.
-  const figures=[...html.matchAll(/<svg [^>]+>([\s\S]*?)<\/svg>/g)].map(([,svg])=>Object.fromEntries(
-    [...svg.matchAll(/data-point="(\w)" cx="([\d.]+)" cy="([\d.]+)"/g)].map(([,id,x,y])=>[id,[+x,+y]])));
+  const figures=figurePoints(html);
   assert.equal(figures.length,5);
   const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
   const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
@@ -37,6 +63,11 @@ function checkHoangHoaTham(html) {
   near(area([p.B,p.H,p.K,p.M])/factor**2,8*Math.SQRT2/3);
 }
 
+function figurePoints(html) {
+  return [...html.matchAll(/<svg [^>]+>([\s\S]*?)<\/svg>/g)].map(([,svg])=>Object.fromEntries(
+    [...svg.matchAll(/data-point="(\w)" cx="([\d.]+)" cy="([\d.]+)"/g)].map(([,id,x,y])=>[id,[+x,+y]])));
+}
+
 export function checkGrade9(site,web) {
   const course=site.courseById('9');
   const papers=course.lessons.filter(l=>l.chapter===course.examChapterId);
@@ -46,12 +77,13 @@ export function checkGrade9(site,web) {
     if (fields[2]==='pdf' && !sources.has(fields[8])) sources.set(fields[8],fields);
   }
   let count=0;
-  for (const [ordinal,slug,marks,labels,verify] of [
+  for (const [ordinal,slug,marks,labels,verify,suffix=''] of [
     [17,'hoang-hoa-tham',[1.75,1.75,1,1,1,3,.5],'1a 1b 2a 2b 2c 3 4 5a 5b 6a 6b 6c 7',checkHoangHoaTham],
+    [18,'phan-boi-chau',[2.5,1,2,.75,1,2.75],'1a 1b 2 3a 3b 4 5 6a 6b 6c',checkPhanBoiChau,'-1'],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`),`Wrong nationwide source #${ordinal}`);
-    const paper=papers.find(p=>p.id===`g9-hk1-${year}-${slug}`);
+    const paper=papers.find(p=>p.id===`g9-hk1-${year}-${slug}${suffix}`);
     const prefix=`de/hk1-toan9-${year}/${slug}`;
     assert.deepEqual([...paper.pages],Array.from({length:+pages},(_,i)=>`${prefix}-${i+1}.jpg`));
     assert.equal(paper.files[0].href,`${prefix}.pdf#page=1`);

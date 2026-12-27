@@ -57,6 +57,7 @@
     { slug: "phuoc-buu", school: "THCS Phước Bửu", place: "TP. Hồ Chí Minh", code: "2", edition: "Đề 2", pages: [3, 4], key: 7, walkthrough: g9PhuocBuu2Walkthrough },
     { slug: "kien-thiet", school: "THCS Kiến Thiết", place: "TP. Hồ Chí Minh", pages: [1, 2], walkthrough: g9KienThietWalkthrough },
     { slug: "hoang-hoa-tham", school: "THCS Hoàng Hoa Thám", place: "Tân Bình, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_HOA_THAM },
+    { slug: "phan-boi-chau", school: "THCS Phan Bội Châu", place: "Phú Thọ Hòa, TP. Hồ Chí Minh", code: "1", edition: "Đề chính thức 1", pages: [1], guide: G9_PHAN_BOI_CHAU },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -85,7 +86,7 @@
       <details class="check exam-drill"><summary>Đối chiếu câu ${i+1}</summary><p>${answer}</p></details></li>`).join('');
     return {
       body: schoolReviewMenu(links),
-      walkthrough: () => `<h2>Chữa đề từng bước · ${school}</h2>
+      walkthrough: () => `<h2>Chữa đề từng bước · ${school}${paper.edition ? ' · '+paper.edition : ''}</h2>
         <p>Điểm ghi theo từng bài trong ảnh đề. ${paper.key?'':'PDF không kèm hướng dẫn chấm. '}Lời giải dưới đây do Học Toán biên soạn để tham khảo.</p>
         ${sections}<section><h3>Che lời giải rồi thử lại</h3><ol>${practice}</ol></section>`,
     };
