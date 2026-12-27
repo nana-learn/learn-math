@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {grade9Finals2024} from './check-grade9-2024.mjs';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
@@ -811,6 +812,7 @@ export function checkGrade9(site,web) {
     [44,'dong-da',[1.5,2.5,2,3.5,.5],'I.1 I.2 I.3 II.1 II.2 II.3 III IV.1 IV.2a IV.2b IV.2c V',checkDongDa],
     [45,'ta-quang-buu',[1.5,2,2,4,.5],'I.1a I.1b I.2 II III.1 III.2 III.3 IV.1 IV.2a IV.2b IV.2c V',checkTaQuangBuu],
     [46,'marie-curie',[2,2,2.5,3,.5],'1a 1b 1c 2a 2b 2c 3.1 3.2 4a 4b 4c 5.1 5.2',checkMarieCurie],
+    ...grade9Finals2024,
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
@@ -844,7 +846,7 @@ export function checkGrade9(site,web) {
       assert(target?.body.includes(`href="#/g/9/lesson/${paper.id}"`) && target.body.includes(` · ${label} · `),label);
     }
     assert.equal(html.match(/class="check exam-drill"/g)?.length,3);
-    verify(html,site);
+    verify(html,site,figurePoints);
     count+=parts.length;
   }
   return count;

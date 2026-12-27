@@ -89,6 +89,7 @@
     { slug: "dong-da", school: "THCS Đống Đa", pages: [1], guide: G9_DONG_DA },
     { slug: "ta-quang-buu", school: "THCS và THPT Tạ Quang Bửu", pages: [1], guide: G9_TA_QUANG_BUU },
     { slug: "marie-curie", school: "THCS Marie Curie", pages: [1], guide: G9_MARIE_CURIE },
+    ...G9_THANG_LOI,
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -104,7 +105,8 @@
         const href = `#/g/9/lesson/${target.id}`;
         links.push(`<li>${label} · ${topic}: <a href="${href}">Bài ${lesson} · ${target.title}</a></li>`);
         if (!examples.has(target)) examples.set(target,[]);
-        examples.get(target).push({id, school, code, edition, label, topic});
+        const source = paper.year ? `${school} · ${paper.year.replace('-', '–')}` : school;
+        examples.get(target).push({id, school: source, code, edition, label, topic});
         const score = partPoints == null ? '' : ` · <small data-points="${partPoints}">${String(partPoints).replace('.',',')} điểm</small>`;
         return `<section class="exam-task" data-part="${label}"><h4>${label} · ${topic}${score}</h4>
           <details class="hint"><summary>Gợi ý bước đầu · ${label}</summary><p>${hint}</p></details>
@@ -137,9 +139,12 @@
       num: `Đ${i + 1}`, chapter,
       title: `Đề cuối kỳ I – ${school}${edition ? " · " + edition : ""}`,
       summary: `${place ? place + " · " : ""}${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
-      paperNote: `Toán 9 · ${place ? place + " · " : ""}Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
+      paperNote: `Toán 9 · ${place ? place + " · " : ""}Năm học ${year.replace("-", "–")} · ${minutes} phút. ${paper.note ? paper.note + ' ' : ''}Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
-      files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
+      files: [
+        { label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` },
+        ...(paper.masterPage ? [{label: 'Bản gộp · Đề gốc', href: `${pdf}#page=${paper.masterPage}`}] : []),
+      ],
       ...(paper.guide ? studyPaper(paper,id) : { walkthrough: paper.walkthrough, body: '' }),
       solutionPDF: key ? `${pdf}#page=${key}` : null,
       ...(paper.keyNote ? { solutionPDFNote: paper.keyNote } : {}),

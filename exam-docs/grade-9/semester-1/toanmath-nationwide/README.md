@@ -229,3 +229,11 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; một trang ảnh, không ghi mã, không kèm hướng dẫn chấm. 601.339 byte, SHA-256 `d88d9b675c385d1e5103d881b1d878a8e06d8dc4a0142fea3e8a2c29d3c2af97`. Bài 5 chỉ chọn **một** trong hai ý, tổng cộng 0,5 điểm; web giải cả hai để tự học.
 - 2a in “khi = 25”, lời giải hiểu là x = 25. 4c cần loại OA = R√2 khi nói đến đường thẳng IN: lúc đó góc AOB bằng 45° và I, N, K cùng trùng C. Thanh trượt có cả vị trí này. 5.2 tính theo mô hình đường truyền thẳng và bán kính 6 400 km của đề.
+
+### #47 · TH & THCS Thắng Lợi, Kon Tum (2024–2025)
+
+[Trang nguồn](https://thcs.toanmath.com/2025/01/de-cuoi-ki-1-toan-9-nam-2024-2025-truong-ththcs-thang-loi-kon-tum.html) · [PDF lưu trữ](2024-2025/de-cuoi-ki-1-toan-9-nam-2024-2025-truong-ththcs-thang-loi-kon-tum.pdf) · [Đề I](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2024-2025-thang-loi-i) · [Đề II](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2024-2025-thang-loi-ii) · [Đề III](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2024-2025-thang-loi-iii) · [Đề VI](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2024-2025-thang-loi-vi).
+
+- 90 phút (45 phút trắc nghiệm, 45 phút tự luận). PDF 17 trang, 905.281 byte, SHA-256 `c30086c491dbfe335375e0c62dfdb80c863215361700012ab1ac62b5072304ff`. Trang 1–3 ma trận và đặc tả; 4–5 là bản gộp “Đề gốc” trùng nội dung đề I, mở từ liên kết phụ, không tính thêm tiến độ. Bốn phần trắc nghiệm ở 6–7, 8–9, 10–11, 12–13. Ghép từng phần với trang tự luận chung 14. Bảng đáp án và hướng dẫn chấm ở trang 15–16, trang 17 chỉ có số trang.
+- Trang 12 in **Đề VI**. Bảng trang 15 ghi **IV** nhưng các đáp án, kể cả thứ tự điền từ, khớp đề VI. Không có trang đề IV riêng. Giữ nhãn VI và ghi rõ cách đối chiếu.
+- Câu nhận diện bất phương trình có hai dạng bậc nhất nếu cho phép chuyển vế. Câu điều kiện của căn bậc ba có các phương án tương đương hoặc lặp lại chính đề bài. 13d đề II thiếu cụm “chắn cung đó”; phân biệt câu chữ với cách hiểu ngầm. Trên web nêu lựa chọn theo bảng chấm và giải thích riêng những điểm chưa chặt chẽ. Không sửa ảnh.

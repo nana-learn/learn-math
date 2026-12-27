@@ -36,6 +36,8 @@ export function checkCatalog(site, courses) {
   ]) assert.deepEqual(matches(grade, query), [id], query);
   assert.deepEqual(matches('9','TP.HCM'), matches('9','Hồ Chí Minh'));
   assert.equal(matches('9','hoang hoa tham').length,1);
+  assert.deepEqual(matches('9','thang loi 2024-2025'),['i','ii','iii','vi'].map(code=>`g9-hk1-2024-2025-thang-loi-${code}`));
+  assert.deepEqual(matches('9','thang loi 2025-2026'),[]);
   for (const query of ['phuc dong 01','tran quang khai 901','ngoc lam 1','dong giang 0','khong co truong nay']) {
     assert.deepEqual(matches('9',query),[],query);
   }
