@@ -215,3 +215,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề cuối HKI năm 2025–2026, 90 phút; một trang ảnh, không ghi mã và không kèm đáp án. 355.259 byte, SHA-256 `d22b1280226e7a3dc65104bf15ce86133e132f94a17eda66678dc5aad0aace86`.
 - IV.1 dùng chiều cao 325 m và bóng 600 m đúng theo ảnh đề. IV.2c dùng AP > R để xác định vị trí M, I; dựng ba giao điểm độc lập để kiểm tra tính thẳng hàng. Bài V tính tiền theo giờ thực tế cho một người giám sát chung. So sánh với hai người ở đề Hà Nội – Amsterdam (#43).
+
+### #45 · THCS và THPT Tạ Quang Bửu, Hà Nội
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ki-1-toan-9-nam-2025-2026-truong-ta-quang-buu-ha-noi.html) · [PDF lưu trữ](2025-2026/de-hoc-ki-1-toan-9-nam-2025-2026-truong-ta-quang-buu-ha-noi.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-ta-quang-buu).
+
+- Đề chính thức ngày 09/12/2025, năm học 2025–2026, 90 phút; một trang ảnh, không ghi mã, không kèm hướng dẫn chấm. 473.657 byte, SHA-256 `3d6c57d8ec28aedd793a32c4221b15bbbe4be244e2253f0eff6e085603a76432`.
+- III.3 rút gọn thương trước khi so sánh để không nhân với mẫu chưa rõ dấu. IV.2c dùng hai cặp tam giác đồng dạng và xét vị trí tia HB. Bài V cho đổi AE từ 0 đến 30 m theo bước 0,5 m và chứng minh cực tiểu bằng bình phương không âm.

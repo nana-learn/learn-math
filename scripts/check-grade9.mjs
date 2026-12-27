@@ -4,6 +4,28 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkTaQuangBuu(html,site) {
+  for(const s of ['x = 26','15 giáo viên và 235 học sinh','19/2','B=\\sqrt x/(\\sqrt x-2)',
+    'A/B > 2','5,8 m','HB là phân giác góc CHD','450 m²','E là trung điểm AB']) assert(html.includes(s),s);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const [tree,a,b,c]=figurePoints(html);
+  near(5*dist(tree.A,tree.B)/dist(tree.M,tree.C),1.6+5*Math.tan(40*Math.PI/180));
+  near(dist(a.A,a.M)**2+dist(a.A,a.O)**2,dist(a.O,a.M)**2);
+  near(dist(b.M,b.H)*dist(b.M,b.O),dist(b.M,b.C)*dist(b.M,b.D));
+  // In the diagram HB is vertical: the two unit vectors must be reflections.
+  for(const i of [0,1]) near((c.C[i]-c.H[i])/dist(c.C,c.H),(i?1:-1)*(c.D[i]-c.H[i])/dist(c.D,c.H));
+  for(let i=0;i<=60;i++) {
+    const {html,readout,area}=site.g9FlowerGarden(i/2);
+    const [{A,B,E,F,G,H}]=figurePoints(html);
+    const scale=dist(A,B)/30;
+    near(dist(A,E)/scale,i/2);
+    for(const [p,q] of [[E,F],[F,G],[G,H],[H,E]]) near((dist(p,q)/scale)**2,area);
+    near(area,450+2*(i/2-15)**2);
+    assert.equal(readout.includes('Nhỏ nhất'),i===30);
+  }
+}
+
 function checkDongDa(html,site) {
   for(const s of ['−1 hoặc x = 3/2','(1; 3)','x\\lt-14/5','A = 5','0\\le x\\lt9',
     '300 triệu ở mức 5%','500 triệu ở mức 6%','28°','I, J, K thẳng hàng','7.200.000 đồng','20 máy']) assert(html.includes(s),s);
@@ -761,6 +783,7 @@ export function checkGrade9(site,web) {
     [42,'pham-ngoc-thach',[1.25,1.75,2,2,1,2],'1a 1b 2a 2b 3a 3b 4a 4b 5 6a 6b',checkPhamNgocThach],
     [43,'ha-noi-amsterdam',[2,1.5,2,4,.5],'1a 1b 2 3a 3b 3c 4.1 4.2a 4.2b 4.2c 4.2d 5',checkHanoiAmsterdam,'',[1],2],
     [44,'dong-da',[1.5,2.5,2,3.5,.5],'I.1 I.2 I.3 II.1 II.2 II.3 III IV.1 IV.2a IV.2b IV.2c V',checkDongDa],
+    [45,'ta-quang-buu',[1.5,2,2,4,.5],'I.1a I.1b I.2 II III.1 III.2 III.3 IV.1 IV.2a IV.2b IV.2c V',checkTaQuangBuu],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
