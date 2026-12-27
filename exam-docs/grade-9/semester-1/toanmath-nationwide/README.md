@@ -173,3 +173,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút; hai trang ảnh, không ghi mã, không có hướng dẫn chấm. 645.375 byte, SHA-256 `e59ee61cefbc3dfadef61f3836dcd82d9289fe51c94c2200d5992155a01c5e4a`. Giữ tổng điểm từng bài, gồm 0,75 điểm ở bài 6 và 2,75 điểm ở bài 9.
 - Bài 8: hiểu tỉ lệ lãi là lợi nhuận so với vốn nhập cả lô 700 máy. Bài 9c dựng J bằng giao điểm của AK và EF, không gán trước J nằm trên OM. Lời giải dùng trọng tâm tam giác ADF, kèm hình minh họa khi đổi tỉ số NB/R.
+
+### #39 · THCS Nguyễn Thị Minh Khai, phường Thanh Khê, Đà Nẵng
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-nguyen-thi-minh-khai-da-nang.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-nguyen-thi-minh-khai-da-nang.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-nguyen-thi-minh-khai).
+
+- Đề chính thức năm 2025–2026, 90 phút; hai trang ảnh không ghi mã, không kèm đáp án. 991.152 byte, SHA-256 `e189dd7491783c51e90ed02a9bd4de8cfbf54415ece8c878274bec882395787d`. Không gộp với THCS Minh Khai (Thanh Hóa, #21). Phương án của câu I.11 nằm ở đầu trang 2.
+- Câu 13b: loại nghiệm làm mẫu bằng 0. Câu 15.2: loại x = 1 do mẫu và x = 4 do số chia bằng 0; 0 là số chính phương, nên nhận cả 0 và 16. Câu 17 yêu cầu vẽ hình và dùng π ≈ 3,14 (62,8 cm²), khác quy tắc làm tròn ở Đặng Tấn Tài (#37).

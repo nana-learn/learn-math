@@ -4,6 +4,27 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkNguyenThiMinhKhai(html,site) {
+  const key=[...html.matchAll(/<strong>([ABCD])\.<\/strong>/g)].map(m=>m[1]);
+  assert.equal(key.join(''),'BCBBDABDBCCB');
+  for(const s of ['x = −1/2 hoặc x = 3','vô nghiệm','x\\lt-27/2','400 kg loại A và 200 kg loại B',
+    '26\\sqrt3-18','x = 0 hoặc x = 16','10,8 m','62,8 cm²','dang-tan-tai']) assert(html.includes(s),s);
+  for(let t=0;t*t<50;t++) {
+    const result=site.g9SquareTest(t);
+    assert(result.includes(`x = ${t*t}.`));
+    assert.equal(result.includes('nhận.'),t===0||t===4);
+    assert.equal(result.includes('mẫu x − 1'),t===1);
+    assert.equal(result.includes('số chia bằng 0'),t===2);
+  }
+  const [a,b,,pole,sector]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  near(dist(a.A,a.B)**2+dist(a.A,a.C)**2,dist(a.B,a.C)**2);
+  near(dist(b.H,b.B)/dist(b.A,b.B),dist(b.A,b.B)/dist(b.B,b.C));
+  near(dist(pole.A,pole.B)/dist(pole.B,pole.C),Math.tan(48*Math.PI/180));
+  near(dist(sector.A,sector.B)/dist(sector.O,sector.A),2*Math.sin(36*Math.PI/180));
+}
+
 function checkTangNhonPhuB(html,site) {
   for(const s of ['33,571','x\\le3/7','x\\lt-2/9','3/8 hoặc x = −9/2','6\\sqrt5',
     'tổ 1 là 15 kg, tổ 2 là 18 kg','10,05 m','10,8 triệu đồng/máy','AB=2IK','O, M, J thẳng hàng']) assert(html.includes(s),s);
@@ -597,6 +618,7 @@ export function checkGrade9(site,web) {
     [36,'thuc-hanh-sai-gon',[2,2.5,1,1,1,2.5],'1a 1b 2a 2b 3 4a 4b 5a 5b 6a 6b 6c',checkThucHanhSaiGon],
     [37,'dang-tan-tai',[3,1,1,1,1,3],'1a 1b 1c 1d 2a 2b 3 4a 4b 5a 5b 6a 6b 6c',checkDangTanTai],
     [38,'tang-nhon-phu-b',[1,1,1,1,1.5,.75,.5,.5,2.75],'1a 1b 1c 1d 2a 2b 3a 3b 4a 4b 5a 5b 5c 6 7 8 9a 9b 9c',checkTangNhonPhuB],
+    [39,'nguyen-thi-minh-khai',[3,1.5,1,1,1.5,1,1],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13a 13b 13c 14 15.1a 15.1b 15.2a 15.2b 16 17',checkNguyenThiMinhKhai],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
