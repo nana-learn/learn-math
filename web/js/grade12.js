@@ -1,1701 +1,367 @@
-/**
- * Grade 12 Math lessons
- * Algebra and Geometry topics (Part 1 & 2)
- */
-
+// Existing bookmarks and scores use the site's own numbers, not textbook numbers.
+// Keep 1–23 and all eleven reviews. The GDPT 2018 additions start at 24.
 const G12_CHAPTERS = [
-{ id: 1, title: "Ứng dụng đạo hàm để khảo sát và vẽ đồ thị hàm số" },
-{ id: 2, title: "Lũy thừa, mũ, logarit" },
-{ id: 3, title: "Nguyên hàm, tích phân và ứng dụng" },
-{ id: 4, title: "Số phức" },
-{ id: 5, title: "Phương pháp tọa độ trong không gian" },
-{ id: 6, title: "Khối đa diện" },
-{ id: 7, title: "Mặt nón, mặt trụ, mặt cầu" },
-{ id: 8, title: "Phương pháp tọa độ trong không gian (tiếp)" }
+  {id: 1, title: 'Ứng dụng đạo hàm và khảo sát hàm số', intro: 'Đọc dấu đạo hàm, nối với đồ thị, rồi dùng để tìm phương án tốt nhất.'},
+  {id: 2, title: 'Ôn tập: lũy thừa, hàm số mũ và lôgarit', intro: 'Kiến thức nền từ lớp 11, dùng lại khi tính đạo hàm và nguyên hàm.'},
+  {id: 3, title: 'Nguyên hàm, tích phân và ứng dụng'},
+  {id: 4, title: 'Đọc thêm: số phức', intro: 'Chuyên đề mở rộng. Các bài này không thuộc nội dung cốt lõi Toán 12 của chương trình GDPT 2018.'},
+  {id: 5, title: 'Vectơ và phương pháp tọa độ trong không gian'},
+  {id: 6, title: 'Ôn hình học: khối đa diện'},
+  {id: 7, title: 'Ôn hình học: hình trụ, hình nón và hình cầu'},
+  {id: 8, title: 'Góc, khoảng cách và mặt cầu trong không gian'},
+  {id: 9, title: 'Độ phân tán của mẫu số liệu ghép nhóm'},
+  {id: 10, title: 'Xác suất có điều kiện, xác suất toàn phần và Bayes'},
 ];
 
-const G12_LESSONS = [
-{
-    id: "g12-ch2-quiz",
-    num: 99,
-    chapter: 2,
-    title: "Chương 2: Hàm số lũy thừa - Trắc nghiệm",
-    spoken: "Luyện tập lũy thừa, mũ, logarit.",
-
-    youtube: "",
-
-    summary: "Luyện tập lũy thừa, mũ, logarit.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về lũy thừa và logarit.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: 2³ × 2⁴ =", choices: ["2⁷", "2¹²", "4⁷", "4¹²"], correct: 0, hint: "a^m × a^n = a^{m+n} = 2⁷.", explain: "2⁷." },
-      { type: "mc", prompt: "Câu 2: (3²)⁴ =", choices: ["3⁸", "3⁶", "9⁴", "6⁴"], correct: 0, hint: "(a^m)^n = a^{m·n} = 3⁸.", explain: "3⁸." },
-      { type: "mc", prompt: "Câu 3: log₂(8) =", choices: ["3", "2", "4", "1/2"], correct: 0, hint: "2³ = 8 → log₂(8) = 3.", explain: "3." },
-      { type: "mc", prompt: "Câu 4: log₁₀(100) =", choices: ["2", "10", "100", "1/2"], correct: 0, hint: "10² = 100 → log₁₀(100) = 2.", explain: "2." },
-      { type: "mc", prompt: "Câu 5: e^{ln(5)} =", choices: ["5", "e", "ln(5)", "1"], correct: 0, hint: "e^{ln a} = a.", explain: "5." },
-      { type: "mc", prompt: "Câu 6: 4^{log₂(3)} =", choices: ["9", "3", "6", "12"], correct: 0, hint: "4 = 2² → (2²)^{log₂(3)} = 2^{2log₂(3)} = 3² = 9.", explain: "9." },
-      { type: "mc", prompt: "Câu 7: Đạo hàm của y = e^x là?", choices: ["e^x", "xe^{x-1}", "ln(x)", "1"], correct: 0, hint: "(e^x)' = e^x.", explain: "e^x." },
-      { type: "mc", prompt: "Câu 8: Đạo hàm của y = log₁₀(x) là?", choices: ["1/(x ln 10)", "1/x", "ln(10)/x", "x ln 10"], correct: 0, hint: "(log_a x)' = 1/(x ln a).", explain: "1/(x ln 10)." },
-    ],
-  },
-{
-    id: "g12-ch3-quiz",
-    num: 100,
-    chapter: 3,
-    title: "Chương 3: Nguyên hàm - Trắc nghiệm",
-    spoken: "Luyện tập nguyên hàm, tích phân.",
-
-    youtube: "",
-
-    summary: "Luyện tập nguyên hàm, tích phân.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về nguyên hàm và tích phân.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: ∫2x dx =", choices: ["x² + C", "2x² + C", "x²", "2x + C"], correct: 0, hint: "(x²)' = 2x.", explain: "x² + C." },
-      { type: "mc", prompt: "Câu 2: ∫sin(x) dx =", choices: ["-cos(x) + C", "cos(x) + C", "sin(x) + C", "-sin(x) + C"], correct: 0, hint: "(-cos x)' = sin x.", explain: "-cos(x) + C." },
-      { type: "mc", prompt: "Câu 3: ∫e^x dx =", choices: ["e^x + C", "xe^{x-1} + C", "ln|x| + C", "1 + C"], correct: 0, hint: "(e^x)' = e^x.", explain: "e^x + C." },
-      { type: "mc", prompt: "Câu 4: ∫₁² 2x dx =", choices: ["3", "4", "2", "1"], correct: 0, hint: "∫2x dx = x², từ 1 đến 2: 4 - 1 = 3.", explain: "3." },
-      { type: "mc", prompt: "Câu 5: ∫(x² + 2x) dx =", choices: ["x³/3 + x² + C", "x³ + x² + C", "x³/3 + 2x + C", "x² + 2 + C"], correct: 0, hint: "∫x² dx = x³/3, ∫2x dx = x².", explain: "x³/3 + x² + C." },
-      { type: "mc", prompt: "Câu 6: ∫dx/x =", choices: ["ln|x| + C", "1/x + C", "ln(x) + C", "x ln x + C"], correct: 0, hint: "(ln|x|)' = 1/x.", explain: "ln|x| + C." },
-      { type: "mc", prompt: "Câu 7: ∫cos(2x) dx =", choices: ["(1/2)sin(2x) + C", "sin(2x) + C", "2sin(2x) + C", "-(1/2)sin(2x) + C"], correct: 0, hint: "(1/2)sin(2x)' = cos(2x).", explain: "(1/2)sin(2x) + C." },
-      { type: "mc", prompt: "Câu 8: Diện tích hình phẳng giới hạn y=x², x=0, x=1 là?", choices: ["1/3", "1", "2/3", "1/2"], correct: 0, hint: "∫₀¹ x² dx = [x³/3]₀¹ = 1/3.", explain: "1/3." },
-    ],
-  },
-{
-    id: "g12-ch4-quiz",
-    num: 101,
-    chapter: 4,
-    title: "Chương 4: Số phức - Trắc nghiệm",
-    spoken: "Luyện tập số phức, phép toán, biểu diễn.",
-
-    youtube: "",
-
-    summary: "Luyện tập số phức, phép toán, biểu diễn.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về số phức.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: i² =", choices: ["-1", "1", "i", "-i"], correct: 0, hint: "i² = -1.", explain: "-1." },
-      { type: "mc", prompt: "Câu 2: (2 + 3i) + (1 - 2i) =", choices: ["3 + i", "3 + 5i", "1 + i", "3 - i"], correct: 0, hint: "(2+1) + (3i-2i) = 3 + i.", explain: "3 + i." },
-      { type: "mc", prompt: "Câu 3: (3 + 2i)(3 - 2i) =", choices: ["13", "9 - 4i", "9 + 4i", "5"], correct: 0, hint: "(a+bi)(a-bi) = a² + b² = 9 + 4 = 13.", explain: "13." },
-      { type: "mc", prompt: "Câu 4: |2 + 3i| =", choices: ["√13", "√5", "13", "5"], correct: 0, hint: "|a+bi| = √(a²+b²) = √(4+9) = √13.", explain: "√13." },
-      { type: "mc", prompt: "Câu 5: Số phức liên hợp của 1 - 2i là?", choices: ["1 + 2i", "-1 + 2i", "1 - 2i", "-1 - 2i"], correct: 0, hint: "Đổi dấu phần ảo.", explain: "1 + 2i." },
-      { type: "mc", prompt: "Câu 6: (1 + i)² =", choices: ["2i", "1 + 2i", "2", "1 - 2i"], correct: 0, hint: "1 + 2i + i² = 1 + 2i - 1 = 2i.", explain: "2i." },
-      { type: "mc", prompt: "Câu 7: z = 3 - 4i có tọa độ trên mặt phẳng phức là?", choices: ["(3,-4)", "(3,4)", "(-3,4)", "(-3,-4)"], correct: 0, hint: "Trục hoành: phần thực, trục tung: phần ảo.", explain: "(3,-4)." },
-      { type: "mc", prompt: "Câu 8: z·\overline{z} =", choices: ["|z|²", "0", "1", "2|z|"], correct: 0, hint: "z·\overline{z} = a² + b² = |z|².", explain: "|z|²." },
-    ],
-  },
-{
-    id: "g12-ch5-quiz",
-    num: 102,
-    chapter: 6,
-    title: "Khối đa diện - Trắc nghiệm",
-    spoken: "Luyện tập thể tích hộp, chóp, lăng trụ.",
-
-    youtube: "",
-
-    summary: "Luyện tập thể tích hộp, chóp, lăng trụ.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về thể tích.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Thể tích hộp chữ nhật a×b×c là?", choices: ["abc", "2(a+b+c)", "ab+bc+ca", "a+b+c"], correct: 0, hint: "V = chiều dài × chiều rộng × chiều cao.", explain: "abc." },
-      { type: "mc", prompt: "Câu 2: Thể tích hình chóp có diện tích đáy S, chiều cao h là?", choices: ["(1/3)Sh", "Sh", "(1/2)Sh", "2Sh"], correct: 0, hint: "V = 1/3 × S × h.", explain: "(1/3)Sh." },
-      { type: "mc", prompt: "Câu 3: Thể tích lăng trụ có diện tích đáy S, chiều cao h là?", choices: ["Sh", "(1/3)Sh", "(1/2)Sh", "2Sh"], correct: 0, hint: "V = S × h.", explain: "Sh." },
-      { type: "mc", prompt: "Câu 4: Hình lập phương cạnh a có thể tích là?", choices: ["a³", "3a²", "6a²", "a²"], correct: 0, hint: "V = a × a × a = a³.", explain: "a³." },
-      { type: "mc", prompt: "Câu 5: Thể tích khối cầu bán kính R là?", choices: ["(4/3)πR³", "4πR²", "(2/3)πR³", "πR³"], correct: 0, hint: "V = 4/3 × π × R³.", explain: "(4/3)πR³." },
-      { type: "mc", prompt: "Câu 6: Hình chóp đều có đáy là hình vuông cạnh a, chiều cao h. Thể tích là?", choices: ["(1/3)a²h", "(1/3)ah²", "a²h", "ah"], correct: 0, hint: "S đáy = a², V = 1/3 × a² × h.", explain: "(1/3)a²h." },
-      { type: "mc", prompt: "Câu 7: Hai khối chóp có cùng diện tích đáy, chiều cao gấp đôi thì thể tích:", choices: ["Gấp đôi", "Gấp bốn", "Bằng nhau", "Giảm một nửa"], correct: 0, hint: "V tỉ lệ với h.", explain: "Gấp đôi." },
-      { type: "mc", prompt: "Câu 8: Thể tích tứ diện đều cạnh a là?", choices: ["(√2/12)a³", "(√3/12)a³", "(1/3)a³", "(1/6)a³"], correct: 0, hint: "Công thức chuẩn: V = √2/12 × a³.", explain: "(√2/12)a³." },
-    ],
-  },
-{
-    id: "g12-ch6-quiz",
-    num: 103,
-    chapter: 7,
-    title: "Mặt nón, mặt trụ, mặt cầu - Trắc nghiệm",
-    spoken: "Luyện tập diện tích xung quanh, thể tích mặt tròn xoay.",
-
-    youtube: "",
-
-    summary: "Luyện tập diện tích xung quanh, thể tích mặt tròn xoay.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về mặt tròn xoay.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Diện tích xung quanh hình nón (bán kính r, đường sinh l) là?", choices: ["πrl", "πr²l", "2πrl", "πr²"], correct: 0, hint: "S_xq = π × r × l.", explain: "πrl." },
-      { type: "mc", prompt: "Câu 2: Thể tích hình nón (bán kính r, chiều cao h) là?", choices: ["(1/3)πr²h", "πr²h", "(2/3)πr²h", "2πr²h"], correct: 0, hint: "V = 1/3 × π × r² × h.", explain: "(1/3)πr²h." },
-      { type: "mc", prompt: "Câu 3: Diện tích xung quanh hình trụ (bán kính r, chiều cao h) là?", choices: ["2πrh", "πrh", "2πr²h", "πr²h"], correct: 0, hint: "S_xq = 2 × π × r × h.", explain: "2πrh." },
-      { type: "mc", prompt: "Câu 4: Thể tích hình trụ (bán kính r, chiều cao h) là?", choices: ["πr²h", "2πr²h", "(1/3)πr²h", "4πr²h"], correct: 0, hint: "V = π × r² × h.", explain: "πr²h." },
-      { type: "mc", prompt: "Câu 5: Diện tích mặt cầu bán kính R là?", choices: ["4πR²", "2πR²", "πR²", "(4/3)πR³"], correct: 0, hint: "S = 4 × π × R².", explain: "4πR²." },
-      { type: "mc", prompt: "Câu 6: Thể tích hình cầu bán kính R là?", choices: ["(4/3)πR³", "4πR³", "(2/3)πR³", "πR³"], correct: 0, hint: "V = 4/3 × π × R³.", explain: "(4/3)πR³." },
-      { type: "mc", prompt: "Câu 7: Hình nón có bán kính 3, đường sinh 5. Diện tích xung quanh là?", choices: ["15π", "9π", "25π", "30π"], correct: 0, hint: "S_xq = π × 3 × 5 = 15π.", explain: "15π." },
-      { type: "mc", prompt: "Câu 8: Hình trụ có bán kính 2, chiều cao 3. Thể tích là?", choices: ["12π", "6π", "4π", "8π"], correct: 0, hint: "V = π × 2² × 3 = 12π.", explain: "12π." },
-    ],
-  },
-{
-    id: "g12-ch7-quiz",
-    num: 104,
-    chapter: 5,
-    title: "Phương pháp tọa độ trong không gian - Trắc nghiệm",
-    spoken: "Luyện tập tọa độ điểm, vector, phương trình mặt phẳng, đường thẳng.",
-
-    youtube: "",
-
-    summary: "Luyện tập tọa độ điểm, vector, phương trình mặt phẳng, đường thẳng.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về tọa độ trong không gian.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Vector AB với A(1,2,3), B(4,5,6) là?", choices: ["(3,3,3)", "(5,7,9)", "(-3,-3,-3)", "(4,5,6)"], correct: 0, hint: "AB = (4-1, 5-2, 6-3) = (3,3,3).", explain: "(3,3,3)." },
-      { type: "mc", prompt: "Câu 2: Khoảng cách giữa A(0,0,0) và B(3,4,12) là?", choices: ["13", "12", "5", "10"], correct: 0, hint: "AB = √(9+16+144) = √169 = 13.", explain: "13." },
-      { type: "mc", prompt: "Câu 3: Tích vô hướng AB·AC với A(0,0,0), B(1,2,3), C(4,5,6) là?", choices: ["32", "28", "24", "20"], correct: 0, hint: "AB=(1,2,3), AC=(4,5,6). AB·AC = 4+10+18 = 32.", explain: "32." },
-      { type: "mc", prompt: "Câu 4: Phương trình mặt cầu tâm I(1,2,3), bán kính 5 là?", choices: ["(x-1)²+(y-2)²+(z-3)²=25", "(x+1)²+(y+2)²+(z+3)²=25", "(x-1)²+(y-2)²+(z-3)²=5", "(x-1)²+(y-2)²+(z-3)²=10"], correct: 0, hint: "(x-x₀)²+(y-y₀)²+(z-z₀)²=R².", explain: "(x-1)²+(y-2)²+(z-3)²=25." },
-      { type: "mc", prompt: "Câu 5: Mặt phẳng (P): 2x - 3y + 6z - 14 = 0 có vector pháp tuyến là?", choices: ["(2,-3,6)", "(2,3,6)", "(-2,3,-6)", "(1,-3/2,3)"], correct: 0, hint: "n = (A,B,C) từ Ax+By+Cz+D=0.", explain: "(2,-3,6)." },
-      { type: "mc", prompt: "Câu 6: Đường thẳng qua A(1,2,3) và có vector chỉ phương u=(4,5,6) có phương trình là?", choices: ["(x-1)/4 = (y-2)/5 = (z-3)/6", "(x+1)/4 = (y+2)/5 = (z+3)/6", "(x-4)/1 = (y-5)/2 = (z-6)/3", "4x+5y+6z=0"], correct: 0, hint: "(x-x₀)/a = (y-y₀)/b = (z-z₀)/c.", explain: "(x-1)/4 = (y-2)/5 = (z-3)/6." },
-      { type: "mc", prompt: "Câu 7: Hai vector (1,2,3) và (4,5,6) vuông góc khi:", choices: ["Tích vô hướng bằng 0", "Tích vô hướng bằng 1", "Cùng phương", "Độ dài bằng nhau"], correct: 0, hint: "a·b = 0 ↔ a ⊥ b.", explain: "Tích vô hướng bằng 0." },
-      { type: "mc", prompt: "Câu 8: Khoảng cách từ điểm A(1,2,3) đến mặt phẳng x + y + z - 6 = 0 là?", choices: ["0", "√3", "3", "6"], correct: 0, hint: "d = |1+2+3-6|/√(1+1+1) = 0/√3 = 0.", explain: "0." },
-    ],
-  },
-{
-    id: "g12-ch8-quiz",
-    num: 105,
-    chapter: 8,
-    title: "Ôn tập cuối năm - Trắc nghiệm",
-    spoken: "Luyện tập tổng hợp các chương.",
-
-    youtube: "",
-
-    summary: "Luyện tập tổng hợp các chương.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm tổng hợp.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Đạo hàm của y = x³ - 3x² + 2 là?", choices: ["3x² - 6x", "3x² - 3x", "x⁴ - 3x³ + 2x", "3x² - 6x + 2"], correct: 0, hint: "(x³)'=3x², (3x²)'=6x.", explain: "3x² - 6x." },
-      { type: "mc", prompt: "Câu 2: Nguyên hàm của y = 2x + 3 là?", choices: ["x² + 3x + C", "2x² + 3x + C", "x² + 3x", "2x² + 3"], correct: 0, hint: "∫2x dx = x², ∫3 dx = 3x.", explain: "x² + 3x + C." },
-      { type: "mc", prompt: "Câu 3: Số phức z = 3 - 4i có môđun là?", choices: ["5", "4", "3", "7"], correct: 0, hint: "|z| = √(9+16) = 5.", explain: "5." },
-      { type: "mc", prompt: "Câu 4: Thể tích hình chóp tứ giác đều cạnh a, chiều cao h là?", choices: ["(1/3)a²h", "(1/3)ah²", "a²h", "ah"], correct: 0, hint: "S đáy = a², V = 1/3 × a² × h.", explain: "(1/3)a²h." },
-      { type: "mc", prompt: "Câu 5: Phương trình mặt cầu tâm (1,-2,3) bán kính 2 là?", choices: ["(x-1)²+(y+2)²+(z-3)²=4", "(x+1)²+(y-2)²+(z+3)²=4", "(x-1)²+(y-2)²+(z-3)²=4", "(x-1)²+(y+2)²+(z-3)²=2"], correct: 0, hint: "R² = 4.", explain: "(x-1)²+(y+2)²+(z-3)²=4." },
-      { type: "mc", prompt: "Câu 6: Diện tích xung quanh hình nón bán kính 3, đường sinh 5 là?", choices: ["15π", "9π", "25π", "30π"], correct: 0, hint: "S_xq = π × 3 × 5 = 15π.", explain: "15π." },
-      { type: "mc", prompt: "Câu 7: Tích phân ∫₀² (2x + 1) dx =", choices: ["4", "6", "8", "2"], correct: 0, hint: "[x² + x]₀² = 4 + 2 = 6.", explain: "6." },
-      { type: "mc", prompt: "Câu 8: Phương trình tiếp tuyến của y = x² tại x = 1 là?", choices: ["y = 2x - 1", "y = x + 1", "y = 2x + 1", "y = x - 1"], correct: 0, hint: "y' = 2x = 2 tại x=1, y(1)=1. y-1=2(x-1) → y=2x-1.", explain: "y = 2x - 1." },
-    ],
-  },
-{
-    id: "g12-exam-ch1",
-    num: 101,
-    chapter: 1,
-    title: "Đề kiểm tra Chương 1: Ứng dụng đạo hàm để khảo sát hàm số",
-    spoken: "Đề kiểm tra 45 phút chương Ứng dụng đạo hàm để khảo sát hàm số.",
-
-    youtube: "",
-
-    summary: "Đề kiểm tra 45 phút chương Ứng dụng đạo hàm để khảo sát hàm số.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> Đề kiểm tra 45 phút.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    pages: ["page1"],
-    
-
-exercises: [
-      { type: "mc", prompt: "Câu 1: Hàm số y = x³ - 3x đồng biến trên khoảng nào?", choices: ["(-∞,-1) và (1,∞)", "(-1,1)", "(-∞,∞)", "không khoảng nào"], correct: 0, hint: "y' = 3x² - 3 = 3(x²-1). y'>0 khi |x|>1.", explain: "(-∞,-1) và (1,∞)." },
-      { type: "mc", prompt: "Câu 2: Số cực trị của y = x⁴ - 2x² là?", choices: ["2", "1", "3", "0"], correct: 0, hint: "y' = 4x³ - 4x = 4x(x²-1). 3 nghiệm → 3 cực trị.", explain: "2." },
-      { type: "text", prompt: "Tìm GTNN của y = x² + 4/x trên (0,∞).", answer: "6", accept: ["6"], hint: "y' = 2x - 4/x² = 0 → x=√2. y(√2) = 2 + 4/√2 = 6.", explain: "6." },
-      { type: "mc", prompt: "Câu 4: Tiệm cận đứng của y = (2x+1)/(x-3) là?", choices: ["x=3", "x=-3", "y=2", "y=-2"], correct: 0, hint: "Mẫu = 0 → x=3.", explain: "x=3." },
-    ],
-  },
-{
-    id: "g12-exam-ch2",
-    num: 102,
-    chapter: 2,
-    title: "Đề kiểm tra Chương 2: Lũy thừa, mũ, logarit",
-    spoken: "Đề kiểm tra 45 phút chương Lũy thừa, mũ, logarit.",
-
-    youtube: "",
-
-    summary: "Đề kiểm tra 45 phút chương Lũy thừa, mũ, logarit.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> Đề kiểm tra 45 phút.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    pages: ["page1"],
-    exercises: [
-      { type: "mc", prompt: "Câu 1: 2³ × 2⁴ =", choices: ["2⁷", "2¹²", "4⁷", "4¹²"], correct: 0, hint: "a^m × a^n = a^{m+n} = 2⁷.", explain: "2⁷." },
-      { type: "mc", prompt: "Câu 2: log₂(32) =", choices: ["5", "4", "6", "3"], correct: 0, hint: "2⁵ = 32.", explain: "5." },
-      { type: "text", prompt: "Giải phương trình 3^{x+1} = 27.", answer: "2", accept: ["2"], hint: "27 = 3³ → x+1=3 → x=2.", explain: "2." },
-      { type: "mc", prompt: "Câu 4: Đạo hàm của y = e^{2x} là?", choices: ["2e^{2x}", "e^{2x}", "2e^x", "e^x"], correct: 0, hint: "(e^{u})' = u'e^u.", explain: "2e^{2x}." },
-    ],
-  },
-{
-    id: "g12-exam-ch3",
-    num: 103,
-    chapter: 3,
-    title: "Đề kiểm tra Chương 3: Nguyên hàm và tích phân",
-    spoken: "Đề kiểm tra 45 phút chương Nguyên hàm và tích phân.",
-
-    youtube: "",
-
-    summary: "Đề kiểm tra 45 phút chương Nguyên hàm và tích phân.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> Đề kiểm tra 45 phút.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    pages: ["page1"],
-    exercises: [
-      { type: "mc", prompt: "Câu 1: ∫2x dx =", choices: ["x² + C", "2x² + C", "x²", "2x + C"], correct: 0, hint: "(x²)' = 2x.", explain: "x² + C." },
-      { type: "mc", prompt: "Câu 2: ∫₁² x dx =", choices: ["3/2", "2", "1", "5/2"], correct: 0, hint: "[x²/2]₁² = 2 - 1/2 = 3/2.", explain: "3/2." },
-      { type: "text", prompt: "Tính diện tích hình phẳng giới hạn y=x², x=0, x=1.", answer: "1/3", accept: ["1/3", "0.333"], hint: "∫₀¹ x² dx = [x³/3]₀¹ = 1/3.", explain: "1/3." },
-      { type: "mc", prompt: "Câu 4: ∫sin(2x) dx =", choices: ["-(1/2)cos(2x) + C", "(1/2)cos(2x) + C", "-cos(2x) + C", "cos(2x) + C"], correct: 0, hint: "(-1/2 cos(2x))' = sin(2x).", explain: "-(1/2)cos(2x) + C." },
-    ],
-  },
-{
-    id: "g12-b1",
-    num: 1,
-    chapter: 1,
-    title: "Sự đồng biến, nghịch biến của hàm số",
-    video: "",
-
-    summary: "Dựa vào đạo hàm để xét tính đồng biến, nghịch biến của hàm số.", spoken: "Nếu đạo hàm dương thì hàm đồng biến, âm thì nghịch biến. Xét dấu đạo hàm để biết hàm tăng hay giảm.", youtube: "",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Một vật chuyển động theo quy luật s(t) = t² - 4t + 3.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;">
-          <line x1="20" y1="180" x2="380" y2="180" stroke="#333" stroke-width="2"/>
-          <line x1="200" y1="20" x2="200" y2="180" stroke="#333" stroke-width="2"/>
-          <text x="370" y="175" font-size="12">x</text>
-          <text x="205" y="25" font-size="12">y</text>
-          <path d="M 50 150 Q 100 100 150 50 T 300 100" stroke="blue" fill="none" stroke-width="3"/>
-          <circle cx="150" cy="50" r="4" fill="red"/>
-          <text x="160" y="45" font-size="12">CĐ</text>
-          <circle cx="300" cy="100" r="4" fill="green"/>
-          <text x="310" y="95" font-size="12">CT</text>
-          <text x="20" y="20" font-size="14">y = x³ - 3x (đồng biến, nghịch biến)</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> Vận tốc v(t) = s'(t) = 2t - 4. Khi t < 2, v < 0; khi t > 2, v > 0.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Nếu f'(x) > 0 trên I thì f đồng biến. Nếu f'(x) < 0 thì f nghịch biến.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> f(x) = x³. f'(x) = 3x² ≥ 0 → f đồng biến trên ℝ.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> f(x) = 1/x không nghịch biến trên ℝ \ {0}.</p>
-      </div>`,
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-exercises: [
-      { type: "mc", prompt: "Hàm số nào đồng biến trên ℝ?", choices: ["y = -x²", "y = x³", "y = 1/x", "y = |x|"], correct: 1, hint: "y = x³ có đạo hàm ≥ 0.", explain: "y = x³ đồng biến trên ℝ." },
-      { type: "mc", prompt: "Hàm số y = x² nghịch biến trên khoảng nào?", choices: ["(-∞, 0)", "(0, +∞)", "(-∞, +∞)", "không nghịch biến"], correct: 0, hint: "y' = 2x < 0 khi x < 0.", explain: "Nghịch biến trên (-∞, 0)." },
-      { type: "text", prompt: "Tìm khoảng đồng biến của y = x³ - 3x.", answer: "(-∞, -1) và (1, +∞)", accept: ["(-∞, -1) và (1, +∞)"], hint: "y' = 3x² - 3 > 0 khi x < -1 hoặc x > 1.", explain: "y' > 0 khi x < -1 hoặc x > 1." },
-      { type: "mc", prompt: "Hàm số y = √x đồng biến trên?", choices: ["[0, +∞)", "(0, +∞)", "(-∞, +∞)", "[-1, +∞)"], correct: 0, hint: "Miền xác định là x ≥ 0.", explain: "Miền xác định [0, +∞)." },
-    ],
-  },
-{
-    id: "g12-b2",
-    num: 2,
-    chapter: 1,
-    title: "Cực trị của hàm số",
-    video: "",
-
-    summary: "Điều kiện cần và đủ để hàm số có cực trị.", spoken: "Điều kiện cần: đạo hàm bằng 0. Điều kiện đủ: đạo hàm đổi dấu qua điểm đó.", youtube: "",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Thiết kế hộp giấy có thể tích lớn nhất.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;">
-          <line x1="20" y1="180" x2="380" y2="180" stroke="#333" stroke-width="2"/>
-          <line x1="200" y1="20" x2="200" y2="180" stroke="#333" stroke-width="2"/>
-          <text x="370" y="175" font-size="12">x</text>
-          <text x="205" y="25" font-size="12">y</text>
-          <path d="M 50 50 Q 100 80 150 130 T 300 50" stroke="purple" fill="none" stroke-width="3"/>
-          <circle cx="150" cy="130" r="4" fill="blue"/>
-          <text x="160" y="125" font-size="12">Cực đại</text>
-          <text x="20" y="20" font-size="14">y = -x⁴ + 4x² (3 cực trị)</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> y = x³ - 3x. y' = 3x² - 3, y' = 0 ↔ x = ±1. Dấu y' đổi → cực trị.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> f'(x₀) = 0 (điều kiện cần). f'(x) đổi dấu qua x₀ (điều kiện đủ).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> y = x⁴ - 2x². y' = 4x(x² - 1). y' = 0 ↔ x = 0, ±1. 3 cực trị.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> f'(x₀) = 0 nhưng không đổi dấu → không phải cực trị.</p>
-      </div>`,
-    
-
-
-
-exercises: [
-      { type: "mc", prompt: "Hàm số y = x³ có cực trị nào?", choices: ["Cực đại tại x=0", "Cực tiểu tại x=0", "Không có cực trị", "Cực đại và cực tiểu"], correct: 2, hint: "y' = 3x² ≥ 0, không đổi dấu.", explain: "Không có cực trị." },
-      { type: "mc", prompt: "Số cực trị của y = x⁴ - 2x² là?", choices: ["1", "2", "3", "4"], correct: 2, hint: "y' có 3 nghiệm và đổi dấu.", explain: "3 cực trị." },
-      { type: "text", prompt: "Tìm cực tiểu của y = x² + 4/x (x > 0).", answer: "3", accept: ["3"], hint: "y' = 2x - 4/x² = 0 ↔ x³ = 2.", explain: "x = ∛2." },
-      { type: "mc", prompt: "Hàm số y = |x| có cực trị tại?", choices: ["x = 0", "x = 1", "x = -1", "không có"], correct: 0, hint: "Đồ thị dạng chữ V.", explain: "Cực tiểu tại x = 0." },
-    ],
-  },
-{
-    id: "g12-b3",
-    num: 3,
-    chapter: 1,
-    title: "Giá trị lớn nhất, giá trị nhỏ nhất của hàm số",
-    video: "",
-
-    summary: "Tìm GTLN, GTNN trên đoạn và khoảng.", spoken: "GTLN/GTNN trên [a;b]: tính f(a), f(b), tìm cực trị trong (a;b), so sánh các giá trị.", youtube: "",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Thửa ruộng hình chữ nhật chu vi 100m, diện tích lớn nhất?</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> S(x) = x(50 - x). S'(x) = 50 - 2x = 0 ↔ x = 25. S(25) = 625m².</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> GTLN/GTNN trên [a;b]: tính f(a), f(b), tìm cực trị, so sánh.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> y = x + 4/x trên [1;3]. f(1)=5, f(2)=4, f(3)=7/3. GTLN=5.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Không áp dụng trên khoảng không đóng.</p>
-      </div>`,
-    
-
-
-exercises: [
-      { type: "mc", prompt: "GTLN của y = -x² + 4x trên [0;3] là?", choices: ["0", "4", "3", "5"], correct: 1, hint: "f(0)=0, f(2)=4, f(3)=3.", explain: "GTLN = 4." },
-      { type: "mc", prompt: "GTNN của y = x² + 1 trên [-1;2] là?", choices: ["0", "1", "2", "5"], correct: 1, hint: "x² ≥ 0 nên y ≥ 1.", explain: "GTNN = 1." },
-      { type: "text", prompt: "Tìm GTLN của y = sinx + cosx.", answer: "√2", accept: ["√2"], hint: "sinx + cosx = √2 sin(x + π/4).", explain: "GTLN = √2." },
-      { type: "mc", prompt: "Hàm số y = x³ trên [0;2] có GTNN là?", choices: ["0", "1", "8", "không có"], correct: 0, hint: "Hàm đồng biến.", explain: "GTNN = f(0) = 0." },
-    ],
-  },
-{
-    id: "g12-b4",
-    num: 4,
-    chapter: 1,
-    title: "Đường tiệm cận của đồ thị hàm số",
-    video: "",
-
-    youtube: "",
-
-    summary: "Tiệm cận đứng và tiệm cận ngang.", spoken: "Tiệm cận đứng khi giới hạn ra vô cùng, tiệm cận ngang khi x tiến ra vô cực.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Đồ thị hyperbol y = 1/x không chạm trục tọa độ.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> y = 1/x: limₓ→0⁺ y = +∞ → tiệm cận đứng x = 0. limₓ→±∞ y = 0 → tiệm cận ngang y = 0.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Tiệm cận đứng: limₓ→x₀⁺/⁻ f(x) = ±∞. Tiệm cận ngang: limₓ→±∞ f(x) = y₀.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> y = (2x+1)/(x-3): limₓ→3⁺ y = +∞ → x = 3. limₓ→±∞ y = 2 → y = 2.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Hàm phải không xác định tại x₀ mới là tiệm cận.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Tiệm cận đứng của y = 1/(x - 2) là?", choices: ["x = 0", "x = 2", "y = 0", "y = 2"], correct: 1, hint: "Mẫu = 0 khi x = 2.", explain: "x = 2." },
-      { type: "mc", prompt: "Tiệm cận ngang của y = (3x-1)/(x+2) là?", choices: ["y = 3", "y = -3", "y = 1/2", "y = -1/2"], correct: 0, hint: "Hệ số cao nhất: 3x/x = 3.", explain: "y = 3." },
-      { type: "text", prompt: "Tìm tất cả tiệm cận của y = (x+1)/(x²-4).", answer: "x = 2, x = -2, y = 0", accept: ["x=2,x=-2,y=0"], hint: "Mẫu = 0 khi x = ±2.", explain: "x = 2, x = -2 (đứng), y = 0 (ngang)." },
-      { type: "mc", prompt: "Hàm số y = √x có tiệm cận nào?", choices: ["x = 0", "y = 0", "x = 1", "không có"], correct: 0, hint: "x = 0 là biên MXĐ.", explain: "x = 0." },
-    ],
-  },
-{
-    id: "g12-b5",
-    num: 5,
-    chapter: 1,
-    title: "Khảo sát sự biến thiên và vẽ đồ thị hàm số",
-    video: "",
-
-    youtube: "",
-
-    summary: "Quy trình khảo sát hàm bậc 3, bậc 4, phân thức.", spoken: "Bước 1: tìm MXĐ. Bước 2: tính đạo hàm. Bước 3: bảng biến thiên. Bước 4: vẽ đồ thị.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Kỹ sư cần vẽ đồ thị để phân tích hệ thống.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;">
-          <line x1="20" y1="180" x2="380" y2="180" stroke="#333" stroke-width="2"/>
-          <line x1="200" y1="20" x2="200" y2="180" stroke="#333" stroke-width="2"/>
-          <text x="370" y="175" font-size="12">x</text>
-          <text x="205" y="25" font-size="12">y</text>
-          <path d="M 50 150 Q 100 100 150 50 T 300 100" stroke="blue" fill="none" stroke-width="2"/>
-          <circle cx="150" cy="50" r="4" fill="red"/>
-          <line x1="80" y1="130" x2="250" y2="-20" stroke="green" stroke-width="2" stroke-dasharray="4,4"/>
-          <text x="255" y="-15" font-size="12">Tiếp tuyến</text>
-          <text x="160" y="45" font-size="12">M(x₀,f(x₀))</text>
-          <text x="20" y="20" font-size="14">Đường tiếp tuyến tại điểm M</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> y = x³ - 3x. Bước 1: MXĐ = ℝ. Bước 2: y' = 3x² - 3, y' = 0 ↔ x = ±1.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Quy trình 5 bước: MXĐ, y', bảng biến thiên, tiệm cận, đồ thị.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> y = x⁴ - 2x². y' = 4x(x² - 1). 3 cực trị.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Bỏ qua giới hạn ở vô cực.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Đồ thị y = x³ - 3x có bao nhiêu điểm cực trị?", choices: ["0", "1", "2", "3"], correct: 2, hint: "y' = 3x² - 3 có 2 nghiệm.", explain: "2 cực trị." },
-      { type: "mc", prompt: "Đồ thị y = x⁴ có dạng gì?", choices: ["Hình chữ V", "Parabol", "Hình chữ W", "Đường thẳng"], correct: 1, hint: "Hàm bậc 4 dương.", explain: "Parabol dạng U." },
-      { type: "text", prompt: "Giao điểm của y = x² - 4 với trục Oy là?", answer: "(0; -4)", accept: ["(0,-4)"], hint: "Cho x = 0.", explain: "(0, -4)." },
-      { type: "mc", prompt: "Đồ thị nào đối xứng qua gốc O?", choices: ["y = x²", "y = x³", "y = |x|", "y = x⁴"], correct: 1, hint: "Hàm lẻ: f(-x) = -f(x).", explain: "y = x³." },
-    ],
-  },
-{
-    id: "g12-b6",
-    num: 6,
-    chapter: 1,
-    title: "Tương giao của các đồ thị",
-    video: "",
-
-    youtube: "",
-
-    summary: "Tìm số giao điểm của hai đồ thị.", spoken: "Giải phương trình hoành độ giao điểm, số nghiệm bằng số giao điểm.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Tìm thời điểm hai vật gặp nhau.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> y = x² và y = x + 2. x² = x + 2 ↔ x = -1 hoặc x = 2. 2 giao điểm.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Số giao điểm = số nghiệm phương trình f(x) = g(x).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> y = x³ - 3x và y = m. 3 nghiệm khi -2 < m < 2.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Quên điều kiện nghiệm.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Số giao điểm của y = x² và y = 2x là?", choices: ["0", "1", "2", "3"], correct: 2, hint: "x² = 2x ↔ x(x-2) = 0.", explain: "2 giao điểm." },
-      { type: "mc", prompt: "x³ - 3x + 1 = m có 3 nghiệm khi?", choices: ["m < -1", "m > 1", "-1 < m < 1", "m = ±1"], correct: 2, hint: "y(1) = -1, y(-1) = 3.", explain: "-1 < m < 3." },
-      { type: "text", prompt: "Tìm m để y = x² và y = x + m tiếp xúc nhau.", answer: "-1/4", accept: ["-1/4"], hint: "delta = 0.", explain: "m = -1/4." },
-      { type: "mc", prompt: "Số giao điểm của y = 1/x và y = x là?", choices: ["0", "1", "2", "3"], correct: 2, hint: "1/x = x ↔ x² = 1.", explain: "2 giao điểm." },
-    ],
-  },
-{
-    id: "g12-b7",
-    num: 7,
-    chapter: 2,
-    title: "Lũy thừa",
-    video: "",
-
-    spoken: "Định nghĩa, tính chất của lũy thừa.",
-
-    youtube: "",
-
-    summary: "Định nghĩa, tính chất của lũy thừa.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Tốc độ tăng trưởng dân số P(t) = P₀(1 + r)ᵗ.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> aᵐ·aⁿ = aᵐ⁺ⁿ. (aᵐ)ⁿ = aᵐⁿ. a⁻ⁿ = 1/aⁿ. a⁰ = 1 (a ≠ 0).</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> a > 0: aᵐ·aⁿ = aᵐ⁺ⁿ; (aᵐ)ⁿ = aᵐⁿ; (ab)ᵐ = aᵐbᵐ.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> 2³·2⁴ = 2⁷. (3²)³ = 3⁶. 5⁻² = 1/25.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> 0⁰ không xác định.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "2³·2⁴ bằng?", choices: ["2⁷", "2¹²", "4⁷", "4¹²"], correct: 0, hint: "aᵐ·aⁿ = aᵐ⁺ⁿ.", explain: "2⁷." },
-      { type: "mc", prompt: "(3²)³ bằng?", choices: ["3⁵", "3⁶", "9³", "27²"], correct: 1, hint: "(aᵐ)ⁿ = aᵐⁿ.", explain: "3⁶." },
-      { type: "text", prompt: "8·4² dưới dạng lũy thừa:", answer: "2⁷", accept: ["2^7", "2⁷"], hint: "8=2³, 4=2².", explain: "2⁷." },
-      { type: "mc", prompt: "5⁻² bằng?", choices: ["25", "1/25", "-25", "-1/25"], correct: 1, hint: "a⁻ⁿ = 1/aⁿ.", explain: "1/25." },
-    ],
-  },
-{
-    id: "g12-b8",
-    num: 8,
-    chapter: 2,
-    title: "Logarit",
-    video: "",
-
-    spoken: "Định nghĩa, tính chất của logarit.",
-
-    youtube: "",
-
-    summary: "Định nghĩa, tính chất của logarit.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> pH = -log[H⁺] đo độ axit.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> logₐb = x ↔ aˣ = b. logₐa = 1. logₐ1 = 0. logₐ(ab) = logₐa + logₐb.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> logₐ(ab) = logₐa + logₐb; logₐ(a/b) = logₐa - logₐb; logₐ(aᵏ) = k logₐa.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> log₂8 = 3. log₁₀100 = 2. log₃(27/9) = 1.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> logₐ(b+c) ≠ logₐb + logₐc.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "log₃27 bằng?", choices: ["3", "9", "27", "1/3"], correct: 0, hint: "3³ = 27.", explain: "3." },
-      { type: "mc", prompt: "log₁₀1000 bằng?", choices: ["2", "3", "4", "10"], correct: 1, hint: "10³ = 1000.", explain: "3." },
-      { type: "text", prompt: "log₂16 + log₂2 bằng?", answer: "5", accept: ["5"], hint: "log₂16=4, log₂2=1.", explain: "5." },
-      { type: "mc", prompt: "log₅25 - log₅5 bằng?", choices: ["0", "1", "2", "3"], correct: 1, hint: "log₅25=2, log₅5=1.", explain: "1." },
-    ],
-  },
-{
-    id: "g12-b9",
-    num: 9,
-    chapter: 2,
-    title: "Hàm số mũ, hàm số logarit",
-    video: "",
-
-    spoken: "Đồ thị, tính chất của hàm số mũ và logarit.",
-
-    youtube: "",
-
-    summary: "Đồ thị, tính chất của hàm số mũ và logarit.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Lãi kép A = P(1 + r)ᵗ.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;">
-          <line x1="20" y1="180" x2="380" y2="180" stroke="#333" stroke-width="2"/>
-          <line x1="20" y1="20" x2="20" y2="180" stroke="#333" stroke-width="2"/>
-          <text x="370" y="175" font-size="12">x</text>
-          <text x="25" y="25" font-size="12">y</text>
-          <path d="M 30 170 Q 100 150 200 50 T 350 20" stroke="red" fill="none" stroke-width="2"/>
-          <path d="M 30 170 Q 100 160 200 130 T 350 100" stroke="blue" fill="none" stroke-width="2"/>
-          <text x="280" y="35" font-size="12">y = aˣ (a > 1)</text>
-          <text x="280" y="115" font-size="12">y = aˣ (0 < a < 1)</text>
-          <text x="20" y="20" font-size="14">Đồ thị hàm số mũ: tăng và giảm</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> y = aˣ: MXĐ ℝ, y > 0. a > 1: đồng biến. 0 < a < 1: nghịch biến. TCN y = 0.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> y = aˣ: qua (0,1), TCN y = 0. y = logₐx: MXĐ (0;+∞), qua (1,0), TCD x = 0.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> y = 2ˣ: đồng biến, qua (0,1). y = log₁₀x: qua (1,0), (10,1).</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong] Đồ thị y = aˣ không cắt trục Ox.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Hàm số nào đồng biến trên ℝ?", choices: ["y = (1/2)ˣ", "y = 2ˣ", "y = log₀.₅x", "y = log₂(1-x)"], correct: 1, hint: "a > 1 thì đồng biến.", explain: "y = 2ˣ." },
-      { type: "mc", prompt: "Đồ thị y = log₃x đi qua điểm nào?", choices: ["(0, 1)", "(1, 0)", "(3, 0)", "(1, 3)"], correct: 1, hint: "logₐ1 = 0.", explain: "(1, 0)." },
-      { type: "text", prompt: "Tiệm cận ngang của y = 3⁻ˣ là?", answer: "y = 0", accept: ["y=0"], hint: "limₓ→+∞ 3⁻ˣ = 0.", explain: "y = 0." },
-      { type: "mc", prompt: "MXĐ của y = log₂(x - 1) là?", choices: ["x > 0", "x > 1", "x ≥ 1", "x > 1"], correct: 1, hint: "x - 1 > 0.", explain: "x > 1." },
-    ],
-  },
-{
-    id: "g12-b10",
-    num: 10,
-    chapter: 2,
-    title: "Phương trình mũ, phương trình logarit",
-    video: "",
-
-    spoken: "Các phương pháp giải phương trình mũ và logarit.",
-
-    youtube: "",
-
-    summary: "Các phương pháp giải phương trình mũ và logarit.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Tìm thời gian để vốn gấp đôi: 2 = (1 + r)ᵗ.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> aᶠ⁽ˣ⁾ = aᶢ⁽ˣ⁾ ↔ f(x) = g(x). logₐf(x) = logₐg(x) ↔ f(x) = g(x) > 0.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Đưa về cùng cơ số hoặc đặt ẩn phụ. Luôn kiểm tra điều kiện.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> 2ˣ⁺¹ = 8 ↔ x = 2. log₂(x - 1) = 2 ↔ x = 5.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Quên điều kiện x > 1.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Nghiệm của 3ˣ = 27 là?", choices: ["1", "2", "3", "4"], correct: 2, hint: "27 = 3³.", explain: "x = 3." },
-      { type: "mc", prompt: "Nghiệm của log₅x = 2 là?", choices: ["5", "10", "25", "125"], correct: 2, hint: "x = 5².", explain: "x = 25." },
-      { type: "text", prompt: "Giải 2ˣ⁺² = 32.", answer: "3", accept: ["3"], hint: "32 = 2⁵.", explain: "x = 3." },
-      { type: "mc", prompt: "Điều kiện của log₃(2x - 1) là?", choices: ["x > 0", "x > 1/2", "x ≥ 1/2", "x > 1"], correct: 1, hint: "2x - 1 > 0.", explain: "x > 1/2." },
-    ],
-  },
-{
-    id: "g12-b11",
-    num: 11,
-    chapter: 2,
-    title: "Bất phương trình mũ, bất phương trình logarit",
-    video: "",
-
-    spoken: "Giải bất phương trình mũ và logarit.",
-
-    youtube: "",
-
-    summary: "Giải bất phương trình mũ và logarit.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Thời gian để lượng chất phóng xạ giảm dưới ngưỡng.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> aᶠ⁽ˣ⁾ > aᶢ⁽ˣ⁾: a > 1 thì f(x) > g(x); 0 < a < 1 thì f(x) < g(x).</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> a > 1: giữ chiều. 0 < a < 1: đổi chiều. Luôn có điều kiện.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> 2ˣ > 8 ↔ x > 3. (1/2)ˣ > 4 ↔ x < -2. log₂(x - 1) > 1 ↔ x > 3.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Đổi chiều sai khi 0 < a < 1.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Nghiệm của 3ˣ > 27 là?", choices: ["x > 2", "x > 3", "x < 3", "x < 2"], correct: 1, hint: "27 = 3³, a > 1.", explain: "x > 3." },
-      { type: "mc", prompt: "Nghiệm của (1/3)ˣ < 9 là?", choices: ["x > -2", "x < -2", "x > 2", "x < 2"], correct: 0, hint: "9 = (1/3)⁻², đổi chiều.", explain: "x > -2." },
-      { type: "text", prompt: "Giải log₂(x + 1) > 2.", answer: "x > 3", accept: ["x>3"], hint: "x + 1 > 4.", explain: "x > 3." },
-      { type: "mc", prompt: "Điều kiện của log₅(3 - x) là?", choices: ["x < 3", "x > 3", "x ≤ 3", "x ≥ 3"], correct: 0, hint: "3 - x > 0.", explain: "x < 3." },
-    ],
-  },
-{
-    id: "g12-b12",
-    num: 12,
-    chapter: 3,
-    title: "Nguyên hàm",
-    video: "",
-
-    spoken: "Định nghĩa, tính chất và bảng nguyên hàm cơ bản.",
-
-    youtube: "",
-
-    summary: "Định nghĩa, tính chất và bảng nguyên hàm cơ bản.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Vận tốc v(t) là đạo hàm của quãng đường s(t).</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> F(x) là nguyên hàm của f(x) nếu F'(x) = f(x). ∫xⁿdx = xⁿ⁺¹/(n+1) + C.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> ∫dx = x + C. ∫xⁿdx = xⁿ⁺¹/(n+1) + C. ∫eˣdx = eˣ + C. ∫cosx dx = sinx + C.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> ∫3x²dx = x³ + C. ∫e⁻ˣdx = -e⁻ˣ + C. ∫cos2x dx = (1/2)sin2x + C.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Quên hằng số C. ∫x⁻¹dx = ln|x| + C.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "∫2x dx bằng?", choices: ["x² + C", "2x² + C", "x²", "2x + C"], correct: 0, hint: "∫xⁿdx = xⁿ⁺¹/(n+1).", explain: "x² + C." },
-      { type: "mc", prompt: "∫e³ˣ dx bằng?", choices: ["e³ˣ + C", "3e³ˣ + C", "(1/3)e³ˣ + C", "eˣ + C"], correct: 2, hint: "∫eᵃˣdx = (1/a)eᵃˣ.", explain: "(1/3)e³ˣ + C." },
-      { type: "text", prompt: "∫cos3x dx =", answer: "(1/3)sin3x + C", accept: ["(1/3)sin3x+C"], hint: "∫cosax dx = (1/a)sinax.", explain: "(1/3)sin3x + C." },
-      { type: "mc", prompt: "∫x⁻¹ dx bằng?", choices: ["ln|x| + C", "x⁰ + C", "0 + C", "1/x + C"], correct: 0, hint: "∫x⁻¹dx = ln|x|.", explain: "ln|x| + C." },
-    ],
-  },
-{
-    id: "g12-b13",
-    num: 13,
-    chapter: 3,
-    title: "Tích phân",
-    video: "",
-
-    spoken: "Định nghĩa, tính chất và công thức Newton-Leibniz.",
-
-    youtube: "",
-
-    summary: "Định nghĩa, tính chất và công thức Newton-Leibniz.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Quãng đường = ∫v(t)dt từ t₁ đến t₂.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;">
-          <line x1="20" y1="180" x2="380" y2="180" stroke="#333" stroke-width="2"/>
-          <line x1="20" y1="20" x2="20" y2="180" stroke="#333" stroke-width="2"/>
-          <text x="370" y="175" font-size="12">x</text>
-          <text x="25" y="25" font-size="12">y</text>
-          <path d="M 50 150 Q 100 100 150 80 Q 200 60 250 80 Q 300 100 350 150" stroke="green" fill="none" stroke-width="2"/>
-          <path d="M 100 180 L 100 130 Q 150 100 200 85 L 200 180 Z" fill="rgba(0,255,0,0.3)" stroke="none"/>
-          <line x1="100" y1="180" x2="100" y2="20" stroke="gray" stroke-width="1" stroke-dasharray="4,4"/>
-          <line x1="200" y1="180" x2="200" y2="20" stroke="gray" stroke-width="1" stroke-dasharray="4,4"/>
-          <text x="145" y="170" font-size="12">a</text>
-          <text x="240" y="170" font-size="12">b</text>
-          <text x="20" y="20" font-size="14">∫ₐᵇf(x)dx = diện tích màu xanh</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> ∫ₐᵇf(x)dx = F(b) - F(a). ∫ₐᵇxⁿdx = [xⁿ⁺¹/(n+1)]ₐᵇ.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> ∫ₐᵇeˣdx = eᵇ - eᵃ. ∫ₐᵇcosx dx = sinb - sina.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> ∫₀²3x²dx = 8. ∫₀^πsinx dx = 2.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Thay giới hạn sai.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "∫₀¹2x dx bằng?", choices: ["0", "1", "2", "4"], correct: 1, hint: "[x²]₀¹ = 1.", explain: "1." },
-      { type: "mc", prompt: "∫₀^πcosx dx bằng?", choices: ["0", "1", "2", "-2"], correct: 0, hint: "[sinx]₀^π = 0.", explain: "0." },
-      { type: "text", prompt: "∫₁²x² dx =", answer: "7/3", accept: ["7/3"], hint: "[x³/3]₁² = 8/3 - 1/3.", explain: "7/3." },
-      { type: "mc", prompt: "∫₀²eˣ dx bằng?", choices: ["e²", "e² - 1", "e² + 1", "2e"], correct: 1, hint: "[eˣ]₀² = e² - 1.", explain: "e² - 1." },
-    ],
-  },
-{
-    id: "g12-b14",
-    num: 14,
-    chapter: 3,
-    title: "Ứng dụng tích phân tính diện tích, thể tích",
-    video: "",
-
-    spoken: "Tính diện tích hình phẳng và thể tích vật thể.",
-
-    youtube: "",
-
-    summary: "Tính diện tích hình phẳng và thể tích vật thể.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Tính diện tích dưới đường cong hoặc thể tích vật thể quay.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 200" style="width:100%;max-width:400px;">
-          <line x1="20" y1="180" x2="380" y2="180" stroke="#333" stroke-width="2"/>
-          <line x1="20" y1="20" x2="20" y2="180" stroke="#333" stroke-width="2"/>
-          <text x="370" y="175" font-size="12">x</text>
-          <text x="25" y="25" font-size="12">y</text>
-          <path d="M 50 150 Q 100 100 150 60 T 300 100" stroke="blue" fill="none" stroke-width="2"/>
-          <ellipse cx="100" cy="100" rx="20" ry="5" stroke="blue" fill="rgba(0,0,255,0.3)" stroke-width="2"/>
-          <ellipse cx="150" cy="60" rx="15" ry="4" stroke="blue" fill="rgba(0,0,255,0.3)" stroke-width="2"/>
-          <ellipse cx="250" cy="100" rx="25" ry="6" stroke="blue" fill="rgba(0,0,255,0.3)" stroke-width="2"/>
-          <text x="20" y="20" font-size="14">Khối tròn xoay: quanh trục Ox</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> Diện tích S = ∫ₐᵇ|f(x)|dx. Thể tích: V = π∫ₐᵇ[f(x)]²dx.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Diện tích giữa hai đường: ∫ₐᵇ|f(x)-g(x)|dx. Thể tích: V = π∫ₐᵇ[R(x)]²dx.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> Diện tích dưới y = x² từ 0 đến 1: 1/3.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Quên dấu giá trị tuyệt đối.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Diện tích dưới y = x từ 0 đến 2 là?", choices: ["1", "2", "4", "8"], correct: 1, hint: "∫₀²x dx = [x²/2]₀².", explain: "2." },
-      { type: "mc", prompt: "Thể tích khối tròn xoay quanh Ox của y = x từ 0 đến 1 là?", choices: ["π/3", "π/2", "π", "2π"], correct: 0, hint: "V = π∫₀¹x²dx.", explain: "π/3." },
-      { type: "text", prompt: "Diện tích hình phẳng giới hạn y = x² và y = x là?", answer: "1/6", accept: ["1/6"], hint: "∫₀¹(x-x²)dx.", explain: "1/6." },
-      { type: "mc", prompt: "Thể tích hình cầu bán kính 2 là?", choices: ["(4/3)π", "(8/3)π", "8π", "(32/3)π"], correct: 3, hint: "V = (4/3)πR³.", explain: "(32/3)π." },
-    ],
-  },
-{
-    id: "g12-b15",
-    num: 15,
-    chapter: 4,
-    title: "Số phức và biểu diễn hình học",
-    video: "",
-
-    spoken: "Định nghĩa, số phức liên hợp, môđun.",
-
-    youtube: "",
-
-    summary: "Định nghĩa, số phức liên hợp, môđun.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Số phức z = a + bi, i² = -1. Dùng trong điện xoay chiều.</p>
-      <div class="figure">
-        <svg viewBox="0 0 300 250" style="width:100%;max-width:300px;">
-          <line x1="150" y1="20" x2="150" y2="230" stroke="#333" stroke-width="2"/>
-          <line x1="20" y1="125" x2="280" y2="125" stroke="#333" stroke-width="2"/>
-          <text x="270" y="120" font-size="12">Re</text>
-          <text x="155" y="25" font-size="12">Im</text>
-          <circle cx="200" cy="80" r="4" fill="red"/>
-          <line x1="150" y1="125" x2="200" y2="80" stroke="red" stroke-width="2"/>
-          <text x="210" y="75" font-size="12">z = a + bi</text>
-          <text x="185" y="120" font-size="12">a</text>
-          <text x="155" y="95" font-size="12">b</text>
-          <path d="M 170 125 Q 150 110 150 105" stroke="gray" fill="none" stroke-width="1"/>
-          <text x="140" y="110" font-size="10">r</text>
-          <text x="20" y="20" font-size="14">Biểu diễn số phức trên mặt phẳng</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> z = a + bi: a là phần thực, b là phần ảo. |z| = √(a²+b²). z̄ = a - bi.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> z₁ = z₂ ↔ a₁=a₂ và b₁=b₂. |z₁z₂| = |z₁||z₂|. z·z̄ = |z|².</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> z = 3 + 4i: |z| = 5, z̄ = 3 - 4i. (2+i)+(1-3i) = 3 - 2i.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> i² = -1, không phải 1.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Phần ảo của z = 5 - 3i là?", choices: ["5", "-3", "3", "-5"], correct: 1, hint: "z = a + bi, b là phần ảo.", explain: "-3." },
-      { type: "mc", prompt: "|3 + 4i| bằng?", choices: ["5", "6", "7", "25"], correct: 0, hint: "|z| = √(a²+b²).", explain: "5." },
-      { type: "text", prompt: "(2 + 3i) + (1 - 2i) =", answer: "3 + i", accept: ["3+i"], hint: "Cộng phần thực và phần ảo.", explain: "3 + i." },
-      { type: "mc", prompt: "z̄ của z = -1 + 2i là?", choices: ["-1 - 2i", "1 + 2i", "1 - 2i", "-1 + 2i"], correct: 0, hint: "Đổi dấu phần ảo.", explain: "-1 - 2i." },
-    ],
-  },
-{
-    id: "g12-b16",
-    num: 16,
-    chapter: 4,
-    title: "Phép cộng và phép nhân các số phức",
-    video: "",
-
-    spoken: "Cộng, trừ, nhân số phức.",
-
-    youtube: "",
-
-    summary: "Cộng, trừ, nhân số phức.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Tính toán với số phức tương tự đa thức, với i² = -1.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> (a+bi)+(c+di) = (a+c)+(b+d)i. (a+bi)(c+di) = (ac-bd)+(ad+bc)i.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Nhân: (a+bi)(c+di) = ac+adi+bci+bdi² = (ac-bd)+(ad+bc)i.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> (2+3i)(1-i) = 2-2i+3i-3i² = 5+i.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Quên i² = -1 khi nhân.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "(3+2i)+(1-5i) =", choices: ["4-3i", "4+3i", "2-3i", "2+3i"], correct: 0, hint: "3+1=4, 2-5=-3.", explain: "4-3i." },
-      { type: "mc", prompt: "(2+i)(3-i) =", choices: ["5+i", "6-2i", "7+i", "5-i"], correct: 0, hint: "6+i+1=5+i.", explain: "5+i." },
-      { type: "text", prompt: "(1+i)² =", answer: "2i", accept: ["2i"], hint: "1+2i+i².", explain: "2i." },
-      { type: "mc", prompt: "(3-2i)-(1+4i) =", choices: ["2-6i", "2+6i", "-2-6i", "4-2i"], correct: 0, hint: "3-1=2, -2-4=-6.", explain: "2-6i." },
-    ],
-  },
-{
-    id: "g12-b17",
-    num: 17,
-    chapter: 4,
-    title: "Phép chia các số phức",
-    video: "",
-
-    spoken: "Chia số phức, số phức nghịch đảo.",
-
-    youtube: "",
-
-    summary: "Chia số phức, số phức nghịch đảo.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> z₁/z₂ = z₁·z₂̄/|z₂|². Nhân tử và mẫu với liên hợp mẫu.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> (a+bi)/(c+di) = [(a+bi)(c-di)]/(c²+d²) = [(ac+bd)+(bc-ad)i]/(c²+d²).</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Nhân tử và mẫu với z₂̄ để mẫu là số thực.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> (2+i)/(1-i) = [(2+i)(1+i)]/2 = (1+3i)/2.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Quên nhân cả tử và mẫu.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "(3+i)/(1-i) =", choices: ["1+2i", "1-2i", "2+i", "2-i"], correct: 0, hint: "Nhân với 1+i.", explain: "1+2i." },
-      { type: "mc", prompt: "1/i bằng?", choices: ["i", "-i", "1", "-1"], correct: 1, hint: "1/i = i/i².", explain: "-i." },
-      { type: "text", prompt: "(2+3i)/i =", answer: "3-2i", accept: ["3-2i"], hint: "Nhân với -i.", explain: "3-2i." },
-      { type: "mc", prompt: "(1+2i)/(2+i) =", choices: ["(4+3i)/5", "(4-3i)/5", "(2+i)/5", "(2-i)/5"], correct: 0, hint: "Nhân với 2-i.", explain: "(4+3i)/5." },
-    ],
-  },
-{
-    id: "g12-b18",
-    num: 18,
-    chapter: 4,
-    title: "Phương trình bậc hai với hệ số thực",
-    video: "",
-
-    spoken: "Giải phương trình bậc hai với hệ số thực, nghiệm phức.",
-
-    youtube: "",
-
-    summary: "Giải phương trình bậc hai với hệ số thực, nghiệm phức.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> ax²+bx+c=0 có nghiệm phức khi delta<0.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> x = [-b±√Δ]/(2a). Nếu Δ<0: √Δ = i√|Δ|.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Delta = b²-4ac. Delta ≥ 0: nghiệm thực. Delta < 0: nghiệm phức.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> x²+4=0 ↔ x=±2i. x²-2x+5=0 ↔ x=1±2i.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Tính delta sai. Quên i khi viết nghiệm.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Nghiệm của x²+9=0 là?", choices: ["x=±3", "x=±3i", "x=±9", "x=±9i"], correct: 1, hint: "x²=-9.", explain: "x=±3i." },
-      { type: "mc", prompt: "Nghiệm của x²-2x+2=0 là?", choices: ["x=1±i", "x=1±2i", "x=2±i", "x=-1±i"], correct: 0, hint: "Δ=-4.", explain: "x=1±i." },
-      { type: "text", prompt: "Giải x²+4x+5=0.", answer: "x=-2±i", accept: ["x=-2±i"], hint: "Δ=-4.", explain: "x=-2±i." },
-      { type: "mc", prompt: "Tổng hai nghiệm của x²+x+1=0 là?", choices: ["1", "-1", "i", "-i"], correct: 1, hint: "Tổng = -b/a.", explain: "-1." },
-    ],
-  },
-{
-    id: "g12-b19",
-    num: 19,
-    chapter: 5,
-    title: "Tọa độ trong không gian",
-    video: "",
-
-    spoken: "Hệ tọa độ Oxyz, tọa độ điểm, tọa độ vectơ.",
-
-    youtube: "",
-
-    summary: "Hệ tọa độ Oxyz, tọa độ điểm, tọa độ vectơ.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Vị trí điểm trong không gian cần 3 tọa độ: M(x,y,z).</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 300" style="width:100%;max-width:400px;">
-          <line x1="200" y1="150" x2="200" y2="50" stroke="#333" stroke-width="2"/>
-          <line x1="200" y1="150" x2="350" y2="200" stroke="#333" stroke-width="2"/>
-          <line x1="200" y1="150" x2="50" y2="250" stroke="#333" stroke-width="2"/>
-          <text x="205" y="45" font-size="12">z</text>
-          <text x="355" y="205" font-size="12">x</text>
-          <text x="40" y="255" font-size="12">y</text>
-          <circle cx="280" cy="120" r="5" fill="red"/>
-          <text x="290" y="115" font-size="12">M(x,y,z)</text>
-          <line x1="280" y1="120" x2="280" y2="200" stroke="blue" stroke-width="1" stroke-dasharray="3,3"/>
-          <line x1="280" y1="200" x2="200" y2="200" stroke="green" stroke-width="1" stroke-dasharray="3,3"/>
-          <text x="120" y="210" font-size="10">x</text>
-          <text x="290" y="180" font-size="10">y</text>
-          <text x="285" y="160" font-size="10">z</text>
-          <text x="20" y="20" font-size="14">Hệ tọa độ Oxyz trong không gian</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> A(xₐ,yₐ,zₐ), B(xᵦ,yᵦ,zᵦ). AB = (xᵦ-xₐ, yᵦ-yₐ, zᵦ-zₐ). |AB| = √[(xᵦ-xₐ)²+(yᵦ-yₐ)²+(zᵦ-zₐ)²].</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> Trung điểm I: ((xₐ+xᵦ)/2, (yₐ+yᵦ)/2, (zₐ+zᵦ)/2). u·v = xᵤxᵥ+yᵤyᵥ+zᵤzᵥ.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> A(1,2,3), B(4,6,8). AB=(3,4,5). |AB|=√50=5√2.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Hoán vị tọa độ. Quên bình phương.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Vectơ AB với A(1,2,3), B(4,5,6) là?", choices: ["(3,3,3)", "(5,7,9)", "(-3,-3,-3)", "(3,5,7)"], correct: 0, hint: "4-1=3, 5-2=3, 6-3=3.", explain: "(3,3,3)." },
-      { type: "mc", prompt: "Độ dài AB với A(0,0,0), B(3,4,12) là?", choices: ["13", "14", "15", "16"], correct: 0, hint: "√(9+16+144)=√169.", explain: "13." },
-      { type: "text", prompt: "Trung điểm của A(1,3,5) và B(3,7,9) là?", answer: "(2,5,7)", accept: ["(2,5,7)"], hint: "Trung bình mỗi tọa độ.", explain: "(2,5,7)." },
-      { type: "mc", prompt: "|(1,2,2)| bằng?", choices: ["3", "4", "5", "6"], correct: 0, hint: "√(1+4+4)=√9.", explain: "3." },
-    ],
-  },
-{
-    id: "g12-b20",
-    num: 20,
-    chapter: 5,
-    title: "Phương trình mặt phẳng",
-    video: "",
-
-    spoken: "Phương trình tổng quát của mặt phẳng.",
-
-    youtube: "",
-
-    summary: "Phương trình tổng quát của mặt phẳng.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Mặt phẳng qua điểm M có VTPT n.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 300" style="width:100%;max-width:400px;">
-          <polygon points="100,50 300,80 350,200 150,170" fill="rgba(100,200,100,0.4)" stroke="#333" stroke-width="2"/>
-          <line x1="250" y1="50" x2="250" y2="100" stroke="red" stroke-width="2"/>
-          <text x="260" y="75" font-size="12">n = (A,B,C)</text>
-          <circle cx="200" cy="100" r="4" fill="blue"/>
-          <text x="210" y="95" font-size="12">M(x₀,y₀,z₀)</text>
-          <text x="20" y="20" font-size="14">Phương trình mặt phẳng Ax+By+Cz+D=0</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> A(x-x₀)+B(y-y₀)+C(z-z₀)=0. Phương trình tổng quát: Ax+By+Cz+D=0.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> (Oxy): z=0. (Oyz): x=0. (Oxz): y=0. Dạng đoạn chắn: x/a+y/b+z/c=1.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> Mặt phẳng qua (1,2,3) có VTPT (2,-1,4): 2x-y+4z-12=0.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Thay dấu sai khi khai triển.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Mặt phẳng (Oxy) có phương trình?", choices: ["x=0", "y=0", "z=0", "x+y=0"], correct: 2, hint: "Tất cả điểm có z=0.", explain: "z=0." },
-      { type: "mc", prompt: "VTPT của 2x-3y+z-5=0 là?", choices: ["(2,-3,1)", "(-2,3,-1)", "(2,3,1)", "(1,-3,2)"], correct: 0, hint: "Hệ số của x,y,z.", explain: "(2,-3,1)." },
-      { type: "text", prompt: "Mặt phẳng qua (1,0,0), (0,2,0), (0,0,3) là?", answer: "x+y/2+z/3=1", accept: ["x+y/2+z/3=1"], hint: "Dạng x/a+y/b+z/c=1.", explain: "x+y/2+z/3=1." },
-      { type: "mc", prompt: "Mặt phẳng (Oyz) có phương trình?", choices: ["x=0", "y=0", "z=0", "y+z=0"], correct: 0, hint: "Tất cả điểm có x=0.", explain: "x=0." },
-    ],
-  },
-{
-    id: "g12-b21",
-    num: 21,
-    chapter: 5,
-    title: "Phương trình đường thẳng",
-    video: "",
-
-    spoken: "Phương trình tham số và phương trình chính tắc.",
-
-    youtube: "",
-
-    summary: "Phương trình tham số và phương trình chính tắc.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Đường thẳng qua M có VTCP u.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 300" style="width:100%;max-width:400px;">
-          <line x1="50" y1="250" x2="350" y2="50" stroke="blue" stroke-width="2"/>
-          <circle cx="150" cy="150" r="4" fill="red"/>
-          <text x="160" y="145" font-size="12">M(x₀,y₀,z₀)</text>
-          <text x="280" y="45" font-size="12">Δ</text>
-          <text x="20" y="20" font-size="14">Đường thẳng trong không gian Oxyz</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> Phương trình tham số: x=x₀+at, y=y₀+bt, z=z₀+ct. Chính tắc: (x-x₀)/a=(y-y₀)/b=(z-z₀)/c.</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong] Song song Ox: y=y₀, z=z₀. Song song Oy: x=x₀, z=z₀. Song song Oz: x=x₀, y=y₀.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong] Đường thẳng qua (1,2,3) có VTCP (2,-1,4): (x-1)/2=(y-2)/(-1)=(z-3)/4.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong] Chia cho 0 khi a,b hoặc c = 0.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Đường thẳng song song Ox qua (1,2,3) có phương trình?", choices: ["y=2,z=3", "x=1,z=3", "x=1,y=2", "x+y+z=6"], correct: 0, hint: "y,z không đổi.", explain: "y=2,z=3." },
-      { type: "mc", prompt: "VTCP của (x-1)/2=(y+3)/(-1)=z/4 là?", choices: ["(2,-1,4)", "(-2,1,-4)", "(1/2,-1,4)", "(2,1,4)"], correct: 0, hint: "Mẫu số là VTCP.", explain: "(2,-1,4)." },
-      { type: "text", prompt: "Phương trình đường thẳng qua (0,0,0) và (1,2,3) là?", answer: "x/1=y/2=z/3", accept: ["x/1=y/2=z/3"], hint: "VTCP=(1,2,3).", explain: "x/1=y/2=z/3." },
-      { type: "mc", prompt: "Đường thẳng song song Oz qua (2,3,4) có phương trình?", choices: ["x=2,y=3", "x=2,z=4", "y=3,z=4", "x+y+z=9"], correct: 0, hint: "x,y không đổi.", explain: "x=2,y=3." },
-    ],
-  },
-{
-    id: "g12-b22",
-    num: 22,
-    chapter: 5,
-    title: "Tích vô hướng và ứng dụng",
-    video: "",
-
-    spoken: "Tích vô hướng, góc giữa hai vectơ, khoảng cách.",
-
-    youtube: "",
-
-    summary: "Tích vô hướng, góc giữa hai vectơ, khoảng cách.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> u·v = |u||v|cos(θ). u·v = 0 ↔ u ⊥ v.</p>
-      <div class="example">
-        <p><strong>Làm chậm.</strong> u·v = xᵤxᵥ+yᵤyᵥ+zᵤzᵥ. |u| = √(xᵤ²+yᵤ²+zᵤ²). cos(θ) = (u·v)/(|u||v|).</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong> u ⊥ v ↔ u·v = 0. Khoảng cách từ M đến mặt phẳng: |Ax₀+By₀+Cz₀+D|/√(A²+B²+C²).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong> u=(1,2,2), v=(2,-1,0). u·v=2-2+0=0 → u ⊥ v.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong> Tính tích vô hướng sai dấu.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "u=(1,2,2), v=(2,-1,0). u·v =", choices: ["0", "2", "4", "6"], correct: 0, hint: "1·2+2·(-1)+2·0.", explain: "0." },
-      { type: "mc", prompt: "u=(1,2,2), v=(2,-1,0) thì?", choices: ["song song", "vuông góc", "cùng phương", "không vuông góc"], correct: 1, hint: "u·v=0.", explain: "Vuông góc." },
-      { type: "text", prompt: "Khoảng cách từ (1,2,3) đến 2x-y+2z-6=0 là?", answer: "0", accept: ["0"], hint: "|2-2+6-6|/3=0.", explain: "0." },
-      { type: "mc", prompt: "u=(1,1,1), v=(1,-1,0) thì?", choices: ["vuông góc", "song song", "cùng phương", "góc 60°"], correct: 0, hint: "u·v=1-1+0=0.", explain: "Vuông góc." },
-    ],
-  },
-{
-    id: "g12-b23",
-    num: 23,
-    chapter: 6,
-    title: "Khối đa diện",
-    video: "",
-
-    spoken: "Định nghĩa, diện tích xung quanh, thể tích khối đa diện.",
-
-    youtube: "",
-
-    summary: "Định nghĩa, diện tích xung quanh, thể tích khối đa diện.",
-    body: `
-` +
-String.raw`<p><strong>Tình huống.</strong> Tính thể tích hộp giấy, lăng trụ, chóp.</p>
-      <div class="figure">
-        <svg viewBox="0 0 400 250" style="width:100%;max-width:400px;">
-          <!-- Hình hộp chữ nhật -->
-          <polygon points="50,150 150,120 200,150 100,180" fill="rgba(100,150,200,0.5)" stroke="#333" stroke-width="2"/>
-          <polygon points="50,150 50,80 100,50 100,120" fill="rgba(150,200,100,0.5)" stroke="#333" stroke-width="2"/>
-          <polygon points="100,50 200,80 200,150 100,120" fill="rgba(200,100,150,0.5)" stroke="#333" stroke-width="2"/>
-          <line x1="50" y1="150" x2="50" y2="80" stroke="#333" stroke-width="2"/>
-          <line x1="150" y1="120" x2="150" y2="50" stroke="#333" stroke-width="2"/>
-          <line x1="200" y1="150" x2="200" y2="80" stroke="#333" stroke-width="2"/>
-          <line x1="100" y1="180" x2="100" y2="110" stroke="#333" stroke-width="2"/>
-          <line x1="150" y1="120" x2="200" y2="150" stroke="#333" stroke-width="2"/>
-          <text x="180" y="230" font-size="14">Hình hộp chữ nhật (V = abc)</text>
-          <text x="20" y="20" font-size="14">Khối đa diện: lăng trụ, chóp, hộp</text>
-        </svg>
-      </div>
-      <div class="example">
-        <p><strong>Làm chậm.</strong] Sₓq = chu vi đáy × chiều cao. V = Sđáy × h (lăng trụ). V = (1/3)Sđáy × h (chóp).</p>
-      </div>
-      <div class="memory">
-        <p><strong>Nhìn lại.</strong] Hình hộp chữ nhật: V=abc. Hình lập phương: V=a³. Lăng trụ: V=Sđáy×h. Chóp: V=(1/3)Sđáy×h.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ.</strong] Hình hộp 3×4×5: V=60. Chóp đáy vuông cạnh 4, chiều cao 6: V=32.</p>
-      </div>
-      <div class="warn">
-        <p><strong>Lỗi thường gặp.</strong] Quên hệ số 1/3 với hình chóp.</p>
-      </div>`,
-    
-
-exercises: [
-      { type: "mc", prompt: "Thể tích hình hộp chữ nhật 2×3×4 là?", choices: ["12", "24", "36", "48"], correct: 1, hint: "V=abc.", explain: "24." },
-      { type: "mc", prompt: "Thể tích hình chóp có đáy diện tích 9, chiều cao 6 là?", choices: ["9", "18", "27", "54"], correct: 1, hint: "V=(1/3)×9×6.", explain: "18." },
-      { type: "text", prompt: "Thể tích hình lập phương cạnh 5 là?", answer: "125", accept: ["125"], hint: "V=a³.", explain: "125." },
-      { type: "mc", prompt: "Diện tích xung quanh hình lăng trụ tam giác đều cạnh đáy 4, chiều cao 5 là?", choices: ["20", "40", "60", "80"], correct: 2, hint: "Sₓq=12×5.", explain: "60." },
-    ],
-  },
-{
-    id: "g12-ch1-quiz",
-    num: 99,
-    chapter: 1,
-    title: "Chương 1: Ứng dụng đạo hàm - Trắc nghiệm",
-    spoken: "Luyện tập ứng dụng đạo hàm để khảo sát hàm số.",
-
-    youtube: "",
-
-    summary: "Luyện tập ứng dụng đạo hàm để khảo sát hàm số.",
-    body: `    <div class="memory"><p><strong>Key point:</strong> Ghi nhớ điều quan trọng.</p></div>
-` +
-String.raw`<p><strong>Làm bài.</strong> 10 câu hỏi trắc nghiệm về đồng biến, nghịch biến, cực trị, GTLN-GTNN, tiệm cận.</p>
-      <div class="example">
-        <p><strong>Câu 1.</strong> Hàm số y = x³ - 3x đồng biến trên khoảng nào?</p>
-        <p>A. (-∞, -1) và (1, +∞)</p>
-        <p>B. (-1, 1)</p>
-        <p>C. (-∞, +∞)</p>
-        <p>D. (0, +∞)</p>
-      </div>`,
-    
-exercises: [
-      { type: "mc", prompt: "Câu 1: Hàm số y = x³ - 3x đồng biến trên?", choices: ["(-∞, -1) và (1, +∞)", "(-1, 1)", "(-∞, +∞)", "(0, +∞)"], correct: 0, hint: "y' = 3x² - 3 > 0 khi x < -1 hoặc x > 1.", explain: "Đồng biến trên (-∞, -1) và (1, +∞)." },
-      { type: "mc", prompt: "Câu 2: Số cực trị của y = x⁴ - 2x² là?", choices: ["1", "2", "3", "4"], correct: 2, hint: "y' = 4x(x² - 1) có 3 nghiệm.", explain: "3 cực trị." },
-      { type: "mc", prompt: "Câu 3: GTLN của y = -x² + 4x trên [0;3] là?", choices: ["0", "4", "3", "5"], correct: 1, hint: "f(0)=0, f(2)=4, f(3)=3.", explain: "GTLN = 4." },
-      { type: "mc", prompt: "Câu 4: Tiệm cận đứng của y = 1/(x-2) là?", choices: ["x = 0", "x = 2", "y = 0", "y = 2"], correct: 1, hint: "Mẫu = 0 khi x = 2.", explain: "x = 2." },
-      { type: "mc", prompt: "Câu 5: Đồ thị y = x³ - 3x có bao nhiêu điểm cực trị?", choices: ["0", "1", "2", "3"], correct: 2, hint: "y' = 3x² - 3 có 2 nghiệm.", explain: "2 cực trị." },
-      { type: "mc", prompt: "Câu 6: Số giao điểm của y = x² và y = 2x là?", choices: ["0", "1", "2", "3"], correct: 2, hint: "x² = 2x ↔ x(x-2)=0.", explain: "2 giao điểm." },
-      { type: "mc", prompt: "Câu 7: 2³·2⁴ bằng?", choices: ["2⁷", "2¹²", "4⁷", "4¹²"], correct: 0, hint: "aᵐ·aⁿ = aᵐ⁺ⁿ.", explain: "2⁷." },
-      { type: "mc", prompt: "Câu 8: log₃27 bằng?", choices: ["3", "9", "27", "1/3"], correct: 0, hint: "3³ = 27.", explain: "3." },
-      { type: "mc", prompt: "Câu 9: ∫2x dx bằng?", choices: ["x² + C", "2x² + C", "x²", "2x + C"], correct: 0, hint: "∫xⁿdx = xⁿ⁺¹/(n+1).", explain: "x² + C." },
-      { type: "mc", prompt: "Câu 10: Phần ảo của z = 5 - 3i là?", choices: ["5", "-3", "3", "-5"], correct: 1, hint: "z = a + bi, b là phần ảo.", explain: "-3." },
-    ],
+const G12_LESSONS = (() => {
+  const r = String.raw;
+  const lessons = [];
+  function lesson(n, chapter, title, summary, theory, ...example) {
+    lessons.push(studyLesson(12, G12_PRACTICE[n], g12LessonFigure, n, chapter, title, summary, `<p>${theory}</p>`, ...example));
   }
-];
 
-(function attachGrade12() {
-  if (typeof COURSES === "undefined") return;
-  const course = COURSES.find((c) => c.id === "12");
-  if (!course) return;
-  course.subtitle = "Tập 1 & Tập 2 · Kết nối tri thức với cuộc sống";
-  course.blurb = "Chương I–VIII, Bài 1–23 của cả hai tập.";
+  lesson(1,1,'Sự đồng biến, nghịch biến của hàm số','Đi từ trái sang phải trên đồ thị. Ở đâu đường cong đi lên, ở đó giá trị hàm tăng.',
+    r`Trên một khoảng, nếu \(f'(x)>0\) thì hàm đồng biến; nếu \(f'(x)<0\) thì hàm nghịch biến. Kết luận vẫn đúng khi đạo hàm bằng 0 tại hữu hạn điểm và giữ dấu ở các điểm còn lại.</p><p>Chia miền xét tại những điểm bị loại khỏi tập xác định, điểm đạo hàm bằng 0 hoặc không tồn tại. Xét từng khoảng, không gộp qua chỗ đứt.`,
+    r`Tìm các khoảng đồng biến của \(f(x)=x^3-3x\).`,
+    'Tách đạo hàm thành tích. Những điểm nào chia trục số thành các khoảng cần thử?', [
+      r`Hàm xác định trên \(\mathbb R\). Đạo hàm \(f'(x)=3(x-1)(x+1)\) bằng 0 tại −1 và 1.`,
+      'Hai thừa số cùng dấu khi x nhỏ hơn −1 hoặc lớn hơn 1. Ở giữa, chúng trái dấu.',
+      r`Hàm đồng biến trên từng khoảng \((-\infty;-1)\) và \((1;+\infty)\), nghịch biến trên \((-1;1)\).`
+    ], 'Tại x = −2, 0, 2, dấu đạo hàm lần lượt là +, −, +. Không dùng dấu của chính f thay cho dấu của đạo hàm.');
+
+  lesson(2,1,'Cực trị của hàm số','Tìm chỗ đổi chiều, không chỉ tìm nơi đạo hàm bằng 0.',
+    r`Nếu hàm liên tục tại điểm trong miền xét và đạo hàm đổi dấu từ dương sang âm khi đi qua đó, ta có cực đại. Từ âm sang dương cho cực tiểu. Phân biệt hoành độ \(x_0\), giá trị \(f(x_0)\) và điểm \((x_0;f(x_0))\) trên đồ thị.</p><p>Ví dụ \(x^3\) có đạo hàm bằng 0 tại 0 nhưng vẫn tăng qua 0. Ngược lại, \(|x|\) có cực tiểu tại 0 dù không có đạo hàm ở đó.`,
+    r`Tìm cực tiểu của \(f(x)=x^2+4/x\) với \(x>0\).`,
+    'Quy đồng đạo hàm để chỉ còn xét dấu của tử. Sau khi tìm x, em vẫn cần tính giá trị hàm.', [
+      r`\(f'(x)=2x-4/x^2=2(x^3-2)/x^2\). Mẫu luôn dương.`,
+      r`Đặt \(t=\sqrt[3]{2}\). Đạo hàm âm khi \(0 < x < t\), dương khi \(x>t\). Hàm đạt cực tiểu tại t.`,
+      r`Vì \(t^3=2\) nên \(4/t=2t^2\). Giá trị cực tiểu là \(3t^2=3\sqrt[3]{4}\).`
+    ], r`Giá trị khoảng 4,76; không nhầm với hoành độ khoảng 1,26 hoặc với riêng hệ số 3.`);
+
+  lesson(3,1,'Giá trị lớn nhất và nhỏ nhất','Trên đoạn đóng, đừng bỏ quên hai đầu mút.',
+    r`Hàm liên tục trên \([a;b]\) đạt cả giá trị lớn nhất và nhỏ nhất. So sánh giá trị ở a, b và các điểm bên trong nơi đạo hàm bằng 0 hoặc không tồn tại. Chỉ giữ điểm thuộc đoạn đã cho.`,
+    r`Tìm hai giá trị lớn nhất, nhỏ nhất của \(f(x)=x^3-6x\) trên \([-1;4]\).`,
+    'Đạo hàm có hai nghiệm. Có phải cả hai đều nằm trong đoạn không?', [
+      r`Giải \(3x^2-6=0\), được \(x=\pm\sqrt2\). Loại \(-\sqrt2\) vì nhỏ hơn −1.`,
+      r`Tính \(f(-1)=5\), \(f(4)=40\). Vì \((\sqrt2)^3=2\sqrt2\), có \(f(\sqrt2)=-4\sqrt2\).`,
+      r`Giá trị nhỏ nhất là \(-4\sqrt2\) tại \(x=\sqrt2\); lớn nhất là 40 tại x = 4.`
+    ], 'Hàm giảm từ −1 tới √2 rồi tăng tới 4. Đầu mút 4 cho giá trị lớn nhất dù đạo hàm tại đó khác 0.');
+
+  lesson(4,1,'Tiệm cận đứng, ngang và xiên','Một nghiệm của mẫu số có thể chỉ tạo ra một điểm khuyết.',
+    r`Đường \(x=a\) là tiệm cận đứng nếu ít nhất một giới hạn một phía tại a là vô cực. Khi \(x\to+\infty\) hoặc \(x\to-\infty\), nếu \(f(x)\to b\) thì \(y=b\) là tiệm cận ngang. Nếu \(f(x)-(mx+b)\to0\), với \(m\ne0\), thì \(y=mx+b\) là tiệm cận xiên.`,
+    r`Tìm các tiệm cận của \(y=\dfrac{x-2}{x^2-4}\).`,
+    'Ghi hai giá trị loại trước khi rút gọn, rồi xét giới hạn ở từng giá trị đó.', [
+      r`Loại x = −2 và 2. Trên miền xác định, khử nhân tử \(x-2\) được \(y=1/(x+2)\).`,
+      'Khi x tiến tới 2, giới hạn là 1/4: chỉ có điểm khuyết. Khi x tiến tới −2 từ bên phải, giá trị tiến tới dương vô cực.',
+      'Ở cả hai phía vô cực, giá trị tiến về 0. Vậy tiệm cận đứng là x = −2, tiệm cận ngang là y = 0.'
+    ], 'Đồ thị thiếu điểm (2; 1/4), không có đường tiệm cận đứng x = 2.');
+
+  lesson(5,1,'Khảo sát và vẽ đồ thị hàm bậc ba','Dùng dấu đạo hàm, hai đầu đồ thị và các điểm đặc biệt để kiểm tra hình vẽ.',
+    r`Ghi tập xác định, xét giới hạn ở hai đầu, tìm điểm dừng và dấu đạo hàm. Lập bảng biến thiên trước khi vẽ. Với hàm bậc ba có hai điểm cực trị, trung điểm của chúng là tâm đối xứng của đồ thị.`,
+    r`Khảo sát \(f(x)=x^3-3x^2+2\). Xác định điểm cực tiểu trên đồ thị.`,
+    'Đạo hàm có nhân tử chung x. Dấu đổi theo hướng nào tại mỗi nghiệm?', [
+      r`Hàm xác định trên \(\mathbb R\). Hệ số bậc ba dương nên nhánh trái đi xuống vô hạn, nhánh phải đi lên vô hạn.`,
+      r`\(f'(x)=3x(x-2)\). Từ trái qua phải, dấu là +, −, + qua hai mốc 0 và 2.`,
+      'Hàm tăng tới (0; 2), giảm tới (2; −2), rồi tăng. Điểm cực tiểu là (2; −2), không chỉ là số −2.'
+    ], r`Trung điểm hai cực trị là (1; 0). Thay \(x=1+t\) được \(f(1+t)=t^3-3t\), một hàm lẻ theo t.`);
+
+  lesson(6,1,'Tương giao của các đồ thị','Thay đổi độ cao của đường ngang để thấy số nghiệm thay đổi.',
+    r`Mỗi nghiệm phân biệt của \(f(x)=m\) cho một giao điểm của đồ thị với \(y=m\). Tại giá trị cực trị có thể xuất hiện tiếp xúc: một nghiệm kép vẫn chỉ cho một giao điểm.`,
+    r`Khi nào \(x^3-3x+1=m\) có ba nghiệm phân biệt?`,
+    'Tìm hai mức cao tại cực đại và cực tiểu. Thử kéo đường ngang tới chính các mức này.', [
+      r`\(f'(x)=3(x-1)(x+1)\). Dấu của đạo hàm là +, −, + qua −1 và 1.`,
+      r`Cực đại \(f(-1)=3\), cực tiểu \(f(1)=-1\). Mỗi khoảng đơn điệu cho đúng một giao điểm khi m nằm giữa hai mức đó.`,
+      r`Vậy \(-1 < m < 3\). Tại m = −1 hoặc 3, chỉ có hai nghiệm phân biệt.`
+    ], 'm = 2 vẫn cho ba nghiệm. Nếu lấy cận trên bằng 1 thì em đã bỏ sót trường hợp này.');
+
+  lesson(7,2,'Ôn lũy thừa','Phân biệt tích các lũy thừa với lũy thừa của một lũy thừa.',
+    r`Với \(a>0\), ta có \(a^m a^n=a^{m+n}\), \((a^m)^n=a^{mn}\), \(a^{-n}=1/a^n\). Với n nguyên dương, \(a^{1/n}=\sqrt[n]a\).`,
+    r`Tính \(8^{2/3}\cdot 2^{-1}\) mà không dùng số thập phân.`,
+    'Đưa 8 về cơ số 2 hoặc lấy căn bậc ba trước.', [
+      r`\(8^{2/3}=(\sqrt[3]8)^2=4\).`,
+      r`Nhân với \(2^{-1}=1/2\) được 2.`
+    ], r`Cùng cơ số 2, số mũ của tích là \(3\cdot(2/3)-1=1\).`);
+
+  lesson(8,2,'Ôn lôgarit','Tìm số mũ cần thiết để đi từ cơ số tới đối số.',
+    r`Với \(a>0, a\ne1, b>0\), ta có \(\log_a b=c\) khi và chỉ khi \(a^c=b\). Lôgarit biến tích thành tổng và thương thành hiệu nếu các đối số dương. Không tách lôgarit của một tổng.`,
+    r`Tính \(\log_2 12+\log_2 6-\log_2 9\).`,
+    'Gộp lại trước khi thử tính từng lôgarit.', [
+      r`Vì các đối số đều dương, biểu thức bằng \(\log_2(12\cdot6/9)\).`,
+      r`Đối số rút gọn thành 8. Vì \(2^3=8\) nên kết quả bằng 3.`
+    ], 'Một phép cộng lôgarit tương ứng một phép nhân, không phải cộng hai đối số.');
+
+  lesson(9,2,'Hàm số mũ và hàm số lôgarit','Hàm ngược đổi vai trò đầu vào và đầu ra, nên hai đồ thị đối xứng qua y = x.',
+    r`Với cơ số a dương, khác 1, hàm \(a^x\) xác định trên toàn trục số và luôn dương. Hàm \(\log_a x\) xác định khi \(x>0\). Cả hai cùng tăng nếu \(a>1\), cùng giảm nếu \(0 < a < 1\).`,
+    r`So sánh hai đồ thị \(y=2^x\) và \(y=\log_2 x\): tìm điểm ứng với (2; 4) và các tiệm cận.`,
+    'Đổi chỗ hai tọa độ. Trục hoành và trục tung cũng đổi chỗ qua đường y = x.', [
+      'Vì 2² = 4 nên (2; 4) ở đồ thị mũ. Điểm (4; 2) ở đồ thị lôgarit.',
+      'Hàm mũ tiến tới 0 khi x tiến về âm vô cực. Tiệm cận ngang là y = 0. Đồ thị lôgarit có tiệm cận đứng x = 0.'
+    ], 'Hai điểm (0; 1) và (1; 0) cũng đổi chỗ.');
+
+  lesson(10,2,'Phương trình mũ và lôgarit','Ghi điều kiện của từng lôgarit trước khi gộp chúng.',
+    r`Hai lũy thừa cùng cơ số dương khác 1 bằng nhau khi hai số mũ bằng nhau. Trước khi dùng \(\log_a u+\log_a v=\log_a(uv)\) phải có cả \(u>0\) và \(v>0\), không chỉ \(uv>0\).`,
+    r`Giải \(\log_2(x-1)+\log_2(x+1)=3\).`,
+    'Miền xác định là giao hai điều kiện. Sau đó chuyển phương trình về một tích.', [
+      'Hai đối số đều dương khi x > 1.',
+      r`Gộp lại được \((x-1)(x+1)=2^3=8\), tức \(x^2=9\).`,
+      'Loại −3 vì nằm ngoài miền xác định. Chỉ nhận 3.'
+    ], 'Thay x = 3 vào hai lôgarit ban đầu được 1 + 2 = 3.');
+
+  lesson(11,2,'Bất phương trình mũ và lôgarit','Cơ số trong khoảng (0; 1) làm đảo chiều so sánh.',
+    r`Đưa hai vế về cùng cơ số. Nếu \(a>1\), hàm mũ và lôgarit đồng biến nên giữ chiều. Nếu \(0 < a < 1\), chúng nghịch biến nên đổi chiều. Mọi đối số lôgarit đều phải dương.`,
+    r`Giải \(\log_{1/3}(x+1)\ge-1\).`,
+    'Viết −1 dưới dạng lôgarit cùng cơ số. Điều kiện x + 1 > 0 có được bỏ đi không?', [
+      r`Cần \(x>-1\). Vì \((1/3)^{-1}=3\), vế phải bằng \(\log_{1/3}3\).`,
+      r`Hàm nghịch biến nên \(x+1\le3\). Kết hợp điều kiện được \(-1 < x\le2\).`
+    ], 'Khi x = 2 có dấu bằng. Khi x = −1, đối số bằng 0 nên bị loại.');
+
+  lesson(12,3,'Nguyên hàm','Đảo ngược phép lấy đạo hàm. Mọi nguyên hàm trên cùng một khoảng chỉ khác nhau một hằng số.',
+    r`Nếu \(F'=f\) trên một khoảng thì họ nguyên hàm là \(F(x)+C\). Với \(x>0, p\ne-1\), một nguyên hàm của \(x^p\) là \(x^{p+1}/(p+1)\). Với \(1/x\), dùng \(\ln|x|\) trên mỗi khoảng không chứa 0.</p><p>Nguyên hàm của \(\cos x\) là \(\sin x\); của \(\sin x\) là \(-\cos x\); của \(e^x\) là chính nó. Với \(a>0, a\ne1\), một nguyên hàm của \(a^x\) là \(a^x/\ln a\).</p><p>Trên từng khoảng xác định, \(1/\cos^2x\) có nguyên hàm \(\tan x\), còn \(1/\sin^2x\) có nguyên hàm \(-\cot x\). Có thể tự kiểm bằng cách lấy đạo hàm.`,
+    r`Tìm F biết \(F'(x)=2x+\cos(3x)\) và \(F(0)=4\).`,
+    'Đạo hàm của sin(3x) có thêm hệ số nào? Cần bù hệ số đó ra sao?', [
+      r`Một nguyên hàm của \(2x\) là \(x^2\). Đạo hàm của \(\sin(3x)\) bằng \(3\cos(3x)\), nên chia cho 3.`,
+      r`\(F(x)=x^2+\sin(3x)/3+C\). Thay x = 0 cho C = 4.`
+    ], r`Lấy đạo hàm của \(x^2+\sin(3x)/3+4\) thu lại đúng đề. Điều kiện ban đầu đã chọn một hàm duy nhất.`);
+
+  lesson(13,3,'Tích phân xác định','Cộng các phần có dấu, rồi dùng giá trị của nguyên hàm ở hai đầu mút.',
+    r`Nếu f liên tục trên \([a;b]\) và \(F'=f\), thì \(\int_a^b f(x)\,dx=F(b)-F(a)\). Đổi thứ tự hai cận làm đổi dấu. Có thể tách tích phân ở một điểm giữa hai cận. Hằng số C triệt tiêu khi lấy hiệu.`,
+    r`Tính \(\displaystyle\int_0^3 (2x-2)\,dx\). Tại sao kết quả nhỏ hơn diện tích hình phẳng?`,
+    'Đường thẳng cắt trục hoành ở đâu? Phần phía dưới đóng góp dấu gì?', [
+      r`Một nguyên hàm là \(F(x)=x^2-2x\). Hiệu \(F(3)-F(0)=9-6=3\).`,
+      'Trên [0; 1] tam giác dưới trục đóng góp −1; trên [1; 3] tam giác phía trên đóng góp 4. Tổng có dấu bằng 3.'
+    ], 'Diện tích hình học cộng hai số dương 1 + 4 = 5. Không tự đổi âm thành dương khi đề chỉ hỏi tích phân.');
+
+  lesson(14,3,'Diện tích và thể tích bằng tích phân','Mỗi lát nhỏ có chiều cao hoặc diện tích mặt cắt riêng.',
+    r`Trên \([a;b]\), diện tích giữa hai đồ thị là \(\int_a^b |f(x)-g(x)|\,dx\). Chia khoảng tại nơi hai đường đổi vị trí. Nếu mặt cắt vuông góc Ox có diện tích \(S(x)\), thể tích bằng \(\int_a^b S(x)\,dx\). Với lát vành khăn, \(S=\pi(R^2-r^2)\), R là bán kính ngoài.`,
+    r`Tính diện tích giữa \(y=x\) và \(y=x^2\) trên [0; 1]. Nếu quay miền đó quanh Ox thì thể tích bằng bao nhiêu?`,
+    'Thử x = 1/2 để chọn đường phía trên. Khi quay, lấy hiệu bình phương chứ không bình phương hiệu.', [
+      r`Trên [0; 1] có \(x\ge x^2\), nên diện tích bằng \(\int_0^1(x-x^2)\,dx=1/2-1/3=1/6\).`,
+      r`Bán kính ngoài là x, trong là \(x^2\). Mặt cắt có diện tích \(\pi(x^2-x^4)\).`,
+      r`Thể tích bằng \(\pi(1/3-1/5)=2\pi/15\).`
+    ], 'Tại x = 0 và 1, hai đường gặp nhau nên diện tích lát cắt đều bằng 0.');
+
+  lesson(15,4,'Số phức và biểu diễn hình học','Đọc phần thực, phần ảo và môđun trên một mặt phẳng.',
+    r`Với \(i^2=-1\), số phức \(z=a+bi\) ứng với điểm (a; b). Phần ảo là số thực b, không phải bi. Số liên hợp \(\bar z=a-bi\) ứng với điểm đối xứng qua trục thực. Môđun \(|z|=\sqrt{a^2+b^2}\) là khoảng cách đến gốc.`,
+    r`Cho \(z=-3+4i\). Tìm số liên hợp, môđun và tích của z với số liên hợp.`,
+    'Đổi dấu tung độ khi lấy liên hợp. Khi nhân, dùng hiệu hai bình phương.', [
+      r`\(\bar z=-3-4i\), còn \(|z|=\sqrt{9+16}=5\).`,
+      r`\(z\bar z=(-3)^2-(4i)^2=9+16=25\).`
+    ], 'Tích bằng bình phương môđun, luôn là số thực không âm.');
+
+  lesson(16,4,'Cộng, trừ và nhân số phức','Thực hiện phép nhân phân phối rồi thay i² bằng −1.',
+    r`Cộng hoặc trừ riêng phần thực và phần ảo. Khi nhân, hai tích chứa i cộng vào phần ảo, còn tích chứa \(i^2\) đổi dấu và góp vào phần thực.</p>\[\begin{aligned}&(a+bi)(c+di)\\&\quad=(ac-bd)+(ad+bc)i.\end{aligned}\]<p>Kiểm tra nhanh: nếu cả b và d bằng 0, ta thu lại tích hai số thực ac.`,
+    r`Tính \((2+i)(3-i)\).`,
+    'Tách bốn tích nhỏ. Đặc biệt, −i² bằng bao nhiêu?', [
+      r`Nhân phân phối được \(6-2i+3i-i^2\).`,
+      r`Do \(-i^2=1\), phần thực là \(6+1=7\), phần ảo là \(-2+3=1\). Kết quả \(7+i\).`
+    ], 'Bình phương môđun của tích là 50. Hai thừa số cho 5 × 10 = 50.');
+
+  lesson(17,4,'Phép chia số phức','Nhân cả tử và mẫu với số liên hợp của mẫu để đưa mẫu về số thực.',
+    r`Với \(w\ne0\), ta có \(z/w=z\bar w/|w|^2\). Lấy liên hợp của mẫu, không phải của tử.`,
+    r`Tính \((3+i)/(1-i)\).`,
+    'Cần nhân 1 − i với số nào để thu được số thực dương?', [
+      r`Nhân cả tử và mẫu với \(1+i\). Mẫu thành \(1-i^2=2\).`,
+      r`Tử là \(3+4i+i^2=2+4i\). Chia cả hai thành phần cho 2 được \(1+2i\).`
+    ], r`Nhân ngược: \((1+2i)(1-i)=3+i\).`);
+
+  lesson(18,4,'Phương trình bậc hai hệ số thực trong ℂ','Biệt thức âm loại nghiệm thực nhưng vẫn cho một cặp nghiệm phức liên hợp.',
+    r`Cho \(ax^2+bx+c=0\), hệ số thực và \(a\ne0\). Nếu \(\Delta=b^2-4ac<0\), hai nghiệm là \(x=(-b\pm i\sqrt{-\Delta})/(2a)\).`,
+    r`Giải \(x^2+4x+5=0\) trong tập số phức.`,
+    'Hoàn thành bình phương để xuất hiện −1.', [
+      r`Ta có \((x+2)^2=-1\).`,
+      r`Vì \(i^2=(-i)^2=-1\), hai nghiệm là \(-2+i\) và \(-2-i\).`
+    ], 'Tổng hai nghiệm bằng −4, tích bằng 5. Cả hai đều phù hợp hệ thức Viète.');
+
+  lesson(19,5,'Tọa độ trong không gian','Đọc ba thành phần theo thứ tự Ox, Oy, Oz. Từ điểm đầu tới điểm cuối, lấy cuối trừ đầu.',
+    r`Nếu \(\overrightarrow{AB}=(u;v;w)\), thì \(u=x_B-x_A\), \(v=y_B-y_A\), \(w=z_B-z_A\). Độ dài \(AB=\sqrt{u^2+v^2+w^2}\). Trung điểm có từng tọa độ là trung bình của hai tọa độ tương ứng.`,
+    'Cho A(1; 2; 3), B(4; 6; 15). Tìm khoảng cách AB và tọa độ trung điểm.',
+    'Tính độ dài hình chiếu xuống mặt phẳng ngang rồi ghép thêm độ chênh cao.', [
+      'Vectơ AB có tọa độ (3; 4; 12). Hình chiếu ngang dài 5.',
+      r`\(AB=\sqrt{5^2+12^2}=13\). Trung điểm là \((2{,}5;4;9)\).`
+    ], 'Từ A đến trung điểm chỉ đi nửa vectơ (3; 4; 12), nên đoạn này dài 6,5.');
+
+  lesson(20,5,'Phương trình mặt phẳng','Một điểm cố định và một hướng vuông góc đủ để xác định mặt phẳng.',
+    r`Mặt phẳng qua \(M(x_0;y_0;z_0)\) có pháp tuyến \(\vec n=(a;b;c)\ne\vec0\) gồm các điểm X sao cho \(\vec n\cdot\overrightarrow{MX}=0\). Khai triển được \(ax+by+cz+d=0\), với \(d=-ax_0-by_0-cz_0\).`,
+    'Viết phương trình mặt phẳng qua M(1; 2; −1) có pháp tuyến (2; −3; 1).',
+    'Giữ nguyên hệ số của x, y, z. Tìm hằng số bằng cách thay điểm M.', [
+      r`Dạng tổng quát là \(2x-3y+z+d=0\).`,
+      r`Thay M: \(2-6-1+d=0\) nên \(d=5\). Được \(2x-3y+z+5=0\).`
+    ], 'Nhân cả phương trình với −1 không làm thay đổi mặt phẳng.');
+
+  lesson(21,5,'Phương trình đường thẳng trong không gian','Một điểm cho nơi xuất phát, một vectơ khác 0 cho hướng di chuyển.',
+    r`Đường qua A có vectơ chỉ phương \((u;v;w)\ne\vec0\) có dạng \(x=x_A+ut\), \(y=y_A+vt\), \(z=z_A+wt\) với cùng \(t\in\mathbb R\). Chỉ viết ba thương bằng nhau khi cả ba thành phần chỉ phương khác 0.`,
+    'Viết phương trình đường qua A(1; 2; 3), B(3; 2; −1). Điểm C(5; 2; −5) có thuộc đường này không?',
+    'Lấy B trừ A. Một thành phần bằng 0 có ý nghĩa gì?', [
+      r`Chỉ phương là \((2;0;-4)\). Vậy \(x=1+2t,\ y=2,\ z=3-4t\).`,
+      'Tại C, từ x = 5 suy ra t = 2. Thay vào cho y = 2 và z = −5 nên C thuộc đường.'
+    ], 'Không viết (y − 2)/0. Tọa độ y không đổi trên đường này.');
+
+  lesson(22,5,'Tích vô hướng và ứng dụng','Dùng hai cách tính cùng một tích để chuyển giữa tọa độ và góc.',
+    r`Tích vô hướng của \((a;b;c)\) và \((u;v;w)\) là \(au+bv+cw\). Nếu cả hai vectơ khác 0, tích còn bằng tích hai độ dài nhân côsin góc giữa chúng. Tích bằng 0 khi hai hướng vuông góc.`,
+    'Cho u = (1; 2; 2), v = (2; −1; 0). Tìm góc giữa u và v, rồi tính độ dài u + v.',
+    'Tính tích vô hướng trước. Nếu hai hướng vuông góc, có thể kiểm tra bằng Pythagore.', [
+      r`\(\vec u\cdot\vec v=2-2+0=0\). Hai vectơ khác 0 nên góc bằng 90°.`,
+      r`Tổng có tọa độ \((3;1;2)\), dài \(\sqrt{9+1+4}=\sqrt{14}\).`
+    ], 'Bình phương hai độ dài riêng là 9 và 5, tổng bằng 14.');
+
+  lesson(23,6,'Khối đa diện và thể tích','Chọn đáy và đo đúng chiều cao vuông góc. Một cạnh xiên không nhất thiết là chiều cao.',
+    r`Khối lăng trụ có diện tích đáy B và chiều cao h có thể tích \(V=Bh\). Khối chóp cùng đáy và chiều cao chỉ có thể tích \(Bh/3\). Với hai khối đồng dạng tỉ số k dương, tỉ số thể tích là \(k^3\).`,
+    'Một khối chóp có đáy vuông cạnh 6 cm, chiều cao 9 cm. Cắt bằng mặt phẳng song song đáy qua trung điểm một cạnh bên. Khối chóp nhỏ ở đỉnh có thể tích bao nhiêu?',
+    'Khối nhỏ có cả chiều cao lẫn mọi kích thước của đáy giảm theo cùng tỉ số.', [
+      'Thể tích ban đầu là 6² × 9 : 3 = 108 cm³.',
+      'Khối nhỏ đồng dạng với khối ban đầu theo tỉ số 1/2. Thể tích bằng 108 : 8 = 13,5 cm³.'
+    ], 'Tính trực tiếp: cạnh đáy mới 3 cm, chiều cao 4,5 cm nên 3² × 4,5 : 3 = 13,5.');
+
+  lesson(24,1,'Tối ưu trong thực tế','Chọn ẩn có đơn vị, xác định miền hợp lệ, rồi tìm và kiểm tra phương án tốt nhất.',
+    r`Muốn tối thiểu hóa một khoảng cách không âm d, có thể tối thiểu hóa \(d^2\) để bỏ căn. Muốn tối đa hóa diện tích với chu vi cho trước, dùng ràng buộc loại bớt một ẩn. Luôn kiểm tra các biên và điều kiện nguyên nếu có.`,
+    'Một khu vườn hình chữ nhật tựa vào bức tường dài. Có 40 m rào để làm ba cạnh còn lại. Chọn kích thước nào để diện tích lớn nhất?',
+    'Hai cạnh nào cùng dùng một độ dài x? Cạnh dọc theo tường có cần rào không?', [
+      r`Gọi x là độ dài một cạnh vuông góc tường. Cạnh còn lại dài \(40-2x\), với \(0 < x < 20\).`,
+      r`Diện tích \(S=40x-2x^2\), đạo hàm \(S'=40-4x\). Dấu đổi từ + sang − tại x = 10.`,
+      'Chọn cạnh vuông góc 10 m, cạnh song song 20 m. Diện tích lớn nhất là 200 m².'
+    ], r`\(S=200-2(x-10)^2\le200\), và 10 + 20 + 10 = 40 m.`);
+
+  lesson(25,1,'Khảo sát hàm phân thức','Chia đa thức để lộ tiệm cận và một phần dư dễ lấy đạo hàm.',
+    r`Nếu \(f(x)=ax+b+c/(x-h)\), với \(c\ne0\), đồ thị có tiệm cận đứng \(x=h\) và tiệm cận \(y=ax+b\) (ngang nếu a = 0, xiên nếu a khác 0). Giao hai đường là tâm đối xứng. Xét đạo hàm riêng trên từng khoảng của miền xác định.`,
+    r`Tìm các giá trị cực trị của \(y=\dfrac{x^2+4x+7}{x+1}\).`,
+    'Chia tử cho mẫu trước. Xét cả hai phía của x = −1.', [
+      r`Với \(x\ne-1\), ta có \(y=x+3+4/(x+1)\).`,
+      r`Đạo hàm \(y'=1-4/(x+1)^2\) bằng 0 tại −3 và 1. Nó dương khi \(|x+1|>2\), âm khi \(0 < |x+1| < 2\).`,
+      'Ở −3, dấu đổi từ + sang − nên giá trị cực đại là −2. Ở 1, dấu đổi từ − sang + nên giá trị cực tiểu là 6.'
+    ], 'Hai cực trị thuộc hai nhánh khác nhau. Cực đại địa phương có thể nhỏ hơn cực tiểu của nhánh kia.');
+
+  lesson(26,3,'Tích phân trong bài toán chuyển động','Vận tốc có dấu cho độ dịch chuyển, còn tốc độ cho quãng đường.',
+    r`Khi vận tốc v liên tục theo thời gian, độ dịch chuyển từ a đến b là \(\int_a^b v(t)\,dt\). Quãng đường là \(\int_a^b |v(t)|\,dt\). Tách khoảng tại những thời điểm vận tốc đổi dấu.`,
+    'Một vật chuyển động thẳng với v(t) = 2t − 4 (m/s) trong 5 giây đầu. Tính độ dịch chuyển và quãng đường.',
+    'Khi nào vật đổi chiều? Ghi riêng độ dịch chuyển trước và sau thời điểm này.', [
+      r`Vận tốc đổi dấu tại t = 2. Dùng nguyên hàm \(F(t)=t^2-4t\).`,
+      'Hai giây đầu dịch chuyển −4 m. Ba giây sau dịch chuyển F(5) − F(2) = 5 − (−4) = 9 m.',
+      'Độ dịch chuyển là −4 + 9 = 5 m. Quãng đường là 4 + 9 = 13 m.'
+    ], 'Quãng đường luôn ít nhất bằng độ lớn của độ dịch chuyển.');
+
+  lesson(27,7,'Hình trụ, hình nón và hình cầu','So sánh thể tích bằng cách giữ nguyên bán kính và chiều cao.',
+    r`Với bán kính R, chiều cao h, thể tích khối trụ là \(\pi R^2h\), khối nón là \(\pi R^2h/3\). Khối cầu có thể tích \(4\pi R^3/3\), còn diện tích mặt cầu là \(4\pi R^2\). Chiều cao hình nón khác đường sinh.`,
+    'Một quả cầu bán kính 3 cm vừa khít trong hộp trụ. Phần thể tích còn trống bằng bao nhiêu?',
+    'Chiều cao hộp bằng đường kính quả cầu. Tìm thể tích hộp trước.', [
+      r`Hộp có bán kính 3 và cao 6. Thể tích bằng \(54\pi\) cm³.`,
+      r`Khối cầu chiếm \(36\pi\) cm³. Phần trống là \(18\pi\) cm³.`
+    ], 'Phần trống bằng một phần ba hộp, đúng bằng thể tích khối nón cùng đáy và chiều cao với hộp.');
+
+  lesson(28,5,'Phép toán vectơ và tâm hình hộp','Cộng theo đường đi, lấy trung bình để tìm tâm và trừ theo từng tọa độ.',
+    r`Trong hình hộp \(ABCD.A'B'C'D'\), ba vectơ cạnh tại A có tổng bằng vectơ đường chéo \(\overrightarrow{AC'}\). Với trung điểm M của AB và điểm O bất kì, \(\overrightarrow{OA}+\overrightarrow{OB}=2\overrightarrow{OM}\).`,
+    'Đặt gốc tại A, các trục lần lượt theo AB, AD, AA′ của hình hộp chữ nhật có ba kích thước 2, 4, 2. E là tâm đáy, F là tâm hộp. Tìm vectơ EF.',
+    'Dùng hai đường chéo AC và AC′, không lấy trung điểm của hai cạnh bên bất kì.', [
+      'Ta có C(2; 4; 0), C′(2; 4; 2). Lấy trung điểm với A cho E(1; 2; 0), F(1; 2; 1).',
+      r`Lấy F trừ E: \(\overrightarrow{EF}=(0;0;1)\).`
+    ], 'Hai tâm thẳng hàng theo phương thẳng đứng. EF dài bằng một nửa chiều cao.');
+
+  lesson(29,8,'Mặt phẳng qua ba điểm và khoảng cách','Dùng hai hướng trong mặt phẳng để tìm một vectơ vuông góc với cả hai.',
+    r`Qua ba điểm không thẳng hàng A, B, C, tìm vectơ khác 0 vuông góc với AB và AC rồi dùng một điểm để viết phương trình. Với \((P):ax+by+cz+d=0\) và \(M(u;v;w)\), khoảng cách là</p>\[\frac{|au+bv+cw+d|}{\sqrt{a^2+b^2+c^2}}.\]<p>Nếu M nằm trên (P), tử số bằng 0. Nhân cả phương trình mặt phẳng với cùng một số khác 0 không đổi khoảng cách.`,
+    'Viết phương trình mặt phẳng qua A(1; 0; 0), B(0; 2; 0), C(0; 0; 3). Tính khoảng cách từ O đến mặt phẳng.',
+    'Chọn dạng ax + by + cz = 6 để các hệ số nguyên. Vì sao có thể chọn vế phải khác 0?', [
+      'Ba điểm nằm trên ba trục, đều khác gốc và không thẳng hàng. Mặt phẳng qua chúng không chứa O. Thay lần lượt vào phương trình cho a = 6, b = 3, c = 2.',
+      r`Pháp tuyến \((6;3;2)\) có độ dài 7. Khoảng cách từ O tới \(6x+3y+2z-6=0\) là \(6/7\).`
+    ], 'Tích vô hướng của (6; 3; 2) với (−1; 2; 0) và (−1; 0; 3) đều bằng 0.');
+
+  lesson(30,8,'Góc và vị trí tương đối trong Oxyz','Phân biệt góc giữa hai vectơ với góc giữa hai đường thẳng hoặc giữa đường và mặt.',
+    r`Góc giữa hai đường dùng hai vectơ chỉ phương, góc giữa hai mặt dùng hai pháp tuyến. Cả hai lấy trị tuyệt đối của tích vô hướng chia tích độ dài để tính côsin. Góc giữa đường có chỉ phương u và mặt có pháp tuyến n lại dùng</p>\[\sin\alpha=\frac{|\vec u\cdot\vec n|}{|\vec u|\,|\vec n|}.\]<p>Với hai đường không cùng phương, giải hệ tìm điểm chung: có nghiệm thì cắt nhau, không có nghiệm thì chéo nhau.`,
+    'Đường thẳng có chỉ phương (1; 0; 1). Tính góc của đường với (Oxy).',
+    'Chọn pháp tuyến của mặt ngang. Góc với pháp tuyến và góc với mặt cộng lại bao nhiêu?', [
+      'Chọn pháp tuyến (0; 0; 1). Tích vô hướng bằng 1, hai độ dài là √2 và 1.',
+      r`Suy ra \(\sin\alpha=1/\sqrt2\). Góc cần tìm là 45°.`
+    ], 'Khi đi một đơn vị theo phương ngang, đường cũng tăng độ cao đúng một đơn vị.');
+
+  lesson(31,8,'Phương trình mặt cầu','Mọi điểm trên mặt cầu đều cách tâm một khoảng R. Khối cầu còn gồm các điểm bên trong.',
+    r`Mặt cầu tâm \(I(a;b;c)\), bán kính \(R>0\) có phương trình</p>\[\begin{aligned}R^2&=(x-a)^2+(y-b)^2\\&\quad+(z-c)^2.\end{aligned}\]<p>Nếu khoảng cách từ tâm đến một mặt phẳng bằng R thì mặt phẳng đó tiếp xúc mặt cầu.`,
+    r`Tìm tâm và bán kính của mặt cầu \(x^2+y^2+z^2-2x+4y-6z=11\).`,
+    'Hoàn thành bình phương theo từng biến, đặc biệt chú ý dấu của hệ số y.', [
+      r`Cộng vào hai vế \(1+4+9=14\) để tạo ba bình phương.`,
+      r`Ta có \((x-1)^2+(y+2)^2+(z-3)^2=25\). Tâm là (1; −2; 3), bán kính 5.`
+    ], 'Đi từ tâm sang phải 5 đơn vị được (6; −2; 3). Thay vào phương trình ban đầu được 11.');
+
+  lesson(32,8,'Chuyển động thẳng đều trong không gian','Với vectơ vận tốc không đổi, tỉ số thời gian bằng hệ số nhân của vectơ dịch chuyển.',
+    r`Nếu vật đi từ A tới B trong T đơn vị thời gian và đi tiếp trong t đơn vị thì \(\overrightarrow{BC}=\dfrac tT\overrightarrow{AB}\). Muốn tìm C, cộng độ dịch chuyển mới vào B chứ không cộng vào A. Hai thời lượng phải cùng đơn vị.`,
+    'Một thiết bị đi thẳng đều từ A(2; 1; 5) tới B(8; 3; 4) hết 4 giây. Sau 2 giây nữa nó ở đâu?',
+    'Hai giây tiếp theo bằng mấy phần thời gian của chặng đầu?', [
+      'Chặng đầu dịch chuyển (6; 2; −1). Hai giây tiếp theo dịch chuyển (3; 1; −0,5).',
+      'Cộng vào B được C(11; 4; 3,5).'
+    ], 'Tọa độ z đang giảm, nên sau khi đi tiếp phải nhỏ hơn 4.');
+
+  lesson(33,9,'Đọc mẫu ghép nhóm và khoảng biến thiên','Dùng đầu mút để tính độ rộng, dùng trung điểm khi đại diện cho các quan sát trong nhóm.',
+    r`Nhóm \([a;b)\) nhận a, không nhận b; giá trị đại diện là \((a+b)/2\). Khoảng biến thiên của mẫu ghép nhóm bằng đầu phải nhóm cuối có số liệu trừ đầu trái nhóm đầu có số liệu. Không thể suy ra chính xác hai cực trị của mẫu gốc.`,
+    'Đường kính cây chia thành các nhóm từ [40; 45) đến [60; 65) cm, tần số 5, 20, 18, 7, 3. Tính cỡ mẫu và khoảng biến thiên.',
+    'Một câu cần cộng tần số, câu còn lại cần đọc trục đo. Đừng dùng khoảng cách giữa hai trung điểm.', [
+      'Cỡ mẫu bằng 5 + 20 + 18 + 7 + 3 = 53 cây.',
+      'Hai biên ngoài là 40 và 65 cm. Khoảng biến thiên ghép nhóm là 65 − 40 = 25 cm.'
+    ], 'Có 5 lớp rộng 5 cm nên tổng độ rộng là 25 cm. Không có nghĩa đường kính lớn nhất đo được đúng 65 cm.');
+
+  lesson(34,9,'Tứ phân vị và khoảng tứ phân vị','Dùng tần số tích lũy để tìm nhóm chứa 25% và 75% số liệu, rồi nội suy trong nhóm.',
+    r`Với \(r=1,3\), đặt \(p=rn/4\). Chọn nhóm có tần số tích lũy lần đầu đạt hoặc vượt p. Gọi L là đầu trái, h là độ rộng, f là tần số nhóm đó và F là tổng tần số trước nhóm. Khi các lớp liên tiếp, tính</p>\[Q_r=L+\frac{p-F}{f}h.\]<p>Khoảng tứ phân vị là \(\Delta_Q=Q_3-Q_1\), mô tả độ trải của nửa giữa mẫu.`,
+    'Ba nhóm [0; 10), [10; 20), [20; 30) có tần số 4, 10, 6. Tìm khoảng tứ phân vị.',
+    'Cộng dồn được 4, 14, 20. Xác định riêng nhóm chứa mỗi vị trí.', [
+      r`Có 20 quan sát. Vị trí 5 nằm ở nhóm giữa nên \(Q_1=10+(5-4)\cdot10/10=11\).`,
+      r`Vị trí 15 nằm ở nhóm cuối, nên \(Q_3=20+(15-14)\cdot10/6=65/3\).`,
+      r`Hiệu \(\Delta_Q=65/3-11=32/3\approx10{,}67\).`
+    ], 'Q₁ phải nằm giữa 10 và 20, Q₃ nằm giữa 20 và 30. Không dùng cùng một tần số cho cả hai.');
+
+  lesson(35,9,'Phương sai và độ lệch chuẩn ghép nhóm','Nhân mỗi bình phương độ lệch với tần số của chính nhóm đó. Chỉ làm tròn khi đã tính xong.',
+    r`Gọi \(c_i\) là trung điểm, \(f_i\) là tần số và \(n=\sum f_i\). Tính \(\bar x=\sum f_i c_i/n\), rồi dùng một trong hai công thức tương đương:</p>\[\begin{aligned}s^2&=\frac{\sum f_i(c_i-\bar x)^2}{n}\\&=\frac{\sum f_i c_i^2}{n}-\bar x^2.\end{aligned}\]<p>Độ lệch chuẩn \(s=\sqrt{s^2}\) có cùng đơn vị với dữ liệu. Công thức mô tả mẫu trong chương trình này chia cho n, không phải n − 1.`,
+    'Thời gian chờ (phút) thuộc ba nhóm [0; 2), [2; 4), [4; 6) với tần số 2, 4, 2. Tính phương sai và độ lệch chuẩn.',
+    'Ba trung điểm cách đều nhau. Hai nhóm ngoài có cùng tần số, nên trung bình nằm ở đâu?', [
+      'Các trung điểm là 1, 3, 5. Trung bình bằng (2 × 1 + 4 × 3 + 2 × 5)/8 = 3 phút.',
+      'Độ lệch là −2, 0, 2. Tổng bình phương có trọng số là 2 × 4 + 4 × 0 + 2 × 4 = 16.',
+      r`Phương sai bằng 2 phút². Độ lệch chuẩn là \(\sqrt2\approx1{,}41\) phút.`
+    ], 'Theo công thức thứ hai, trung bình bình phương là 88/8 = 11. Trừ 3² cũng được 2.');
+
+  lesson(36,9,'So sánh độ ổn định của hai mẫu','Cùng trung bình và cùng khoảng biến thiên chưa chắc đã có cùng độ phân tán.',
+    r`Khi hai mẫu đo cùng đại lượng, cùng đơn vị và có trung bình gần nhau, mẫu có độ lệch chuẩn nhỏ hơn tập trung quanh trung bình hơn. Khoảng biến thiên chỉ dựa vào hai biên. Khoảng tứ phân vị ít nhạy với các giá trị rất xa trung tâm.`,
+    'Cùng các nhóm [0; 2), [2; 4), [4; 6), lớp A có tần số 1, 8, 1 còn lớp B có 4, 2, 4. Lớp nào có thời gian chờ ổn định hơn?',
+    'Cả hai mẫu đối xứng quanh 3. Mỗi quan sát ở nhóm ngoài đóng góp bao nhiêu vào tổng bình phương độ lệch?', [
+      'Hai trung bình ghép nhóm đều bằng 3, hai khoảng biến thiên đều bằng 6. Mỗi nhóm ngoài có độ lệch bình phương bằng 4.',
+      'Phương sai A bằng 2 × 4/10 = 0,8. Phương sai B bằng 8 × 4/10 = 3,2.',
+      'A tập trung hơn. Phương sai B gấp bốn lần nên độ lệch chuẩn B gấp hai lần A.'
+    ], 'A có 8 trong 10 quan sát nằm ở nhóm giữa, phù hợp với độ lệch chuẩn nhỏ hơn.');
+
+  lesson(37,10,'Xác suất có điều kiện','Khi đã biết B xảy ra, chỉ xét các trường hợp còn có thể xảy ra trong B.',
+    r`Với \(P(B)>0\), định nghĩa \(P(A\mid B)=P(A\cap B)/P(B)\). Trong bảng đếm các kết quả đồng khả năng, mẫu số là số phần tử của B. Đổi thứ tự A và B thường làm thay đổi mẫu số.`,
+    'Một lớp có 40 bạn. Có 24 bạn chơi cầu lông, 15 bạn chơi cờ, 9 bạn chơi cả hai. Chọn ngẫu nhiên một bạn. Biết bạn ấy chơi cờ, xác suất bạn đó cũng chơi cầu lông là bao nhiêu?',
+    'Khoanh nhóm thỏa điều đã biết. Trong nhóm này có bao nhiêu bạn thỏa thêm điều được hỏi?', [
+      'Đã biết bạn được chọn chơi cờ, nên nhóm đang xét chỉ còn 15 bạn, không phải 40.',
+      'Trong 15 bạn đó có 9 bạn chơi cả hai. Xác suất bằng 9/15 = 3/5.'
+    ], 'Nếu biết bạn đó chơi cầu lông rồi hỏi về cờ, kết quả là 9/24 = 3/8, khác 3/5.');
+
+  lesson(38,10,'Sơ đồ cây và quy tắc nhân','Đi dọc một nhánh thì nhân. Nếu không hoàn lại, nhớ cập nhật số vật còn trong hộp.',
+    r`Khi \(P(A)>0\), ta có \(P(A\cap B)=P(A)P(B\mid A)\). Nếu A và B độc lập thì \(P(B\mid A)=P(B)\). Các nhánh xuất phát từ cùng một nút phải có tổng xác suất bằng 1.`,
+    'Hộp có 3 bi đỏ, 2 bi xanh. Rút ngẫu nhiên lần lượt hai viên không hoàn lại. Tính xác suất hai viên khác màu.',
+    'Có hai thứ tự khác màu. Rút một viên xong, mẫu số lần thứ hai còn bao nhiêu?', [
+      r`Đỏ rồi xanh có xác suất \((3/5)(2/4)=3/10\).`,
+      r`Xanh rồi đỏ có xác suất \((2/5)(3/4)=3/10\).`,
+      'Hai đường đi xung khắc, cộng được 3/5.'
+    ], 'Nếu chọn cùng lúc, 3 × 2 = 6 cặp khác màu trong 10 cặp có thể, vẫn là 3/5.');
+
+  lesson(39,10,'Công thức xác suất toàn phần','Một kết quả có thể đến từ nhiều nguồn. Tính phần đóng góp của từng nguồn trước khi cộng.',
+    r`Nếu \(0 < P(A) < 1\), chia biến cố B theo hai nhánh A và biến cố đối:</p>\[\begin{aligned}P(B)&=P(A)P(B\mid A)\\&+P(\bar A)P(B\mid\bar A).\end{aligned}\]<p>Với nhiều nguồn, chúng phải đôi một xung khắc và phủ hết các khả năng.`,
+    'Xưởng A làm 60% sản phẩm, xưởng B làm phần còn lại. Tỉ lệ sản phẩm lỗi tương ứng là 2% và 5%. Một sản phẩm ngẫu nhiên có xác suất lỗi bao nhiêu?',
+    'Hình dung 1 000 sản phẩm với đúng các tỉ lệ đã cho. Mỗi xưởng đóng góp bao nhiêu sản phẩm lỗi?', [
+      'Trong 600 sản phẩm của A có 12 sản phẩm lỗi; trong 400 sản phẩm của B có 20 sản phẩm lỗi.',
+      'Tổng là 32 trên 1 000, nên xác suất lỗi bằng 0,032 = 3,2%.'
+    ], '3,2% nằm giữa 2% và 5%. Không lấy trung bình cộng 3,5% vì hai xưởng không sản xuất bằng nhau.');
+
+  lesson(40,10,'Công thức Bayes','Biết kết quả rồi hỏi ngược về nguồn: thu hẹp mẫu số về những trường hợp cho kết quả đó.',
+    r`Khi \(P(A)>0, P(B)>0\), công thức Bayes là</p>\[P(A\mid B)=\frac{P(A)P(B\mid A)}{P(B)}.\]<p>Tử số là xác suất vừa từ nguồn A vừa có kết quả B. Mẫu số lấy mọi nguồn cho ra B, tính bằng xác suất toàn phần.`,
+    'Xưởng A làm 60% sản phẩm, xưởng B làm 40%. Tỉ lệ lỗi tương ứng là 2% và 5%. Biết một sản phẩm ngẫu nhiên bị lỗi, xác suất nó đến từ A là bao nhiêu?',
+    'Nếu có 1 000 sản phẩm, hãy chỉ nhìn các sản phẩm lỗi. Đây là nhóm nào trong sơ đồ?', [
+      'Xác suất vừa từ A vừa lỗi bằng 0,6 × 0,02 = 0,012. Từ B và lỗi là 0,4 × 0,05 = 0,02.',
+      'Xác suất lỗi chung là 0,032. Chia 0,012 cho 0,032 được 3/8 = 37,5%. Thay đổi thị phần của A trên thanh trượt để xem kết quả thay đổi thế nào dù tỉ lệ lỗi riêng của mỗi xưởng giữ nguyên.'
+    ], 'Trong 32 sản phẩm lỗi của mô hình 1 000 sản phẩm, 12 đến từ A và 20 từ B. Hai tỉ lệ cộng lại bằng 100%.');
+
+  return [...lessons, ...G12_REVIEWS].sort((a,b) => a.chapter-b.chapter || a.num-b.num);
+})();
+
+{
+  const course = COURSES.find(c => c.id === '12');
+  course.subtitle = '10 chương · 40 bài học, 11 bài ôn và kiểm tra, đề cuối học kỳ I';
+  course.blurb = 'Giải tích, tọa độ không gian, thống kê ghép nhóm và xác suất có điều kiện.';
   course.chapters = G12_CHAPTERS;
   course.lessons = G12_LESSONS;
-})();
+}

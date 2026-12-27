@@ -196,10 +196,11 @@ const AnimationManager = {
   },
 
   getAnimationConfig(id) {
-    if (id?.startsWith('g11-')) {
+    const layered = /^(g11|g12)-/.exec(id);
+    if (layered) {
       // Reveal the setup, construction and conclusion in mathematical order.
       return { steps: [1, 2, 3].map(n => ({
-        selector: `.g11s${n}`, initialState: 'opacity:0', animate: 'fade-in', duration: 0.45,
+        selector: `.${layered[1]}s${n}`, initialState: 'opacity:0', animate: 'fade-in', duration: 0.45,
       })) };
     }
     const configs = {

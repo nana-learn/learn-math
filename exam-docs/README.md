@@ -7,6 +7,7 @@
 - [Lớp 9 · Học kỳ I](grade-9/semester-1/): các PDF gốc dùng cho [danh mục đề cuối học kỳ I](https://nana-learn.github.io/learn-math/#/g/9/ch/11), cùng [kho bổ sung đề của các trường trên toàn quốc](grade-9/semester-1/toanmath-nationwide/) chưa đưa lên danh mục.
 - [Lớp 10 · Học kỳ I](grade-10/semester-1/): đề THPT Phùng Khắc Khoan – Thạch Thất, bốn mã và trang gợi ý tương ứng trong [danh mục đề cuối học kỳ I Toán 10](https://nana-learn.github.io/learn-math/#/g/10/ch/11).
 - [Lớp 11 · Học kỳ I](grade-11/semester-1/): đề THPT Phùng Khắc Khoan – Thạch Thất năm học 2025–2026, bốn mã và hướng dẫn chấm trong [danh mục đề cuối học kỳ I Toán 11](https://nana-learn.github.io/learn-math/#/g/11/ch/11).
+- [Lớp 12 · Học kỳ I](grade-12/semester-1/): đề THPT Phùng Khắc Khoan – Thạch Thất năm học 2025–2026, bốn mã và lưu ý khi đối chiếu đáp án trong [danh mục đề cuối học kỳ I Toán 12](https://nana-learn.github.io/learn-math/#/g/12/ch/11).
 
 Khi bổ sung đề, lưu PDF gốc vào `exam-docs/grade-<lớp>/semester-<kỳ>/` thay vì thư mục gốc. Các bản phục vụ trang web vẫn nằm trong `web/de/`; không đổi đường dẫn ở đó khi sắp xếp kho PDF gốc.
 

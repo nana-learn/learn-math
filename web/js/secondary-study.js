@@ -1,4 +1,4 @@
-// Grades 10–11 share this structure. All content is authored locally; no student
+// Grades 10–12 share this structure. All content is authored locally; no student
 // input is interpolated. The exam index is attached after the course registry.
 function studyLesson(grade, exercises, figure, num, chapter, title, summary, concept, question, hint, steps, check) {
   return {
@@ -23,7 +23,7 @@ function studyLesson(grade, exercises, figure, num, chapter, title, summary, con
   };
 }
 
-// The two grades have the same four-section final but different page counts,
+// These grades have the same four-section final but different page counts,
 // codes and keys. Only the original scans and PDF are shown before the reveal.
 function addPhungKhacKhoanFinals(grade, editions, pageCount, questionsFor, practice) {
   const course = COURSES.find(c => c.id === String(grade));

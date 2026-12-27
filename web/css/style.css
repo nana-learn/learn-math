@@ -244,6 +244,20 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
 .worked-answer > p:last-child { padding-top: .6rem; border-top: 1px solid var(--line); }
 .worked-example ol { padding-left: 1.25rem; }
 .worked-example li + li { margin-top: .45rem; }
+.study-lab {
+  display: grid;
+  gap: .45rem;
+  padding: .8rem 1rem;
+  margin: 1rem 0;
+  background: #eef7fa;
+  border: 1px solid #aacfd7;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.study-lab label { font-weight: 650; }
+.study-lab input[type="range"] { width: 100%; margin: 0; min-height: 36px; accent-color: var(--accent); }
+.study-lab output { color: #174e57; }
+.study-lab .ticks { display: flex; justify-content: space-between; font-size: .9rem; }
 .article .lamp-sample td { padding-inline: clamp(.15rem, 1.1vw, .75rem); font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) {
   .examq, .worked-example { padding-inline: .65rem; }
@@ -421,6 +435,11 @@ details.check {
 }
 
 .article th { background: #f3eade; }
+.article .dispersion { font-variant-numeric: tabular-nums; }
+.article .dispersion :is(th, td) { padding-inline: clamp(.15rem, 1vw, .7rem); }
+@media (max-width: 430px) {
+  .article .dispersion :is(th, td) { padding-inline: .12rem; font-size: .85rem; }
+}
 
 .watch {
   margin: 1.6rem 0 0.4rem;

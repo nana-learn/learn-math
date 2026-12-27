@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// The two Phùng Khắc Khoan papers use the same structure but the schools'
-// printed codes, physical pages, answer letters and question order are data.
+// The Phùng Khắc Khoan finals use the same structure across Grades 10–12.
+// Each printed code has its own pages, answer letters and question order.
 export function checkSchoolFinals(site, web, grade, pageCount, keys, checkWritten) {
   const course = site.courseById(String(grade));
   const base = `de/hk1-toan${grade}-2025-2026/phung-khac-khoan`;
