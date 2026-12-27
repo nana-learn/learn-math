@@ -59,10 +59,7 @@
   // Use the labels printed on each paper, not the physical PDF page numbers.
   // Each mapping feeds both the review list and the example on the lesson.
   const studies = {
-    'tay-ho': [
-      ['4.1',10,'Hai góc kề một đáy'], ['4.2a',40,'Ba góc vuông'], ['4.2b',11,'Hai cạnh đối song song và bằng nhau'],
-      ['4.2c',16,'Tìm hai trung điểm để dựng trung tuyến'],
-    ],
+    'tay-ho': G8_TAY_HO.map(p=>[p.label,p.lesson,p.topic]),
     'doi-ngo': [
       ['I.13',9,'Góc còn thiếu'], ['I.14–15',10,'Nhận biết hình thang cân'], ['I.16',11,'Tìm mệnh đề sai'],
       ['I.17–18',40,'Tính nửa đường chéo'], ['I.19',42,'Tính chất hai đường chéo'], ['I.20',41,'Phân giác góc ở B'],
@@ -75,11 +72,16 @@
     'tan-binh': [['5.1',9,'Tách góc trong tứ giác'], ['5.2a',40,'Ba góc vuông'], ['5.2b',41,'Hai đường chéo vuông góc và chia đôi nhau']],
   };
   const lessons = new Map(course.lessons.map(l => [l.num,l]));
+  const staticLessons = new Map();
   function reviewLinks(slug, id, school, code) {
     if (!studies[slug]) return '';
     const links = studies[slug].map(([label,n,topic]) => {
       const lesson = lessons.get(n);
-      lesson.examExamples.push({id, school, code, label, topic, session:'giữa kỳ I'});
+      // New worked lessons render their own links. Older lessons have a
+      // static HTML body: collect all of their references before rendering.
+      if (!lesson.examExamples && !staticLessons.has(lesson)) staticLessons.set(lesson,[]);
+      const examples = lesson.examExamples ?? staticLessons.get(lesson);
+      examples.push({id, school, code, label, topic, session:'giữa kỳ I'});
       return `<li>${label} · ${topic}: <a href="#/g/8/lesson/${lesson.id}">Bài ${n} · ${lesson.title}</a></li>`;
     });
     return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary><ul>${links.join('')}</ul></details>`;
@@ -111,4 +113,5 @@
       });
     }
   }
+  for (const [lesson,examples] of staticLessons) lesson.body += studyExamLinks(8,examples);
 }

@@ -54,6 +54,43 @@ function checkThales(site,find) {
   });
 }
 
+function checkTayHo(site,find) {
+  const paper=find('g8-gk1-2026-2027-tay-ho');
+  assert.equal(paper.solutionPDF,'de/gk1-toan8-2026-2027/tay-ho.pdf#page=2');
+  const html=paper.walkthrough();
+  assert.doesNotMatch(html,/<details\b[^>]*\bopen\b/);
+  const parts=html.split('<section class="exam-task"').slice(1);
+  // PDF pp.2–3: include drawing credit in 4.2a and both proofs in 4.2b.
+  const rubric=[['1a',.5,1],['1b',.5,4],['1c',.75,5],['1d',.75,3],
+    ['2a',.75,2],['2b',.75,6],['2c',.5,8],['3a',.5,4],['3b',.5,3],
+    ['4.1',1,10],['4.2a',1,40],['4.2b',1.5,11],['4.2c',.5,16],['5',.5,6]];
+  assert.equal(parts.length,rubric.length);
+  let total=0;
+  for (const [i,[label,points,n]] of rubric.entries()) {
+    const part=parts[i].split('</section>')[0];
+    assert(part.includes(`data-part="${label}" data-points="${points}"`),label);
+    assert.match(part,/<details class="hint">[\s\S]*?<\/details>[\s\S]*?<details class="check worked-answer">/);
+    assert(part.includes(`href="#/g/8/lesson/g8-b${n}"`),label);
+    assert(find(`g8-b${n}`).body.includes(`href="#/g/8/lesson/${paper.id}">TH&THCS Tây Hồ · ${label} ·`),label);
+    total+=points;
+  }
+  assert.equal(total,10);
+  assert(parts[2].includes('12') && parts[2].includes('10'));
+  assert(parts.at(-1).includes('72 m²') && parts.at(-1).includes('4.500.000'));
+  const areas=[];
+  for (let x=.5;x<12;x+=.5) {
+    const {svg,readout}=site.g8TayHoGarden(x);
+    const [,left,bottom,right]=svg.match(/M(\d+) 38V(\d+)H(\d+)V38/).map(Number);
+    const width=(bottom-38)/10,length=(right-left)/10;
+    assert.equal(width,x);
+    assert.equal(125000*(2*width+length),3000000);
+    assert.equal(width*length,72-2*(x-6)**2);
+    assert(readout.endsWith(`${String(width*length).replace('.',',')} m².`));
+    areas.push(width*length);
+  }
+  assert.equal(Math.max(...areas),72);
+}
+
 export function checkGrade8(site) {
   const c=site.courseById('8');
   const find=id=>c.lessons.find(l=>l.id===id);
@@ -88,4 +125,5 @@ export function checkGrade8(site) {
   assert.equal(refs.size,32);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
   checkThales(site,find);
+  checkTayHo(site,find);
 }

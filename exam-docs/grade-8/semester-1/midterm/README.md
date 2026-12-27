@@ -4,6 +4,16 @@ Nguồn: [trang đầu danh mục Toán 8 của TOANMATH](https://thcs.toanmath.
 
 Các trang đề (không kèm trang ma trận hoặc hướng dẫn chấm) và liên kết đến phần đáp án được khai báo theo số trang vật lý trong [`web/js/grade8-exam-papers.js`](../../../../web/js/grade8-exam-papers.js). Danh mục có 27 mục vì một số PDF chứa nhiều mã đề. Lời giải trong PDF của Thư Lâm và Trường Chinh là bản tham khảo do AI và TOANMATH biên soạn, không phải hướng dẫn chấm của trường.
 
+### Tây Hồ · đối chiếu đề và hướng dẫn chấm
+
+[Đề và lời giải trên web](https://nana-learn.github.io/learn-math/#/g/8/lesson/g8-gk1-2026-2027-tay-ho) · [PDF gốc](tay-ho.pdf) · trang 1 là đề, trang 2–3 là hướng dẫn chấm. Bản lưu và bản phục vụ trên web có cùng SHA-256 `450a5d5f763f180c7725e6846d7629b49fa2ef054bfeccb3b72194a54694fbbe`.
+
+- **1c:** Đề cho hệ số 10, không phải 12 như dòng chép lại ở trang 2. Chia 10 cho 4 được 5/2, đúng với kết quả của bản chấm.
+- **4.2:** Điểm vẽ hình (0,25) tính trong ý a; ý b gồm hai phần 0,75. Ở ý c, lấy F khác A, phía sau K theo hình trang 3. Nếu F trùng A thì điều kiện độ dài vẫn thỏa nhưng kết luận không đúng.
+- **5:** Trang 3 đổi nhầm `2x + y = 24` thành `y = 24 − x`. Với ba cạnh cần rào, diện tích là `x(24 − 2x) = 72 − 2(x − 6)²`. Kết quả 72 m² đạt được khi x = 6 m, y = 12 m. Vườn 12 m × 12 m cần 36 m rào, vượt ngân sách. Bản PDF được giữ nguyên.
+
+### Danh mục
+
 | Trường · Địa phương | PDF gốc | Tệp đi kèm | Nguồn |
 |---|---|---|---|
 | THCS Trịnh Thế Xương – Hà Nội | [PDF](trinh-the-xuong.pdf) | [DOCX](trinh-the-xuong.docx) | [Bài gốc](https://thcs.toanmath.com/2026/11/de-giua-ki-1-toan-8-nam-2026-2027-truong-thcs-trinh-the-xuong-ha-noi.html) |

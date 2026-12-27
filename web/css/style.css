@@ -411,6 +411,8 @@ details.hint, details.check { margin: 0.5rem 0; }
 .exam-diagram .dot { fill: #183541; }
 .exam-diagram text { font: bold 15px sans-serif; fill: #183541; stroke: white; stroke-width: 3px; paint-order: stroke; }
 .exam-diagram figcaption { margin-top: .35rem; font-size: .95em; }
+.study-lab .exam-diagram { margin: 0; padding: 0; }
+.study-lab .exam-diagram text { font-size: 19px; }
 details.hint summary, details.check summary {
   cursor: pointer;
   font-weight: 600;
