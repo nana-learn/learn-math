@@ -75,3 +75,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút, không có mã hoặc hướng dẫn chấm. Trang 1: tám câu trắc nghiệm; trang 2: sáu câu tự luận. 963.183 byte; SHA-256 `e4cf347ccaf967880afef58be72d1bdd3dce71f5f05391974e95978a9422da71`.
 - Câu II.5b yêu cầu làm tròn đến **hàng chục**: 42,183… m thành 40 m. Câu II.6c được chứng minh cho AO > R, không giả sử AO = 2R như ở ý b.
+
+### #25 · THCS Đoàn Thị Điểm, phường Nhiêu Lộc, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-doan-thi-diem-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-doan-thi-diem-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-doan-thi-diem).
+
+- Năm 2025–2026, 90 phút; không có mã hoặc hướng dẫn chấm. Trang 1: tám câu trắc nghiệm; trang 2: sáu câu tự luận. 935.226 byte; SHA-256 `6d9a1a85f2ab3106126d0d213450852d82cecb2697e77c9f01cd839def40a9e1`.
+- Câu II.4 dùng chiều dài thang nghiêng AB, không dùng độ chênh hai sàn BH để chia cho vận tốc. Câu II.6 dựng D là chân đường cao trong tam giác ACE; I được xác định từ hai đường chéo của hình thang OABE.

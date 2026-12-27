@@ -4,6 +4,24 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkDoanThiDiem(html) {
+  assert.equal([...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join(''),'ACACBDCD');
+  for (const result of ['x\\ge-3','3\\sqrt{14}','\\sqrt5-2','5 chiếc bút','8 giây','1.730.000 đồng',
+    'OI=2R/3','AI=2\\sqrt7R/3']) assert(html.includes(result),result);
+  const [,a,b,c]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const near=(u,v)=>assert(Math.abs(u-v)<1e-8,`${u} ≠ ${v}`);
+  const R=dist(a.O,a.B);
+  near(dist(a.O,a.A),2*R);
+  near(dist(b.B,b.E),R);
+  near(dist(b.O,b.D),R);
+  near(dist(b.A,b.C)**2,dist(b.A,b.D)*dist(b.A,b.E));
+  near(dist(c.O,c.I),2*R/3);
+  near(dist(c.A,c.I),2*Math.sqrt(7)*R/3);
+  near(dist(c.E,c.I)+dist(c.A,c.I),dist(c.A,c.E));
+  near(dist(c.B,c.I)+dist(c.O,c.I),R);
+}
+
 function checkLeQuyDon(html) {
   assert.equal([...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join(''),'BACCDCAB');
   for (const result of ['10\\sqrt3','6\\sqrt2','11 em và 60 trái hồng','21 món','40 m',
@@ -223,6 +241,7 @@ export function checkGrade9(site,web) {
     [22,'nguyen-huu-tho',[2,2,1,1,1,3],'1a 1b 2a 2b 3 4 5 6a 6b 6c',checkNguyenHuuTho],
     [23,'chu-van-an-tp-hcm',[2,2,1.5,1,1,2.5],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 B.1a B.1b B.1c B.2a B.2b B.3 B.4 B.5a B.5b B.5c',checkChuVanAnHCM],
     [24,'le-quy-don',[2,1.25,1.5,1,1,1,2.25],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.1c II.2a II.2b II.2c II.3 II.4a II.4b II.5a II.5b II.6a II.6b II.6c',checkLeQuyDon],
+    [25,'doan-thi-diem',[2,1,2,1,.5,1,2.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.2a II.2b II.2c II.2d II.3a II.3b II.4 II.5 II.6a II.6b II.6c',checkDoanThiDiem],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
