@@ -194,3 +194,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút, hai trang ảnh, không có mã hoặc hướng dẫn chấm. 931.989 byte, SHA-256 `316604c1a36ddc4dcbd063c14f3b73add473f49d0e7b1d010b1d03750f5df173`. Trắc nghiệm 3 điểm ghi chung, gồm sáu câu chọn đáp án, ba ý đúng/sai và ba câu trả lời ngắn.
 - Câu 13b không nêu quy ước làm tròn. Cần 8,0 nếu so sánh trung bình chưa làm tròn với 8; nếu so sánh số hiển thị sau khi làm tròn một chữ số thập phân, điểm thi theo bước 0,1 thì 7,9 đã đủ. Đây là hai cách đọc đề, không phải hướng dẫn chấm của trường. Câu 14b phải cộng thêm 1,5 m chiều cao giác kế.
+
+### #42 · THCS Phạm Ngọc Thạch, phường Tân Hòa, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-pham-ngoc-thach-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-pham-ngoc-thach-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-pham-ngoc-thach).
+
+- Đề chính thức năm 2025–2026, 90 phút. Hai trang ảnh, sáu bài tự luận, không ghi mã, không kèm hướng dẫn chấm. 604.485 byte, SHA-256 `efddf17550db41e7c5cfb0716d2b9dc8243d42556da911fc21def63787b2e46a`.
+- Bài 4b: Hình 1 ở trang 2 cho thứ tự M, N, H. Bài 5: hai mũi tên đều bắt đầu ở chốt O, bán kính 10 cm và 22 cm. Góc mở 145° và hai mặt giấy cho diện tích xấp xỉ 972 cm². Bài 6 hiểu F là giao điểm còn lại của AB với đường tròn, khác B.

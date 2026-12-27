@@ -83,6 +83,7 @@
     { slug: "nguyen-thi-minh-khai", school: "THCS Nguyễn Thị Minh Khai", place: "Thanh Khê, Đà Nẵng", pages: [1, 2], guide: G9_NGUYEN_THI_MINH_KHAI },
     { slug: "chu-van-an-da-nang", school: "THCS Chu Văn An – Đà Nẵng", place: "Thanh Khê, Đà Nẵng", pages: [1, 2], guide: G9_CHU_VAN_AN_DN },
     { slug: "do-dang-tuyen", school: "THCS Đỗ Đăng Tuyển", place: "Đà Nẵng", pages: [1, 2], guide: G9_DO_DANG_TUYEN },
+    { slug: "pham-ngoc-thach", school: "THCS Phạm Ngọc Thạch", place: "Tân Hòa, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_PHAM_NGOC_THACH },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
