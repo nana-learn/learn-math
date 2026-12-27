@@ -46,5 +46,7 @@ export function checkQuizGrading(site, courses) {
   assert.equal(site.quizInputMode({type: 'num', answer: '8,5'}), 'text');
   assert.equal(site.quizInputMode({type: 'num', answer: 0.6, accept: ['3/5']}), 'text');
   assert.equal(site.quizInputMode({type: 'num', answer: 0.6}), 'decimal');
+  assert.equal(site.quizInputMode({type: 'num', answer: -3}), 'text');
+  assert.equal(site.quizInputMode({type: 'num', answer: 3, accept: ['−3']}), 'text');
   return count;
 }

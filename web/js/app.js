@@ -695,7 +695,13 @@ function hasScalarQuizAnswer(ex) {
 }
 
 function quizInputMode(ex) {
-  return hasScalarQuizAnswer(ex) && quizAnswerKeys(ex).every(key => quizDecimal(key) !== null) ? "decimal" : "text";
+  // Some mobile decimal keyboards omit the minus key. Never require a key
+  // the student cannot type (negative numbers, fractions, ordered pairs).
+  const decimal = hasScalarQuizAnswer(ex) && quizAnswerKeys(ex).every(key => {
+    const number = quizDecimal(key);
+    return number !== null && !number.startsWith('-');
+  });
+  return decimal ? "decimal" : "text";
 }
 
 function foldQuizText(value) {
@@ -922,5 +928,10 @@ function render() {
   }
 }
 
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => {
+  render();
+  // A review link deep in a long solution should lead to the lesson heading,
+  // not to the same scroll offset halfway through its quiz.
+  window.scrollTo(0, 0);
+});
 window.addEventListener("load", render);

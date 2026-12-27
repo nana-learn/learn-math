@@ -8,11 +8,11 @@ class VisualAnimation {
     this.svg = svgElement;
     this.config = config;
     this.steps = config.steps || [];
-    this.currentStep = 0;
+    // A student who never presses play must still see the complete diagram.
+    // play() will reset to the first step before replaying it.
+    this.currentStep = this.steps.length;
     this.isPlaying = false;
     this.timer = null;
-    
-    this.init();
   }
 
   init() {
@@ -34,15 +34,14 @@ class VisualAnimation {
     if (!step) return;
 
     const elements = this.svg.querySelectorAll(step.selector);
-    elements.forEach((el, idx) => {
+    elements.forEach((el) => {
+      // A hidden SVG path has no measurable length. Restore it before drawing;
+      // opacity alone cannot reveal a label hidden with display:none either.
+      if (step.initialState === 'hidden') el.style.display = '';
       if (step.animate === 'fade-in') {
         // Handle text, circles, etc.
         el.style.transition = `opacity ${step.duration || 0.5}s ease`;
         el.style.opacity = '1';
-        if (el.tagName === 'circle') {
-          el.style.stroke = el.getAttribute('stroke') || '#DDDDDD';
-          el.style.display = '';
-        }
       } else if (step.animate === 'draw') {
         let length = 0;
         try {
@@ -162,7 +161,8 @@ const AnimationManager = {
   animations: {},
   
   init() {
-    // SPA re-renders lesson HTML; rebuild bindings each time
+    // SPA re-renders lesson HTML; stop timers attached to the outgoing page.
+    Object.values(this.animations).forEach(animation => animation.stop());
     this.animations = {};
     document.querySelectorAll('.figure-controls').forEach((c) => c.remove());
 
@@ -1783,7 +1783,7 @@ const AnimationManager = {
       // g10-b22: Ba đường conic
       'g10-b22-conic': {
         steps: [
-          { selector: 'ellipse:not([cx])', initialState: 'hidden', animate: 'draw', duration: 0.5 },
+          { selector: 'ellipse', initialState: 'hidden', animate: 'draw', duration: 0.5 },
           { selector: 'path', initialState: 'hidden', animate: 'draw', duration: 0.5 },
           { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
           { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
@@ -2104,6 +2104,13 @@ const AnimationManager = {
     };
     
     if (configs[id]) return configs[id];
+    if (id?.startsWith('g10-')) {
+      return { steps: [
+        { selector: 'line:not([stroke-dasharray]), path', initialState: 'hidden', animate: 'draw', duration: 0.5 },
+        { selector: 'svg > polygon, line[stroke-dasharray]', initialState: 'opacity:0', animate: 'fade-in', duration: 0.4 },
+        { selector: 'circle, rect, text', initialState: 'opacity:0', animate: 'fade-in', duration: 0.4 },
+      ] };
+    }
 
     // Grade 2: topic-specific step order by animation id suffix
     if (id && String(id).startsWith('g2-')) {

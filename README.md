@@ -1,6 +1,6 @@
 # Học Toán
 
-Public static site for learning **Vietnamese math** (GDPT 2018, Kết nối tri thức). Students can choose **Toán 2**, **Toán 6–12**, or **Thi vào 10** (the Hanoi grade-10 entrance exam). Grades 7, 8 and 9 also have school exam catalogs.
+Public static site for learning **Vietnamese math** (GDPT 2018, Kết nối tri thức). Students can choose **Toán 2**, **Toán 6–12**, or **Thi vào 10** (the Hanoi grade-10 entrance exam). Grades 7, 8, 9 and 10 also have school exam catalogs.
 
 **Live:** https://nana-learn.github.io/learn-math/
 
@@ -22,6 +22,7 @@ Routes: `#/` grades · `#/g/thi10` Hanoi grade-10 exam · `#/g/{grade}` course �
 ## Lesson and exam sources
 
 - **Toán 7:** compare each activity with the [GDPT 2018 Grade 7 learning objectives](https://navi.edu.vn/thu-vien/wp-content/uploads/2024/08/chuong-trinh-moi-gdpt-2018-mon-toan-lop-7.pdf) and the lesson topic, not just its number. `g7Try` in `web/js/grade7.js` gives students a separate first-step hint, worked solution and check.
+- **Toán 10:** [GDPT 2018 Grade 10 objectives](https://navi.edu.vn/thu-vien/tai-lieu/chuong-trinh-moi-gdpt-2018-mon-toan-lop-10/) · [semester I papers and marking notes](exam-docs/grade-10/semester-1/). This course is separate from the entrance exam. `web/js/grade10.js` is the single source for the course, with `grade10-practice.js` and `grade10-figures.js` keyed by stable lesson number. All three load before `lessons.js`; `grade10-exam-papers.js` adds the school papers after the course registry exists. The site numbers are not textbook page numbers. Keep IDs 1–30 stable when adding topics.
 - **Thi vào 10:** the [Hà Nội archive](exam-docs/README.md) links the 2024–2026 papers and official marking guides. `web/js/exam-papers.js` supplies original explanations, topic links and ungraded extra practice. Keep the point allocations in `scripts/check-site.mjs` tied to the published guides. The two Mỹ Đình 2 mock exams have reference solutions, not official keys.
 
 ## Adding a grade

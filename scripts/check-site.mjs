@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkQuizGrading } from './check-quiz.mjs';
 import { checkProgress } from './check-progress.mjs';
+import { checkGrade10 } from './check-grade10.mjs';
 import { checkMathAssets, checkMathExamples, createPageMathCheck } from './check-math.mjs';
 
 const web = new URL('../web/', import.meta.url);
@@ -132,6 +133,7 @@ for (const [path, view] of routes) {
     throw new Error(`Checking ${path}`, { cause });
   }
 }
+const schoolParts = checkGrade10(site, web);
 const quizzes = checkQuizGrading(site, courses);
 const papers = checkProgress(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${parts} Hà Nội exam parts and ${formulas} marked formulas (${fonts} local font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${parts} Hà Nội entrance exam parts, ${schoolParts} Grade 10 final exam parts and ${formulas} marked formulas (${fonts} local font files).`);
