@@ -117,3 +117,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút. Cả bốn trang là đề mã 000, không có đáp án hay phân bố điểm. 155.905 byte, SHA-256 `67f1b225b50ecaa3906e0d7fefe755fc4ed5da3cafeca88e0fc3b23a079be512`. Giữ nguyên 26 câu chọn đáp án, hai câu đúng/sai (8 ý) và sáu câu trả lời ngắn. Các lựa chọn của I.12 và I.22 nằm vắt qua hai trang.
 - I.20 có hai phương án đúng: A (10√3 cm) và B (√3 dm). II.1a hỏi điều kiện của riêng P nên không loại x = 0 như khi tính M. III.6 có mô hình giữ chu vi 300 m, thử cạnh nguyên từ 1 đến 149 m; lời giải bằng bình phương áp dụng cho cả độ dài không nguyên.
+
+### #31 · THCS Lý Thường Kiệt, phường Hòa Cường, Đà Nẵng
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-ly-thuong-kiet-da-nang.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-ly-thuong-kiet-da-nang.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-ly-thuong-kiet).
+
+- Đề chính thức năm 2025–2026, 90 phút, không ghi mã. Hai trang ảnh, không có hướng dẫn chấm. 905.041 byte, SHA-256 `c41522e4630765ff2d9af0aeea5522e636da99e94b2144b382762a486ce762ff`. Giữ hai nhóm trắc nghiệm (1,5 điểm mỗi nhóm) và năm bài tự luận (7 điểm).
+- Câu I.6 ghi cung **160°**, chữ số 1 in sát chữ “cung”. II.2b có mô hình hai xe khởi hành lệch giờ, từ 7 đến 12 giờ. II.3b không nhận x = 4 do mẫu ban đầu. II.5a xét riêng trường hợp H trùng O mà đề không loại.

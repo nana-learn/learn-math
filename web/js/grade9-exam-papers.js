@@ -71,6 +71,7 @@
     { slug: "hoang-quoc-viet", school: "THCS Hoàng Quốc Việt", place: "Tân Mỹ, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_QUOC_VIET },
     { slug: "thong-nhat", school: "THCS Thống Nhất", place: "Trấn Biên, Đồng Nai", pages: [1, 2], guide: G9_THONG_NHAT },
     { slug: "dong-giang", school: "TH&THCS Đông Giang", place: "Bắc Đông Quan, Hưng Yên", code: "000", pages: [1, 2, 3, 4], guide: G9_DONG_GIANG },
+    { slug: "ly-thuong-kiet", school: "THCS Lý Thường Kiệt", place: "Hòa Cường, Đà Nẵng", pages: [1, 2], guide: G9_LY_THUONG_KIET },
   ];
 
   // Structured papers retain the printed marks at problem level. Only

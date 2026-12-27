@@ -4,6 +4,36 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkLyThuongKiet(html,site) {
+  const choices=[...html.matchAll(/<strong>([A-D]|Đúng|Sai)\.<\/strong>/g)].map(m=>m[1]);
+  assert.deepEqual(choices,'D A A C B B Sai Sai Đúng Sai Đúng Sai'.split(' '));
+  for (const result of ['160°','20\\sqrt2-33','x = −3 hoặc x = 2','xe tải 50 km/h','xe khách 60 km/h',
+    'P=2/\\sqrt x','x = 3','6 m','10 cm²','Nếu H trùng O','AB\\cdot OK=2R^2']) assert(html.includes(result),result);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  for (let t=0;t<=50;t++) {
+    const {time,readout,svg}=site.g9Journey('lyThuongKiet',t);
+    const [hour,minute]=time.split(':').map(Number);
+    assert.equal(hour*60+minute,420+6*t);
+    const bus=6*t,truck=Math.max(0,5*t-50);
+    assert(readout.includes(`Xe khách đi ${bus} km, xe tải đi ${truck} km.`));
+    assert.equal(readout.includes('Hai xe gặp nhau'),t===50);
+    const x=Number(svg.match(/<circle cx="([\d.]+)"/)[1]);
+    const y=Number(svg.match(/<rect x="([\d.]+)"/)[1])+5;
+    near((y-x)*500/276,500-bus-truck);
+  }
+  const [central,tri,,stairs,,a,b,c]=figurePoints(html);
+  near(dist(central.A,central.B)/dist(central.O,central.A),2*Math.sin(80*Math.PI/180));
+  near(dist(tri.B,tri.C),2*dist(tri.A,tri.C));
+  near(dist(stairs.B,stairs.H)/dist(stairs.B,stairs.A),Math.sin(Math.PI/5));
+  const mid=a.A.map((v,i)=>(v+a.O[i])/2);
+  for (const p of [a.H,a.M]) near(dist(p,mid),dist(a.A,a.O)/2);
+  near(dist(b.K,b.A),dist(b.K,b.C));
+  near(dist(b.K,b.O)**2,dist(b.K,b.A)**2+dist(b.O,b.A)**2);
+  near(dist(c.O,c.M)+dist(c.M,c.K),dist(c.O,c.K));
+  near(dist(c.A,c.B)*dist(c.O,c.K),2*dist(c.O,c.C)**2);
+}
+
 function checkDongGiang(html,site) {
   assert(html.includes('Mã 000') && html.includes('Đề không ghi điểm từng phần.'));
   assert.equal(html.match(/class="exam-group"/g)?.length,4);
@@ -363,6 +393,7 @@ export function checkGrade9(site,web) {
     [28,'hoang-quoc-viet',[2.5,1.5,.5,.5,1,1,3],'1a 1b 1c 2 3 4 5 6 7a 7b 7c',checkHoangQuocViet],
     [29,'thong-nhat',[3,1,2,1,2,1],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 II.1a II.1b II.2a II.2b II.2c II.2d II.3 II.4a II.4b II.5',checkThongNhat],
     [30,'dong-giang',[],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 I.13 I.14 I.15 I.16 I.17 I.18 I.19 I.20 I.21 I.22 I.23 I.24 I.25 I.26 II.1a II.1b II.1c II.1d II.2a II.2b II.2c II.2d III.1 III.2 III.3 III.4 III.5 III.6',checkDongGiang,'-000'],
+    [31,'ly-thuong-kiet',[1.5,1.5,1,1.5,1,1.5,2],'I.1 I.2 I.3 I.4 I.5 I.6 I.7a I.7b I.7c I.8a I.8b I.8c II.1a II.1b II.2a II.2b II.3a II.3b II.4a II.4b II.5a II.5b II.5c',checkLyThuongKiet],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
