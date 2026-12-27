@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { checkQuizGrading } from './check-quiz.mjs';
 import { checkProgress } from './check-progress.mjs';
+import { checkGrade6 } from './check-grade6.mjs';
 import { checkGrade10 } from './check-grade10.mjs';
 import { checkGrade11 } from './check-grade11.mjs';
 import { checkGrade12 } from './check-grade12.mjs';
@@ -135,7 +136,8 @@ for (const [path, view] of routes) {
     throw new Error(`Checking ${path}`, { cause });
   }
 }
+const grade6Parts = checkGrade6(site, web);
 const schoolParts = checkGrade10(site, web) + checkGrade11(site, web) + checkGrade12(site, web);
 const quizzes = checkQuizGrading(site, courses);
 const papers = checkProgress(site, courses);
-console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${parts} Hà Nội entrance exam parts, ${schoolParts} Grade 10–12 final exam parts and ${formulas} marked formulas (${fonts} local font files).`);
+console.log(`Checked ${routes.size} routes across ${courses.length} courses, ${assets.size} local exam assets, ${media.size} video assets, ${youtubeIds.size} VTV7 videos, ${quizzes} quiz questions, ${papers} self-marked papers, ${parts} Hà Nội entrance exam parts, ${grade6Parts} Grade 6 final exam parts, ${schoolParts} Grade 10–12 final exam parts and ${formulas} marked formulas (${fonts} local font files).`);

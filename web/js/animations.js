@@ -196,7 +196,7 @@ const AnimationManager = {
   },
 
   getAnimationConfig(id) {
-    const layered = /^(g11|g12)-/.exec(id);
+    const layered = /^(g6|g11|g12)-b\d+$/.exec(id);
     if (layered) {
       // Reveal the setup, construction and conclusion in mathematical order.
       return { steps: [1, 2, 3].map(n => ({

@@ -242,8 +242,8 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
 .exam-task h4 { margin: 0; }
 .exam-task > .hint > summary, .worked-example > .hint > summary { padding: .4rem 0; }
 .worked-answer > p:last-child { padding-top: .6rem; border-top: 1px solid var(--line); }
-.worked-example ol { padding-left: 1.25rem; }
-.worked-example li + li { margin-top: .45rem; }
+.example ol, .exam-solution ol { padding-left: 1.25rem; }
+.example ol > li + li, .exam-solution ol > li + li { margin-top: .45rem; }
 .study-lab {
   display: grid;
   gap: .45rem;
@@ -255,6 +255,8 @@ a.card:hover { text-decoration: none; border-color: #cbbba4; }
   font-variant-numeric: tabular-nums;
 }
 .study-lab label { font-weight: 650; }
+.study-lab .actions { margin: .25rem 0; gap: .45rem; }
+.study-lab button { min-height: 44px; }
 .study-lab input[type="range"] { width: 100%; margin: 0; min-height: 36px; accent-color: var(--accent); }
 .study-lab output { color: #174e57; }
 .study-lab .ticks { display: flex; justify-content: space-between; font-size: .9rem; }
