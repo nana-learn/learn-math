@@ -17,7 +17,7 @@ Hash routes (`#/…`) are used deliberately so Pages needs no server-side rewrit
 - **Quizzes** save a score only after all questions have been attempted. Checking a partial attempt neither reveals skipped answers nor overwrites a completed score.
 - **Papers without a quiz** have a reversible **Đã làm đề này** checkbox. Opening the paper or its solution does not mark it done. The checkbox saves completion, not a score, separately for each paper or exam code.
 
-On **Đề thi** pages, search for a school, location, year or exam code, with or without Vietnamese accents. Try `phuc dong 902`, `chu van an tphcm`, or `ha noi`. **Chỉ đề chưa làm** excludes marked papers. Search and filter choices survive navigation within a grade, but not a reload; they never change a score or write search terms to storage. **Xóa bộ lọc** restores the full list.
+On **Đề thi** pages, search for a school, location, year or exam code, with or without Vietnamese accents. Try `phuc dong 902`, `chu van an tphcm`, or `thang loi de II`. Printed Roman numerals are exact edition identifiers, not prefixes. **Năm học** appears for catalogs spanning multiple academic years; select it to distinguish 2024–2025 from 2025–2026. **Chỉ đề chưa làm** excludes marked papers. Search and filter choices survive navigation within a grade, but not a reload; they never change a score or write search terms to storage. **Xóa bộ lọc** restores the full list.
 
 Routes: `#/` grades · `#/g/thi10` Hanoi grade-10 exam · `#/g/{grade}` course · `#/g/{grade}/ch/{n}` chapter lessons · `#/g/{grade}/lessons` · `#/g/{grade}/lesson/{id}`.
 

@@ -463,6 +463,11 @@ function paperSearchText(value) {
     .replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+function paperYear(summary) {
+  const match = summary.match(/\b(\d{4})\s*[-–]\s*(\d{4})\b/);
+  return match ? `${match[1]}–${match[2]}` : '';
+}
+
 function paperSearchIndex(title, summary) {
   const text = paperSearchText(`${title} ${summary}`);
   const aliases = [];
@@ -474,22 +479,42 @@ function paperSearchIndex(title, summary) {
   // Page counts, durations and a compact spelling such as T901 must not
   // turn a search for code 1 or 901 into a match for the wrong paper.
   const numbers = new Set([...(title.match(/\d+/g) || []), ...(summary.match(/\b\d{4}\b/g) || [])]);
-  return { searchable: [text, ...aliases].join(' '), numbers };
+  // Read the edition at the end of the title, never the I in “kỳ I”.
+  const roman = title.match(/ · (?:Đề|Mã) ([IVX]+)$/)?.[1].toLowerCase();
+  if (roman) aliases.push('ma');
+  return { searchable: [text, ...aliases].join(' '), numbers, roman, year: paperYear(summary) };
 }
 
-function paperMatches(index, terms) {
-  return terms.every(term => /^\d+$/.test(term) ? index.numbers.has(term) : index.searchable.includes(term));
+function paperMatches(index, terms, year = '') {
+  if (year && year !== index.year) return false;
+  return terms.every((term, i) => {
+    if (/^\d+$/.test(term)) return index.numbers.has(term);
+    // “Đề II” is a code, not a prefix of III. Keep “kỳ I” searchable
+    // and don't interpret arbitrary syllables in school names as codes.
+    const previous = terms[i - 1];
+    const edition = index.roman || previous === 'de' || previous === 'ma';
+    if (edition && previous !== 'ky' && previous !== 'ki' && /^(?:i{1,3}|iv|vi{0,3}|ix|x)$/.test(term)) {
+      return index.roman === term;
+    }
+    return index.searchable.includes(term);
+  });
 }
 
-function paperFilterBlock(total) {
+function paperFilterBlock(items) {
+  const years = [...new Set(items.map(l => paperYear(l.summary)).filter(Boolean))].sort().reverse();
+  const year = years.length > 1 ? `<label class="paper-year">Năm học
+    <select id="paper-year" aria-controls="paper-list"><option value="">Tất cả</option>
+      ${years.map(y => `<option>${y}</option>`).join('')}
+    </select></label>` : '';
   return `<form class="paper-filter" role="search" aria-label="Lọc đề thi" autocomplete="off">
     <label for="paper-query">Tìm theo trường, địa phương hoặc mã đề</label>
     <input id="paper-query" type="search" aria-controls="paper-list" placeholder="Có thể gõ không dấu" spellcheck="false">
     <div class="paper-filter-actions">
+      ${year}
       <label><input id="paper-todo" type="checkbox" aria-controls="paper-list"> Chỉ đề chưa làm</label>
       <button type="button" class="btn ghost">Xóa bộ lọc</button>
     </div>
-    <p role="status" aria-atomic="true">Hiện ${total}/${total} đề.</p>
+    <p role="status" aria-atomic="true">Hiện ${items.length}/${items.length} đề.</p>
   </form>`;
 }
 
@@ -497,6 +522,7 @@ function bindPaperFilter(app, course) {
   const form = app.querySelector('.paper-filter');
   if (!form) return;
   const query = form.querySelector('#paper-query');
+  const year = form.querySelector('#paper-year');
   const todo = form.querySelector('#paper-todo');
   const status = form.querySelector('[role="status"]');
   // Rebuild completion flags after returning from marking or unmarking a paper.
@@ -506,23 +532,26 @@ function bindPaperFilter(app, course) {
   }));
   const saved = paperFilters.get(course.id);
   query.value = saved?.query ?? '';
+  if (year) year.value = saved?.year ?? '';
   todo.checked = saved?.todo ?? false;
   function update() {
     const terms = paperSearchText(query.value).split(' ').filter(Boolean);
+    const selectedYear = year?.value ?? '';
     let shown = 0;
     for (const {row, done, index} of rows) {
-      row.hidden = (todo.checked && done) || !paperMatches(index, terms);
+      row.hidden = (todo.checked && done) || !paperMatches(index, terms, selectedYear);
       if (!row.hidden) shown++;
     }
     status.textContent = shown ? `Hiện ${shown}/${rows.length} đề.`
-      : todo.checked && !terms.length ? 'Em đã làm hết đề trong danh sách.'
+      : todo.checked && !terms.length ? (selectedYear ? `Em đã làm hết đề năm học ${selectedYear}.` : 'Em đã làm hết đề trong danh sách.')
       : 'Không tìm thấy đề phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.';
-    paperFilters.set(course.id, { query: query.value, todo: todo.checked });
+    paperFilters.set(course.id, { query: query.value, year: selectedYear, todo: todo.checked });
   }
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', update);
   form.querySelector('button').addEventListener('click', () => {
     query.value = '';
+    if (year) year.value = '';
     todo.checked = false;
     update();
     query.focus();
@@ -618,7 +647,7 @@ function chapterView(course, chapterId) {
               })
               .join("")
           : rows
-            ? `${exams ? paperFilterBlock(items.length) : ''}<div class="lesson-list"${exams ? ' id="paper-list"' : ''}>${rows}</div>`
+            ? `${exams ? paperFilterBlock(items) : ''}<div class="lesson-list"${exams ? ' id="paper-list"' : ''}>${rows}</div>`
             : `<p class="note">Chương này chưa có bài học.</p>`
       }
     </section>`;
