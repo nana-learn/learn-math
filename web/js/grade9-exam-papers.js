@@ -86,6 +86,7 @@
     { slug: "pham-ngoc-thach", school: "THCS Phạm Ngọc Thạch", place: "Tân Hòa, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_PHAM_NGOC_THACH },
     { slug: "ha-noi-amsterdam", school: "THPT chuyên Hà Nội – Amsterdam", minutes: 120, pages: [1], key: 2, guide: G9_HANOI_AMSTERDAM,
       reference: "Trang 1 là đề của trường. Trang 2–11 của PDF là lời giải tham khảo ghi tên Mai Thành Luân, không phải hướng dẫn chấm chính thức của trường." },
+    { slug: "dong-da", school: "THCS Đống Đa", pages: [1], guide: G9_DONG_DA },
   ];
 
   // Structured papers retain the printed marks at problem level. Only

@@ -4,6 +4,31 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkDongDa(html,site) {
+  for(const s of ['−1 hoặc x = 3/2','(1; 3)','x\\lt-14/5','A = 5','0\\le x\\lt9',
+    '300 triệu ở mức 5%','500 triệu ở mức 6%','28°','I, J, K thẳng hàng','7.200.000 đồng','20 máy']) assert(html.includes(s),s);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const cross=([x,y],[u,v],[p,q])=>(x-u)*(q-v)-(y-v)*(p-u);
+  const dot=([x,y],[u,v],[p,q])=>(x-u)*(p-u)+(y-v)*(q-v);
+  const [tower]=figurePoints(html);
+  near(dist(tower.H,tower.A)/dist(tower.H,tower.B),325/600);
+  for(let i=25;i<=35;i++) {
+    const {O,A,P,M,N,K,I,J,B}=site.g9DongDaPoints(i/20);
+    near(dist(P,A),dist(P,M));near(dist(O,M),dist(O,A));
+    near(cross(B,M,N),0);near(dist(A,P),dist(O,N));
+    near(dist(O,K),dist(K,P));near(dist(I,O),dist(I,P));
+    near(dot(I,K,O),0);near(dot(P,M,O),0);near(cross(O,M,J),0);
+    near(cross(I,J,K),0);
+  }
+  for(let n=1;n<=40;n++) {
+    const {setup,supervision,best}=site.g9Production('tennis',n);
+    assert.equal(best,20);
+    near(setup+supervision,180000*n+320000*9000/(40*n));
+    assert.equal(setup+supervision===7200000,n===20);
+  }
+}
+
 function checkHanoiAmsterdam(html,site) {
   for(const s of ['120 phút','Mai Thành Luân','Trang 2–11','Xem lời giải tham khảo · trang 2',
     'x = 4 hoặc x = −1','1 và −13/5','250.000 đồng','140.000 đồng','A = 5/4','x = 1/9','14,72 m',
@@ -24,7 +49,8 @@ function checkHanoiAmsterdam(html,site) {
     near(cross(M,K,E),0);near(cross(A,K,I),0);near(dist(A,K),dist(K,I));
   }
   for(let n=1;n<=40;n++) {
-    const {setup,supervision}=site.g9Bakery(n);
+    const {setup,supervision,best}=site.g9Production('bakery',n);
+    assert.equal(best,16);
     near(setup,200000*n);near(supervision,2*96000*8000/(30*n));
     assert.equal(setup+supervision===6400000,n===16);
     assert(setup+supervision>=6400000);
@@ -734,6 +760,7 @@ export function checkGrade9(site,web) {
     [41,'do-dang-tuyen',[3,2,1,2.5,1.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7a I.7b I.7c I.8 I.9 I.10 11a 11b 11c 12a 12b 13a 13b 13c 14a 14b',checkDoDangTuyen],
     [42,'pham-ngoc-thach',[1.25,1.75,2,2,1,2],'1a 1b 2a 2b 3a 3b 4a 4b 5 6a 6b',checkPhamNgocThach],
     [43,'ha-noi-amsterdam',[2,1.5,2,4,.5],'1a 1b 2 3a 3b 3c 4.1 4.2a 4.2b 4.2c 4.2d 5',checkHanoiAmsterdam,'',[1],2],
+    [44,'dong-da',[1.5,2.5,2,3.5,.5],'I.1 I.2 I.3 II.1 II.2 II.3 III IV.1 IV.2a IV.2b IV.2c V',checkDongDa],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);

@@ -1,13 +1,6 @@
 // Nationwide #43. The school paper occupies page 1; pp. 2–11 are a signed
 // reference solution, not a school rubric. The proofs below use a new point T
 // for 4.2d and a completed square for 5.
-function g9Bakery(n) {
-  const setup=200000*n,supervision=51200000/n;
-  const money=v=>Math.round(v).toLocaleString('vi-VN');
-  const readout=`${n} máy. Thiết lập ${money(setup)} đồng, giám sát ${money(supervision)} đồng. Tổng ${money(setup+supervision)} đồng. ${n===16?'Đạt mức nhỏ nhất.':`Cao hơn mức nhỏ nhất ${money(setup+supervision-6400000)} đồng.`}`;
-  return {setup,supervision,readout};
-}
-
 function g9AmsterdamMidpoint(u) {
   // Normalize by R. M lies on the tangent at B; T is where EA meets MB.
   // Intersect the actual segments AI and ME to locate K in the drawing.
@@ -33,13 +26,9 @@ document.addEventListener('input',event=>{
   const input=event.target;
   if(!input.matches?.('input[data-g9-ams]')) return;
   const lab=input.closest('.study-lab');
-  if(input.dataset.g9Ams==='machines') {
-    lab.querySelector('output').textContent=g9Bakery(input.valueAsNumber).readout;
-  } else {
-    const {html,readout}=g9AmsterdamMidpoint(input.valueAsNumber);
-    lab.querySelector('.exam-diagram').outerHTML=html;
-    lab.querySelector('output').textContent=readout;
-  }
+  const {html,readout}=g9AmsterdamMidpoint(input.valueAsNumber);
+  lab.querySelector('.exam-diagram').outerHTML=html;
+  lab.querySelector('output').textContent=readout;
 });
 
 const G9_HANOI_AMSTERDAM = (()=>{
@@ -175,9 +164,9 @@ const G9_HANOI_AMSTERDAM = (()=>{
           <p>Vì 256 = 16², ta viết</p>
           \[C(n)=6400+\frac{200(n-16)^2}n.\]
           <p>Số hạng sau không âm và chỉ bằng 0 khi n = 16. Xưởng cần <strong>16 máy</strong>, chi phí tối thiểu <strong>6.400.000 đồng</strong>.</p>
-          <div class="study-lab"><label>Thử số máy từ 1 đến 40<input type="range" min="1" max="40" value="16" data-g9-ams="machines"></label>
-            <output aria-live="polite">${g9Bakery(16).readout}</output><small>Tiền trên thanh trượt làm tròn đến đồng. Công thức bình phương chứng minh kết quả cho mọi số máy nguyên dương.</small></div>
-          <p>Kiểm tra: mỗi máy làm đúng 500 bánh trong 16 giờ 40 phút. Thiết lập 16 máy hết 3,2 triệu, giám sát cũng hết 3,2 triệu. Không nhân tiền giám sát thêm với số máy.</p>`),
+          ${g9ProductionLab('bakery')}
+          <p>Kiểm tra: mỗi máy làm đúng 500 bánh trong 16 giờ 40 phút. Thiết lập 16 máy hết 3,2 triệu, giám sát cũng hết 3,2 triệu. Không nhân tiền giám sát thêm với số máy.</p>
+          <p>Thử lập công thức tương tự cho <a href="#/g/9/lesson/g9-hk1-2025-2026-dong-da">Đống Đa · Bài V</a>: lần này chỉ có một người giám sát, đơn giá và năng suất đều đổi.</p>`),
     ]],
   ];
   const drills=[

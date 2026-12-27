@@ -208,3 +208,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 120 phút, không ghi mã. **Chỉ trang 1** là đề chính thức. Trang 2–11 là lời giải tham khảo ghi tên Mai Thành Luân (đánh số riêng 1/10–10/10), không phải hướng dẫn chấm của trường. Liên kết đối chiếu mở tại `#page=2`. PDF nguồn `?v=1` trùng bản lưu 454.039 byte, SHA-256 `182f696e638d25994b3cb18312e2d4628dade0097491b45bdaeb4cf4f39395a1`.
 - Câu 3c hỏi A nguyên, không bắt x nguyên. Ở 4.2d, lời giải trên web dựng thêm T để dùng đường trung bình và Thalès, không dùng giả thiết riêng của 4.2b. Câu 5 giả sử hai người giám sát chung, tiền công tỉ lệ thời gian làm việc. Dùng bình phương không âm để chứng minh tối ưu với mọi số máy nguyên dương.
+
+### #44 · THCS Đống Đa, Hà Nội
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hk1-toan-9-nam-2025-2026-truong-thcs-dong-da-ha-noi.html) · [PDF lưu trữ](2025-2026/de-cuoi-hk1-toan-9-nam-2025-2026-truong-thcs-dong-da-ha-noi.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-dong-da).
+
+- Đề cuối HKI năm 2025–2026, 90 phút; một trang ảnh, không ghi mã và không kèm đáp án. 355.259 byte, SHA-256 `d22b1280226e7a3dc65104bf15ce86133e132f94a17eda66678dc5aad0aace86`.
+- IV.1 dùng chiều cao 325 m và bóng 600 m đúng theo ảnh đề. IV.2c dùng AP > R để xác định vị trí M, I; dựng ba giao điểm độc lập để kiểm tra tính thẳng hàng. Bài V tính tiền theo giờ thực tế cho một người giám sát chung. So sánh với hai người ở đề Hà Nội – Amsterdam (#43).
