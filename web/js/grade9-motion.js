@@ -1,5 +1,6 @@
 // Ten ticks per hour: the distances stay integral for these example speeds.
 const G9_JOURNEYS={
+  lesson3:{from:'Bến A',to:'Bến B',km:230,coach:50,truck:40,start:6,delay:1,hours:3},
   lyThuongKiet:{from:'Hà Nội',to:'Quảng Bình',km:500,coach:60,truck:50,start:7,delay:1,hours:5},
 };
 

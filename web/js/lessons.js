@@ -272,22 +272,18 @@ const LESSONS = [
         \[\begin{cases} 3x + 4y = 18 \\ x + y = 5 \end{cases}\]
         <p><em>— Không. Nó đúng phương trình tiền, sai phương trình số quả.</em></p>
       </details>
-      <div class="example">
-        <p><strong>Ví dụ làm chậm.</strong> Xét hệ:</p>
-        \[\begin{cases} 2x + y = 7 \\ x + y = 4. \end{cases}\]
-        <p>Cặp \((3;\ 1)\): \(2 \cdot 3 + 1 = 7\) và \(3 + 1 = 4\). Đúng cả hai, nên là nghiệm của hệ.</p>
-        <p>Cặp \((2;\ 3)\): \(2 \cdot 2 + 3 = 7\), đúng phương trình thứ nhất; \(2 + 3 = 5 \neq 4\), sai phương trình thứ hai. Không phải nghiệm của hệ.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Phương trình \(2x + y = 7\). Cặp \((3;\ 1)\): \(6 + 1 = 7\), đúng. Cặp \((1;\ 3)\): \(2 + 3 = 5 \neq 7\), sai. Nghiệm là cả cặp, không phải từng số đứng riêng.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Xét hệ:</p>
-        \[\begin{cases} x + y = 5 \\ 2x + y = 8. \end{cases}\]
-        <p>Cặp \((2;\ 3)\): câu thứ nhất đúng, câu thứ hai \(4 + 3 = 7 \neq 8\). Không phải nghiệm của hệ. Cặp \((3;\ 2)\): \(3 + 2 = 5\) và \(6 + 2 = 8\). Đúng cả hai, mới là nghiệm của hệ.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> \(x + y = 6\) có nghiệm \((1;\ 5)\). Dừng ở đó thì sai. \((2;\ 4)\) và \((0;\ 6)\) cũng đúng. Một phương trình hai ẩn không có một nghiệm duy nhất.</p>
+      <h2>Thử mua đúng 90 nghìn đồng</h2>
+      <p>Giữ nguyên giá quýt 15 nghìn, cam 20 nghìn. Đổi số quýt x, máy tính số cam \(y=(90-15x)/20\) để vừa hết tiền. Tìm hai cách mua được quả nguyên. Cách nào cho đúng 5 quả?</p>
+      ${g9SystemsLab('fruit')}
+      <p>Thanh trượt dừng ở 6 vì 7 quả quýt đã tốn 105 nghìn. Một hình tròn tô chưa đầy biểu diễn phần lẻ của một quả. Đó là nghiệm số thực nhưng không phải cách mua nguyên quả.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Giữ nguyên giá và số tiền. Nếu Mai cần đúng 6 quả, có mua được cả hai loại không?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Tính tiền nếu cả sáu quả đều là quýt. Thay một quả bằng cam làm số tiền tăng hay giảm?</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Điều kiện mới là \(x+y=6\). Trừ ba lần phương trình này khỏi \(3x+4y=18\) được \(y=0\), suy ra \(x=6\).</p>
+          <p>Vậy chỉ mua được 6 quả quýt. Nếu bắt buộc có cả hai loại thì không có cách mua. Thử lại: chỉ một lần đổi quýt lấy cam đã làm tổng tăng từ 90 lên 95 nghìn.</p>
+        </details>
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Một phương trình bậc nhất hai ẩn cho vô số cặp nghiệm thực. Muốn là nghiệm của hệ, một cặp phải thỏa cả hai phương trình.</p></div>
     `,
@@ -382,6 +378,14 @@ const LESSONS = [
         <p>Kiểm tra cả hai phương trình gốc. Thứ nhất: \(2 \cdot 2 - 1 = 3\), đúng. Thứ hai: \(2 + 2 \cdot 1 = 4\), đúng. Vậy nghiệm của hệ là \((2;\ 1)\).</p>
       </div>
       ${g9LessonFigure(2)}
+      <details class="check">
+        <summary>Kiểm tra bằng máy tính cầm tay</summary>
+        <p>Chọn chế độ giải hệ phương trình tuyến tính, chọn hai ẩn. Tên menu tùy máy. Nhập từng hàng theo thứ tự hệ số của x, hệ số của y, vế phải.</p>
+        <table class="dispersion"><tr><th>Dòng</th><th>x</th><th>y</th><th>Vế phải</th></tr>
+          <tr><th>1</th><td>2</td><td>−1</td><td>3</td></tr>
+          <tr><th>2</th><td>1</td><td>2</td><td>4</td></tr></table>
+        <p>Trong \(2x-y=3\), hệ số của y là −1. Nếu một ẩn vắng mặt thì nhập 0, không bỏ qua ô. Đọc x = 2, y = 1 rồi thế lại vào đề. Nếu máy không trả về một cặp số, hãy kiểm tra dữ liệu và khử ẩn để phân biệt vô nghiệm với vô số nghiệm.</p>
+      </details>
       <div class="definition">
         <p><strong>Phương pháp cộng đại số.</strong> Hai câu đều đúng với cùng một cặp, nên cộng từng vế — hoặc trừ từng vế — vẫn được một câu đúng. Nếu hệ số của một ẩn bằng nhau hoặc đối nhau, ẩn đó biến mất, còn một phương trình một ẩn.</p>
         <p>Nếu hệ số chưa bằng nhau và chưa đối nhau, nhân cả một phương trình với một số khác 0 trước. Nhân như vậy không đổi tập nghiệm của phương trình đó, cùng lí do bài trước chia hoá đơn của Mai cho 5. Chọn số nhân sao cho một ẩn có hệ số đối nhau, rồi cộng.</p>
@@ -444,31 +448,33 @@ const LESSONS = [
       </div>
       <div class="memory">
         <p><strong>Chọn cách nào?</strong> Một phương trình dễ rút ẩn, hệ số \(1\) hoặc \(-1\), thì thế cho gọn. Hệ số đã đối nhau hoặc bằng nhau thì cộng hoặc trừ ngay. Chưa sẵn thì nhân một phương trình để làm chúng đối nhau, rồi cộng.</p>
-        <p>Dù cách nào, kết thúc bằng cặp \((x;\ y)\) và một lần thế lại vào cả hai phương trình gốc.</p>
+        <p>Nếu có một nghiệm, hãy viết cả cặp \((x;\ y)\) và thế lại vào hai phương trình gốc. Nếu hai dòng tương đương, mô tả tất cả các cặp thỏa mãn một dòng.</p>
       </div>
       <details class="check">
         <summary>Tự kiểm tra</summary>
         <p>Với \(y = 2x - 3\) rút từ phương trình thứ nhất, vì sao không thế vào chính phương trình thứ nhất? <em>— Sẽ ra một đẳng thức luôn đúng, không tìm được \(x\). Phải thế vào phương trình còn lại.</em></p>
         <p>Cộng xong được \(y = 2\). Đã giải xong hệ chưa? <em>— Chưa. Còn tìm \(x\), viết cặp, và kiểm tra cả hai phương trình gốc.</em></p>
       </details>
-      <div class="example">
-        <p><strong>Ví dụ làm chậm.</strong> Giải \(\begin{cases} x + y = 9 \\ x - y = 1. \end{cases}\)</p>
-        <p>Hệ số của \(y\) đối nhau, cộng từng vế: \(2x = 10\), \(x = 5\). Thế vào câu thứ nhất: \(5 + y = 9\), \(y = 4\). Cặp \((5;\ 4)\).</p>
-        <p>Kiểm tra cả hai câu gốc: \(5 + 4 = 9\) và \(5 - 4 = 1\). Đúng.</p>
+      <h2>Đổi một hệ số, số nghiệm có đổi không?</h2>
+      <p>Đường nét liền giữ nguyên \(x+y=4\). Đường nét đứt biểu diễn \(kx+y=b\). Giữ b = 5 và thử k = 1. Sau đó giữ k = 1, đổi b thành 4. Hãy dự đoán trước mỗi lần kéo.</p>
+      ${g9SystemsLab('lines')}
+      <div class="idea">
+        <p>Trừ dòng đầu khỏi dòng sau, ta được \((k-1)x=b-4\). Đó là lí do chỉ khi k khác 1 ta mới chia được cho k − 1 để tìm đúng một x, rồi lấy y = 4 − x.</p>
+        <p>Khi k = 1, vế trái bằng 0. Nếu b = 4 thì phương trình còn lại là 0 = 0, không thêm điều kiện nào. Nếu b khác 4 thì hai phương trình mâu thuẫn. Không kết luận hai đường trùng nhau chỉ vì trên màn hình trông như có một đường.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> \(\begin{cases} x + y = 7 \\ x - y = 1. \end{cases}\) Cộng từng vế, \(y\) mất: \(2x = 8\), \(x = 4\). Thế vào câu thứ nhất: \(y = 3\). Cặp \((4;\ 3)\). Kiểm tra: \(4 + 3 = 7\), \(4 - 3 = 1\).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> \(\begin{cases} 2x + y = 5 \\ 3x + 2y = 8. \end{cases}\) Hệ số chưa đối nhau. Nhân câu thứ nhất với 2: \(4x + 2y = 10\). Trừ câu thứ hai: \(x = 2\). Thế lại: \(4 + y = 5\), \(y = 1\). Cặp \((2;\ 1)\). Kiểm tra: \(4 + 1 = 5\), \(6 + 2 = 8\).</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Chọn k = 3, b = 5. Tìm giao điểm chính xác, kể cả khi nó không nằm trên một nút lưới.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Hai hệ số của y bằng nhau. Trừ hai dòng trước khi đọc tọa độ từ hình.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Trừ \(x+y=4\) khỏi \(3x+y=5\) được \(2x=1\), nên \(x=1/2\). Suy ra \(y=4-1/2=7/2\).</p>
+          <p>Kiểm tra: 0,5 + 3,5 = 4 và 3 × 0,5 + 3,5 = 5. Nghiệm là (0,5; 3,5). Không làm tròn tọa độ về số nguyên.</p>
+        </details>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Hệ \(y = 2x - 1\) và \(x + y = 5\). Thế \(y\) lại vào chính câu vừa rút được thì ra \(2x - 1 = 2x - 1\), không tìm được \(x\). Phải thế vào câu còn lại: \(x + (2x - 1) = 5\), \(x = 2\), \(y = 3\). Kiểm tra: \(2 + 3 = 5\).</p>
       </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Thế vào phương trình còn lại. Nhân cả hai vế khi làm hệ số đối nhau. Kết thúc bằng cặp \((x;\ y)\) và một lần kiểm tra.</p></div>
-      <div class="idea">
-        <p><strong>Kĩ năng cần luyện.</strong> Thành thạo hai thuật: thế và cộng đại số. Sau khi ra cặp, thế lại cả hai phương trình. Nếu hai đường song song, phép trừ cho \(0 = số \neq 0\): vô nghiệm. Nếu trừ được \(0 = 0\): vô số nghiệm.</p>
-      </div>
+      <div class="memory"><p><strong>Nhìn lại.</strong> Kết quả 0 = 0 chỉ cho biết hệ có vô số nghiệm khi ta đã so sánh hai phương trình bằng biến đổi tương đương. Thế một phương trình vào chính nó cũng cho 0 = 0, nhưng chưa dùng dữ kiện thứ hai.</p></div>
       <div class="example">
         <p><strong>Luyện dạng sách bài tập.</strong> \(\begin{cases} x + 2y = 8 \\ 3x + 6y = 24. \end{cases}\) Nhân câu thứ nhất với 3 rồi trừ câu thứ hai: \(0 = 0\). Hai phương trình cùng một đường. Vô số nghiệm, ví dụ \((8;\ 0)\) và \((0;\ 4)\).</p>
       </div>
@@ -502,9 +508,9 @@ const LESSONS = [
       },
       {
         type: "mc",
-        prompt: String.raw`Đã rút \(y = 2x - 3\) từ phương trình thứ nhất. Phải thế biểu thức này vào đâu?`,
-        choices: ["Vào chính phương trình thứ nhất", "Vào phương trình còn lại", "Vào cả hai, rồi cộng kết quả", "Không cần thế, y đã biết"],
-        correct: 1,
+        prompt: String.raw`Đã rút \(y = 2x - 3\) từ phương trình thứ nhất. Thế vào đâu để dùng được điều kiện thứ hai?`,
+        choices: ["Chỉ vào phương trình thứ nhất", "Không cần thế vì đã biết y", "Vào phương trình còn lại", "Vào chính biểu thức 2x − 3"],
+        correct: 2,
         hint: "Phương trình vừa dùng để rút y không còn tin mới.",
         explain: "Thế lại vào chính phương trình vừa rút sẽ ra một đẳng thức luôn đúng. Điều kiện thứ hai nằm ở phương trình còn lại.",
       },
@@ -575,30 +581,47 @@ const LESSONS = [
         <summary>Tự kiểm tra</summary>
         <p>Vì sao không thay cả hệ bằng \(3x+5y=38\)? Phép cộng chỉ cho một điều kiện cần. Chẳng hạn 1 gà và 7 thỏ cho \(3+5\cdot7=38\) nhưng chỉ có 8 con với 30 chân. Trên tập số thực có vô số nghiệm; nếu đếm con vật thì chỉ có ba cặp (1; 7), (6; 4) và (11; 1), và chỉ (6; 4) thỏa cả hai dòng ban đầu.</p>
       </details>
-      <div class="example">
-        <p><strong>Ví dụ làm chậm.</strong> Hai số có tổng 15 và hiệu 3. Tìm số lớn.</p>
-        <p>Gọi số lớn là \(x\), số nhỏ là \(y\). Điều kiện: \(x > y\), cả hai dương. Hai câu trong đề: \(x + y = 15\) và \(x - y = 3\).</p>
-        <p>Cộng từng vế: \(2x = 18\), \(x = 9\), rồi \(y = 6\). Cả hai dương và \(9 > 6\), nhận. Số lớn là 9. Kiểm tra: tổng 15, hiệu 3.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: hai xe đi ngược chiều</h2>
+        <p>Hai bến A, B cách nhau 230 km. Xe khách rời A lúc 6 giờ. Xe tải rời B lúc 7 giờ. Hai xe đi đều về phía nhau và gặp lúc 9 giờ. Xe khách nhanh hơn xe tải 10 km/h. Tìm vận tốc mỗi xe.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary>
+          <p>Gọi vận tốc xe khách là x, xe tải là y, đơn vị km/h, x > y > 0. Từ giờ gặp trừ đi giờ xuất phát của từng xe. Đổi giờ đi thành quãng đường bằng cách nhân với vận tốc.</p>
+          <table class="dispersion"><tr><th>Xe</th><th>Số giờ đi</th><th>Quãng đường (km)</th></tr>
+            <tr><th>Khách</th><td>9 − 6 = 3</td><td>3x</td></tr><tr><th>Tải</th><td>9 − 7 = 2</td><td>2y</td></tr></table>
+          <p>Hai đoạn đường ghép lại vừa bằng AB. Viết thêm một dòng cho hiệu vận tốc.</p>
+        </details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Gọi x và y là vận tốc xe khách và xe tải (km/h), x > y > 0. Xe khách đi 3 giờ, xe tải đi 2 giờ. Vì hai xe gặp nhau nên</p>
+          \[\begin{cases}3x+2y=230,\\x-y=10.\end{cases}\]
+          <p>Thế x = y + 10 vào dòng đầu: 3(y + 10) + 2y = 230, tức 5y = 200. Vậy xe tải đi 40 km/h, xe khách đi 50 km/h.</p>
+          <p>Kiểm tra: 3 × 50 + 2 × 40 = 230 km, hiệu vận tốc 50 − 40 = 10 km/h. Nếu nhân cả hai vận tốc với 3 thì đã tính thừa một giờ xe tải chưa chạy.</p>
+          ${g9JourneyLab('lesson3')}
+          <p>Kéo đến 7 giờ. Xe khách đã đi 50 km, xe tải mới bắt đầu. Còn 180 km, mỗi giờ giảm 90 km, đúng 2 giờ nữa thì gặp nhau.</p>
+        </details>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Hai số có tổng 12, hiệu 4. Gọi số lớn \(x\), số nhỏ \(y\), điều kiện \(x > y > 0\). \(x + y = 12\), \(x - y = 4\). Cộng: \(2x = 16\), \(x = 8\), \(y = 4\). Đúng điều kiện. Kiểm tra: tổng 12, hiệu 4.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: trộn hai lượng nước đường</h2>
+        <p>Cần pha 400 g nước đường 16% từ hai loại 10% và 25% theo khối lượng. Không làm hao hụt, cần bao nhiêu gam mỗi loại?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Một dòng tính tổng khối lượng nước đường, dòng còn lại chỉ tính số gam đường. Ví dụ trong 100 g loại thứ nhất có 10 g đường.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Gọi x, y lần lượt là số gam nước đường loại 10%, 25%, đều dương. Hỗn hợp cần 0,16 × 400 = 64 g đường.</p>
+          \[\begin{cases}x+y=400,\\0{,}1x+0{,}25y=64.\end{cases}\]
+          <p>Trừ 0,1 lần dòng đầu khỏi dòng sau: 0,15y = 64 − 40 = 24. Suy ra y = 160 và x = 240. Kiểm tra: 240 g loại 10% và 160 g loại 25% cho 24 + 40 = 64 g đường, đúng 16%.</p>
+        </details>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Chuồng có 12 con gà và thỏ, 34 chân. Gà 2 chân, thỏ 4 chân. Gọi \(x\) là số gà, \(y\) là số thỏ, nguyên không âm. \(x + y = 12\), \(2x + 4y = 34\). Thế \(y = 12 - x\): \(2x + 4(12 - x) = 34\), \(48 - 2x = 34\), \(x = 7\), \(y = 5\). Chân: \(14 + 20 = 34\). Nhận.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: đếm nguyên tử</h2>
+        <p>Trong sơ đồ \(2\mathrm{H}_2+x\mathrm{O}_2\to y\mathrm{H}_2\mathrm{O}\), tìm các hệ số nguyên dương x, y để số nguyên tử từng nguyên tố ở hai vế bằng nhau.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Chỉ số nhỏ 2 trong H₂O chỉ nhân số nguyên tử H. Hệ số y trước H₂O nhân cả số H lẫn số O. Đếm riêng từng nguyên tố.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Đếm H: bên trái có 2 × 2 = 4, bên phải có 2y. Đếm O: bên trái có 2x, bên phải có y. Vậy 2y = 4 và 2x = y.</p>
+          <p>Suy ra y = 2 rồi x = 1. Kiểm tra: mỗi vế có 4 nguyên tử H và 2 nguyên tử O. Khi viết lại sơ đồ có thể bỏ hệ số 1 trước O₂.</p>
+        </details>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> Tìm hai số tự nhiên, tổng 10, hiệu 12. Hệ cho \(x = 11\), \(y = -1\). Đó là nghiệm của hệ, nhưng \(-1\) không phải số tự nhiên. Bài toán vô nghiệm trong điều kiện đã đặt. Không sửa thành 1.</p>
-      </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Hai câu trong đề, hai phương trình. Ghi điều kiện lúc gọi ẩn. Nghiệm của hệ chưa chắc là đáp số.</p></div>
-      <div class="idea">
-        <p><strong>Kĩ năng cần luyện.</strong> Gọi ẩn, ghi điều kiện (dương, nguyên, nhỏ hơn tổng). Một câu chuyện — một phương trình. Hai câu chuyện — hai phương trình. Sau khi giải, loại nghiệm âm hoặc không nguyên nếu đề đòi vậy.</p>
-      </div>
-      <div class="example">
-        <p><strong>Luyện dạng sách bài tập.</strong> Trộn 40 ml nước cam. Có chai 10% đường và chai 25% đường, muốn ra 16%. Gọi \(x\) ml chai 10%, \(y\) ml chai 25%, \(x>0\), \(y>0\). \(x+y=40\), \(0{,}1x+0{,}25y=0{,}16\cdot 40\). Giải được \(x=24\), \(y=16\). Kiểm tra đường: \(2{,}4+4=6{,}4\) ml trên 40 ml, đúng 16%.</p>
-      </div>
-<div class="examq">
-        <p><strong>Trong đề vào 10 Hà Nội, câu III.2.</strong> Năm 2026: mua 25 bông hoa hồng và cúc hết 180 nghìn đồng. Hồng 8 nghìn một bông, cúc 6 nghìn. Hỏi mỗi loại bao nhiêu. Hai câu trong đề là hai phương trình. Gọi \(x, y\), ghi điều kiện nguyên dương, giải, rồi kiểm tra.</p>
-        <p>Năm 2025 cùng dạng: ba lô và máy tính niêm yết tổng 885 nghìn đồng, giảm 20% và 25%, trả 682 nghìn đồng. Vẫn là một hệ hai ẩn, không phải một phương trình.</p>
+      <div class="examq">
+        <p><strong>Tự lập hệ cho câu III.2 của đề vào 10 Hà Nội.</strong> Chọn đơn vị nghìn đồng. Hãy viết hệ trước khi mở lời giải.</p>
+        <p><a href="#/g/thi10/lesson/tv10-hn2026">Hà Nội 2026 · Hoa hồng và hoa cúc</a>: một dòng đếm 25 bông, một dòng tính 180 nghìn đồng.</p>
+        <p><a href="#/g/thi10/lesson/tv10-hn2025">Hà Nội 2025 · Ba lô và máy tính</a>: một dòng cộng giá niêm yết, một dòng cộng giá sau khi giảm. Giảm 20% nghĩa là trả 80%.</p>
       </div>
     `,
     exercises: [
@@ -634,13 +657,22 @@ const LESSONS = [
       {
         type: "mc",
         prompt: String.raw`Số lớn \(y\) chia cho số nhỏ \(x\) được thương 2 và dư 5. Phương trình đúng là:`,
-        choices: [String.raw`\(y = 2x - 5\)`, String.raw`\(y = 2x + 5\)`, String.raw`\(x = 2y + 5\)`, String.raw`\(y = 5x + 2\)`],
-        correct: 1,
+        choices: [String.raw`\(y = 2x - 5\)`, String.raw`\(y = 5x + 2\)`, String.raw`\(x = 2y + 5\)`, String.raw`\(y = 2x + 5\)`],
+        correct: 3,
         hint: "Bị chia = chia × thương + dư. Số lớn là số bị chia.",
         explain: String.raw`Số lớn là số bị chia: \(y = x \cdot 2 + 5\). Dư được cộng, không bị trừ. Còn phải nhớ điều kiện \(x > 5\).`,
       },
-      { type: "num", prompt: "Tổng hai số 20, hiệu 6. Số lớn bằng bao nhiêu?", answer: 13, hint: "Cộng hai phương trình.", explain: "2x = 26, x = 13, y = 7." },
-      { type: "mc", prompt: "Giải ra x = −2 cho số học sinh. Việc đúng là", choices: ["Nhận −2","Loại vì điều kiện x > 0","Đổi thành 2","Bỏ điều kiện"], correct: 1, hint: "Đối chiếu điều kiện đã ghi.", explain: "Số học sinh không âm." },
+      {
+        type: "num", prompt: "Hai xe cách nhau 280 km, đi đều về phía nhau. Xe thứ nhất đi từ 7 giờ, xe thứ hai từ 8 giờ, gặp nhau lúc 10 giờ. Xe thứ nhất nhanh hơn 10 km/h. Vận tốc xe thứ hai là bao nhiêu km/h?",
+        answer: 50, hint: "Nếu xe thứ hai đi y km/h thì xe thứ nhất đi y + 10 km/h. Mỗi xe đi mấy giờ?",
+        explain: "Hai xe đi 3 giờ và 2 giờ nên 3(y + 10) + 2y = 280. Từ 5y = 250 được y = 50. Thử: 3 × 60 + 2 × 50 = 280 km.",
+      },
+      {
+        type: "mc", prompt: "Có x gam nước đường 10% và y gam nước đường 20%. Trộn thành 300 g loại 14%. Phương trình nào tính riêng lượng đường theo gam?",
+        choices: ["0,1x + 0,2y = 42", "x + y = 300", "0,1x + 0,2y = 14", "0,2x + 0,1y = 42"], correct: 0,
+        hint: "Tính 14% của 300. Ghép mỗi hệ số với đúng loại nước đường.",
+        explain: "Hỗn hợp có 0,14 × 300 = 42 g đường. Hai loại góp 0,1x và 0,2y gam. Dòng x + y = 300 cũng đúng, nhưng tính cả nước lẫn đường.",
+      },
     ],
   },
 

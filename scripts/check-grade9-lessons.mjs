@@ -1,10 +1,64 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 
+function checkSystems(site,course) {
+  const lesson=n=>course.lessons.find(o=>o.id===`c1-b${n}`);
+  for(const [i,lab] of ['data-systems="fruit"','data-systems="lines"','data-journey="lesson3"'].entries()) {
+    const {body}=lesson(i+1);
+    assert(body.includes(lab) && body.includes('<output aria-live="polite">'),lab);
+    assert.doesNotMatch(body,/<details\b[^>]*\bopen\b/);
+    const tasks=[...body.matchAll(/<div class="example worked-example">[\s\S]*?<details class="hint">[\s\S]*?<\/details>\s*<details class="check">/g)];
+    assert.equal(tasks.length,i===2?3:1,lab);
+  }
+  const whole=[];
+  for(let x=0;x<=6;x++) {
+    const f=site.g9Fruit(x);
+    assert.equal(15*x+20*f.y,90);
+    if(f.whole) whole.push(x);
+    assert.equal(f.fits,x===2);
+    assert.equal(f.svg.includes('<path'),!f.whole);
+  }
+  assert.deepEqual(whole,[2,6]);
+  for(let k=-1;k<=3;k++) for(let b=2;b<=6;b++) {
+    const {solution,count,svg}=site.g9Lines(k,b);
+    const expected=k===1?(b===4?Infinity:0):1;
+    assert.equal(count,expected);
+    const marker=svg.match(/<circle cx="([\d.]+)" cy="([\d.]+)"/);
+    assert.equal(Boolean(marker),expected===1);
+    if(marker) {
+      const x=(marker[1]-160)/34,y=(266-marker[2])/34;
+      assert(solution[0]===x && solution[1]===y);
+      assert.equal(x+y,4);assert.equal(k*x+y,b);
+    } else assert.equal(solution,null);
+    const lines=[...svg.matchAll(/<path d="M([\d.]+),([\d.]+)L([\d.]+),([\d.]+)"/g)];
+    assert.equal(lines.length,2);
+    lines.forEach(([,u,v,s,t],i)=>{
+      for(const [X,Y] of [[+u,+v],[+s,+t]]) {
+        assert(X>=41&&X<=279&&Y>=11&&Y<=283);
+        assert(Math.abs((i?k:1)*(X-160)/34+(266-Y)/34-(i?b:4))<1e-8);
+      }
+    });
+  }
+  for(let tick=0;tick<=30;tick++) {
+    const {readout,time}=site.g9Journey('lesson3',tick);
+    assert(readout.includes(`Xe khách đi ${5*tick} km, xe tải đi ${Math.max(0,4*tick-40)} km.`));
+    assert.equal(readout.includes('Hai xe gặp nhau'),time==='9:00');
+  }
+  const trip=lesson(3);
+  assert.equal(site.checkQuizAnswer(trip.exercises[5],'50'),true);
+  assert.equal(site.checkQuizAnswer(trip.exercises[5],'60'),false);
+  const entrance=site.courseById('thi10');
+  for(const id of ['tv10-hn2025','tv10-hn2026']) {
+    assert(trip.body.includes(`href="#/g/thi10/lesson/${id}"`));
+    assert(site.lessonView(entrance,id).includes('III.2'));
+  }
+}
+
 // A dangling <figure> used to wrap the rest of lesson 1 in sixteen extra
 // canvases. Count within each route, not across the concatenated source file.
 export function checkGrade9Lessons(site) {
   const course=site.courseById('9');
+  checkSystems(site,course);
   const manager=vm.runInContext('AnimationManager',site);
   const pictures=new Map();
   for (let n=1;n<=32;n++) {
