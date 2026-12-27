@@ -100,7 +100,8 @@
     };
   }
   for (const [i, paper] of papers.entries()) {
-    const { slug, school, place, code, edition = code ? `Mã ${code}` : "", year = "2025-2026", minutes = 90, pages, key } = paper;
+    // The original Hà Nội collection predates the nationwide place field.
+    const { slug, school, place = 'Hà Nội', code, edition = code ? `Mã ${code}` : "", year = "2025-2026", minutes = 90, pages, key } = paper;
     const prefix = `de/hk1-toan9-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
     const id = `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`;

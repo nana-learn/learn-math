@@ -51,7 +51,7 @@
       id,
       num: `Đ${i + 1}`, chapter,
       title: `Đề cuối kỳ I – ${school}${code ? " · Mã " + code : ""}`,
-      summary: `2025–2026 · 90 phút · ${pages.length} trang đề${walkthrough ? " · Có lời giải từng bước" : ""}`,
+      summary: `Hà Nội · 2025–2026 · 90 phút · ${pages.length} trang đề${walkthrough ? " · Có lời giải từng bước" : ""}`,
       paperNote: "Toán 7 · Năm học 2025–2026 · 90 phút. Bấm vào ảnh để xem lớn.",
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],

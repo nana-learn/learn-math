@@ -425,9 +425,12 @@ function lessonLink(course, lesson, progress) {
   const kid = course.id === "2" || course.level === "Tiểu học";
   const heading = kid ? lesson.summary || lesson.title : lesson.title;
   const sub = kid ? lesson.title : lesson.summary;
+  const label = lesson.chapter === course.examChapterId
+    ? `Đề ${String(lesson.num).replace(/^Đ/, '')}`
+    : lesson.activityLabel || `Bài ${lesson.num}`;
   return `
     <a class="lesson-row" href="#/g/${course.id}/lesson/${lesson.id}">
-      <div class="meta"><span>${escapeHtml(lesson.activityLabel || `Bài ${lesson.num}`)}</span>${lessonMark(lesson, progress, kid)}</div>
+      <div class="meta"><span>${escapeHtml(label)}</span>${lessonMark(lesson, progress, kid)}</div>
       <strong>${escapeHtml(heading)}</strong>
       ${kid ? "" : `<p>${escapeHtml(sub)}</p>`}
     </a>`;
@@ -451,6 +454,82 @@ function lessonsView(course) {
   return `<p class="back"><a href="#/g/${course.id}">← ${escapeHtml(course.title)}</a></p>${blocks || `<p class="note">${escapeHtml(course.blurb)}</p>`}`;
 }
 
+// Keep the last filter per grade across hash navigation, never in the saved
+// progress record or URL. The search field is populated through .value only.
+const paperFilters = new Map();
+
+function paperSearchText(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function paperSearchIndex(title, summary) {
+  const text = paperSearchText(`${title} ${summary}`);
+  const aliases = [];
+  if (text.includes('ho chi minh')) aliases.push('tphcm', 'hcm');
+  if (text.includes('ha noi')) aliases.push('hn');
+  // Accept T9-01 as T901 too, but do not match a search for 01 to 901.
+  const code = title.split(' · Mã ')[1];
+  if (code) aliases.push(paperSearchText(code).replaceAll(' ', ''));
+  // Page counts, durations and a compact spelling such as T901 must not
+  // turn a search for code 1 or 901 into a match for the wrong paper.
+  const numbers = new Set([...(title.match(/\d+/g) || []), ...(summary.match(/\b\d{4}\b/g) || [])]);
+  return { searchable: [text, ...aliases].join(' '), numbers };
+}
+
+function paperMatches(index, terms) {
+  return terms.every(term => /^\d+$/.test(term) ? index.numbers.has(term) : index.searchable.includes(term));
+}
+
+function paperFilterBlock(total) {
+  return `<form class="paper-filter" role="search" aria-label="Lọc đề thi" autocomplete="off">
+    <label for="paper-query">Tìm theo trường, địa phương hoặc mã đề</label>
+    <input id="paper-query" type="search" aria-controls="paper-list" placeholder="Có thể gõ không dấu" spellcheck="false">
+    <div class="paper-filter-actions">
+      <label><input id="paper-todo" type="checkbox" aria-controls="paper-list"> Chỉ đề chưa làm</label>
+      <button type="button" class="btn ghost">Xóa bộ lọc</button>
+    </div>
+    <p role="status" aria-atomic="true">Hiện ${total}/${total} đề.</p>
+  </form>`;
+}
+
+function bindPaperFilter(app, course) {
+  const form = app.querySelector('.paper-filter');
+  if (!form) return;
+  const query = form.querySelector('#paper-query');
+  const todo = form.querySelector('#paper-todo');
+  const status = form.querySelector('[role="status"]');
+  // Rebuild completion flags after returning from marking or unmarking a paper.
+  const rows = [...app.querySelectorAll('#paper-list .lesson-row')].map(row => ({
+    row, done: !!row.querySelector('.done'),
+    index: paperSearchIndex(row.querySelector('strong').textContent, row.querySelector('p').textContent),
+  }));
+  const saved = paperFilters.get(course.id);
+  query.value = saved?.query ?? '';
+  todo.checked = saved?.todo ?? false;
+  function update() {
+    const terms = paperSearchText(query.value).split(' ').filter(Boolean);
+    let shown = 0;
+    for (const {row, done, index} of rows) {
+      row.hidden = (todo.checked && done) || !paperMatches(index, terms);
+      if (!row.hidden) shown++;
+    }
+    status.textContent = shown ? `Hiện ${shown}/${rows.length} đề.`
+      : todo.checked && !terms.length ? 'Em đã làm hết đề trong danh sách.'
+      : 'Không tìm thấy đề phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.';
+    paperFilters.set(course.id, { query: query.value, todo: todo.checked });
+  }
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', update);
+  form.querySelector('button').addEventListener('click', () => {
+    query.value = '';
+    todo.checked = false;
+    update();
+    query.focus();
+  });
+  update();
+}
+
 function chapterView(course, chapterId) {
   const ch = course.chapters.find((c) => String(c.id) === String(chapterId));
   if (!ch) {
@@ -459,6 +538,7 @@ function chapterView(course, chapterId) {
   const items = course.lessons.filter((l) => String(l.chapter) === String(ch.id));
   const progress = progressFor(course.id);
   const rows = items.map((l) => lessonLink(course, l, progress)).join("");
+  const exams = ch.id === course.examChapterId;
   const kid = course.id === "2" || course.level === "Tiểu học";
   const next = kid && items.length ? items.find(l => !lessonDone(l, progress)) || items[0] : null;
   return `
@@ -538,7 +618,7 @@ function chapterView(course, chapterId) {
               })
               .join("")
           : rows
-            ? `<div class="lesson-list">${rows}</div>`
+            ? `${exams ? paperFilterBlock(items.length) : ''}<div class="lesson-list"${exams ? ' id="paper-list"' : ''}>${rows}</div>`
             : `<p class="note">Chương này chưa có bài học.</p>`
       }
     </section>`;
@@ -645,7 +725,7 @@ function lessonView(course, id) {
       ? `<a href="#/g/${course.id}/ch/${course.examChapterId}">← Danh sách đề thi</a>`
       : `<a href="#/g/${course.id}/lessons">${kid ? "← Các bài học" : "← Tất cả bài học"}</a>`}</p>
     <article class="article${kid ? " grade-2" : ""}">
-      <span class="stamp">${escapeHtml(kid ? "Toán lớp 2" : course.title)} · ${lesson.chapter === 0 ? 'Mở rộng' : `${kid ? 'Chủ đề' : 'Chương'} ${lesson.chapter}`}</span>
+      <span class="stamp">${escapeHtml(kid ? 'Toán lớp 2' : course.title)} · ${escapeHtml(!ch ? 'Mở rộng' : kid ? `Chủ đề ${ch.id}` : chapterStamp(ch))}</span>
       <h1>${escapeHtml(lesson.title)}</h1>
       <p class="lede">${escapeHtml(ch ? ch.title : "")}</p>
       ${paperView(lesson)}
@@ -839,6 +919,7 @@ function render() {
   }
 
   setChrome(course);
+  if (chapterMatch && course) bindPaperFilter(app, course);
   typeset(app);
 
   if (typeof AnimationManager !== "undefined" && AnimationManager.init) {
