@@ -4,6 +4,23 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkNguyenHuuTho(html) {
+  for (const result of ['x=5/2','x\\ge1','\\boxed{3}','209{,}67','9 thí sinh dùng 1 tờ','12 thí sinh dùng 2 tờ',
+    '193,5 cm²','8,04 m','\\frac{2R^2}{5}']) assert(html.includes(result),result);
+  const figures=figurePoints(html);
+  assert.equal(figures.length,5);
+  const {A,B,C,O,S,I,P}=figures[2];
+  const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const r=dist(A,O);
+  for (const point of [A,C,I,S]) near(dist(point,P),r);
+  near(dist(S,A),2*r);
+  near(dist(S,B)*dist(S,C),dist(S,A)**2);
+  near(dist(S,I)/dist(S,O),4/5);
+  const area=Math.abs((I[0]-S[0])*(C[1]-S[1])-(C[0]-S[0])*(I[1]-S[1]))/2;
+  near(area,2*r*r/5);
+}
+
 function checkMinhKhai(html) {
   const key=[...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join('');
   assert.equal(key,'DDAABBAACDBB');
@@ -160,6 +177,7 @@ export function checkGrade9(site,web) {
     [19,'dang-tran-con',[2,1.75,1,.75,1,.5,3],'1a 1b 2a 2b 3 4 5a 5b 6 7a 7b 7c',checkDangTranCon],
     [20,'tran-quang-khai',[2,1,2,1,.5,1,2.5],'1a 1b 2 3a 3b 4 5a 5b 6a 6b 7a 7b 7c',checkTranQuangKhai,'-t9-01'],
     [21,'minh-khai',[3,1.5,1.5,1,2.5,.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13.1 13.2a 13.2b 14.1 14.2 15 16.1 16.2 16.3 17',checkMinhKhai,'-chan'],
+    [22,'nguyen-huu-tho',[2,2,1,1,1,3],'1a 1b 2a 2b 3 4 5 6a 6b 6c',checkNguyenHuuTho],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`),`Wrong nationwide source #${ordinal}`);

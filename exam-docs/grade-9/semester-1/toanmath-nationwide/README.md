@@ -54,3 +54,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Khảo sát học kỳ I ngày 29/12/2025, 90 phút. PDF có đề chẵn, không có đề lẻ hay đáp án. Trang 1: câu 1–10. Trang 2: câu 11–17. 831.126 byte, SHA-256 `c060a22d58d2f9752a3f0983e9d75e80f0e3836db08a63e210b10a1f8955cec7`.
 - 12 câu trắc nghiệm có tổng điểm 3; 5 câu tự luận có tổng điểm 7. Không chia nhỏ điểm ngoài dữ kiện trong ảnh. Câu 3 hiểu a/b ở dạng tối giản, mẫu dương; câu 11, góc 55° tính từ phương thẳng đứng của nhà, không phải phương ngang.
+
+### #22 · THCS Nguyễn Hữu Thọ, phường Tân Hưng, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2026/01/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-nguyen-huu-tho-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-nguyen-huu-tho-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-nguyen-huu-tho).
+
+- Năm 2025–2026, 90 phút, không có mã hoặc hướng dẫn chấm trong PDF. Trang 1: Bài 1–4; trang 2: Bài 5–6. 647.233 byte; SHA-256 `d0be8097d4065ba2fec728b1a5157bd272555a935f5f1b633d8fcf31437c7f99`.
+- 2b dùng x = 1990 theo khoảng năm in trong đề. Bài 3 hiểu đúng ba thí sinh làm ba tờ mỗi người. Bài 4 bám hình tô: các trung điểm là đầu mút cung, tâm các cung ở bốn đỉnh hình vuông. Bài 6 dùng C là giao điểm thứ hai của SB với đường tròn, khác B.
