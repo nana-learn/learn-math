@@ -159,3 +159,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút, sáu câu tự luận. Hai trang ảnh, không ghi mã, không kèm đáp án. 667.165 byte, SHA-256 `a002262bff8ed27c11a715cf1207e21b8f8924186c0aa8343ddc60fc40b8a6ac`. Câu 5b và lưu ý làm tròn cho cả câu 5 ở đầu trang 2.
 - Câu 3 lấy mốc sau 15 km đầu đi cùng vận tốc. Câu 4 tính VAT cả phí hội viên. Câu 5 ghép quạt lớn 270° với tam giác ODC, không cộng trùng quạt nhỏ. Câu 6c dùng trực tâm của tam giác AEK, với hình phụ bỏ đường tròn để thấy hai đường cao.
+
+### #37 · THCS Đặng Tấn Tài, phường Phước Long, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-dang-tan-tai-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-dang-tan-tai-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-dang-tan-tai).
+
+- Đề chính thức năm 2025–2026, 90 phút, sáu bài tự luận. Một trang ảnh, không ghi mã, không kèm hướng dẫn chấm. 421.050 byte, SHA-256 `9d4841a594683f119ff314fc5fcdfe36874c43540cdb09d00ca1f9fedddbf492`.
+- Bài 4 lấy căn của toàn bộ tích d × g theo bản in, giữ g = 9,8 m/s². Thanh trượt minh họa mô hình gần đúng với độ sâu từ 100 đến 5 000 m. Bài 5b giữ nguyên 10π/3 cm ở ý a để được 62,83 cm², không dùng số đã làm tròn 10,47. Bài 6c trừ quạt 120° từ tổng diện tích hai tam giác vuông.

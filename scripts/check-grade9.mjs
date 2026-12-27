@@ -4,6 +4,32 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkDangTanTai(html,site) {
+  for(const result of ['36\\sqrt5','5+\\sqrt3','2/(\\sqrt a-2)','x\\le17/5','9A có 33','9B có 35',
+    '192,72 m/s','4 938,78 m','10,47 cm','62,83 cm²','SA^2=SC\\cdot SD','\\sqrt3-\\frac{\\pi}3']) assert(html.includes(result),result);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  for(let d=100;d<=5000;d+=10) {
+    const {svg,readout,speed}=site.g9WaveSpeed(d);
+    near(speed**2,9.8*d);
+    assert(readout.includes(`${speed.toFixed(2).replace('.',',')} m/s`));
+    const widths=[...svg.matchAll(/<rect [^>]*width="([\d.]+)"/g)].map(m=>Number(m[1]));
+    near((widths[3]/widths[1])**2,d/1000);
+    assert(widths[3]<widths[2]);
+  }
+  const triangles=figurePoints(html).filter(p=>p.S);
+  assert.equal(triangles.length,3);
+  const [a,b,c]=triangles;
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  near(dist(a.A,a.H),dist(a.B,a.H));
+  near(dist(b.S,b.D)+dist(b.C,b.D),dist(b.S,b.C));
+  near(dist(b.S,b.A)**2,dist(b.S,b.C)*dist(b.S,b.D));
+  const R=dist(c.O,c.A);
+  near(dist(c.S,c.A),R*Math.sqrt(3));
+  near(dist(c.B,c.A),R*Math.sqrt(3));
+  assert.equal((20*Math.PI).toFixed(2),'62.83');
+  assert.equal((6*Number((10*Math.PI/3).toFixed(2))).toFixed(2),'62.82');
+}
+
 function checkThucHanhSaiGon(html,site) {
   for(const s of ['x > −2','(4; 3)','-5\\sqrt5','−7','48 km/h','308.000 + 22.000x',
     '16 buổi zumba','84,8 cm²','184,8 cm²','góc BDH bằng góc ADC','trực tâm','OK vuông góc AE']) assert(html.includes(s),s);
@@ -544,6 +570,7 @@ export function checkGrade9(site,web) {
     [34,'vinh-yen',[3,1.5,1.5,.75,.75,2,.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13a 13b 13c 14a 14b 15.1a 15.1b 15.2 16a 16b 16c 17',checkVinhYen,'-868'],
     [35,'lam-son',[2,2,1,1,1,1,2],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 B.1a B.1b B.1c B.2a B.2b B.3a B.3b B.4 B.5a B.5b B.6a B.6b B.6c',checkLamSon],
     [36,'thuc-hanh-sai-gon',[2,2.5,1,1,1,2.5],'1a 1b 2a 2b 3 4a 4b 5a 5b 6a 6b 6c',checkThucHanhSaiGon],
+    [37,'dang-tan-tai',[3,1,1,1,1,3],'1a 1b 1c 1d 2a 2b 3 4a 4b 5a 5b 6a 6b 6c',checkDangTanTai],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);

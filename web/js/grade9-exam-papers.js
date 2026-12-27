@@ -78,6 +78,7 @@
     { slug: "vinh-yen", school: "THCS Vĩnh Yên", place: "Vĩnh Phúc, Phú Thọ", code: "868", pages: [1, 2, 3], guide: G9_VINH_YEN },
     { slug: "lam-son", school: "THCS Lam Sơn", place: "Bình Phú, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_LAM_SON },
     { slug: "thuc-hanh-sai-gon", school: "Trung học Thực hành Sài Gòn", place: "TP. Hồ Chí Minh", pages: [1, 2], guide: G9_THUC_HANH_SAI_GON },
+    { slug: "dang-tan-tai", school: "THCS Đặng Tấn Tài", place: "Phước Long, TP. Hồ Chí Minh", pages: [1], guide: G9_DANG_TAN_TAI },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
