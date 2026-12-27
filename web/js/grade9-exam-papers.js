@@ -70,6 +70,7 @@
       reference: "Trang 2–10 của PDF là lời giải tham khảo ghi tên Mai Thành Luân, không phải hướng dẫn chấm chính thức của trường." },
     { slug: "hoang-quoc-viet", school: "THCS Hoàng Quốc Việt", place: "Tân Mỹ, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_QUOC_VIET },
     { slug: "thong-nhat", school: "THCS Thống Nhất", place: "Trấn Biên, Đồng Nai", pages: [1, 2], guide: G9_THONG_NHAT },
+    { slug: "dong-giang", school: "TH&THCS Đông Giang", place: "Bắc Đông Quan, Hưng Yên", code: "000", pages: [1, 2, 3, 4], guide: G9_DONG_GIANG },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -92,14 +93,17 @@
             <p><a href="${href}">Ôn bài ${lesson}: ${target.title}</a></p>
           </details></section>`;
       }).join('');
-      return `<section class="exam-group" data-total="${points}"><h3>${heading ?? `${questionWord} ${number}`} · ${String(points).replace('.',',')} điểm</h3>${tasks}</section>`;
+      // null means that the paper does not print a score for this group.
+      const total = points === null ? '' : ` data-total="${points}"`;
+      const mark = points === null ? '' : ` · ${String(points).replace('.',',')} điểm`;
+      return `<section class="exam-group"${total}><h3>${heading ?? `${questionWord} ${number}`}${mark}</h3>${tasks}</section>`;
     }).join('');
     const practice = drills.map(([prompt,answer],i)=>`<li>${prompt}
       <details class="check exam-drill"><summary>Đối chiếu câu ${i+1}</summary><p>${answer}</p></details></li>`).join('');
     return {
       body: schoolReviewMenu(links),
       walkthrough: () => `<h2>Chữa đề từng bước · ${school}${edition ? ' · '+edition : ''}</h2>
-        <p>Điểm ghi theo từng bài trong ảnh đề. ${paper.key?'':'PDF không kèm hướng dẫn chấm. '}Lời giải dưới đây do Học Toán biên soạn để tham khảo.</p>
+        <p>${groups.every(([,points])=>points===null) ? 'Đề không ghi điểm từng phần.' : 'Điểm ghi theo từng bài trong ảnh đề.'} ${paper.key?'':'PDF không kèm hướng dẫn chấm. '}Lời giải dưới đây do Học Toán biên soạn để tham khảo.</p>
         ${sections}<section><h3>Che lời giải rồi thử lại</h3><ol>${practice}</ol></section>`,
     };
   }

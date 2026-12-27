@@ -4,6 +4,44 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkDongGiang(html,site) {
+  assert(html.includes('Mã 000') && html.includes('Đề không ghi điểm từng phần.'));
+  assert.equal(html.match(/class="exam-group"/g)?.length,4);
+  assert.doesNotMatch(html,/data-total=|Điểm ghi theo từng bài|(?:null|undefined) điểm/);
+  const choices=[...html.matchAll(/<strong>([A-D](?: và [A-D])?|Đúng|Sai)\.<\/strong>/g)].map(m=>m[1]);
+  assert.deepEqual(choices.slice(0,26),['B','C','D','B','A','D','B','B','B','C','C','B','A','A','C','D','B','C','A','A và B','A','D','A','D','A','C']);
+  assert.deepEqual(choices.slice(26),'Sai Đúng Sai Đúng Đúng Đúng Đúng Đúng'.split(' '));
+  assert(html.includes('Đề in có hai phương án đúng'));
+  const short=[...html.matchAll(/data-part="III\.\d"[\s\S]*?<strong>([^<]+)<\/strong>/g)].map(m=>m[1]);
+  assert.deepEqual(short,['x + y = 1','−1','5','1,6 m','100°','5625 m²']);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const [tri,single,pair,square,brace,apex]=figurePoints(html);
+  near(30*dist(tri.A,tri.C)/dist(tri.A,tri.B),10*Math.sqrt(3));
+  for (const p of [single,pair]) {
+    const scale=dist(p.O,p.A)/5;
+    near(dist(p.A,p.B),6*scale);
+    near(dist(p.O,p.H),4*scale);
+    near(dist(p.A,p.H),3*scale);
+  }
+  near(dist(pair.O,pair['O′']),2*dist(pair.O,pair.H));
+  near(dist(square.M,square.O),Math.SQRT2*dist(square.O,square.A));
+  near(dist(brace.H,brace.B)/dist(brace.A,brace.B),Math.sin(40*Math.PI/180));
+  for (const [t,v] of [['B','I'],['C','K']]) {
+    near(dist(apex.O,apex[v]),dist(apex.O,apex[t]));
+    near(dist(apex.A,apex[v])+dist(apex[v],apex[t]),dist(apex.A,apex[t]));
+  }
+  near(dist(apex.I,apex.K),2*dist(apex.O,apex.B)*Math.sin(50*Math.PI/180));
+  for (let x=1;x<150;x++) {
+    const {svg,readout}=site.g9Rope(x);
+    const [,w,h]=svg.match(/<rect data-land [^>]+width="([\d.]+)" height="([\d.]+)"/);
+    near(2*(Number(w)+Number(h))/1.6,300);
+    near(w*h/1.6**2,5625-(x-75)**2);
+    assert(readout.includes(`: ${x*(150-x)} m².`));
+    assert.equal(readout.includes('Lớn nhất'),x===75);
+  }
+}
+
 function checkThongNhat(html,site) {
   const choices=[...html.matchAll(/<strong>([A-D](?: và [A-D])?)\.<\/strong>/g)].map(m=>m[1]);
   assert.deepEqual(choices,['A','B','B và D','C','A','D','B','C','A','C','D','B']);
@@ -298,7 +336,7 @@ function checkHoangHoaTham(html) {
 
 function figurePoints(html) {
   return [...html.matchAll(/<svg [^>]+>([\s\S]*?)<\/svg>/g)].map(([,svg])=>Object.fromEntries(
-    [...svg.matchAll(/data-point="(\w)" cx="([\d.]+)" cy="([\d.]+)"/g)].map(([,id,x,y])=>[id,[+x,+y]])));
+    [...svg.matchAll(/data-point="(\w′?)" cx="([\d.]+)" cy="([\d.]+)"/g)].map(([,id,x,y])=>[id,[+x,+y]])));
 }
 
 export function checkGrade9(site,web) {
@@ -324,6 +362,7 @@ export function checkGrade9(site,web) {
     [27,'tran-dai-nghia',[2,1,2,2,3],'1a 1b 2 3 4a 4b 5a 5b 5c',checkTranDaiNghia,'',[1],2],
     [28,'hoang-quoc-viet',[2.5,1.5,.5,.5,1,1,3],'1a 1b 1c 2 3 4 5 6 7a 7b 7c',checkHoangQuocViet],
     [29,'thong-nhat',[3,1,2,1,2,1],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 II.1a II.1b II.2a II.2b II.2c II.2d II.3 II.4a II.4b II.5',checkThongNhat],
+    [30,'dong-giang',[],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 I.13 I.14 I.15 I.16 I.17 I.18 I.19 I.20 I.21 I.22 I.23 I.24 I.25 I.26 II.1a II.1b II.1c II.1d II.2a II.2b II.2c II.2d III.1 III.2 III.3 III.4 III.5 III.6',checkDongGiang,'-000'],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
@@ -345,7 +384,8 @@ export function checkGrade9(site,web) {
     assert(html.indexOf('class="check exam-review"')<html.indexOf('class="check exam-solution"'));
     const totals=[...html.matchAll(/data-total="([\d.]+)"/g)].map(m=>Number(m[1]));
     assert.deepEqual(totals,marks);
-    assert.equal(totals.reduce((a,b)=>a+b),10);
+    if (marks.length) assert.equal(totals.reduce((a,b)=>a+b),10);
+    else assert(html.includes('Đề không ghi điểm từng phần.') && !html.includes('data-total='),slug);
     const parts=[...html.matchAll(/<section class="exam-task" data-part="([^"]+)">([\s\S]*?)<\/section>/g)];
     assert.deepEqual(parts.map(m=>m[1]),labels.split(' '));
     for (const [,label,part] of parts) {

@@ -38,13 +38,7 @@ const G9_HOANG_QUOC_VIET = (()=>{
   const r=String.raw;
   const text=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
   const path=(d,c='#334d5b',fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="1.7" fill="${fill}"/>`;
-  function figure(h,caption,p,labels,drawing) {
-    for (const [name,[u,v]] of Object.entries(labels)) {
-      const [x,y]=p[name];
-      drawing+=`<circle class="dot" data-point="${name}" cx="${x}" cy="${y}" r="2.5"/>${text(u,v,name)}`;
-    }
-    return `<figure class="exam-diagram"><svg viewBox="0 0 320 ${h}" role="img" aria-label="${caption}">${drawing}</svg><figcaption>${caption}</figcaption></figure>`;
-  }
+  const figure=g9PaperFigure;
   function tree() {
     const height=238*Math.tan(Math.PI/9),y=134-height;
     return figure(184,'A là gốc, B là chỗ gãy, C là ngọn chạm đất. Phải ghép lại AB và BC, không cộng đoạn AC trên mặt đất.',

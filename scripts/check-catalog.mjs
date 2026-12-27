@@ -26,6 +26,7 @@ export function checkCatalog(site, courses) {
     ['9', 'Chu Văn An tphcm', 'g9-hk1-2025-2026-chu-van-an-tp-hcm'],
     ['9', 'chu van an ha noi', 'g9-hk1-2025-2026-chu-van-an'],
     ['9', 'dong 902 phuc', 'g9-hk1-2025-2026-phuc-dong-902'],
+    ['9', 'dong giang 000', 'g9-hk1-2025-2026-dong-giang-000'],
     ['9', 'T9 – 01', 'g9-hk1-2025-2026-tran-quang-khai-t9-01'],
     ['9', 't901', 'g9-hk1-2025-2026-tran-quang-khai-t9-01'],
     ['9', '2026-2027 Newton', 'g9-hk1-2026-2027-newton-pascal'],
@@ -33,7 +34,7 @@ export function checkCatalog(site, courses) {
   ]) assert.deepEqual(matches(grade, query), [id], query);
   assert.deepEqual(matches('9','TP.HCM'), matches('9','Hồ Chí Minh'));
   assert.equal(matches('9','hoang hoa tham').length,1);
-  for (const query of ['phuc dong 01','tran quang khai 901','ngoc lam 1','khong co truong nay']) {
+  for (const query of ['phuc dong 01','tran quang khai 901','ngoc lam 1','dong giang 0','khong co truong nay']) {
     assert.deepEqual(matches('9',query),[],query);
   }
 }

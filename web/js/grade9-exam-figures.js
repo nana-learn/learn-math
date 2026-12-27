@@ -1,3 +1,13 @@
+// For paper-specific SVG drawings with measurements, shading or other custom
+// marks. Coordinates are SVG units; the dots retain the exact construction.
+function g9PaperFigure(height,caption,points,labels,drawing) {
+  for (const [name,[u,v]] of Object.entries(labels)) {
+    const [x,y]=points[name];
+    drawing+=`<circle class="dot" data-point="${name}" cx="${x}" cy="${y}" r="2.5"/><text x="${u}" y="${v}" text-anchor="middle">${name}</text>`;
+  }
+  return `<figure class="exam-diagram"><svg viewBox="0 0 320 ${height}" role="img" aria-label="${caption}">${drawing}</svg><figcaption>${caption}</figcaption></figure>`;
+}
+
 // Coordinates are in the mathematical plane (y upwards). Segments in `guide`
 // highlight the construction used in the proof; they are also dashed for print.
 const g9SolutionFigure = (() => {

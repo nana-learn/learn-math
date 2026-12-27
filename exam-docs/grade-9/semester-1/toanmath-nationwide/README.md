@@ -110,3 +110,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; trang 1 có 12 câu trắc nghiệm, trang 2 có năm câu tự luận. Không ghi mã, không có đáp án trong PDF. 958.372 byte, SHA-256 `b73af5124a42a101566a6fa032d8b0fc2b87cc9eabd7410ce4eab2d0efd23b77`.
 - Câu I.3 có hai phương án đúng: với a < b thì −3a + 5 > −3b + 5 (B), đồng thời 2a < 2b nên 2a ≤ 2b (D). Ảnh đề giữ nguyên. Câu II.3 có công cụ thử điểm cho mọi số lần ném trúng từ 0 đến 15.
+
+### #30 · TH&THCS Đông Giang, xã Bắc Đông Quan, Hưng Yên
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-hoc-ky-1-toan-9-nam-2025-2026-truong-ththcs-dong-giang-hung-yen.html) · [PDF lưu trữ](2025-2026/de-hoc-ky-1-toan-9-nam-2025-2026-truong-ththcs-dong-giang-hung-yen.pdf) · [Mã 000 và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-dong-giang-000).
+
+- Năm 2025–2026, 90 phút. Cả bốn trang là đề mã 000, không có đáp án hay phân bố điểm. 155.905 byte, SHA-256 `67f1b225b50ecaa3906e0d7fefe755fc4ed5da3cafeca88e0fc3b23a079be512`. Giữ nguyên 26 câu chọn đáp án, hai câu đúng/sai (8 ý) và sáu câu trả lời ngắn. Các lựa chọn của I.12 và I.22 nằm vắt qua hai trang.
+- I.20 có hai phương án đúng: A (10√3 cm) và B (√3 dm). II.1a hỏi điều kiện của riêng P nên không loại x = 0 như khi tính M. III.6 có mô hình giữ chu vi 300 m, thử cạnh nguyên từ 1 đến 149 m; lời giải bằng bình phương áp dụng cho cả độ dài không nguyên.

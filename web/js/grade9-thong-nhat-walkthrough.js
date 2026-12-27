@@ -13,9 +13,6 @@ const G9_THONG_NHAT = (()=>{
   const r=String.raw;
   const text=(x,y,s)=>`<text x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
   const path=(d,c='#334d5b',fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="1.7" fill="${fill}"/>`;
-  function diagram(h,caption,drawing) {
-    return `<figure class="exam-diagram"><svg viewBox="0 0 320 ${h}" role="img" aria-label="${caption}">${drawing}</svg><figcaption>${caption}</figcaption></figure>`;
-  }
   function circle(tangents) {
     const v=42*Math.sqrt(3);
     const p={A:[28,118],O:[112,118],B:[196,118],C:[154,118-v],D:[154,118+v],H:[154,118],E:[280,118]};
@@ -28,15 +25,11 @@ const G9_THONG_NHAT = (()=>{
       drawing+=path(line('BE')+' '+line('OCE'),'#096f70')+path(line('ODE'),'#9b451c');
     } else drawing+=path(line('ACBOC'),'#096f70');
     const caption=tangents?'H là trung điểm OB. Đường thẳng OE vuông góc dây CD. So sánh hai tam giác OCE và ODE.':'C nằm trên đường tròn đường kính AB. Nối OC để nhận ra hai tam giác cân ở O.';
-    for (const [name,[u,v]] of Object.entries(labels)) {
-      const [x,y]=p[name];
-      drawing+=`<circle class="dot" data-point="${name}" cx="${x}" cy="${y}" r="2.5"/>${text(u,v,name)}`;
-    }
-    return diagram(229,caption,drawing);
+    return g9PaperFigure(229,caption,p,labels,drawing);
   }
   function ring() {
     const end=radius=>[150+radius/2,125+radius*Math.sqrt(3)/2];
-    return diagram(252,'Một bồn chiếm góc 60° của vành khuyên, nằm ngoài hình tròn bán kính 3 m và trong hình tròn bán kính 8 m.',
+    return g9PaperFigure(252,'Một bồn chiếm góc 60° của vành khuyên, nằm ngoài hình tròn bán kính 3 m và trong hình tròn bán kính 8 m.',{},{},
       `<circle cx="150" cy="125" r="104" stroke="#73898e" stroke-width="1.6" fill="none"/>
        <circle cx="150" cy="125" r="39" stroke="#73898e" stroke-width="1.6" fill="none"/>`
       +path(`M189 125H254A104 104 0 0 1 ${end(104)}L${end(39)}A39 39 0 0 0 189 125Z`,'#096f70','#c7ebe6')
