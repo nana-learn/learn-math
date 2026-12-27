@@ -68,6 +68,7 @@
     { slug: "kim-dong", school: "THCS Kim Đồng", place: "An Đông, TP. Hồ Chí Minh", pages: [1], guide: G9_KIM_DONG },
     { slug: "tran-dai-nghia", school: "THPT chuyên Trần Đại Nghĩa", place: "TP. Hồ Chí Minh", pages: [1], key: 2, guide: G9_TRAN_DAI_NGHIA,
       reference: "Trang 2–10 của PDF là lời giải tham khảo ghi tên Mai Thành Luân, không phải hướng dẫn chấm chính thức của trường." },
+    { slug: "hoang-quoc-viet", school: "THCS Hoàng Quốc Việt", place: "Tân Mỹ, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_QUOC_VIET },
   ];
 
   // Structured papers retain the printed marks at problem level. Only

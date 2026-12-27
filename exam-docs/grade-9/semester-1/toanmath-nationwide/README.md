@@ -96,3 +96,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Kiểm tra ngày 26/12/2025, 90 phút. PDF có 10 trang vật lý nhưng chỉ **trang 1** là đề trường. Trang 2–10 là lời giải tham khảo ghi tên Mai Thành Luân (đánh số riêng 1/9–9/9), không phải bản chấm chính thức. Liên kết đối chiếu mở ở `#page=2`.
 - 551.212 byte, SHA-256 `58f5fef7091af650970b96b01eee77271d1afbe8da2a4076ace68c20e645a486`. Lời giải trên web được viết riêng; ý 5b dùng trung điểm dây DE và hiệu hai bình phương, không cần giả định thứ tự điểm khi đọc hình.
+
+### #28 · THCS Hoàng Quốc Việt, phường Tân Mỹ, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-hoang-quoc-viet-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-hoang-quoc-viet-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-hoang-quoc-viet).
+
+- Năm 2025–2026, 90 phút; không ghi mã, không kèm hướng dẫn chấm. Bài 3 bắt đầu ở cuối trang 1, tiếp tục trên trang 2. PDF 976.289 byte; SHA-256 `f8dcd2a34e7ec268f6487fd92cd44cfda8f0c42a868555fb89c3525f5084ccca`.
+- Bài 1b lấy căn của toàn bộ thương h/4,9 theo ảnh. Bài 6 hiểu là lần gặp đầu tiên sau xuất phát với vận tốc không đổi trong mỗi tình huống. Mô phỏng so sánh hai chiều chuyển động dùng bước 0,1 phút.
