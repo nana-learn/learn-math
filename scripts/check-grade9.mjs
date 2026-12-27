@@ -4,6 +4,33 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkHanoiAmsterdam(html,site) {
+  for(const s of ['120 phút','Mai Thành Luân','Trang 2–11','Xem lời giải tham khảo · trang 2',
+    'x = 4 hoặc x = −1','1 và −13/5','250.000 đồng','140.000 đồng','A = 5/4','x = 1/9','14,72 m',
+    '16\\pi','OAHB là hình thoi','K là trung điểm AI','16 máy','6.400.000 đồng']) assert(html.includes(s),s);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const cross=([x,y],[u,v],[p,q])=>(x-u)*(q-v)-(y-v)*(p-u);
+  const [tree,a,b,c]=figurePoints(html);
+  assert.equal(((dist(tree.A,tree.B)+dist(tree.B,tree.C))*8.5/dist(tree.A,tree.C)).toFixed(2),'14.72');
+  near(dist(a.A,a.M)**2+dist(a.A,a.O)**2,dist(a.O,a.M)**2);
+  near(dist(b.A,b.B),Math.sqrt(3)*dist(b.A,b.O));
+  near(dist(c.A,c.H),dist(c.O,c.A));near(dist(c.B,c.H),dist(c.O,c.B));
+  near(cross(c.A,c.H,c.C),0);near(cross(c.B,c.H,c.D),0);
+  for(let i=12;i<=24;i++) {
+    const {p:{O,A,B,E,M,T,I,K}}=site.g9AmsterdamMidpoint(i/20);
+    near(dist(O,A),dist(O,B));near(dist(A,M),dist(B,M));
+    near(dist(B,M),dist(T,M));near(cross(T,A,E),0);
+    near(cross(M,K,E),0);near(cross(A,K,I),0);near(dist(A,K),dist(K,I));
+  }
+  for(let n=1;n<=40;n++) {
+    const {setup,supervision}=site.g9Bakery(n);
+    near(setup,200000*n);near(supervision,2*96000*8000/(30*n));
+    assert.equal(setup+supervision===6400000,n===16);
+    assert(setup+supervision>=6400000);
+  }
+}
+
 function checkPhamNgocThach(html,site) {
   for(const s of ['vô nghiệm','x ≤ 2','(2; −3)','30 bác sĩ và 15 y tá','2\\sqrt5','6-\\sqrt7',
     'AE ≈ 16 cm, CE ≈ 9 cm','130,5 m','972 cm²','AD là tiếp tuyến tại D','AE\\cdot AO=AF\\cdot AB']) assert(html.includes(s),s);
@@ -706,6 +733,7 @@ export function checkGrade9(site,web) {
     [40,'chu-van-an-da-nang',[2,1,1.25,1.25,1,2,1.5],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 A.9a A.9b A.9c A.9d 10a 10b 11a 11b 12 13a 13b 14a 14b',checkChuVanAnDN],
     [41,'do-dang-tuyen',[3,2,1,2.5,1.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7a I.7b I.7c I.8 I.9 I.10 11a 11b 11c 12a 12b 13a 13b 13c 14a 14b',checkDoDangTuyen],
     [42,'pham-ngoc-thach',[1.25,1.75,2,2,1,2],'1a 1b 2a 2b 3a 3b 4a 4b 5 6a 6b',checkPhamNgocThach],
+    [43,'ha-noi-amsterdam',[2,1.5,2,4,.5],'1a 1b 2 3a 3b 3c 4.1 4.2a 4.2b 4.2c 4.2d 5',checkHanoiAmsterdam,'',[1],2],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
