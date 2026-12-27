@@ -3006,7 +3006,7 @@ const LESSONS = [
     num: 27,
     chapter: 9,
     title: "Góc nội tiếp",
-    summary: "Góc nội tiếp nhìn cung từ rìa đường tròn, nên bằng nửa góc ở tâm nhìn cùng cung ấy.",
+    summary: "Chọn cung không chứa đỉnh góc nội tiếp. Góc bằng nửa số đo cung ấy, kể cả khi đó là cung lớn.",
     body: String.raw`
       <p><strong>Tình huống.</strong> Ta biết góc ở tâm \(BOC\) bằng số đo cung \(BC\). Còn góc \(BAC\) — đỉnh nằm trên đường tròn — liên hệ với cung ấy thế nào?</p>
       <div class="definition">
@@ -3028,7 +3028,8 @@ const LESSONS = [
         <li>Góc nội tiếp chắn nửa đường tròn là góc vuông.</li>
       </ul>
       <div class="idea">
-        <p><strong>Hiểu nhanh.</strong> Góc ở tâm "nhìn" cung từ tâm — gấp đôi; góc nội tiếp "nhìn" cùng cung từ rìa — chỉ bằng nửa. Cùng nhìn một cung từ bất kì điểm nào trên đường tròn, góc không đổi: đó là lý do mọi góc nội tiếp cùng chắn một cung đều bằng nhau.</p>
+        <p><strong>Vì sao có hệ số một nửa?</strong> Xét trước trường hợp AB là đường kính, O nằm giữa A và B. Tam giác AOC cân tại O nên góc OAC và góc ACO bằng nhau. Góc BOC là góc ngoài của tam giác ấy, bằng tổng hai góc vừa nêu, tức gấp đôi góc BAC.</p>
+        <p>Nếu không có cạnh nào đi qua tâm, kẻ thêm đường kính qua A. Khi tia qua tâm nằm giữa hai cạnh của góc, cộng hai kết quả vừa chứng minh. Nếu tia ấy nằm ngoài góc, lấy hiệu. Trong mỗi trường hợp, nhớ chọn cung BC không chứa A.</p>
       </div>
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
@@ -3039,7 +3040,7 @@ const LESSONS = [
         </ul>
       </div>
       <div class="example">
-        <p><strong>Ví dụ.</strong> Cho \(\widehat{BAC} = 60^\circ\). Hai góc nội tiếp \(\widehat{BDC}\) và \(\widehat{BAC}\) cùng chắn cung nhỏ \(BC\) nên \(\widehat{BDC} = 60^\circ\); góc ở tâm \(\widehat{BOC} = 2\widehat{BAC} = 120^\circ\).</p>
+        <p><strong>Ví dụ.</strong> Cho góc BAC bằng 60°. Nếu D cũng thuộc cung lớn BC và khác B, C thì hai góc BDC và BAC cùng chắn cung nhỏ BC. Vì thế góc BDC cũng bằng 60°. Nếu D thuộc cung nhỏ thì sao?</p>
       </div>
       
       <details class="check">
@@ -3051,14 +3052,17 @@ const LESSONS = [
         <p><strong>Ví dụ làm chậm.</strong> Cung \(AB\) có số đo \(80^\circ\). Góc ở tâm chắn cung đó cũng bằng \(80^\circ\). Góc nội tiếp chắn cùng cung \(AB\) bằng một nửa, tức \(40^\circ\).</p>
         <p>Nếu góc nội tiếp bằng \(90^\circ\), cung bị chắn bằng \(180^\circ\). Cung nửa đường tròn nghĩa là dây chắn cung ấy là đường kính. Cách nhớ: góc nội tiếp chắn đường kính thì vuông.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Cung nhỏ \(100^\circ\). Góc ở tâm chắn cung ấy bằng \(100^\circ\). Góc nội tiếp chắn cùng cung bằng \(50^\circ\). Hai góc nội tiếp cùng chắn cung ấy thì bằng nhau, cùng \(50^\circ\), dù đỉnh nằm ở hai chỗ khác trên phần đường tròn còn lại.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Góc nội tiếp bằng \(90^\circ\) thì cung bị chắn bằng \(180^\circ\). Dây chắn cung ấy là đường kính. Ngược lại, nếu một cạnh của tam giác là đường kính và đỉnh kia nằm trên đường tròn, góc tại đỉnh ấy là góc vuông.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> Cung \(80^\circ\). Góc ở tâm bằng \(80^\circ\). Góc nội tiếp chắn cùng cung bằng \(40^\circ\), không phải \(80^\circ\). Viết bằng cả cung là nhầm với góc ở tâm.</p>
+      <h2>Cùng hai đầu mút, có luôn cùng một góc?</h2>
+      <p>Giữ cung nhỏ BC bằng 120°. Kéo A theo chiều kim đồng hồ từ đỉnh trên cùng. Cung tô đậm là cung <strong>không chứa A</strong>. Số trên thanh trượt là vị trí của A, không phải số đo góc BAC.</p>
+      ${g9PolygonLab(27)}
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Điểm A ở trên cung lớn BC, điểm D ở trên cung nhỏ BC, cả hai khác B và C. Tính góc BAC và góc BDC.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Hai cung BC ghép thành một vòng. Với mỗi đỉnh, gạch bỏ cung chứa nó.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Góc BAC chắn cung nhỏ 120° nên bằng 60°. Góc BDC chắn cung lớn 360° − 120° = 240° nên bằng 120°.</p>
+          <p>Tổng hai góc là 180°. Đó chính là hai góc đối của tứ giác nội tiếp ABDC ở <a href="#/g/9/lesson/c9-b29">Bài 29</a>.</p>
+        </details>
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Góc nội tiếp bằng nửa cung bị chắn. Góc ở tâm bằng cung. Góc nội tiếp chắn đường kính thì vuông.</p></div>
       <div class="idea">
@@ -3095,8 +3099,8 @@ const LESSONS = [
         hint: "Nửa đường tròn có số đo 180°.",
         explain: "Chắn cung 180° nên góc nội tiếp = 90°: góc vuông.",
       },
-      { type: "num", prompt: "Góc nội tiếp chắn cung 100°. Số đo góc bằng bao nhiêu độ?", answer: 50, hint: "Nửa cung.", explain: "50°." },
-      { type: "mc", prompt: "Góc nội tiếp vuông thì dây chắn cung là", choices: ["Bán kính", "Đường kính", "Dây ngắn nhất", "Tiếp tuyến"], correct: 1, hint: "Cung 180°.", explain: "Đường kính." },
+      { type: "num", prompt: "Cung nhỏ BC có số đo 100°. A nằm giữa B và C trên cung nhỏ ấy. Góc BAC bằng bao nhiêu độ?", answer: 130, hint: "Cung bị chắn không được chứa đỉnh A.", explain: "Góc BAC chắn cung lớn 360° − 100° = 260°. Nửa số đo cung ấy là 130°." },
+      { type: "mc", prompt: "Góc nội tiếp BAC vuông. Dây BC là gì?", choices: ["Bán kính", "Dây ngắn hơn đường kính", "Tiếp tuyến", "Đường kính"], correct: 3, hint: "Nhân đôi số đo góc nội tiếp để tìm số đo cung bị chắn.", explain: "Cung BC không chứa A có số đo 180°. Hai đầu mút là hai đầu một đường kính." },
     ],
   },
   {
@@ -3112,7 +3116,7 @@ const LESSONS = [
       </div>
       <div class="definition">
         <p><strong>Đường tròn ngoại tiếp tam giác vuông</strong> có tâm là trung điểm của cạnh huyền và bán kính bằng một nửa cạnh huyền.</p>
-        <p><strong>Đường tròn nội tiếp tam giác đều</strong> cạnh \(a\) có tâm là trọng tâm của tam giác và bán kính \(r = \dfrac{\sqrt{3}}{6}a\).</p>
+        <p><strong>Tam giác đều cạnh a.</strong> Các trung tuyến cũng là đường cao, trung trực và phân giác. Tâm ngoại tiếp và nội tiếp trùng với trọng tâm. Đường cao \(h=a\sqrt3/2\) được chia theo tỉ lệ 2 : 1 kể từ đỉnh. Vậy \(R=2h/3=a\sqrt3/3\), còn \(r=h/3=a\sqrt3/6\).</p>
       </div>
       ${g9LessonFigure(28)}
 <div class="idea">
@@ -3140,11 +3144,18 @@ const LESSONS = [
         <p>Đường tròn ngoại tiếp đi qua ba đỉnh. Tâm là trung điểm cạnh huyền, bán kính bằng nửa cạnh huyền: \(R = 5\) cm. Ba đỉnh đều cách tâm đúng 5 cm.</p>
         <p>Đường tròn nội tiếp tiếp xúc ba cạnh, bán kính \(r = \dfrac{6 + 8 - 10}{2} = 2\) cm. Kiểm tra bằng diện tích: \(\dfrac{6 \cdot 8}{2} = 24\), và bán kính nhân nửa chu vi cũng là \(2 \cdot 12 = 24\). Khớp.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Tam giác vuông cạnh 5 cm, 12 cm, cạnh huyền 13 cm. Đường tròn ngoại tiếp có bán kính bằng nửa cạnh huyền, \(R = 6{,}5\) cm. Tâm là trung điểm cạnh huyền. Đường tròn nội tiếp có bán kính \(r = \dfrac{5 + 12 - 13}{2} = 2\) cm.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Kiểm tra bán kính nội tiếp bằng diện tích. Diện tích tam giác là \(\dfrac{5 \cdot 12}{2} = 30\). Nửa chu vi là 15. \(r \cdot 15 = 2 \cdot 15 = 30\), khớp. Nếu nhầm tâm ngoại tiếp với giao các đường phân giác, bán kính sẽ không bằng nửa cạnh huyền.</p>
+      <h2>Hai tâm trong một tam giác vuông</h2>
+      <p>Giữ AC = 8 cm, thay đổi AB. Đường tròn tâm O đi qua ba đỉnh; đường tròn tâm I tiếp xúc với ba cạnh. Hình được co giãn để vừa màn hình, hãy so sánh các độ dài ghi dưới hình.</p>
+      ${g9PolygonLab(28)}
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Tam giác vuông có hai cạnh góc vuông 5 cm và 12 cm. Tìm R và r. Có thể tính r bằng diện tích mà không cần nhớ công thức riêng không?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Nối I với ba đỉnh. Ba tam giác nhỏ có ba đáy là các cạnh của tam giác lớn, cùng chiều cao r ứng với các đáy ấy.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Cạnh huyền là \(\sqrt{5^2+12^2}=13\) cm. Do đó R = 13/2 = 6,5 cm.</p>
+          <p>Diện tích tam giác lớn là 5 × 12/2 = 30 cm². Cộng ba diện tích nhỏ được (5 + 12 + 13)r/2 = 15r. Vậy 15r = 30, tức r = 2 cm.</p>
+          <p>Kiểm tra bằng nửa hiệu: (5 + 12 − 13)/2 = 2 cm. Công thức nửa hiệu này chỉ dùng cho tam giác vuông.</p>
+        </details>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Tam giác vuông cạnh huyền 15 cm. Bán kính đường tròn ngoại tiếp là \(7{,}5\) cm, không phải 15 cm. Tâm là trung điểm cạnh huyền, không phải giao các đường phân giác. Giao các phân giác là tâm đường tròn nội tiếp.</p>
@@ -3181,8 +3192,8 @@ const LESSONS = [
         hint: "r = (√3/6)·a.",
         explain: "r = (√3/6)·6 = √3, vậy k = 1.",
       },
-      { type: "num", prompt: "Tam giác vuông cạnh huyền 16 cm. R ngoại tiếp bằng bao nhiêu cm?", answer: 8, hint: "Nửa cạnh huyền.", explain: "8 cm." },
-      { type: "mc", prompt: "Tâm đường tròn nội tiếp là giao", choices: ["Trung trực", "Phân giác", "Trung tuyến", "Đường cao"], correct: 1, hint: "Cách đều ba cạnh.", explain: "Ba đường phân giác." },
+      { type: "num", prompt: "Tam giác đều có bán kính đường tròn nội tiếp 4 cm. Bán kính ngoại tiếp bằng bao nhiêu cm?", answer: 8, hint: "Tâm chung chia đường cao theo tỉ lệ nào?", explain: "Bán kính ngoại tiếp bằng 2/3 đường cao, còn bán kính nội tiếp bằng 1/3. Do đó R = 2r = 8 cm." },
+      { type: "mc", prompt: "Điểm O cách đều ba đỉnh của tam giác ABC. O nhất thiết thuộc đường nào?", choices: ["Đường cao qua A", "Trung tuyến qua A", "Phân giác trong tại A", "Trung trực của BC"], correct: 3, hint: "Chỉ xét hai khoảng cách OB và OC.", explain: "OB = OC nên O thuộc đường trung trực của BC. Ba đường còn lại không nhất thiết đi qua O." },
     ],
   },
   {
@@ -3205,14 +3216,14 @@ const LESSONS = [
       ${g9LessonFigure(29)}
 <div class="idea">
         <p><strong>Vì sao?</strong> Hai đỉnh \(B, D\) chia đường tròn thành hai cung có tổng số đo \(360^\circ\). Góc \(A\) chắn một cung, góc \(C\) chắn cung kia, mỗi góc bằng nửa cung bị chắn (Bài 27) nên tổng hai góc bằng nửa \(360^\circ\).</p>
-        <p><strong>Đảo cũng đúng:</strong> nếu tổng hai góc đối của một tứ giác bằng \(180^\circ\) thì tứ giác đó nội tiếp được một đường tròn. Ví dụ hình chữ nhật (hai góc đối đều là cặp góc vuông) luôn nội tiếp được.</p>
+        <p><strong>Chiều đảo (mở rộng):</strong> một tứ giác lồi có hai góc đối bù nhau thì nội tiếp được. Với hình chữ nhật, có thể chứng minh trực tiếp bằng hai đường chéo mà không cần dùng chiều đảo.</p>
       </div>
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
           <li>Cộng nhầm hai góc <em>kề nhau</em> — định lí chỉ đúng cho hai góc <em>đối nhau</em>.</li>
           <li>Áp dụng cho tứ giác bất kì chưa biết nội tiếp.</li>
-          <li>Quên dấu hiệu đảo để chứng minh tứ giác nội tiếp đường tròn.</li>
+          <li>Nhìn hình rồi kết luận có đường tròn đi qua bốn đỉnh. Hãy chỉ ra một điểm cách đều bốn đỉnh, hoặc hai tam giác vuông chung cạnh huyền.</li>
         </ul>
       </div>
       <div class="example">
@@ -3228,49 +3239,55 @@ const LESSONS = [
         <p><strong>Ví dụ làm chậm.</strong> Tứ giác có các góc lần lượt \(70^\circ\), \(110^\circ\), \(110^\circ\), \(70^\circ\). Hai góc đối cộng lại \(70^\circ + 110^\circ = 180^\circ\). Tứ giác này nội tiếp được một đường tròn.</p>
         <p>Tứ giác khác có góc \(80^\circ\), \(100^\circ\), \(70^\circ\), \(110^\circ\). Một cặp đối cộng được \(80^\circ + 70^\circ = 150^\circ \neq 180^\circ\). Không nội tiếp được. Tổng bốn góc vẫn là \(360^\circ\), nhưng điều kiện cần từng cặp đối, không phải tổng cả bốn.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Tứ giác có hai góc đối \(80^\circ\) và \(100^\circ\). Tổng \(180^\circ\), nội tiếp được. Tứ giác khác có hai góc đối \(70^\circ\) và \(100^\circ\). Tổng \(170^\circ \neq 180^\circ\), không nội tiếp được, dù tổng bốn góc vẫn là \(360^\circ\).</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Hình chữ nhật có mọi góc \(90^\circ\), hai góc đối cộng \(180^\circ\), luôn nội tiếp được. Hình thoi có một góc \(60^\circ\) thì góc đối cũng \(60^\circ\), tổng \(120^\circ \neq 180^\circ\). Hình thoi ấy không nội tiếp được một đường tròn, trừ khi nó là hình vuông.</p>
+      <h2>Đường tròn ngoại tiếp hình chữ nhật và hình vuông</h2>
+      <p>Hai đường chéo của hình chữ nhật bằng nhau và cắt nhau tại trung điểm O của mỗi đường. Vì vậy OA = OB = OC = OD: O là tâm, còn bán kính bằng <strong>nửa đường chéo</strong>, không phải nửa cạnh.</p>
+      <p>Giữ cạnh BC = 8 cm. Đổi AB rồi thử AB = 8 cm. Hình được co giãn để vừa màn hình; các số đo bên dưới thay đổi như thế nào?</p>
+      ${g9PolygonLab(29)}
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Tấm bìa hình chữ nhật 6 cm × 8 cm vừa có bốn góc chạm một đường tròn. Hình vuông cạnh 8 cm có đặt lọt trong đường tròn ấy được không?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>So sánh đường chéo hình vuông với đường kính. Không có dây nào dài hơn đường kính.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Đường kính bằng đường chéo hình chữ nhật, tức \(\sqrt{6^2+8^2}=10\) cm. Bán kính bằng 5 cm.</p>
+          <p>Hình vuông cạnh a có đường chéo \(a\sqrt2\), bán kính ngoại tiếp \(a\sqrt2/2\). Với a = 8, đường chéo dài \(8\sqrt2\) cm. Vì 128 > 100, đường chéo này dài hơn 10 cm. Không đặt lọt, kể cả khi xoay tấm bìa.</p>
+        </details>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Bốn góc theo thứ tự \(100^\circ\), \(80^\circ\), \(70^\circ\), \(110^\circ\). Hai góc kề \(100^\circ + 80^\circ = 180^\circ\), nhưng góc đối là \(100^\circ + 70^\circ = 170^\circ \neq 180^\circ\). Tứ giác không nội tiếp được. Định lí không dùng góc kề.</p>
       </div>
-      <div class="memory"><p><strong>Nhìn lại.</strong> Tứ giác nội tiếp khi hai góc đối cộng \(180^\circ\). Tổng bốn góc luôn \(360^\circ\), không đủ để kết luận. Hình chữ nhật luôn nội tiếp được.</p></div>
-      <div class="idea">
-        <p><strong>Kĩ năng cần luyện.</strong> Tứ giác nội tiếp khi hai góc đối cộng \(180^\circ\). Tổng bốn góc luôn \(360^\circ\), không đủ để kết luận. Hình chữ nhật luôn nội tiếp được.</p>
-      </div>
-<div class="examq">
-        <p><strong>Trong đề vào 10 Hà Nội.</strong> Ý mở của phần hình thường là chứng minh bốn điểm đồng viên. Năm 2026, ý a: bốn điểm \(A, H, D, C\). Hai góc đối bằng \(90^\circ\), tổng \(180^\circ\), nên tứ giác nội tiếp. Năm 2024, ý 1: tứ giác \(ABOC\), với \(AB, AC\) là tiếp tuyến, cũng nội tiếp vì có hai góc vuông đối nhau. Năm 2025 hỏi bốn điểm \(E, D, B, K\).</p>
+      <details class="check">
+        <summary>Mở rộng · Góc tạo bởi hai dây hoặc hai cát tuyến</summary>
+        <p><strong>Hai dây cắt nhau bên trong.</strong> Gọi E là giao điểm của AC và BD. Góc AEB là góc ngoài của tam giác EBC nên bằng tổng hai góc EBC và ECB. Đây là hai góc nội tiếp chắn các cung DC và AB không chứa đỉnh tương ứng.</p>
+        <p>Hai cung 60° và 40° cho góc (60° + 40°)/2 = 50°. Thay bằng 80° và 60° thì được 70°.</p>
+        <p><strong>Hai cát tuyến từ ngoài.</strong> Từ E có hai tia lần lượt gặp đường tròn theo thứ tự E, A, B và E, C, D. Nối AD. Góc BAD là góc ngoài của tam giác EAD nên góc AED bằng góc BAD trừ góc ADE.</p>
+        <p>Góc BAD chắn cung xa BD, góc ADE bằng góc ADC chắn cung gần AC. Với hai cung tương ứng 100° và 40°, góc tại E bằng (100° − 40°)/2 = 30°.</p>
+      </details>
+      <div class="examq">
+        <p><strong>Bốn điểm đồng viên trong đề vào 10 Hà Nội.</strong> Với mỗi bài, thử tìm hai tam giác vuông chung cạnh huyền trước khi mở hướng dẫn.</p>
+        <ul><li><a href="#/g/thi10/lesson/tv10-hn2024">2024 · IV.1</a>: tứ giác ABOC.</li>
+        <li><a href="#/g/thi10/lesson/tv10-hn2025">2025 · IV.2a</a>: các điểm E, D, B, K.</li>
+        <li><a href="#/g/thi10/lesson/tv10-hn2026">2026 · IV.2a</a>: các điểm A, H, D, C.</li></ul>
       </div>
       
     `,
-          exercises: [
-        {
-          type: "mc",
-          prompt: "Hai dây cắt nhau trong đường tròn. Một góc tại giao điểm và góc đối đỉnh với nó chắn hai cung có số đo 60° và 40°. Góc đó bằng bao nhiêu độ?",
-          choices: ["50°", "100°", "20°", "30°"],
-          correct: 0,
-          hint: "Góc trong đường tròn bằng một nửa tổng hai cung bị chắn.",
-          explain: "(60° + 40°) : 2 = 50°.",
-        },
-        {
-          type: "mc",
-          prompt: "Hai cát tuyến xuất phát từ một điểm ngoài đường tròn. Hai cung bị chắn có số đo 100° và 40°. Góc tạo bởi hai cát tuyến bằng bao nhiêu độ?",
-          choices: ["30°", "70°", "140°", "60°"],
-          correct: 0,
-          hint: "Góc ngoài đường tròn bằng một nửa hiệu hai cung bị chắn.",
-          explain: "(100° - 40°) : 2 = 30°.",
-        },
-        {
-          type: "num",
-          prompt: "Một góc có đỉnh ở trong đường tròn và góc đối đỉnh với nó chắn hai cung 80° và 60°. Số đo của góc đó bằng bao nhiêu độ?",
-          answer: 70,
-          accept: ["70 độ", "70°"],
-          hint: "Một nửa tổng hai cung bị chắn.",
-          explain: "(80° + 60°) : 2 = 70°.",
-        },
+    exercises: [
+      {
+        type: "mc", prompt: "Tâm đường tròn ngoại tiếp hình chữ nhật ABCD là điểm nào?",
+        choices: ["Trung điểm AB", "Trung điểm AD", "Đỉnh A", "Giao điểm AC và BD"], correct: 3,
+        hint: "Điểm nào đồng thời cách đều A, C và B, D?",
+        explain: "Hai đường chéo bằng nhau và cắt nhau tại trung điểm mỗi đường nên giao điểm cách đều cả bốn đỉnh.",
+      },
+      {
+        type: "mc", prompt: "Hình vuông cạnh 6 cm có bán kính đường tròn ngoại tiếp bằng bao nhiêu?",
+        choices: ["3√2 cm", "6√2 cm", "3 cm", "6 cm"], correct: 0,
+        hint: "Dùng Pythagore để tìm đường chéo. Đường chéo là đường kính, không phải bán kính.",
+        explain: "Đường chéo dài √(6² + 6²) = 6√2 cm. Bán kính bằng một nửa, tức 3√2 cm.",
+      },
+      {
+        type: "num", prompt: "Hình chữ nhật có hai cạnh kề dài 10 cm và 24 cm. Bán kính đường tròn ngoại tiếp bằng bao nhiêu cm?",
+        answer: 13, hint: "Bình phương đường chéo bằng tổng bình phương hai cạnh kề.",
+        explain: "Đường chéo dài √(100 + 576) = 26 cm nên bán kính bằng 13 cm.",
+      },
       {
         type: "num",
         prompt: String.raw`Tứ giác \(ABCD\) nội tiếp đường tròn, biết \(\widehat{A} = 75^\circ\). Số đo góc \(\widehat{C}\) đối với \(\widehat{A}\) bằng bao nhiêu độ?`,
@@ -3286,8 +3303,8 @@ const LESSONS = [
         hint: "Hình nào có hai góc đối luôn cộng lại 180°?",
         explain: "Hình chữ nhật có các góc vuông nên tổng hai góc đối bằng 180° — luôn nội tiếp được (tâm là giao hai đường chéo).",
       },
-      { type: "num", prompt: "Tứ giác nội tiếp có một góc 70°. Góc đối bằng bao nhiêu độ?", answer: 110, hint: "Cộng 180°.", explain: "110°." },
-      { type: "mc", prompt: "Hình thoi có góc 50° (góc đối cũng 50°). Hình thoi ấy", choices: ["Luôn nội tiếp được","Không nội tiếp được, trừ khi là hình vuông","Nội tiếp được vì tổng bốn góc 360°","Nội tiếp được vì bốn cạnh bằng"], correct: 1, hint: "50+50 ≠ 180.", explain: "Góc đối không cộng 180°." },
+      { type: "num", prompt: "Hai góc đối của một tứ giác nội tiếp có tỉ số 2 : 3. Góc nhỏ hơn trong hai góc đó bằng bao nhiêu độ?", answer: 72, hint: "Chia tổng hai góc đối thành năm phần bằng nhau.", explain: "Mỗi phần bằng 180° : 5 = 36°. Góc nhỏ hơn bằng 2 × 36° = 72°. Góc còn lại bằng 108°." },
+      { type: "mc", prompt: "Hình thoi có một góc 50°. Lập luận nào đúng?", choices: ["Nội tiếp vì hai góc kề bù nhau","Không nội tiếp vì hai góc đối 50° có tổng 100°","Nội tiếp vì tổng bốn góc 360°","Nội tiếp vì bốn cạnh bằng nhau"], correct: 1, hint: "Góc đối diện góc 50° trong hình thoi bằng bao nhiêu?", explain: "Hai góc đối hình thoi bằng nhau nên tổng chỉ là 100°, khác 180°. Trong các hình thoi chỉ hình vuông nội tiếp được." },
     ],
   },
   {
@@ -3295,10 +3312,11 @@ const LESSONS = [
     num: 30,
     chapter: 9,
     title: "Đa giác đều",
-    summary: "Đa giác lồi có cạnh và góc bằng nhau; xây dựng bằng cách chia đường tròn thành các cung bằng nhau.",
+    summary: "Dựng đa giác đều trên đường tròn, phân biệt góc trong với góc ở tâm và tìm các phép quay giữ nguyên hình.",
     body: String.raw`
       <div class="definition">
-        <p><strong>Đa giác</strong> là hình gồm \(n\) đoạn thẳng \(AB, BC, \dots\) trong đó bất kì hai đoạn thẳng nào có một điểm chung cùng không nằm trên một đường thẳng. Nếu với một cạnh bất kì, các đỉnh không thuộc cạnh đó đều nằm về một phía so với đường thẳng chứa cạnh thì đa giác gọi là <strong>đa giác lồi</strong>.</p>
+        <p>Nối lần lượt n điểm phân biệt (n ≥ 3) rồi nối điểm cuối về điểm đầu để tạo một đường gấp khúc khép kín. Các cạnh chỉ gặp nhau ở đầu mút chung của hai cạnh liên tiếp và không có hai cạnh liên tiếp thẳng hàng. Ta được một <strong>đa giác</strong>.</p>
+        <p>Đa giác <strong>lồi</strong> nếu với mỗi cạnh, mọi đỉnh còn lại đều nằm cùng một phía của đường thẳng chứa cạnh đó.</p>
         <p><strong>Đa giác đều</strong> là một đa giác lồi có các cạnh bằng nhau và các góc bằng nhau.</p>
       </div>
       <p>Người ta chứng minh được rằng các đỉnh của mỗi đa giác đều luôn cùng nằm trên một đường tròn, gọi là <strong>đường tròn ngoại tiếp đa giác</strong>; tâm đường tròn gọi là <strong>tâm của đa giác</strong> và đa giác được gọi là nội tiếp đường tròn đó.</p>
@@ -3316,15 +3334,15 @@ const LESSONS = [
 <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
-          <li>Coi hình thoi là đa giác đều — cạnh bằng nhau nhưng góc không bằng nhau.</li>
-          <li>Coi hình chữ nhật là đa giác đều — góc bằng nhau nhưng cạnh không bằng nhau.</li>
+          <li>Chỉ kiểm tra cạnh: hình thoi không vuông có các cạnh bằng nhau nhưng các góc không bằng nhau.</li>
+          <li>Chỉ kiểm tra góc: hình chữ nhật dài 6 cm, rộng 4 cm có bốn góc bằng nhau nhưng không phải hình vuông.</li>
           <li>Chia đường tròn thành \(n\) cung bằng \(\dfrac{180^\circ}{n}\) — phải là \(\dfrac{360^\circ}{n}\).</li>
         </ul>
       </div>
       
       <details class="check">
         <summary>Tự kiểm tra</summary>
-        <p>Hình thoi có phải đa giác đều không? <em>— Không. Cạnh bằng nhau nhưng góc không bằng nhau.</em></p>
+        <p>Khi nào hình thoi là đa giác đều? <em>— Khi bốn góc bằng nhau, tức mỗi góc 90°. Đó là hình vuông.</em></p>
         <p>Chia đường tròn thành \(n\) cung bằng nhau, mỗi cung bằng bao nhiêu? <em>— \(\frac{360^\circ}{n}\), không phải \(\frac{180^\circ}{n}\).</em></p>
       </details>
 <div class="example">
@@ -3335,8 +3353,22 @@ const LESSONS = [
       <div class="example">
         <p><strong>Ví dụ dễ.</strong> Tam giác đều: chia đường tròn thành 3 cung, mỗi cung \(120^\circ\). Mỗi góc trong \((3-2)\cdot 180^\circ / 3 = 60^\circ\). Hình vuông: mỗi cung \(90^\circ\), mỗi góc trong \(90^\circ\). Cạnh bằng nhau và góc bằng nhau, cả hai điều kiện cùng lúc.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Lục giác đều bán kính 5 cm. Mỗi góc ở tâm \(60^\circ\), nên tam giác tâm-cạnh là tam giác đều. Mỗi cạnh bằng bán kính, 5 cm. Chu vi 30 cm. Hình thoi cạnh bằng nhau nhưng góc không bằng nhau, không phải đa giác đều. Hình chữ nhật góc bằng nhau nhưng cạnh không bằng nhau, cũng không phải.</p>
+      <h2>Quay quanh tâm, khi nào hình trùng khít?</h2>
+      <div class="definition">
+        <p><strong>Phép quay tâm O</strong> giữ O cố định. Mỗi điểm A khác O chuyển thành A′ sao cho OA′ = OA và tia OA quay đến tia OA′ theo đúng góc và chiều đã chọn. Phải nêu rõ chiều thuận hay ngược chiều kim đồng hồ.</p>
+        <p>Phép quay <strong>giữ nguyên hình</strong> nếu toàn bộ hình sau khi quay trùng với hình ban đầu. Không cần từng đỉnh trở về đúng vị trí của chính nó.</p>
+      </div>
+      <p>Các chữ cái đánh dấu vị trí ban đầu, theo chiều kim đồng hồ. Nét đứt là hình sau phép quay; ô vuông vàng là ảnh của A. Thử quay lục giác 30°, 60° rồi 120°. Đổi chiều quay và theo dõi A.</p>
+      ${g9PolygonLab(30)}
+      <p><strong>Vì sao phải là bội của 360°/n?</strong> Muốn hình trùng khít thì A phải đến một đỉnh cũ. Hai đỉnh liên tiếp cách nhau một bước quay 360°/n. Ngược lại, quay đúng số nguyên bước làm tất cả các đỉnh cùng chuyển bấy nhiêu vị trí nên các cạnh cũng trùng khít.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy</h2>
+        <p>Với ngũ giác đều ABCDE ghi theo chiều kim đồng hồ, quay thuận 144° đưa A đến đâu? Nếu quay ngược 144° thì sao?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Đếm số bước 72° trong 144°. Đổi chiều thì đếm theo thứ tự ngược lại.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>144° = 2 × 72°. Thuận chiều: A → B → C. Ngược chiều: A → E → D. Cả hai phép quay đều giữ nguyên ngũ giác, nhưng ảnh của A khác nhau.</p>
+          <p>Trong khoảng từ 0° đến dưới 360°, các góc quay thuận giữ nguyên ngũ giác là 0°, 72°, 144°, 216°, 288°. Quay 360° có cùng tác dụng với 0°.</p>
+        </details>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Ngũ giác đều, góc ở tâm là \(\dfrac{360^\circ}{5} = 72^\circ\), không phải \(\dfrac{180^\circ}{5} = 36^\circ\). Góc trong là \(\dfrac{(5 - 2) \cdot 180^\circ}{5} = 108^\circ\). Chia nhầm 180 sẽ ra đa giác không khít vòng tròn.</p>
@@ -3373,8 +3405,8 @@ const LESSONS = [
         hint: "Cần cả hai điều kiện.",
         explain: "Đa giác đều là đa giác lồi có các cạnh bằng nhau và các góc bằng nhau.",
       },
-      { type: "num", prompt: "Bát giác đều. Góc ở tâm bằng bao nhiêu độ?", answer: 45, hint: "360/8.", explain: "45°." },
-      { type: "num", prompt: "Ngũ giác đều. Góc trong bằng bao nhiêu độ?", answer: 108, hint: "(5−2)·180 / 5.", explain: "108°." },
+      { type: "num", prompt: "Quay bát giác đều quanh tâm. Góc quay dương nhỏ nhất giữ nguyên hình bằng bao nhiêu độ?", answer: 45, hint: "Mỗi đỉnh phải đến đúng một đỉnh cũ. Thử chuyển sang đỉnh kề.", explain: "Một vòng chia thành 8 phần bằng nhau nên bước nhỏ nhất là 360° : 8 = 45°." },
+      { type: "mc", prompt: "Lục giác đều ABCDEF ghi theo chiều kim đồng hồ. Quay quanh tâm ngược chiều kim đồng hồ 120° đưa A đến vị trí nào?", choices: ["B", "C", "F", "E"], correct: 3, hint: "Một bước 60°. Đổi chiều, từ A đi qua F trước.", explain: "120° ứng với hai bước. Ngược chiều kim đồng hồ, A → F → E. C là ảnh của A nếu quay thuận 120°." },
     ],
   },
 

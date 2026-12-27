@@ -1,6 +1,61 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 
+function checkPolygons(site,course) {
+  const {g9AngleLab,g9CircumLab,g9RotationLab}=vm.runInContext('({g9AngleLab,g9CircumLab,g9RotationLab})',site);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  for(let n=27;n<=30;n++) {
+    const l=course.lessons.find(o=>o.num===n);
+    assert(l.body.includes(`data-g9-poly="${n}"`));
+    assert(l.body.includes('class="example worked-example"'));
+    if(n===29) {
+      assert(l.body.includes('Mở rộng · Góc tạo bởi hai dây'));
+      assert(!l.exercises.some(q=>/cát tuyến|hai dây/i.test(q.prompt)));
+      assert.equal(l.exercises[2].answer,Math.hypot(10,24)/2);
+    }
+  }
+  for(let turn=0;turn<=360;turn+=15) {
+    const {A,B,C,arc,readout}=g9AngleLab(turn);
+    if(turn===120||turn===240) {
+      assert.equal(arc,null);
+      assert(readout.includes('Không xác định'));
+    } else {
+      const cosine=(dist(A,B)**2+dist(A,C)**2-dist(B,C)**2)/(2*dist(A,B)*dist(A,C));
+      near(Math.acos(cosine)*180/Math.PI,arc/2);
+      assert(readout.includes(`Góc BAC = ${arc/2}°`));
+    }
+  }
+  for(let h=3;h<=12;h++) for(const rect of [true,false]) {
+    const {A,B,C,D,I,R,r}=g9CircumLab(h,rect);
+    const scale=dist(A,B)/h;
+    for(const v of rect?[A,B,C,D]:[A,B,C]) near(dist(v,[170,143]),scale*R);
+    near(2*R,Math.hypot(h,8));
+    if(rect) near(dist(A,C),dist(B,D));
+    else {
+      near(dist(B,C),2*scale*R);
+      near(I[0]-A[0],r*scale);near(A[1]-I[1],r*scale);
+      near(r*(h+8+2*R),8*h);
+    }
+  }
+  // Compare vertex coordinates without using the arithmetic test from the UI.
+  for(const n of [3,4,5,6,8,10,12]) for(const reverse of [true,false]) {
+    let matches=0;
+    for(let d=0;d<=360;d++) {
+      const {original,moved,aligned,target}=g9RotationLab(n,d,reverse);
+      const i=original.findIndex(v=>dist(v,moved[0])<1e-8);
+      assert.equal(aligned,i>=0);
+      assert.equal(target,i<0?null:i);
+      if(aligned) {
+        moved.forEach((v,j)=>near(dist(v,original[(i+j)%n]),0));
+        if(d<360) matches++;
+      }
+    }
+    assert.equal(matches,n);
+  }
+  assert.equal(g9RotationLab(6,120,true).target,4);
+}
+
 function checkSolids(site,course) {
   const {g9Cone,g9Slice}=vm.runInContext('({g9Cone,g9Slice})',site);
   const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
@@ -106,6 +161,7 @@ export function checkGrade9Lessons(site) {
   const course=site.courseById('9');
   checkSystems(site,course);
   checkSolids(site,course);
+  checkPolygons(site,course);
   const manager=vm.runInContext('AnimationManager',site);
   const pictures=new Map();
   for (let n=1;n<=32;n++) {
