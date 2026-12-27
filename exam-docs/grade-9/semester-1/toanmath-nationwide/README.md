@@ -124,3 +124,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút, không ghi mã. Hai trang ảnh, không có hướng dẫn chấm. 905.041 byte, SHA-256 `c41522e4630765ff2d9af0aeea5522e636da99e94b2144b382762a486ce762ff`. Giữ hai nhóm trắc nghiệm (1,5 điểm mỗi nhóm) và năm bài tự luận (7 điểm).
 - Câu I.6 ghi cung **160°**, chữ số 1 in sát chữ “cung”. II.2b có mô hình hai xe khởi hành lệch giờ, từ 7 đến 12 giờ. II.3b không nhận x = 4 do mẫu ban đầu. II.5a xét riêng trường hợp H trùng O mà đề không loại.
+
+### #32 · THCS Tây Sơn, phường Hòa Cường, Đà Nẵng
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-tay-son-da-nang.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-tay-son-da-nang.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-tay-son).
+
+- Đề chính thức năm 2025–2026, 90 phút; hai trang ảnh, không ghi mã, không kèm đáp án. 837.311 byte, SHA-256 `7052d79472bd0276e3d26e2db489f4f73f276697ac4720fb4de3b756f81e600a`. Phần I ghi chung 3 điểm, không tự chia điểm theo câu. Phần II giữ cách đánh số 2.1 và 2.2a/b của đề.
+- II.2.2b có bất đẳng thức nghiêm nên không lấy x = 144. II.4b dùng chênh lệch chiều cao 3,5 m. II.5b giữ BC = 12 cm, góc A = 40° cho diện tích 10π cm². Các góc khác trên thanh trượt là hoạt động mở rộng. Đối chiếu được với III.5 mã 000 của Đông Giang (#30).

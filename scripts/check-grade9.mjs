@@ -4,6 +4,34 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkTaySon(html,site) {
+  const choices=[...html.matchAll(/<strong>([A-D]|Đúng|Sai)\.<\/strong>/g)].map(m=>m[1]);
+  assert.deepEqual(choices,'A D C B Đúng Sai Đúng Sai'.split(' '));
+  for(const s of ['-\\sqrt[3]3','\\sqrt{50}','\\frac{3\\sqrt5}{10}','2-\\sqrt{15}',
+    '(−1; 1)','x&\\le-1','A=3/(\\sqrt x+2)','x = 143','9A có 42 bạn, 9B có 40 bạn',
+    '5/2','30°','7 m','10\\pi','dong-giang-000']) assert(html.includes(s),s);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const [,,wall]=figurePoints(html);
+  const scale=dist(wall.Q,wall.M)/6;
+  near(dist(wall.Q,wall.P),5*scale);near(dist(wall.M,wall.N),1.5*scale);
+  near(dist(wall.A,wall.P),dist(wall.A,wall.N)+dist(wall.N,wall.P));
+  near(dist(wall.N,wall.P)/scale,Math.hypot(6,3.5));
+  for(let angle=40;angle<=80;angle+=2) {
+    const {html,readout}=site.g9TaySonSector(angle);
+    const [{A,B,C,O,K,H}]=figurePoints(html);
+    const radius=dist(B,C)/2;
+    for(const point of [K,H]) near(dist(point,O),radius);
+    near(dist(A,K)+dist(K,B),dist(A,B));
+    near(dist(A,H)+dist(H,C),dist(A,C));
+    near(dist(A,B),dist(A,C));
+    const central=2*Math.asin(dist(K,H)/(2*radius))*180/Math.PI;
+    near(central,180-2*angle);
+    const area=Number(readout.match(/= ([\d,]+)π/)[1].replace(',','.'));
+    near(area,36*central/360);
+  }
+}
+
 function checkLyThuongKiet(html,site) {
   const choices=[...html.matchAll(/<strong>([A-D]|Đúng|Sai)\.<\/strong>/g)].map(m=>m[1]);
   assert.deepEqual(choices,'D A A C B B Sai Sai Đúng Sai Đúng Sai'.split(' '));
@@ -394,6 +422,7 @@ export function checkGrade9(site,web) {
     [29,'thong-nhat',[3,1,2,1,2,1],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 II.1a II.1b II.2a II.2b II.2c II.2d II.3 II.4a II.4b II.5',checkThongNhat],
     [30,'dong-giang',[],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 I.13 I.14 I.15 I.16 I.17 I.18 I.19 I.20 I.21 I.22 I.23 I.24 I.25 I.26 II.1a II.1b II.1c II.1d II.2a II.2b II.2c II.2d III.1 III.2 III.3 III.4 III.5 III.6',checkDongGiang,'-000'],
     [31,'ly-thuong-kiet',[1.5,1.5,1,1.5,1,1.5,2],'I.1 I.2 I.3 I.4 I.5 I.6 I.7a I.7b I.7c I.8a I.8b I.8c II.1a II.1b II.2a II.2b II.3a II.3b II.4a II.4b II.5a II.5b II.5c',checkLyThuongKiet],
+    [32,'tay-son',[3,1.5,1.5,1.5,1.5,1],'I.1 I.2 I.3 I.4 I.5a I.5b I.5c I.5d I.6 I.7 I.8 I.9 II.1a II.1b II.1c II.2.1 II.2.2a II.2.2b II.3a II.3b II.4a II.4b II.5a II.5b',checkTaySon],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
