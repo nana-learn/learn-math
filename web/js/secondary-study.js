@@ -31,7 +31,7 @@ function studyExamLinks(grade, examples) {
   const sharedSchool = examples.every(e => e.school === first.school && e.code);
   const intro = sharedSchool ? `${first.school} · Tìm đúng mã và số câu trong ảnh đề.` : 'Tìm đúng trường và số câu trong ảnh đề.';
   const links = examples.map(e => {
-    const source = [!sharedSchool && e.school, e.code && `Mã ${e.code}`].filter(Boolean).join(' · ');
+    const source = [!sharedSchool && e.school, e.edition || (e.code && `Mã ${e.code}`)].filter(Boolean).join(' · ');
     return `<li><a href="#/g/${grade}/lesson/${e.id}">${source} · ${e.label}${e.topic ? ` · ${e.topic}` : ''}</a></li>`;
   });
   return `<details class="check exam-examples"><summary>Thử sức với đề ${first.session || 'cuối kỳ I'}</summary>

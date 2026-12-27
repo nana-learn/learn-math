@@ -47,3 +47,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút. PDF có một trang, mã T9 – 01, không có đáp án. 630.846 byte; SHA-256 `d75a8075267b0e2710ae4bd7495a295e5e956ae860eb5caffab2241a7dc23f74`.
 - Bài 5b yêu cầu làm tròn độ cao, không yêu cầu chọn độ cao nguyên nhỏ nhất bảo đảm tầm nhìn. Bài 6b yêu cầu dùng chính quãng đường đã làm tròn ở 6a. Bài 7c hiểu H là giao điểm thứ hai, khác C, trên đường tròn tâm M.
+
+### #21 · THCS Minh Khai, phường Hạc Thành, Thanh Hóa
+
+[Trang nguồn](https://thcs.toanmath.com/2026/01/de-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-minh-khai-thanh-hoa.html) · [PDF lưu trữ](2025-2026/de-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-minh-khai-thanh-hoa.pdf) · [Đề chẵn và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-minh-khai-chan).
+
+- Khảo sát học kỳ I ngày 29/12/2025, 90 phút. PDF có đề chẵn, không có đề lẻ hay đáp án. Trang 1: câu 1–10. Trang 2: câu 11–17. 831.126 byte, SHA-256 `c060a22d58d2f9752a3f0983e9d75e80f0e3836db08a63e210b10a1f8955cec7`.
+- 12 câu trắc nghiệm có tổng điểm 3; 5 câu tự luận có tổng điểm 7. Không chia nhỏ điểm ngoài dữ kiện trong ảnh. Câu 3 hiểu a/b ở dạng tối giản, mẫu dương; câu 11, góc 55° tính từ phương thẳng đứng của nhà, không phải phương ngang.

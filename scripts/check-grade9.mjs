@@ -4,6 +4,25 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkMinhKhai(html) {
+  const key=[...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join('');
+  assert.equal(key,'DDAABBAACDBB');
+  assert(html.includes('Phần I · Trắc nghiệm · 3 điểm') && html.includes('Đề chẵn'));
+  for (const result of ['75,66 m','(1; −2)','x=23/11','6 giờ','12 giờ','x = y = z = 1/3']) assert(html.includes(result),result);
+  const [,first,p,last]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  for (const point of [first.A,first.B,first.M,first.O]) near(dist(point,first.P),dist(first.M,first.O)/2);
+  for (const point of [p.B,p.C,p.D]) near(dist(p.O,point),dist(p.O,p.A));
+  near(dist(p.H,p.A),dist(p.H,p.B));
+  near(dist(p.N,p.C),dist(p.N,p.D));
+  near(dist(p.M,p.C)*dist(p.M,p.D),dist(p.M,p.A)**2);
+  near(dist(p.M,p.H)*dist(p.M,p.O),dist(p.M,p.A)**2);
+  const {M,H,C,D,O}=last;
+  near(dist(M,H)/dist(M,D),dist(M,C)/dist(M,O));
+  near(dist(M,C)/dist(M,O),dist(H,C)/dist(D,O));
+}
+
 function checkTranQuangKhai(html,site) {
   for (const result of ['x = 3','x\\ge3','2\\sqrt3','B = −2 + 8 = 6','200.000 đồng/vé người lớn',
     '100.000 đồng/vé trẻ em','70 km','49 m','783,2 m','188 giây','AB\\cdot AC=AK\\cdot AI','\\frac{3\\sqrt3}{16}']) {
@@ -140,6 +159,7 @@ export function checkGrade9(site,web) {
     [18,'phan-boi-chau',[2.5,1,2,.75,1,2.75],'1a 1b 2 3a 3b 4 5 6a 6b 6c',checkPhanBoiChau,'-1'],
     [19,'dang-tran-con',[2,1.75,1,.75,1,.5,3],'1a 1b 2a 2b 3 4 5a 5b 6 7a 7b 7c',checkDangTranCon],
     [20,'tran-quang-khai',[2,1,2,1,.5,1,2.5],'1a 1b 2 3a 3b 4 5a 5b 6a 6b 7a 7b 7c',checkTranQuangKhai,'-t9-01'],
+    [21,'minh-khai',[3,1.5,1.5,1,2.5,.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13.1 13.2a 13.2b 14.1 14.2 15 16.1 16.2 16.3 17',checkMinhKhai,'-chan'],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`),`Wrong nationwide source #${ordinal}`);

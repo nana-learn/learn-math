@@ -60,6 +60,7 @@
     { slug: "phan-boi-chau", school: "THCS Phan Bội Châu", place: "Phú Thọ Hòa, TP. Hồ Chí Minh", code: "1", edition: "Đề chính thức 1", pages: [1], guide: G9_PHAN_BOI_CHAU },
     { slug: "dang-tran-con", school: "THCS Đặng Trần Côn", place: "Tân Sơn Nhì, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_DANG_TRAN_CON },
     { slug: "tran-quang-khai", school: "THCS Trần Quang Khải", place: "Tân Sơn Nhì, TP. Hồ Chí Minh", code: "T9-01", pages: [1], guide: G9_TRAN_QUANG_KHAI },
+    { slug: "minh-khai", school: "THCS Minh Khai", place: "Hạc Thành, Thanh Hóa", code: "chan", edition: "Đề chẵn", pages: [1, 2], guide: G9_MINH_KHAI },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -69,20 +70,20 @@
   function studyPaper(paper,id) {
     const {school,code,edition=code ? `Mã ${code}` : '',guide:{groups,drills,questionWord='Bài'}} = paper;
     const links = [];
-    const sections = groups.map(([number,points,parts]) => {
+    const sections = groups.map(([number,points,parts,heading]) => {
       const tasks = parts.map(({label,lesson,topic,hint,answer}) => {
         const target = lessons.get(lesson);
         const href = `#/g/9/lesson/${target.id}`;
         links.push(`<li>${label} · ${topic}: <a href="${href}">Bài ${lesson} · ${target.title}</a></li>`);
         if (!examples.has(target)) examples.set(target,[]);
-        examples.get(target).push({id, school, code, label, topic});
+        examples.get(target).push({id, school, code, edition, label, topic});
         return `<section class="exam-task" data-part="${label}"><h4>${label} · ${topic}</h4>
           <details class="hint"><summary>Gợi ý bước đầu · ${label}</summary><p>${hint}</p></details>
           <details class="worked-answer"><summary>Xem cách giải · ${label}</summary>${answer}
             <p><a href="${href}">Ôn bài ${lesson}: ${target.title}</a></p>
           </details></section>`;
       }).join('');
-      return `<section class="exam-group" data-total="${points}"><h3>${questionWord} ${number} · ${String(points).replace('.',',')} điểm</h3>${tasks}</section>`;
+      return `<section class="exam-group" data-total="${points}"><h3>${heading ?? `${questionWord} ${number}`} · ${String(points).replace('.',',')} điểm</h3>${tasks}</section>`;
     }).join('');
     const practice = drills.map(([prompt,answer],i)=>`<li>${prompt}
       <details class="check exam-drill"><summary>Đối chiếu câu ${i+1}</summary><p>${answer}</p></details></li>`).join('');
