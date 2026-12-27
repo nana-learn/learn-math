@@ -37,7 +37,7 @@ function g8TrinhTheXuongWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Ở ý A, hai cạnh của tam giác ACD cũng là hai cạnh kề của hình bình hành. Ở ý B, a là hệ số của x chứ không phải của \(x^2\).</p></div>
       <p><strong>A.</strong> Chu vi hình bình hành bằng \(2(AD+DC)=30\) cm, nên \(AD+DC=15\) cm. Trong tam giác ACD, \(AD+DC+AC=22\) cm, do đó <strong>\(AC=22-15=7\) cm</strong>.</p>
       <p><strong>B.</strong> Dùng hằng đẳng thức lập phương của một tổng:</p>
-      \[(x+3)^3=x^3+3x^2\cdot3+3x\cdot3^2+3^3.\]
+      \[\begin{aligned}(x+3)^3&=x^3+3x^2\cdot3\\&\quad+3x\cdot3^2+3^3.\end{aligned}\]
       <p>Hạng tử bậc nhất là \(27x\), nên <strong>\(a=27\)</strong>. Thử \(x=1\): vế trái bằng 64, vế phải bằng \(1+9+27+27=64\).</p>
     </section>
 
@@ -113,10 +113,11 @@ function g8TrinhTheXuongWalkthrough() {
       &2x^2+2y^2-2xy-2x-2y+2\\
       &=(x^2-2x+1)+(y^2-2y+1)\\
       &\quad +(x^2-2xy+y^2)\\
-      &=(x-1)^2+(y-1)^2+(x-y)^2=0.
+      &=(x-1)^2+(y-1)^2\\
+      &\quad +(x-y)^2=0.
       \end{aligned}\]
       <p>Mỗi bình phương đều không âm. Tổng bằng 0 chỉ khi cả ba đều bằng 0, nên \(x=y=1\). Thay lại vào giả thiết, hai vế đều bằng 2. Khi đó:</p>
-      \[A=(-1)^{2025}+1^{2026}=-1+1=\boxed{0}.\]
+      \[\begin{aligned}A&=(-1)^{2025}+1^{2026}\\&=-1+1=\boxed{0}.\end{aligned}\]
       <p>Chú ý 2025 là số lẻ nên lũy thừa của \(-1\) vẫn âm.</p>
     </section>
 

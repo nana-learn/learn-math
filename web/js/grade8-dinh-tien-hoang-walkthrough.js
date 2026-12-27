@@ -29,7 +29,7 @@ function g8DinhTienHoangWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Bậc là tổng số mũ của <em>các biến</em>, không tính tử hay mẫu của hệ số. Khi thay số âm, luôn đặt số âm trong ngoặc trước khi lũy thừa.</p></div>
       <p><strong>a)</strong> Đơn thức \(M=-\frac16x^3y^4\) có hệ số \(-\frac16\), phần biến \(x^3y^4\) và <strong>bậc \(3+4=7\)</strong>.</p>
       <p><strong>b)</strong> \((-3)^3=-27\) vì số mũ lẻ; \((-2)^4=16\) vì số mũ chẵn. Do đó:</p>
-      \[M=-\frac16(-3)^3(-2)^4=-\frac16(-27)\cdot16=\boxed{72}.\]
+      \[\begin{aligned}M&=-\frac16(-3)^3(-2)^4\\&=-\frac16(-27)\cdot16\\&=\boxed{72}.\end{aligned}\]
       <p>Kiểm tra dấu: hệ số và lũy thừa của x đều âm, còn lũy thừa của y dương, nên kết quả phải dương.</p>
     </section>
 
@@ -104,11 +104,12 @@ function g8DinhTienHoangWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Chưa cần tính lũy thừa 2026. Trung bình của a, b, c là \(6:3=2\); thử cộng ba bình phương khoảng cách đến 2.</p></div>
       \[\begin{aligned}
       &(a-2)^2+(b-2)^2+(c-2)^2\\
-      &=a^2+b^2+c^2-4(a+b+c)+12\\
+      &=a^2+b^2+c^2\\
+      &\quad-4(a+b+c)+12\\
       &=12-4\cdot6+12=0.
       \end{aligned}\]
       <p>Mỗi bình phương không âm, nên cả ba phải bằng 0. Suy ra \(a=b=c=2\). Kiểm tra: tổng bằng 6 và tổng bình phương bằng \(4+4+4=12\).</p>
-      \[C=(-1)^{2026}+1^{2026}+(-1)^{2026}=\boxed{3}.\]
+      \[\begin{aligned}C&=(-1)^{2026}+1^{2026}+(-1)^{2026}\\&=1+1+1=\boxed{3}.\end{aligned}\]
       <p>Vì 2026 chẵn, cả hai lũy thừa có cơ số \(-1\) đều bằng 1.</p>
     </section>
 

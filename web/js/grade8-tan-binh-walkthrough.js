@@ -10,7 +10,7 @@ function g8TanBinhAlgebra(first) {
       <h3>Câu 2 · Thu gọn trước khi thay số</h3>
       <p><strong>1a)</strong> Gộp \(5x^2y+2x^2y=7x^2y\), còn \(xy^2\) có phần biến khác. Vậy \(A=7x^2y-3xy^2-4\).</p>
       <p><strong>1b)</strong> Nhận ra \(3x-6=-3(2-x)\). Đặt nhân tử chung thay vì khai triển cả hai tích:</p>
-      \[B=3(2-x)[x^2-(x^2-1)]=6-3x.\]
+      \[\begin{aligned}B&=3(2-x)[x^2-(x^2-1)]\\&=3(2-x)\cdot 1\\&=6-3x.\end{aligned}\]
       <p><strong>1c)</strong> \(9=3^2\) và \(6x=2\cdot3\cdot x\), nên \(C=(x+3)^2\). Tại \(x=997\), \(C=1000^2=\boxed{1\,000\,000}\).</p>
       <p><strong>1d)</strong> Chia từng hạng tử cho \(6x^2y\), được \(\frac52xy\), \(-1\) và \(-\frac12y\). Thương là <strong>\(\frac52xy-1-\frac12y\)</strong>. Nhân lại với \(6x^2y\) để kiểm tra cả ba hạng tử. Phép chia khi thay số cần \(xy\ne0\).</p>
       <p><strong>2)</strong> Với \(x\ne0\), phần chia là \((5x-4x^2):x=5-4x\). Hai phần trước lần lượt là \(4x^2-12x+9\) và \(-4x^2+16x\). Bậc hai triệt tiêu; hệ số của x là \(-12+16-4=0\); tổng hằng số là \(9+5=14\). Do đó <strong>\(P=14\) với mọi \(x\ne0\)</strong>. Dạng rút gọn là hằng số nhưng đề gốc vẫn không xác định ở \(x=0\).</p>
@@ -36,7 +36,7 @@ function g8TanBinhAlgebra(first) {
       <h3>Câu 2 · Thu gọn trước khi thay số</h3>
       <p><strong>1a)</strong> Hệ số của \(x^2y\) là \(3-1=2\); hệ số của \(xy^2\) là \(-4+2=-2\). Vậy \(A=2x^2y-2xy^2+5\).</p>
       <p><strong>1b)</strong> \(4x(x-3)=4x^2-12x\) và \((2x+1)(2x-1)=4x^2-1\). Đổi dấu <em>cả hai</em> hạng tử của tích bị trừ:</p>
-      \[B=(4x^2-12x)-(4x^2-1)=-12x+1.\]
+      \[\begin{aligned}B&=(4x^2-12x)-(4x^2-1)\\&=4x^2-12x-4x^2+1\\&=-12x+1.\end{aligned}\]
       <p><strong>Đối chiếu bản chấm:</strong> Một dòng trung gian in \(-1\) sau khi bỏ ngoặc. Đúng phải là \(+1\), như kết quả cuối của bản chấm. Thử \(x=0\) trong đề gốc cho \(0-(1)(-1)=1\).</p>
       <p><strong>1c)</strong> Nhận ra \(C=x^2-2\cdot5x+5^2=(x-5)^2\). Tại \(x=105\), \(C=100^2=\boxed{10\,000}\).</p>
       <p><strong>1d)</strong> Chia từng hạng tử cho \(3x^2y\), được \(2x^2y^2\), \(-3xy\) và 5. Thương là <strong>\(2x^2y^2-3xy+5\)</strong>. Nhân lại với \(3x^2y\) sẽ trả về đa thức ban đầu. Phép chia khi thay số cần \(xy\ne0\).</p>
@@ -121,7 +121,8 @@ function g8TanBinhWalkthrough(code) {
       \[\begin{aligned}
       A&=(x-y)^2+2(x-y)\\
        &\quad+y^2-4y+2031\\
-       &=(x-y+1)^2+(y-2)^2+2026.
+       &=(x-y+1)^2+(y-2)^2\\
+       &\quad+2026.
       \end{aligned}\]
       <p>Hai bình phương đều không âm nên \(A\ge2026\). Muốn đạt dấu bằng, cần \(y-2=0\) và \(x-y+1=0\), tức \(y=2\), \(x=1\). Cặp số này thật sự làm cả hai bình phương bằng 0, nên <strong>giá trị nhỏ nhất là 2026</strong>, đạt tại \((1,2)\).</p>
     </section>

@@ -38,7 +38,7 @@ function g8DaPhuocWalkthrough() {
       <h3>Tự luận · Câu 2: Gộp hạng tử và triệt tiêu bậc hai</h3>
       <p><strong>a)</strong> Hệ số của \(x^2\) là \(1+2=3\), hệ số của xy là \(-3-7=-10\). Hai hạng tử chứa \(y^2\) triệt tiêu, hằng số là \(1-5=-4\). Vậy <strong>\(A+B=3x^2-10xy-4\)</strong>. Thử \(x=y=1\): \(A=-2\), \(B=-9\), tổng \(-11\) cũng bằng \(3-10-4\).</p>
       <p><strong>b)</strong> Khai triển hai tích trước: \((x-3)(x-1)=x^2-4x+3\), \(x(x-2)=x^2-2x\). Đổi dấu toàn bộ tích thứ hai rồi gộp:</p>
-      \[(x^2-4x+3)-(x^2-2x)=-2x+3.\]
+      \[\begin{aligned}&(x^2-4x+3)-(x^2-2x)\\&=(-4+2)x+3=-2x+3.\end{aligned}\]
       <p>Giải \(-2x+3=5\) được <strong>\(x=-1\)</strong>. Thử vào đề gốc: \((-4)(-2)-(-1)(-3)=8-3=5\).</p>
     </section>
 
@@ -93,9 +93,11 @@ function g8DaPhuocWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Đọc theo chiều ngang rồi chiều dọc. Mỗi chiều đi qua hai dải lối đi, nên mỗi kích thước trong đều giảm \(3+3=6\) m.</p></div>
       <p>Chiều dài của mặt cỏ là \(10x+5y-6\) m, chiều rộng là \(10x-5y-6\) m; cả hai phải dương. Khi nhân, gom \(10x-6\) làm phần chung và dùng hiệu hai bình phương:</p>
       \[\begin{aligned}
-      S&=(10x-6+5y)(10x-6-5y)\\
+      S&=(10x-6+5y)\\
+       &\quad\cdot(10x-6-5y)\\
        &=(10x-6)^2-(5y)^2\\
-       &=\boxed{100x^2-120x+36-25y^2}\quad(\text{m}^2).
+       &=100x^2-120x\\
+       &\quad+36-25y^2\;(\text{m}^2).
       \end{aligned}\]
       <p>Kiểm tra với \(x=2\), \(y=1\): sân ngoài dài 25 m và rộng 15 m nên mặt cỏ dài 19 m, rộng 9 m. Diện tích \(19\cdot9=171\) m², cũng là giá trị của đa thức.</p>
     </section>

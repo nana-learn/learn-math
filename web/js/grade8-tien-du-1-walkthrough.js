@@ -72,7 +72,7 @@ function g8TienDu1Walkthrough() {
       <p>Vậy <strong>\(G=7x^3y^3z^2-3x^2z+2y\)</strong>. Nhân thương với \(x^2yz\) sẽ trả lại đủ ba hạng tử, kể cả dấu trừ ở giữa.</p>
       <h4>b) Đặt nhân tử chung</h4>
       <p>Vì \((x-1)^2=(1-x)^2\), hai số hạng đều chứa \(1-x\). Đặt nhân tử đó ra ngoài:</p>
-      \[B=(1-x)[x+(1-x)]=\boxed{1-x}.\]
+      \[\begin{aligned}B&=(1-x)[x+(1-x)]\\&=(1-x)\cdot1=\boxed{1-x}.\end{aligned}\]
       <h4>c) Thu gọn vế trái trước khi giải</h4>
       <p>\(5x(x-1)-5x^2=5x^2-5x-5x^2=-5x\). Giải \(-5x=-10\) được <strong>\(x=2\)</strong>. Thử lại trong đề gốc: \(5\cdot2\cdot1-5\cdot4=-10\).</p>
     </section>
@@ -102,7 +102,7 @@ function g8TienDu1Walkthrough() {
     <section>
       <h3>Câu 24 · Phân biệt giá trị nhỏ nhất và lớn nhất</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Đặt dấu trừ ra ngoài rồi hoàn thành bình phương. Bình phương có dấu trừ phía trước sẽ cho cận trên, không phải cận dưới.</p></div>
-      \[C=-(x^2-4x+4)+3=3-(x-2)^2.\]
+      \[\begin{aligned}C&=-(x^2-4x+4)+3\\&=3-(x-2)^2.\end{aligned}\]
       <p><strong>Đúng theo đề in:</strong> C không có giá trị nhỏ nhất. Chọn \(x=2+n\) với n là số nguyên dương, ta có \(C=3-n^2\). Cho n tăng tùy ý thì C có thể nhỏ hơn bất kỳ số nào cho trước.</p>
       <p><strong>Theo câu hỏi trong bản chấm:</strong> Vì \((x-2)^2\ge0\), ta có \(C\le3\). Dấu bằng đạt khi \(x=2\), nên <strong>giá trị lớn nhất là 3</strong>. Thử lại: \(-2^2+4\cdot2-1=3\).</p>
     </section>

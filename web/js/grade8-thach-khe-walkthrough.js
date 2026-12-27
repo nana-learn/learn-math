@@ -15,7 +15,8 @@ function g8ThachKheGarden(area, side) {
     <p>Diện tích không trồng rau, tính theo mét vuông:</p>
     \[\begin{aligned}
     S &= x^2-(x-15)(x-10)\\
-      &= x^2-(x^2-25x+150)=25x-150.
+      &= x^2-(x^2-25x+150)\\
+      &=25x-150.
     \end{aligned}\]
     <p>Vì \(S=${area}\), ta có \(25x=${area + 150}\), suy ra <strong>\(x=${side}\) m</strong>, thỏa điều kiện. Kiểm tra bằng diện tích thật: \(${side}^2-${side - 15}\cdot${side - 10}=${area}\) m².</p>
   `;
@@ -131,7 +132,7 @@ function g8ThachKhe01Walkthrough() {
     <section>
       <h3>Câu 19 · Chia từng hạng tử và triệt tiêu bậc hai</h3>
       <p><strong>a)</strong> Với \(x\ne0\), chia lần lượt ba hạng tử cho \(-4x^2\), rồi cộng hạng tử ngoài phép chia:</p>
-      \[-x^2+2y^2-3x^3y+3x^3y=\boxed{-x^2+2y^2}.\]
+      \[\begin{aligned}&-x^2+2y^2-3x^3y+3x^3y\\&=\boxed{-x^2+2y^2}.\end{aligned}\]
       <p><strong>Đối chiếu:</strong> Bản chấm ghi \(-2x^2+2y^2\), nhưng hệ số đầu in trong đề là 4, nên \(4x^4:(-4x^2)=-x^2\). Nhân thương trước khi cộng \(3x^3y\) với \(-4x^2\) sẽ thu lại đúng tử thức.</p>
       <p><strong>b)</strong> \((x+4)^2=x^2+8x+16\), còn \((x+1)(x-1)=x^2-1\). Trừ hai biểu thức được \(8x+17\). Vì \(8x+17=16\), nên <strong>\(x=-\frac18\)</strong>. Khi thay lại, \(8(-\frac18)+17=16\).</p>
     </section>
@@ -222,7 +223,7 @@ function g8ThachKhe02Walkthrough() {
     <section>
       <h3>Câu 19 · Kiểm soát dấu khi chia và khi bỏ ngoặc</h3>
       <p><strong>a)</strong> Với \(x\ne0\), chia từng hạng tử trong ngoặc cho \(-3x^2\). Chú ý \(6x^2y^3:(-3x^2)=-2y^3\). Sau đó trừ \(4xy\):</p>
-      \[-x^2-2y^3+4xy-4xy=\boxed{-x^2-2y^3}.\]
+      \[\begin{aligned}&-x^2-2y^3+4xy-4xy\\&=\boxed{-x^2-2y^3}.\end{aligned}\]
       <p><strong>Đối chiếu:</strong> Bản chấm ghi đúng \(-2y^3\) ở dòng trung gian nhưng đổi thành \(+2y^3\) ở dòng kết quả. Thử \(x=y=1\) trong đề gốc cho \((3+6-12):(-3)-4=-3\), khớp \(-1-2\), không khớp \(-1+2\).</p>
       <p><strong>b)</strong> Khai triển \((x-2)^2=x^2-4x+4\) và \((x+3)(x-3)=x^2-9\). Sau khi đổi dấu cả hai hạng tử của tích thứ hai, vế trái là \(x^2-4x+4-x^2+9=-4x+13\). Giải \(-4x+13=-3\) được <strong>\(x=4\)</strong>. Thử lại: \((4-2)^2-(4+3)(4-3)=4-7=-3\).</p>
     </section>

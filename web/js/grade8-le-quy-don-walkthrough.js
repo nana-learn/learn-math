@@ -60,7 +60,7 @@ function g8LeQuyDonWritten() {
       <h3>Tự luận · Câu 2: Rút gọn trước khi thay số hoặc giải</h3>
       <h4>1) Không bình phương số lớn</h4>
       <p>\((x-3)(x+3)=x^2-9\). Khi trừ \((x+1)^2\), đổi dấu <em>cả ba</em> hạng tử:</p>
-      \[B=(x^2-9)-(x^2+2x+1)=-2x-10.\]
+      \[\begin{aligned}B&=(x^2-9)-(x^2+2x+1)\\&=x^2-9-x^2-2x-1\\&=-2x-10.\end{aligned}\]
       <p>Tại \(x=-1018\), \(B=2036-10=\boxed{2026}\).</p>
       <p><strong>Đối chiếu bản chấm:</strong> Dòng đầu của lời giải in \((x-2)(x+2)\), trong khi đề gốc là \((x-3)(x+3)\). Hằng số \(-9\) ở bước tiếp theo và đáp số 2026 đều khớp với đề gốc.</p>
       <h4>2) Kiểm tra các hạng tử bậc hai có triệt tiêu không</h4>
@@ -90,7 +90,7 @@ function g8LeQuyDonWritten() {
       <h3>Tự luận · Câu 4: Tìm x, y trước khi tính lũy thừa</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Có hạng tử \(+xy\), nên thử bình phương của một tổng. Nhân phương trình với 2 để hạng tử chéo thành \(+2xy\).</p></div>
       <p>Sau khi nhân 2, tách phần chứa \(2xy\) thành \((x+y-2)^2\). Phần còn lại là \(x^2-2x+1+y^2-2y+1\). Do đó phương trình tương đương:</p>
-      \[(x+y-2)^2+(x-1)^2+(y-1)^2=0.\]
+      \[\begin{aligned}&(x+y-2)^2+(x-1)^2\\&\quad+(y-1)^2=0.\end{aligned}\]
       <p>Tổng các số không âm bằng 0 chỉ khi từng số bằng 0. Từ hai bình phương cuối, \(x=y=1\); thử lại thấy \(x+y-2=0\). Thay vào biểu thức cần tính:</p>
       \[Q=0^{2025}+(-1)^{2026}+1^{2027}=\boxed{2}.\]
       <p>Số mũ 2026 chẵn, nên \((-1)^{2026}=1\).</p>

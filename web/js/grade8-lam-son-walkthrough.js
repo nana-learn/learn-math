@@ -113,7 +113,7 @@ function g8LamSon826Walkthrough() {
       <h3>Tự luận · Câu 1–2: Gộp hạng tử và dùng góc kề bù</h3>
       <p><strong>Câu 1a.</strong> Gộp \((5-7)x^3y^2\), \((2+3)xy\), giữ hằng số \(-2\). Kết quả: <strong>\(A=-2x^3y^2+5xy-2\)</strong>.</p>
       <p><strong>Câu 1b.</strong> Nhân mỗi hạng tử của ngoặc thứ nhất với cả hai hạng tử của ngoặc thứ hai:</p>
-      \[(x+2y)(x-y)=x^2-xy+2xy-2y^2=x^2+xy-2y^2.\]
+      \[\begin{aligned}&(x+2y)(x-y)\\&=x^2-xy+2xy-2y^2\\&=x^2+xy-2y^2.\end{aligned}\]
       <p>Thử \(x=y=1\): cả hai dạng đều bằng 0.</p>
       <p><strong>Câu 2.</strong> Hai góc đối của hình bình hành bằng nhau nên \(\angle D=\angle B=100^\circ\). Hai góc A và D cùng phía theo cạnh AD, vì \(AB\parallel CD\), nên \(\angle A=180^\circ-100^\circ=\boxed{80^\circ}\).</p>
     </section>
@@ -210,7 +210,7 @@ function g8LamSon827Walkthrough() {
       <h3>Tự luận · Câu 1–2: Giữ đúng dấu khi khai triển</h3>
       <p><strong>Câu 1a.</strong> Gộp \((5-2)x^3y=3x^3y\) và \((2-7)xy=-5xy\), giữ hằng số 4. Vậy <strong>\(B=3x^3y-5xy+4\)</strong>.</p>
       <p><strong>Câu 1b.</strong> Phân phối cả \(2x\) và y vào \(x-y\):</p>
-      \[(2x+y)(x-y)=2x^2-2xy+xy-y^2=2x^2-xy-y^2.\]
+      \[\begin{aligned}&(2x+y)(x-y)\\&=2x^2-2xy+xy-y^2\\&=2x^2-xy-y^2.\end{aligned}\]
       <p>Thử \(x=y=1\): tích bằng 0, và dạng thu gọn bằng \(2-1-1=0\).</p>
       <p><strong>Câu 2.</strong> Hai góc đối bằng nhau nên \(\angle A=\angle C=80^\circ\). Do \(AB\parallel CD\), hai góc A và D trong cùng phía theo AD bù nhau. Vậy \(\angle D=180^\circ-80^\circ=\boxed{100^\circ}\).</p>
     </section>

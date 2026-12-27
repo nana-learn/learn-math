@@ -19,7 +19,7 @@ function g8TruongChinhWalkthrough() {
       <p>Kết quả là <strong>\(3xy+2x-4y\)</strong>. Có thể kiểm tra bằng cách nhân cả ba hạng tử với \(8xy\) để thu lại đa thức ban đầu.</p>
       <h4>c) Một tổng nhân với một hiệu</h4>
       <p>Hai ngoặc có cùng hai biểu thức \(3x\) và \(2y\), chỉ khác dấu ở giữa. Dùng hằng đẳng thức hiệu hai bình phương:</p>
-      \[(3x-2y)(3x+2y)=(3x)^2-(2y)^2=9x^2-4y^2.\]
+      \[\begin{aligned}&(3x-2y)(3x+2y)\\&=(3x)^2-(2y)^2\\&=9x^2-4y^2.\end{aligned}\]
       <p>Nếu khai triển, hai tích chéo \(+6xy\) và \(-6xy\) triệt tiêu. Đó là lý do kết quả không còn hạng tử xy.</p>
     </section>
 
@@ -27,7 +27,7 @@ function g8TruongChinhWalkthrough() {
       <h3>Câu 2 · Gộp hạng tử trước khi thay số</h3>
       <p><strong>a)</strong> Gộp \(2x^2y+3x^2y=5x^2y\) và \(-3xy+5xy=2xy\). Hai nhóm không gộp tiếp được vì số mũ của x khác nhau. Vậy <strong>\(P=5x^2y+2xy+7\)</strong>.</p>
       <p><strong>b)</strong> Thay \(x=-1\), \(y=2\); nhớ viết \((-1)^2\) có ngoặc. Hai hạng tử chứa biến có dấu khác nhau:</p>
-      \[P=5(-1)^2\cdot2+2(-1)\cdot2+7=10-4+7=13.\]
+      \[\begin{aligned}P&=5(-1)^2\cdot2+2(-1)\cdot2+7\\&=10-4+7=13.\end{aligned}\]
       <p>Đối chiếu với biểu thức ban đầu tại cùng giá trị: \(4+6+7+6-10=13\).</p>
     </section>
 
@@ -43,7 +43,7 @@ function g8TruongChinhWalkthrough() {
         <figcaption>Minh họa cho x, y dương: bốn ô nhỏ tương ứng với bốn tích. Hình không theo tỉ lệ.</figcaption>
       </figure>
       <p>Với kích thước theo đề, diện tích là:</p>
-      \[S=(2x+5)(x+y)=2x^2+2xy+5x+5y\quad(\text{m}^2).\]
+      \[\begin{aligned}S&=(2x+5)(x+y)\\&=2x^2+2xy+5x+5y\; (\text{m}^2).\end{aligned}\]
       <p>Kiểm tra với \(x=1\), \(y=2\): kích thước là 7 m và 3 m, diện tích 21 m²; biểu thức khai triển cũng cho \(2+4+5+10=21\).</p>
     </section>
 

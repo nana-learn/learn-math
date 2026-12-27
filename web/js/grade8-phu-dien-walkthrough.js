@@ -34,7 +34,7 @@ function g8PhuDienWalkthrough() {
       <p><strong>Đối chiếu hướng dẫn chấm:</strong> Bước \(x=-4\) là đúng; dòng cuối in nhầm \(x=-8\). Với \(x=-8\), vế trái bằng \(4(-8)+13=-19\), không bằng \(-3\).</p>
       <h4>2) Viết B thành 5 nhân với một số nguyên</h4>
       <p>Tách tích đầu thành \(2(n^2-3n+1)-n(n^2-3n+1)\). Hai phần này lần lượt cho \(2n^2-6n+2\) và \(-n^3+3n^2-n\). Còn \(n(n^2+12)=n^3+12n\), nên các hạng tử bậc ba triệt tiêu.</p>
-      \[B=5n^2+5n+10=5(n^2+n+2).\]
+      \[\begin{aligned}B&=5n^2+5n+10\\&=5(n^2+n+2).\end{aligned}\]
       <p>Với mọi số nguyên n, \(n^2+n+2\) là số nguyên. Vì vậy <strong>B chia hết cho 5</strong>. Chẳng hạn, \(n=0\) cho \(B=10\) trong cả đề gốc và dạng đã thu gọn.</p>
     </section>
 
@@ -97,7 +97,7 @@ function g8PhuDienWalkthrough() {
       \[3x^2-4xy+2y^2=x^2+2(x-y)^2.\]
       <p>Từ \(x^2+2(x-y)^2=3\) suy ra \(x^2\le3\). Vì x là số nguyên dương, chỉ có \(x=1\). Khi đó \((1-y)^2=1\), nên \(y=0\) hoặc \(y=2\). Loại 0 theo điều kiện nguyên dương. Thử lại \(x=1\), \(y=2\) vào đề được \(3-8+8=3\).</p>
       <p>Cả hai cơ số sau khi thay đều bằng \(-1\). Số mũ 2025 lẻ, còn 2026 chẵn, nên:</p>
-      \[A=(-1)^{2025}+(-1)^{2026}=-1+1=\boxed{0}.\]
+      \[\begin{aligned}A&=(-1)^{2025}+(-1)^{2026}\\&=-1+1=\boxed{0}.\end{aligned}\]
     </section>
 
     <section>

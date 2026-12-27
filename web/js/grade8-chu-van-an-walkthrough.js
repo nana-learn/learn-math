@@ -110,7 +110,7 @@ function g8ChuVanAn01Walkthrough() {
       <h3>Bài 3 · Hai hạng tử bậc hai triệt tiêu</h3>
       <p><strong>1)</strong> \(3x(x-5)=3x^2-15x\). Tích \((2-x)(3x+5)=-3x^2+x+10\). Cộng hai tích cho \(-14x+10\), nên \(-14x+10=-2\). Suy ra <strong>\(x=\frac67\)</strong>. Thử: \(-14\cdot\frac67+10=-2\).</p>
       <p><strong>2)</strong> Hai tích là \(x^2-x-6\) và \(x^2-4x-5\). Đổi dấu toàn bộ tích thứ hai rồi cộng:</p>
-      \[(x^2-x-6)-(x^2-4x-5)=3x-1.\]
+      \[\begin{aligned}&(x^2-x-6)-(x^2-4x-5)\\&=(-1+4)x-6+5\\&=3x-1.\end{aligned}\]
       <p>Giải \(3x-1=2\) được <strong>\(x=1\)</strong>. Thử vào đề gốc: \(3(-2)-2(-4)=2\).</p>
     </section>
 
@@ -180,7 +180,7 @@ function g8ChuVanAn02Walkthrough() {
       <h3>Bài 3 · Triệt tiêu bậc hai nhưng giữ số hạng tự do</h3>
       <p><strong>1)</strong> \(2x(x-5)=2x^2-10x\), còn \((4-x)(2x+3)=-2x^2+5x+12\). Cộng được \(-5x+12\). Giải \(-5x+12=26\) cho <strong>\(x=-\frac{14}{5}\)</strong>. Thử: \(14+12=26\).</p>
       <p><strong>2)</strong> Tích thứ nhất bằng \(x^2-3x-10\); tích thứ hai bằng \(x^2+2x-3\). Dấu trừ áp dụng cả cho hằng số \(-3\):</p>
-      \[(x^2-3x-10)-(x^2+2x-3)=-5x-7.\]
+      \[\begin{aligned}&(x^2-3x-10)-(x^2+2x-3)\\&=(-3-2)x-10+3\\&=-5x-7.\end{aligned}\]
       <p>Giải \(-5x-7=1\) được <strong>\(x=-\frac85\)</strong>. Thử lại: \(8-7=1\).</p>
     </section>
 

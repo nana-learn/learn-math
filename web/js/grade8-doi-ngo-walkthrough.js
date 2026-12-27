@@ -53,12 +53,17 @@ function g8DoiNgoWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Xếp các hạng tử đồng dạng cạnh nhau. Với biểu thức có tích trừ thương, tính hai phần riêng rồi mới bỏ ngoặc của thương.</p></div>
       <p><strong>a)</strong> \(5xy^3+2xy^3=7xy^3\), còn \(-3x^2y+4x^2y=x^2y\). Vậy \(B=7xy^3+x^2y-8\). Các hạng tử có bậc 4, 3 và 0, nên <strong>B có bậc 4</strong>.</p>
       <p><strong>b)</strong> Đổi dấu cả ba hạng tử trong ngoặc thứ hai. Đặc biệt, trừ \(-4\) thành cộng 4:</p>
-      \[(6-2)x^2y+(-2-1)xy+(3+4)=4x^2y-3xy+7.\]
-      <p><strong>c)</strong> Với \(xy\ne0\), tính riêng:</p>
+      <p>Hệ số của \(x^2y\) là \(6-2=4\), của \(xy\) là \(-2-1=-3\), số tự do là \(3+4=7\). Vậy hiệu là \(4x^2y-3xy+7\).</p>
+      <p><strong>c)</strong> Với \(xy\ne0\), tách A thành một tích trừ một thương. Tính tích trước:</p>
       \[\begin{aligned}
-      (3x-y)(x+2y)&=3x^2+6xy-xy-2y^2\\
-                  &=3x^2+5xy-2y^2,\\
-      (10x^3y-15x^2y^2):5xy&=2x^2-3xy.
+      &(3x-y)(x+2y)\\
+      &=3x^2+6xy-xy-2y^2\\
+      &=3x^2+5xy-2y^2.
+      \end{aligned}\]
+      <p>Chia riêng từng hạng tử của đa thức trong ngoặc sau:</p>
+      \[\begin{aligned}
+      10x^3y:(5xy)&=2x^2,\\
+      -15x^2y^2:(5xy)&=-3xy.
       \end{aligned}\]
       <p>Trừ thương: \(A=3x^2+5xy-2y^2-(2x^2-3xy)=\boxed{x^2+8xy-2y^2}\). Thử \(x=y=1\): đề gốc cho \(6-(-1)=7\), kết quả cũng bằng \(1+8-2=7\).</p>
     </section>
@@ -118,7 +123,7 @@ function g8DoiNgoWalkthrough() {
         <li>Tách \(x^2-4xy+4y^2=(x-2y)^2\). Phần còn lại là \(y^2+5z^2-4yz-4z+12\).</li>
         <li>Tách \(y^2-4yz+4z^2=(y-2z)^2\). Còn \(z^2-4z+12=(z-2)^2+8\), vì \(12=4+8\).</li>
       </ol>
-      \[B=(x-2y)^2+(y-2z)^2+(z-2)^2+8\ge8.\]
+      \[\begin{aligned}B&=(x-2y)^2+(y-2z)^2\\&\quad +(z-2)^2+8\\&\ge8.\end{aligned}\]
       <p>Muốn đạt 8, cả ba bình phương phải bằng 0. Tìm theo thứ tự từ cuối: \(z=2\), \(y=2z=4\), \(x=2y=8\). Bộ \((8,4,2)\) làm cả ba bình phương bằng 0. Vậy <strong>giá trị nhỏ nhất của B là 8</strong>, không chỉ là một cận dưới.</p>
     </section>
 

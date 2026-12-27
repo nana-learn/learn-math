@@ -34,11 +34,12 @@ function g8ThuLamWalkthrough() {
       <h3>Bài 1 · Chia từng phần, nhân đủ từng cặp</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Với phép chia, chia hai hệ số rồi trừ số mũ theo từng biến. Với tích hai đa thức, mỗi hạng tử của ngoặc thứ nhất phải nhân với cả hai hạng tử của ngoặc thứ hai.</p></div>
       <p><strong>a)</strong> Với \(xy\ne0\) để phép chia xác định:</p>
-      \[8x^3y^2:(-4xy^2)=\frac{8}{-4}x^{3-1}y^{2-2}=\boxed{-2x^2}.\]
+      \[\begin{aligned}&8x^3y^2:(-4xy^2)\\&=\frac{8}{-4}x^{3-1}y^{2-2}\\&=\boxed{-2x^2}.\end{aligned}\]
       <p>Nhân lại \((-2x^2)(-4xy^2)=8x^3y^2\), đúng số bị chia.</p>
       <p><strong>b)</strong> Khai triển rồi gom hai hạng tử chứa xy:</p>
       \[\begin{aligned}
-      (2x-3y)(3x+5y) &= 6x^2+10xy-9xy-15y^2\\
+      &(2x-3y)(3x+5y)\\
+      &= 6x^2+10xy-9xy-15y^2\\
       &=\boxed{6x^2+xy-15y^2}.
       \end{aligned}\]
       <p>Thử \(x=y=1\): tích ban đầu bằng \((-1)\cdot8=-8\); kết quả thu gọn cũng bằng \(6+1-15=-8\).</p>
@@ -47,7 +48,7 @@ function g8ThuLamWalkthrough() {
     <section>
       <h3>Bài 2 · Tính giá trị rồi tìm bậc của tổng</h3>
       <p><strong>a)</strong> Thay \((x,y)=(-1,2)\) vào P. Hạng tử \(-3xy^2\) trở thành số dương vì \(x=-1\):</p>
-      \[P=(-1)^4-3(-1)\cdot2^2+2(-1)\cdot2-5=4.\]
+      \[\begin{aligned}P&=(-1)^4-3(-1)\cdot2^2\\&\quad+2(-1)\cdot2-5\\&=1+12-4-5=4.\end{aligned}\]
       <p><strong>b)</strong> Xếp các hạng tử đồng dạng cạnh nhau. Hai hạng tử \(x^4\) và \(-x^4\) triệt tiêu. Từ \(-3xy^2+4xy^2=xy^2\), \(2xy-7xy=-5xy\) và \(-5-2=-7\), suy ra <strong>\(M=xy^2-5xy-7\)</strong>.</p>
       <p>Bậc của các hạng tử còn lại lần lượt là 3, 2, 0. Do đó M có <strong>bậc 3</strong>, không phải bậc 4 như P và Q.</p>
     </section>
@@ -57,7 +58,7 @@ function g8ThuLamWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Khai triển để kiểm tra các hạng tử bậc hai có triệt tiêu hay không. Khi trừ một tích, giữ ngoặc cho đến khi đã đổi dấu toàn bộ tích.</p></div>
       <p><strong>a)</strong> \(5x(2x-1)-10x^2=10x^2-5x-10x^2=-5x\). Vậy \(-5x=20\) cho <strong>\(x=-4\)</strong>. Thử: \((-5)(-4)=20\).</p>
       <p><strong>b)</strong> Hai tích sau khi khai triển là \(12x^2-5x-2\) và \(12x^2-6x\). Lấy tích thứ nhất trừ tích thứ hai:</p>
-      \[(12x^2-5x-2)-(12x^2-6x)=x-2.\]
+      \[\begin{aligned}&12x^2-5x-2-12x^2+6x\\&=(-5+6)x-2=x-2.\end{aligned}\]
       <p>Do đó \(x-2=5\) cho <strong>\(x=7\)</strong>. Thử trong đề gốc: \((21-2)(28+1)-42(14-1)=551-546=5\).</p>
     </section>
 
@@ -65,7 +66,7 @@ function g8ThuLamWalkthrough() {
       <h3>Bài 4 · Chứng minh kết quả là một hằng số</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Thử vài giá trị của x có thể giúp đoán đáp án, nhưng không chứng minh được kết quả luôn đúng. Phải chỉ ra vì sao mọi hạng tử chứa x biến mất.</p></div>
       <p>Ta có \((2x+5)(8x-1)=16x^2+38x-5\) và \(-4x(4x-3)=-16x^2+12x\). Chú ý tích của hai dấu âm cho \(+12x\).</p>
-      \[A=(16-16)x^2+(38+12-50)x-5-9=-14.\]
+      \[\begin{aligned}A&=(16-16)x^2\\&\quad+(38+12-50)x\\&\quad-5-9\\&=-14.\end{aligned}\]
       <p>Cả hệ số bậc hai lẫn hệ số bậc nhất đều bằng 0. Vì vậy <strong>\(A=-14\) với mọi x</strong>. Thay \(x=0\) cho \(5(-1)-9=-14\), kiểm tra được phần hằng.</p>
     </section>
 
@@ -73,7 +74,8 @@ function g8ThuLamWalkthrough() {
       <h3>Bài 5 · Lấy số lượng nhân với đơn giá</h3>
       <p><strong>a)</strong> 10 bút giá \(10x\) đồng và 25 quyển vở giá \(25y\) đồng. Số tiền phải trả là \(10x+25y\) đồng.</p>
       <p><strong>b)</strong> Thay đúng đơn giá vào từng biến:</p>
-      \[10\cdot4\,500+25\cdot9\,000=45\,000+225\,000=270\,000.\]
+      \[\begin{aligned}10\cdot4\,500&=45\,000,\\25\cdot9\,000&=225\,000.\end{aligned}\]
+      <p>Cộng hai khoản: \(45\,000+225\,000=270\,000\) đồng.</p>
       <p>Hoa phải trả <strong>270.000 đồng</strong>. Kiểm tra: một quyển vở đắt gấp đôi một bút. Tính theo giá bút, cả đơn hàng tương đương \(10+2\cdot25=60\) chiếc, cũng cho \(60\cdot4\,500=270\,000\) đồng.</p>
     </section>
 
@@ -123,7 +125,7 @@ function g8ThuLamWalkthrough() {
       <p>Vì \(3150=3\cdot1050\), ta có \(\frac1{1050}=\frac3{3150}\). Đặt \(a=\frac1{3150}\) và \(b=\frac1{6517}\). Hỗn số đầu là \(2+a\); khi ghép hai hạng tử giữa, ta được:</p>
       \[\frac1{1050}\left(4-3\frac{6516}{6517}\right)=3ab.\]
       <p>Hai hạng tử còn lại là \((2+a)\cdot3b\) và \(-6ab\). Vì vậy:</p>
-      \[S=(2+a)\cdot3b+3ab-6ab=6b=\boxed{\frac6{6517}}.\]
+      \[\begin{aligned}S&=(2+a)\cdot3b+3ab-6ab\\&=6b+(3+3-6)ab\\&=6b=\boxed{\frac6{6517}}.\end{aligned}\]
       <p>Kiểm tra phần dễ sót: tích đầu sinh ra \(3ab\), hai hạng tử giữa cho thêm \(3ab\), đúng bằng \(6ab\) bị trừ ở cuối.</p>
     </section>
 

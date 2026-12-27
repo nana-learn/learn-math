@@ -40,7 +40,7 @@ function g8DongHyWalkthrough() {
       <p><strong>a)</strong> Nhân \(2x^2\) lần lượt với \(x^2y\) và \(-4y^2\):</p>
       \[2x^2(x^2y-4y^2)=2x^4y-8x^2y^2.\]
       <p><strong>b)</strong> Có bốn tích. Viết \(x(x^2-5)+y(x^2-5)\), rồi khai triển:</p>
-      \[(x+y)(x^2-5)=x^3-5x+x^2y-5y.\]
+      \[\begin{aligned}&(x+y)(x^2-5)\\&=x^3-5x+x^2y-5y.\end{aligned}\]
       <p><strong>c)</strong> Với \(xy\ne0\), chia hệ số cho 3 và trừ số mũ theo từng biến:</p>
       \[\begin{aligned}
       6x^4y^2:3x^2y &= 2x^2y,\\
@@ -55,7 +55,7 @@ function g8DongHyWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Tăng 2 m và giảm 3 m là thay đổi hai cạnh, không phải cộng 2 rồi trừ 3 vào diện tích. Viết hai độ dài mới trước khi nhân.</p></div>
       <p><strong>a)</strong> Diện tích ban đầu là \(xy\) m².</p>
       <p><strong>b)</strong> Hai cạnh mới là \(x+2\) m và \(y-3\) m. Cần \(y&gt;3\) để chiều rộng mới dương. Đa thức diện tích là:</p>
-      \[S=(x+2)(y-3)=xy-3x+2y-6\quad(\text{m}^2).\]
+      \[\begin{aligned}S&=(x+2)(y-3)\\&=xy-3x+2y-6\;(\text{m}^2).\end{aligned}\]
       <p>Khi \(x=10,\ y=4\), cách nhanh là tính theo kích thước mới: \(12\cdot1=\boxed{12\text{ m}^2}\). Thay vào dạng khai triển cũng cho \(40-30+8-6=12\).</p>
     </section>
 
@@ -118,9 +118,9 @@ function g8DongHyWalkthrough() {
       <h3>Câu 18 · Hoàn thành bình phương trước khi tính lũy thừa</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Hạng tử \(-6xy\) gợi ý \((x-3y)^2\). Trừ phần bình phương này khỏi vế trái, rồi xem phần còn lại ghép được thành những bình phương nào.</p></div>
       <p>Sau khi lấy ra \((x-3y)^2=x^2-6xy+9y^2\), phần còn lại là \(x^2-6x+y^2-2y+10\). Tách \(10=9+1\) để hoàn thành hai bình phương. Phương trình trở thành:</p>
-      \[(x-3y)^2+(x-3)^2+(y-1)^2=0.\]
+      \[\begin{aligned}&(x-3y)^2+(x-3)^2\\&\quad+(y-1)^2=0.\end{aligned}\]
       <p>Ba số hạng đều không âm, nên mỗi bình phương phải bằng 0. Từ hai bình phương cuối, \(x=3\), \(y=1\). Thử lại: \(x-3y=0\), và mẫu \(x=3\) khác 0.</p>
-      \[A=\frac{(3+1-4)^{2026}-1^{2026}}3=\frac{0-1}3=\boxed{-\frac13}.\]
+      \[\begin{aligned}A&=\frac{(3+1-4)^{2026}-1^{2026}}3\\&=\frac{0-1}3=\boxed{-\frac13}.\end{aligned}\]
       <p>Số mũ 2026 không làm mất dấu trừ: đề lấy \(0^{2026}\) <em>trừ</em> \(1^{2026}\).</p>
     </section>
 

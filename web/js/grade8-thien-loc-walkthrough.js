@@ -15,7 +15,9 @@ function g8ThienLocWalkthrough() {
       <p>Hai hạng tử \(x^2y^4\) và \(-x^2y^4\) triệt tiêu; \(5xy-3xy=2xy\). Vậy <strong>\(A=-x^2y^2+2xy+6\)</strong>.</p>
       <h4>2b) Lấy tổng trừ A</h4>
       \[\begin{aligned}
-      B&=(x^2y^2-xy+5x)-(-x^2y^2+2xy+6)\\
+      B&=(x^2y^2-xy+5x)-A\\
+       &=x^2y^2-xy+5x\\
+       &\quad+x^2y^2-2xy-6\\
        &=\boxed{2x^2y^2-3xy+5x-6}.
       \end{aligned}\]
       <p>Kiểm tra bằng cách cộng lại: hệ số của \(x^2y^2\) là \(-1+2=1\), hệ số của xy là \(2-3=-1\) và hai hằng số triệt tiêu. Còn lại đúng \(x^2y^2-xy+5x\).</p>
@@ -33,14 +35,14 @@ function g8ThienLocWalkthrough() {
       <p>Thương là <strong>\(2x^4y^2-3x^2y+5x\)</strong>. Nhân thương với \(2xy^2\) sẽ thu lại đúng đa thức ban đầu. Nếu thay số vào phép chia, cần \(x\ne0\) và \(y\ne0\) để số chia khác 0.</p>
       <h4>1b) Chứng minh P không đổi</h4>
       <p>Ngoặc thứ nhất là \(x+3y\); ngoặc thứ hai có dạng \(a^2-ab+b^2\) với \(a=x\), \(b=3y\). Theo hằng đẳng thức tổng hai lập phương:</p>
-      \[(x+3y)(x^2-3xy+9y^2)=x^3+27y^3.\]
+      \[\begin{aligned}&(x+3y)(x^2-3xy+9y^2)\\&=x^3+(3y)^3\\&=x^3+27y^3.\end{aligned}\]
       <p>Khi trừ \(x^3+27y^3-12\), hai lập phương triệt tiêu và \(-(-12)=12\). Vậy <strong>\(P=12\)</strong> với mọi x, y. Thử \(x=y=0\) cho cùng kết quả; chính hằng đẳng thức giải thích vì sao kết quả đúng với mọi cặp x, y.</p>
       <h4>2a) Khai triển tích, rồi khử hai hạng tử \(x^2\)</h4>
       \[(x-1)(x+3)-x^2=2x-3.\]
       <p>Từ \(2x-3=5\) suy ra \(2x=8\), nên <strong>\(x=4\)</strong>. Thử vào đề: \(3\cdot7-16=5\).</p>
       <h4>2b) Đổi dấu cả tích thứ hai</h4>
       <p>Khai triển được \((x-4)^2=x^2-8x+16\) và \(x(x+6)=x^2+6x\). Khi trừ, cả \(x^2\) và \(6x\) ở tích thứ hai đều đổi dấu:</p>
-      \[(x^2-8x+16)-(x^2+6x)=-14x+16.\]
+      \[\begin{aligned}&x^2-8x+16-x^2-6x\\&=(-8-6)x+16\\&=-14x+16.\end{aligned}\]
       <p>Từ \(-14x+16=2\) suy ra \(-14x=-14\), nên <strong>\(x=1\)</strong>. Thử vào đề: \((-3)^2-1\cdot7=2\).</p>
     </section>
 
@@ -104,7 +106,7 @@ function g8ThienLocWalkthrough() {
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> 60 m là chu vi của cả bốn cạnh, nên tổng hai cạnh kề chỉ bằng 30 m. Đưa diện tích về một hằng số trừ đi một bình phương để thấy rõ giá trị lớn nhất và khi nào đạt được.</p></div>
       <p><strong>a)</strong> Gọi cạnh kia là y (m). Từ \(2(x+y)=60\) suy ra \(y=30-x\). Với \(0&lt;x&lt;30\), hai cạnh đều dương và <strong>\(S=x(30-x)\)</strong> (m²).</p>
       <p><strong>b)</strong> Viết hai cạnh lần lượt là \(15+(x-15)\) và \(15-(x-15)\). Dùng hiệu hai bình phương:</p>
-      \[S=15^2-(x-15)^2=225-(x-15)^2.\]
+      \[\begin{aligned}S&=15^2-(x-15)^2\\&=225-(x-15)^2.\end{aligned}\]
       <p>Vì \((x-15)^2\ge0\), ta có \(S\le225\). Dấu bằng xảy ra đúng khi \(x=15\), thỏa điều kiện và cho \(y=15\). Vậy sân có kích thước <strong>15 m × 15 m</strong>, diện tích lớn nhất là <strong>225 m²</strong>.</p>
       <p>Kiểm tra: sân vuông dùng đủ \(4\cdot15=60\) m hàng rào. Nếu đổi sang 14 m × 16 m thì vẫn dùng đủ hàng rào, nhưng diện tích giảm còn 224 m².</p>
     </section>

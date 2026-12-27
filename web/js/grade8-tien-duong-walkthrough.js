@@ -8,7 +8,7 @@ function g8TienDuongWalkthrough() {
       <h3>Bài 1 · Chọn cách rút gọn theo dạng biểu thức</h3>
       <h4>a) Đặt nhân tử chung</h4>
       <p>Hai hạng tử đều chứa \(7x\). Đặt nhân tử chung để thấy phần x trong ngoặc triệt tiêu:</p>
-      \[7x^2-7x(x+3)=7x\bigl[x-(x+3)\bigr]=7x(-3)=\boxed{-21x}.\]
+      \[\begin{aligned}&7x^2-7x(x+3)\\&=7x\bigl[x-(x+3)\bigr]\\&=7x(-3)=\boxed{-21x}.\end{aligned}\]
       <p>Chú ý dấu trừ đứng trước cả \(x+3\). Thử \(x=1\) được \(7-28=-21\).</p>
       <h4>b) Hiệu nhân tổng</h4>
       <p>Hai ngoặc có cùng x và y, chỉ khác dấu. Dùng hiệu hai bình phương: \((x-y)(x+y)=x^2-y^2\). Nếu khai triển, \(+xy\) và \(-xy\) triệt tiêu.</p>
@@ -38,7 +38,7 @@ function g8TienDuongWalkthrough() {
       <p>\((x-2)(x+2)=x^2-4\), nên \(x^2-4=5\), tức \(x^2=9\). Có hai nghiệm <strong>\(x=3\) và \(x=-3\)</strong>. Thay vào tích ban đầu lần lượt cho \(1\cdot5=5\) và \((-5)(-1)=5\).</p>
       <h4>c) Đổi dấu toàn bộ tích thứ hai</h4>
       <p>Hai biểu thức trong phép trừ lần lượt bằng \(x^2-4x+4\) và \(x^2+3x-40\). Vế trái là:</p>
-      \[(x^2-4x+4)-(x^2+3x-40)=-7x+44.\]
+      \[\begin{aligned}&(x^2-4x+4)-(x^2+3x-40)\\&=(-4-3)x+(4+40)\\&=-7x+44.\end{aligned}\]
       <p>Từ \(-7x+44=16\) suy ra \(-7x=-28\), hay <strong>\(x=4\)</strong>. Thử trong đề gốc: \(2^2-(-1)\cdot12=16\).</p>
     </section>
 
@@ -97,7 +97,7 @@ function g8TienDuongWalkthrough() {
       <h3>Bài 6 · Hoàn thành hai bình phương và kiểm tra dấu bằng</h3>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> Nhìn \(9y^2\) và \(6xy\) để nhận ra \((x+3y)^2\). Dùng một phần \(x^2\) cho bình phương này, phần còn lại ghép với \(-6x\).</p></div>
       <p>Ta có \(x^2+6xy+9y^2=(x+3y)^2\) và \(x^2-6x=(x-3)^2-9\). Vậy:</p>
-      \[A=(x+3y)^2+(x-3)^2+2017\ge2017.\]
+      \[\begin{aligned}A&=(x+3y)^2+(x-3)^2\\&\quad+2017\\&\ge2017.\end{aligned}\]
       <p>Hai bình phương cùng bằng 0 khi \(x=3\) và \(3+3y=0\), tức \(y=-1\). Thử lại trong đề gốc: \(18+9-18-18+2026=2017\).</p>
       <p>Vì giá trị 2017 đạt được, <strong>giá trị nhỏ nhất là 2017 tại \((x,y)=(3,-1)\)</strong>.</p>
     </section>
