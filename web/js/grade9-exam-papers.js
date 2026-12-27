@@ -65,6 +65,7 @@
     { slug: "chu-van-an-tp-hcm", school: "THCS Chu Văn An – TP. Hồ Chí Minh", place: "Cầu Ông Lãnh, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_CHU_VAN_AN_HCM },
     { slug: "le-quy-don", school: "THCS Lê Quý Đôn", place: "Xuân Hòa, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_LE_QUY_DON },
     { slug: "doan-thi-diem", school: "THCS Đoàn Thị Điểm", place: "Nhiêu Lộc, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_DOAN_THI_DIEM },
+    { slug: "kim-dong", school: "THCS Kim Đồng", place: "An Đông, TP. Hồ Chí Minh", pages: [1], guide: G9_KIM_DONG },
   ];
 
   // Structured papers retain the printed marks at problem level. Only

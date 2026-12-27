@@ -82,3 +82,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút; không có mã hoặc hướng dẫn chấm. Trang 1: tám câu trắc nghiệm; trang 2: sáu câu tự luận. 935.226 byte; SHA-256 `6d9a1a85f2ab3106126d0d213450852d82cecb2697e77c9f01cd839def40a9e1`.
 - Câu II.4 dùng chiều dài thang nghiêng AB, không dùng độ chênh hai sàn BH để chia cho vận tốc. Câu II.6 dựng D là chân đường cao trong tam giác ACE; I được xác định từ hai đường chéo của hình thang OABE.
+
+### #26 · THCS Kim Đồng, phường An Đông, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-kim-dong-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-kim-dong-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-kim-dong).
+
+- Năm 2025–2026, 90 phút; một trang, sáu bài, không có mã hoặc hướng dẫn chấm. 501.344 byte; SHA-256 `e0ce8be63085279c119d0e8d0a0fd8fc53a1c64c1299b2700e24df0d53026ebb`.
+- Bài 5: giá bán cần đạt là 252.000 đồng. Mức niêm yết 336.000 đồng đòi hỏi tiếp tục bán bằng 3/4 giá niêm yết. Đề không nói rõ chính sách này có giữ nguyên ở lần định giá mới hay không.

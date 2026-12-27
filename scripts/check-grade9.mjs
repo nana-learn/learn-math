@@ -4,6 +4,23 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkKimDong(html) {
+  for (const result of ['\\boxed{0}','-\\sqrt5','x &gt; 2','76 m','50 ngày','0,2','1,14 cm²',
+    '252.000 đồng','336.000 đồng','3\\sqrt{21}']) assert(html.includes(result),result);
+  const [, ,a,b,c]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(x-u,y-v);
+  const near=(u,v)=>assert(Math.abs(u-v)<1e-8,`${u} ≠ ${v}`);
+  const radius=dist(a.O,a.B);
+  for (const point of [a.A,a.B,a.O,a.C]) near(dist(point,a.I),radius);
+  near(dist(b.A,b.C)**2,dist(b.A,b.D)*dist(b.A,b.E));
+  near(dist(b.A,b.B)/dist(b.A,b.E),dist(b.B,b.D)/dist(b.B,b.E));
+  near(dist(c.O,c.E),dist(c.B,c.E));
+  near(3*dist(c.B,c.D)/radius,3*Math.sqrt(21)/7);
+  // Both prices have the same discount factor. Compare the markups using
+  // integer arithmetic instead of accumulating floating-point currency error.
+  assert.equal(300000*140/125,336000);
+}
+
 function checkDoanThiDiem(html) {
   assert.equal([...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join(''),'ACACBDCD');
   for (const result of ['x\\ge-3','3\\sqrt{14}','\\sqrt5-2','5 chiếc bút','8 giây','1.730.000 đồng',
@@ -242,6 +259,7 @@ export function checkGrade9(site,web) {
     [23,'chu-van-an-tp-hcm',[2,2,1.5,1,1,2.5],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 B.1a B.1b B.1c B.2a B.2b B.3 B.4 B.5a B.5b B.5c',checkChuVanAnHCM],
     [24,'le-quy-don',[2,1.25,1.5,1,1,1,2.25],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.1c II.2a II.2b II.2c II.3 II.4a II.4b II.5a II.5b II.6a II.6b II.6c',checkLeQuyDon],
     [25,'doan-thi-diem',[2,1,2,1,.5,1,2.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.2a II.2b II.2c II.2d II.3a II.3b II.4 II.5 II.6a II.6b II.6c',checkDoanThiDiem],
+    [26,'kim-dong',[2,3,1,1,.5,2.5],'1a 1b 2a 2b 2c 3 4a 4b 5 6a 6b 6c',checkKimDong],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
