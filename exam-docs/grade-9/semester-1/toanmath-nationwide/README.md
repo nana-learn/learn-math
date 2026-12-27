@@ -68,3 +68,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Ngày thi 24/12/2025, 90 phút, không có mã hoặc hướng dẫn chấm. Trang 1: Phần A và Phần B đến hết 2a; trang 2: từ 2b đến Bài 5. 846.263 byte; SHA-256 `6358f19c5f41d10e8d7884eb4928b83c01cb547335eeca6e2bbd78e29bdac465`.
 - Câu A.4 hiểu “sai” là không thể xảy ra khi thỏa giả thiết. Ở Bài B.4, hai điểm quan sát nằm cùng phía đối với chân núi. URL, tệp và khóa tiến độ `chu-van-an-tp-hcm` tách biệt với [THCS Chu Văn An, Tây Hồ, Hà Nội](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-chu-van-an).
+
+### #24 · THCS Lê Quý Đôn, phường Xuân Hòa, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-le-quy-don-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-le-quy-don-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-le-quy-don).
+
+- Năm 2025–2026, 90 phút, không có mã hoặc hướng dẫn chấm. Trang 1: tám câu trắc nghiệm; trang 2: sáu câu tự luận. 963.183 byte; SHA-256 `e4cf347ccaf967880afef58be72d1bdd3dce71f5f05391974e95978a9422da71`.
+- Câu II.5b yêu cầu làm tròn đến **hàng chục**: 42,183… m thành 40 m. Câu II.6c được chứng minh cho AO > R, không giả sử AO = 2R như ở ý b.

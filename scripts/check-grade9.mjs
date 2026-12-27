@@ -4,6 +4,28 @@ import {createHash} from 'node:crypto';
 
 const archive=new URL('../exam-docs/grade-9/semester-1/toanmath-nationwide/',import.meta.url);
 
+function checkLeQuyDon(html) {
+  assert.equal([...html.matchAll(/<strong>([A-D])\.<\/strong>/g)].map(m=>m[1]).join(''),'BACCDCAB');
+  for (const result of ['10\\sqrt3','6\\sqrt2','11 em và 60 trái hồng','21 món','40 m',
+    'MN=R\\sqrt3','Q, H, P thẳng hàng']) assert(html.includes(result),result);
+  const [towers,,b,c]=figurePoints(html);
+  const dist=([x,y],[u,v])=>Math.hypot(u-x,v-y);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const {A,B,C,D,E}=towers;
+  near(dist(A,C),dist(B,D));
+  near(Math.atan(dist(A,C)/dist(A,E))*180/Math.PI,25);
+  near(Math.atan(dist(B,D)/dist(B,E))*180/Math.PI,55);
+  assert.equal(10*Math.round(12*dist(A,C)/dist(A,B)),40);
+  near(dist(b.M,b.N),Math.sqrt(3)*dist(b.O,b.M));
+  const {M,O,P,Q,H,I}=c;
+  assert(Math.abs(dist(O,c.A)-2*dist(O,M))>1,'Part c should illustrate the general case');
+  near(dist(M,P),2*dist(M,O));
+  near(dist(I,c.A),dist(I,H));
+  near(dist(M,O),dist(Q,O));
+  near(dist(P,Q),dist(P,H)+dist(H,Q));
+  near(dist(M,I),dist(M,Q)+dist(Q,I));
+}
+
 function checkChuVanAnHCM(html,site) {
   const hanoi=site.courseById('9').lessons.find(l=>l.id==='g9-hk1-2025-2026-chu-van-an');
   assert.equal(hanoi.files[0].href,'de/hk1-toan9-2025-2026/chu-van-an.pdf#page=1');
@@ -200,6 +222,7 @@ export function checkGrade9(site,web) {
     [21,'minh-khai',[3,1.5,1.5,1,2.5,.5],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 I.9 I.10 I.11 I.12 13.1 13.2a 13.2b 14.1 14.2 15 16.1 16.2 16.3 17',checkMinhKhai,'-chan'],
     [22,'nguyen-huu-tho',[2,2,1,1,1,3],'1a 1b 2a 2b 3 4 5 6a 6b 6c',checkNguyenHuuTho],
     [23,'chu-van-an-tp-hcm',[2,2,1.5,1,1,2.5],'A.1 A.2 A.3 A.4 A.5 A.6 A.7 A.8 B.1a B.1b B.1c B.2a B.2b B.3 B.4 B.5a B.5b B.5c',checkChuVanAnHCM],
+    [24,'le-quy-don',[2,1.25,1.5,1,1,1,2.25],'I.1 I.2 I.3 I.4 I.5 I.6 I.7 I.8 II.1a II.1b II.1c II.2a II.2b II.2c II.3 II.4a II.4b II.5a II.5b II.6a II.6b II.6c',checkLeQuyDon],
   ]) {
     const [file,year,,pages,bytes,digest]=[...sources.values()][ordinal-1];
     assert(file.includes(`-${slug}-`) || file.endsWith(`-${slug}.pdf`),`Wrong nationwide source #${ordinal}`);
