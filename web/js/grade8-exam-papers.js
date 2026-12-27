@@ -59,6 +59,69 @@
   // Use the labels printed on each paper, not the physical PDF page numbers.
   // Each mapping feeds both the review list and the example on the lesson.
   const studies = {
+    'trinh-the-xuong': [
+      ['I.7',11,'Phân biệt tính chất với dấu hiệu'], ['II.1a',6,'Hiệu hai bình phương của hai nhị thức'],
+      ['II.2a',25,'Đưa về phương trình bậc nhất'], ['II.4a',10,'Từ một góc tìm ba góc còn lại'],
+      ['II.4b–c',11,'Dùng trung điểm chung của hai đường chéo'], ['II.5',6,'Tách thành tổng các bình phương'],
+    ],
+    'thach-khe': [
+      ['15',6,'Nhân tổng với hiệu'], ['16',4,'Diện tích khu vườn còn lại'], ['17',10,'Góc trong hình thang cân'],
+      ['19a',5,'Chia cho đơn thức âm'], ['19b',6,'Khử hai hạng tử bậc hai'], ['20a',11,'Tìm hai đường chéo chia đôi nhau'],
+    ],
+    'thu-lam': [
+      ['I.5',6,'Bình phương độ dài cạnh'], ['I.8',42,'Kiểm tra điều kiện về đường chéo'],
+      ['II.1a',5,'Chia hai đơn thức'], ['II.1b',4,'Nhân đủ bốn tích'], ['II.2b',2,'Tìm bậc sau khi thu gọn'],
+      ['II.6a',40,'Từ hai trung điểm đến hình chữ nhật'], ['II.6c',10,'Nhận biết hình thang cân'],
+    ],
+    'truong-chinh': [
+      ['1a',1,'Thu gọn tích'], ['1b',5,'Chia từng hạng tử'], ['1c',6,'Hai ngoặc chỉ khác dấu'],
+      ['2',2,'Thu gọn trước khi thay số'], ['3',4,'Lập biểu thức diện tích'], ['4a–b',40,'Trung tuyến và ba góc vuông'],
+      ['4c',11,'Hai cặp cạnh đối song song'], ['5',16,'Đo khoảng cách qua hồ'],
+    ],
+    'hoai-nhon-bac': [
+      ['14',11,'Kiểm tra các khẳng định từ hai trung điểm'], ['15–16',2,'Thay số và kiểm tra bậc'],
+      ['17',11,'Dùng tổng và hiệu hai góc kề'], ['18',41,'Từ đường chéo đến chu vi'],
+      ['20',6,'Nhân hai nhị thức liên hợp'], ['21',11,'Chọn đúng đường chéo'],
+    ],
+    'dong-hy': [
+      ['13a–b',4,'Nhân đơn thức và nhị thức'], ['13c',5,'Chia đa thức'], ['14b',4,'Đổi cả hai kích thước'],
+      ['15',3,'Tổng và hiệu hai đa thức'], ['16',41,'Từ góc đối đến hai cạnh kề'], ['17a–b',40,'Đường chéo và trung tuyến'],
+      ['18',6,'Tổng các bình phương bằng 0'],
+    ],
+    'chu-van-an': [
+      ['Bài 1.3',5,'Thực hiện phép chia trong biểu thức'], ['Bài 2b',2,'Thay số sau khi đổi đơn giá'],
+      ['Bài 3',25,'Phương trình sau khi triệt tiêu bậc hai'], ['Bài 4.1',40,'So sánh hai nửa đường chéo'],
+      ['Bài 4.2a',41,'Kiểm tra cặp cạnh kề bằng nhau'],
+    ],
+    'dinh-tien-hoang': [
+      ['Bài 1',1,'Hệ số, bậc và thay số âm'], ['Bài 2a',4,'Nhân một đơn thức với ba hạng tử'], ['Bài 2c',5,'Chia cho một tích'],
+      ['Bài 4a',10,'Hai góc kề đáy'], ['Bài 4b–c',11,'Tìm hai hình bình hành'], ['Bài 5',6,'Ba bình phương không âm'],
+    ],
+    'le-quy-don': [
+      [{801:'I.4',802:'I.16'},5,'Chia ba hạng tử'], ['I.7',7,'Thử giá trị trong lập phương của tổng'],
+      ['I.8',41,'Đọc các dấu trên hai đường chéo'], ['I.9',9,'Tổng bốn góc'], [{801:'I.10',802:'I.15'},11,'Đoạn nào bằng nửa AC?'],
+      ['II.1.2',3,'Tìm đa thức chưa biết'], ['II.3.1',10,'Dùng góc kề đáy'], ['II.4',6,'Dùng điều kiện tổng bình phương'],
+    ],
+    'da-phuoc': [
+      ['Phần 2 · 1a',1,'Thu gọn tích có hệ số phân số'], ['Phần 2 · 2a',3,'Cộng đa thức'],
+      ['Phần 2 · 3',11,'Xác định đường chéo theo thứ tự đỉnh'], ['Phần 2 · 4a',40,'Ba góc vuông'],
+      ['Phần 2 · 5',6,'Tính diện tích sau khi trừ lối đi'],
+    ],
+    'phuoc-buu': [
+      ['II.1a',1,'Tách hệ số và phần biến'], ['II.1b',2,'Bậc của đa thức nhiều biến'], ['II.2a',3,'Cộng các hạng tử đồng dạng'],
+      ['II.3a',4,'Dùng tính phân phối'], ['II.3b',5,'Nhận ra hạng tử cho thương 1'], ['II.4b',6,'Tính nhanh hiệu hai bình phương'],
+      ['II.5b',11,'Từ hai trung điểm đến cặp cạnh đối'], ['II.5c',40,'Tìm góc vuông'], ['II.6',7,'Hiệu hai lập phương và diện tích'],
+    ],
+    'tien-du-1': [
+      ['17',41,'Kiểm tra dấu hiệu của hình thoi'], ['18',42,'Kết hợp điều kiện về cạnh và góc'], ['21',3,'Gộp những hạng tử cùng phần biến'],
+      ['22a',5,'Chia đơn thức nhiều biến'], ['22b',8,'Đặt nhân tử chung sau khi đổi dấu'], ['23',11,'Kiểm tra tên tứ giác và cặp cạnh đối'],
+      ['24',6,'Xác định chiều của bất đẳng thức'],
+    ],
+    'long-xuyen': [
+      ['1',1,'Nhận biết đơn thức và hệ số'], ['2',2,'Tìm bậc sau khi triệt tiêu'], ['3',6,'So sánh hai hằng đẳng thức'],
+      ['5a',3,'Cộng hai đa thức'], ['6a',40,'Dùng trung điểm và góc vuông'], ['6b',11,'Ghép các đoạn bằng nhau'],
+      ['7',4,'Diện tích ngoài phần trồng rau'],
+    ],
     'tay-ho': G8_TAY_HO.map(p=>[p.label,p.lesson,p.topic]),
     'doi-ngo': [
       ['I.1–2',1,'Hệ số và bậc của đơn thức'], ['I.3',3,'Tìm đa thức chưa biết'], ['I.4–5',2,'Bậc và giá trị của đa thức'],
@@ -75,8 +138,9 @@
     ],
     'thien-loc': [
       ['1.1',1,'Thu gọn tích nhiều biến'], ['1.2a',2,'Khử hai hạng tử bậc cao'], ['1.2b',3,'Tìm số hạng còn thiếu'],
-      ['2.1a',5,'Chia cho đơn thức'], ['2.1b',7,'Tổng hai lập phương'], ['5b',6,'Diện tích lớn nhất khi rào bốn cạnh'],
+      ['2.1a',5,'Chia cho đơn thức'], ['2.1b',7,'Tổng hai lập phương'],
       ['4.1',40,'Trung tuyến ứng với cạnh huyền'], ['4.2a',40,'Chứng minh ba góc vuông'], ['4.2b',16,'Cách khác để tìm trung điểm'], ['4.2c',11,'Giao điểm hai đường chéo'],
+      ['5b',6,'Diện tích lớn nhất khi rào bốn cạnh'],
     ],
     'phu-dien': [
       ['1a',2,'Thay số âm vào đa thức'], ['1b',5,'Chia trước khi thu gọn'], ['1c',3,'Cộng sau khi nhân với 2'], ['2.1b',6,'Phân biệt hai hằng đẳng thức'],
@@ -86,13 +150,14 @@
   };
   const lessons = new Map(course.lessons.map(l => [l.num,l]));
   function reviewLinks(slug, id, school, code) {
-    if (!studies[slug]) return '';
-    const links = studies[slug].map(([label,n,topic]) => {
+    const links = studies[slug].map(([part,n,topic]) => {
+      const label = typeof part === 'string' ? part : part[code];
       const lesson = lessons.get(n);
       lesson.examExamples.push({id, school, code, label, topic, session:'giữa kỳ I'});
       return `<li>${label} · ${topic}: <a href="#/g/8/lesson/${lesson.id}">Bài ${n} · ${lesson.title}</a></li>`;
     });
-    return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary><ul>${links.join('')}</ul></details>`;
+    return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary>
+      <p>Chọn một bài để xem lại cách làm mà chưa cần mở đáp án của đề này.</p><ul>${links.join('')}</ul></details>`;
   }
 
   let number = 0;
@@ -115,8 +180,8 @@
           solutionPDFHeading: "Xem lời giải tham khảo",
           solutionPDFNote: "Lời giải tham khảo do AI và TOANMATH biên soạn, không phải hướng dẫn chấm của trường.",
         } : {}),
-        walkthrough: review ? () => review + walkthrough() : walkthrough,
-        body: "",
+        walkthrough,
+        body: review,
         exercises: [],
       });
     }

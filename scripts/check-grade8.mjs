@@ -244,7 +244,19 @@ export function checkGrade8(site) {
     const size=[1,2,6,7].includes(n)?7:[23,24].includes(n)||n>=40?5:6;
     assert.equal(lesson.exercises.length,size,`${id}: stable score total`);
   }
-  assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
+  const papers=c.lessons.filter(l=>l.chapter===c.examChapterId);
+  assert.equal(papers.length,27);
+  for (const paper of papers) {
+    const html=site.lessonView(c,paper.id);
+    const scan=html.indexOf('class="paper-pages"');
+    const review=html.indexOf('class="check exam-review"');
+    const answers=html.indexOf('class="check exam-solution"');
+    assert(scan>=0 && scan<review && review<answers,`${paper.id}: study before revealing answers`);
+    assert.doesNotMatch(paper.body,/undefined|<details[^>]*\bopen\b|worked-answer/);
+    const links=[...paper.body.matchAll(/href="#\/g\/8\/lesson\/(g8-b\d+)"/g)];
+    assert(links.length>=2,`${paper.id}: missing study topics`);
+    for (const [,id] of links) assert(find(id)?.examExamples.some(e=>e.id===paper.id),`${paper.id}: missing link from ${id}`);
+  }
   const lessons=c.lessons.filter(l=>l.chapter!==c.examChapterId && !l.activityLabel);
   assert.equal(lessons.length,42);
   assert.equal(c.lessons.reduce((sum,l)=>sum+l.exercises.length,0),291);
@@ -259,15 +271,20 @@ export function checkGrade8(site) {
     for (const e of examExamples) {
       const paper=find(e.id);
       assert.equal(paper.chapter,c.examChapterId,id);
-      assert(body.includes(`href="#/g/8/lesson/${e.id}"`),`${id}: missing link`);
-      assert(paper.walkthrough().includes(`${e.label} · ${e.topic}: <a href="#/g/8/lesson/${id}"`),`${id}: missing backlink`);
+      assert(body.includes(`href="#/g/8/lesson/${e.id}"`) && body.includes(`${e.label} · ${e.topic}</a>`),`${id}: missing link`);
+      assert(paper.body.includes(`${e.label} · ${e.topic}: <a href="#/g/8/lesson/${id}"`),`${id}: missing backlink`);
       const key=`${e.id} ${e.label}`;
       assert(!refs.has(key),key);
       refs.add(key);
     }
   }
   for (const code of ['826','827']) assert(refs.has(`g8-gk1-2026-2027-lam-son-${code} II.3`));
-  assert.equal(refs.size,65);
+  for (const [code,division,diagonal] of [['801',4,10],['802',16,15]]) {
+    const id=`g8-gk1-2026-2027-le-quy-don-${code}`;
+    assert(find('g8-b5').examExamples.some(e=>e.id===id && e.label===`I.${division}`));
+    assert(find('g8-b11').examExamples.some(e=>e.id===id && e.label===`I.${diagonal}`));
+  }
+  assert.equal(refs.size,186);
   checkAlgebra(site,find);
   checkData(site,find);
   checkModels(site,find);
