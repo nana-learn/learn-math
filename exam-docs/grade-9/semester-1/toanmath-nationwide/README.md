@@ -166,3 +166,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút, sáu bài tự luận. Một trang ảnh, không ghi mã, không kèm hướng dẫn chấm. 421.050 byte, SHA-256 `9d4841a594683f119ff314fc5fcdfe36874c43540cdb09d00ca1f9fedddbf492`.
 - Bài 4 lấy căn của toàn bộ tích d × g theo bản in, giữ g = 9,8 m/s². Thanh trượt minh họa mô hình gần đúng với độ sâu từ 100 đến 5 000 m. Bài 5b giữ nguyên 10π/3 cm ở ý a để được 62,83 cm², không dùng số đã làm tròn 10,47. Bài 6c trừ quạt 120° từ tổng diện tích hai tam giác vuông.
+
+### #38 · THCS Tăng Nhơn Phú B, phường Tăng Nhơn Phú, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-tang-nhon-phu-b-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ki-1-toan-9-nam-2025-2026-truong-thcs-tang-nhon-phu-b-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-tang-nhon-phu-b).
+
+- Đề chính thức năm 2025–2026, 90 phút; hai trang ảnh, không ghi mã, không có hướng dẫn chấm. 645.375 byte, SHA-256 `e59ee61cefbc3dfadef61f3836dcd82d9289fe51c94c2200d5992155a01c5e4a`. Giữ tổng điểm từng bài, gồm 0,75 điểm ở bài 6 và 2,75 điểm ở bài 9.
+- Bài 8: hiểu tỉ lệ lãi là lợi nhuận so với vốn nhập cả lô 700 máy. Bài 9c dựng J bằng giao điểm của AK và EF, không gán trước J nằm trên OM. Lời giải dùng trọng tâm tam giác ADF, kèm hình minh họa khi đổi tỉ số NB/R.
