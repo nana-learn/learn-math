@@ -62,6 +62,23 @@ for (const course of courses) {
   }
 }
 
+// The Grade 7 review suffixes predate the current curriculum. Keep old
+// bookmarks and score totals, even for the unlisted transformations review.
+const grade7 = site.courseById('7');
+assert.equal(grade7.lessons[0].id, 'g7-b1');
+for (const [i, chapter] of [1, 0, 2, 2, 6, 5].entries()) {
+  const id = `g7-ch${i + 1}-quiz`;
+  const review = grade7.lessons.find(l => l.id === id);
+  assert.equal(review?.chapter, chapter, id);
+  assert.equal(review.num, [99, 105, 101, 102, 103, 104][i], id);
+  assert.equal(review.exercises.length, 8, id);
+  assert(review.activityLabel && review.body.includes('Nhắc lại phương pháp'), id);
+  if (!chapter) assert(!site.lessonsView(grade7).includes(id), id);
+  for (const [, target] of review.body.matchAll(/href="#\/g\/7\/lesson\/([^"]+)"/g)) {
+    assert.equal(grade7.lessons.find(l => l.id === target)?.chapter, chapter, `${id}: off-topic ${target}`);
+  }
+}
+
 // School papers are separate from these authored, automatically scored quizzes.
 for (const [grade, chapters] of [['7', 2], ['8', 10]]) {
   const course = site.courseById(grade);

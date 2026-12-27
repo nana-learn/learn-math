@@ -604,9 +604,11 @@ function lessonView(course, id) {
     return `<p>Không tìm thấy bài.</p><p><a href="#/g/${course.id}/lessons">Về danh sách</a></p>`;
   }
   const ch = course.chapters.find((c) => c.id === lesson.chapter);
-  const idx = course.lessons.findIndex((l) => l.id === id);
-  const prev = course.lessons[idx - 1];
-  const next = course.lessons[idx + 1];
+  // Direct-only enrichment is not part of the course's next/previous path.
+  const sequence = course.lessons.filter(l => l.chapter !== 0);
+  const idx = sequence.indexOf(lesson);
+  const prev = sequence[idx - 1];
+  const next = idx < 0 ? undefined : sequence[idx + 1];
   const kid = course.id === "2" || course.level === "Tiểu học";
   const exercises = lesson.exercises
     .map((ex, i) => {
@@ -643,7 +645,7 @@ function lessonView(course, id) {
       ? `<a href="#/g/${course.id}/ch/${course.examChapterId}">← Danh sách đề thi</a>`
       : `<a href="#/g/${course.id}/lessons">${kid ? "← Các bài học" : "← Tất cả bài học"}</a>`}</p>
     <article class="article${kid ? " grade-2" : ""}">
-      <span class="stamp">${escapeHtml(kid ? "Toán lớp 2" : course.title)} · ${kid ? "Chủ đề" : "Chương"} ${lesson.chapter}</span>
+      <span class="stamp">${escapeHtml(kid ? "Toán lớp 2" : course.title)} · ${lesson.chapter === 0 ? 'Mở rộng' : `${kid ? 'Chủ đề' : 'Chương'} ${lesson.chapter}`}</span>
       <h1>${escapeHtml(lesson.title)}</h1>
       <p class="lede">${escapeHtml(ch ? ch.title : "")}</p>
       ${paperView(lesson)}

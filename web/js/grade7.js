@@ -154,529 +154,6 @@ function g7Try(title, prompt, hint, steps, check) {
 
 const G7_LESSONS = [
 {
-    id: "g7-ch3-quiz",
-    num: 101,
-    chapter: 2,
-    title: "Số thập phân - Trắc nghiệm",
-    video: "",
-
-    spoken: "Luyện tập số thập phân, phép toán.",
-
-    youtube: "",
-
-    summary: "Luyện tập số thập phân, phép toán.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về số thập phân.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-exercises: [
-      { type: "mc", prompt: "Câu 1: 0,5 = ?", choices: ["1/2", "1/5", "5/100", "5/1000"], correct: 0, hint: "0,5 = 5/10 = 1/2.", explain: "1/2." },
-      { type: "mc", prompt: "Câu 2: 0,25 + 0,75 =", choices: ["1", "0,5", "0,1", "10"], correct: 0, hint: "0,25 + 0,75 = 1.", explain: "1." },
-      { type: "mc", prompt: "Câu 3: 1,2 × 5 =", choices: ["6", "5,4", "7", "8"], correct: 0, hint: "1,2 × 5 = 6.", explain: "6." },
-      { type: "mc", prompt: "Câu 4: 2,5 - 1,8 =", choices: ["0,7", "0,3", "1,3", "1,7"], correct: 0, hint: "2,5 - 1,8 = 0,7.", explain: "0,7." },
-      { type: "mc", prompt: "Câu 5: 0,1 × 0,1 =", choices: ["0,01", "0,1", "0,001", "0,11"], correct: 0, hint: "0,1 × 0,1 = 0,01.", explain: "0,01." },
-      { type: "mc", prompt: "Câu 6: 3 ÷ 0,5 =", choices: ["6", "1,5", "0,6", "15"], correct: 0, hint: "3 ÷ 0,5 = 3 ÷ 1/2 = 3 × 2 = 6.", explain: "6." },
-      { type: "mc", prompt: "Câu 7: Số 2,35 gồm:", choices: ["2 đơn vị, 3 phần mười, 5 phần trăm", "2 đơn vị, 35 phần mười", "23 đơn vị, 5 phần trăm", "2 đơn vị, 35 phần trăm"], correct: 0, hint: "2,35 = 2 + 3/10 + 5/100.", explain: "2 đơn vị, 3 phần mười, 5 phần trăm." },
-      { type: "mc", prompt: "Câu 8: Làm tròn 3,47 đến hàng phần mười là?", choices: ["3,5", "3,4", "3,0", "4"], correct: 0, hint: "7 ≥ 5 nên làm tròn lên: 3,47 ≈ 3,5.", explain: "3,5." },
-    ],
-  },
-{
-    id: "g7-ch4-quiz",
-    num: 102,
-    chapter: 2,
-    title: "Số thực - Trắc nghiệm",
-    video: "",
-
-    spoken: "Luyện tập số thực, căn bậc hai.",
-
-    youtube: "",
-
-    summary: "Luyện tập số thực, căn bậc hai.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về số thực.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: √4 =", choices: ["2", "-2", "±2", "4"], correct: 0, hint: "Căn bậc hai số học ≥ 0.", explain: "2." },
-      { type: "mc", prompt: "Câu 2: Số vô tỉ là:", choices: ["Không thể viết thành phân số", "Là số nguyên", "Là số thập phân hữu hạn", "Là số thập phân vô hạn tuần hoàn"], correct: 0, hint: "Số vô tỉ không biểu diễn được dưới dạng a/b.", explain: "Không thể viết thành phân số." },
-      { type: "mc", prompt: "Câu 3: π là số:", choices: ["Vô tỉ", "Hữu tỉ", "Nguyên", "Thập phân"], correct: 0, hint: "π ≈ 3,14159265... không tuần hoàn.", explain: "Vô tỉ." },
-      { type: "mc", prompt: "Câu 4: √2 ≈ ?", choices: ["1,41", "1,42", "1,43", "1,44"], correct: 0, hint: "1,41² = 1,9881 ≈ 2.", explain: "1,41." },
-      { type: "mc", prompt: "Câu 5: Tập hợp R gồm:", choices: ["Hữu tỉ và vô tỉ", "Nguyên và phân số", "Dương và âm", "Chẵn và lẻ"], correct: 0, hint: "R = Q ∪ I.", explain: "Hữu tỉ và vô tỉ." },
-      { type: "mc", prompt: "Câu 6: Số đối của √3 là?", choices: ["-√3", "√3", "1/√3", "3"], correct: 0, hint: "Số đối của a là -a.", explain: "-√3." },
-      { type: "mc", prompt: "Câu 7: |−5| =", choices: ["5", "-5", "0", "1/5"], correct: 0, hint: "Giá trị tuyệt đối luôn ≥ 0.", explain: "5." },
-      { type: "mc", prompt: "Câu 8: Số 0,333... = ?", choices: ["1/3", "3/10", "33/100", "3/99"], correct: 0, hint: "0,333... = 1/3.", explain: "1/3." },
-    ],
-  },
-{
-    id: "g7-ch5-quiz",
-    num: 103,
-    chapter: 6,
-    title: "Đại lượng tỉ lệ - Trắc nghiệm",
-    video: "",
-
-    spoken: "Luyện tập đại lượng tỉ lệ thuận, tỉ lệ nghịch.",
-
-    youtube: "",
-
-    summary: "Luyện tập đại lượng tỉ lệ thuận, tỉ lệ nghịch.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về đại lượng tỉ lệ.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Nếu y tỉ lệ thuận với x và y = 6 khi x = 2 thì hệ số tỉ lệ là?", choices: ["3", "2", "1/3", "1/2"], correct: 0, hint: "y = kx → 6 = k·2 → k = 3.", explain: "3." },
-      { type: "mc", prompt: "Câu 2: Nếu y tỉ lệ nghịch với x và y = 4 khi x = 2 thì y = ? khi x = 8?", choices: ["1", "2", "4", "8"], correct: 0, hint: "y = k/x → 4 = k/2 → k = 8 → y = 8/8 = 1.", explain: "1." },
-      { type: "mc", prompt: "Câu 3: Hai đại lượng tỉ lệ thuận thì đồ thị là:", choices: ["Đường thẳng qua gốc", "Đường cong", "Đường thẳng không qua gốc", "Parabol"], correct: 0, hint: "y = kx → đồ thị là đường thẳng qua (0,0).", explain: "Đường thẳng qua gốc." },
-      { type: "mc", prompt: "Câu 4:若 x và y tỉ lệ nghịch, x tăng thì y:", choices: ["Giảm", "Tăng", "Không đổi", "Biến thiên ngẫu nhiên"], correct: 0, hint: "Tích x·y = hằng số.", explain: "Giảm." },
-      { type: "mc", prompt: "Câu 5: 3 người làm xong việc trong 6 giờ. Hỏi 6 người làm xong trong bao lâu? (năng suất như nhau)", choices: ["3 giờ", "4 giờ", "9 giờ", "12 giờ"], correct: 0, hint: "3×6 = 6×x → x = 18/6 = 3.", explain: "3 giờ." },
-      { type: "mc", prompt: "Câu 6: y = 5x. Khi x = 3 thì y =", choices: ["15", "8", "2", "1/15"], correct: 0, hint: "y = 5×3 = 15.", explain: "15." },
-      { type: "mc", prompt: "Câu 7: y = 12/x. Khi x = 3 thì y =", choices: ["4", "36", "9", "15"], correct: 0, hint: "y = 12/3 = 4.", explain: "4." },
-      { type: "mc", prompt: "Câu 8: Hai đại lượng tỉ lệ thuận khi:", choices: ["Tỉ số y/x không đổi", "Tích x·y không đổi", "Tổng x+y không đổi", "Hiệu x-y không đổi"], correct: 0, hint: "y = kx → y/x = k (hằng số).", explain: "Tỉ số y/x không đổi." },
-    ],
-  },
-{
-    id: "g7-ch6-quiz",
-    num: 104,
-    chapter: 5,
-    title: "Thu thập và biểu diễn dữ liệu - Trắc nghiệm",
-    video: "",
-
-    spoken: "Luyện tập thống kê, bảng, biểu đồ.",
-
-    youtube: "",
-
-    summary: "Luyện tập thống kê, bảng, biểu đồ.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về thống kê.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Dấu hiệu điều tra là?", choices: ["Đặc điểm cần tìm hiểu", "Số liệu thống kê", "Bảng số liệu", "Biểu đồ"], correct: 0, hint: "Dấu hiệu là đặc điểm cần nghiên cứu.", explain: "Đặc điểm cần tìm hiểu." },
-      { type: "mc", prompt: "Câu 2: Tần số của một giá trị là?", choices: ["Số lần xuất hiện của giá trị", "Giá trị đó", "Tổng các giá trị", "Trung bình các giá trị"], correct: 0, hint: "Tần số = số lần xuất hiện.", explain: "Số lần xuất hiện của giá trị." },
-      { type: "mc", prompt: "Câu 3: Mốt của dấu hiệu là?", choices: ["Giá trị có tần số lớn nhất", "Giá trị nhỏ nhất", "Giá trị lớn nhất", "Giá trị trung bình"], correct: 0, hint: "Mốt = giá trị xuất hiện nhiều nhất.", explain: "Giá trị có tần số lớn nhất." },
-      { type: "mc", prompt: "Câu 4: Trung bình cộng của 2, 4, 6 là?", choices: ["4", "3", "5", "6"], correct: 0, hint: "(2+4+6)/3 = 12/3 = 4.", explain: "4." },
-      { type: "mc", prompt: "Câu 5: Biểu đồ đoạn thẳng dùng để biểu diễn:", choices: ["Sự thay đổi theo thời gian", "Cơ cấu phần trăm", "So sánh các giá trị", "Phân bố tần số"], correct: 0, hint: "Biểu đồ đoạn thẳng thường dùng cho thời gian.", explain: "Sự thay đổi theo thời gian." },
-      { type: "mc", prompt: "Câu 6: Biểu đồ hình quạt dùng để biểu diễn:", choices: ["Cơ cấu phần trăm", "Sự thay đổi theo thời gian", "So sánh giá trị", "Phân bố tần số"], correct: 0, hint: "Hình quạt biểu diễn tỷ lệ phần trăm.", explain: "Cơ cấu phần trăm." },
-      { type: "mc", prompt: "Câu 7: Số trung bình cộng được kí hiệu là?", choices: ["X-bar", "M", "Mo", "R"], correct: 0, hint: "X-bar = (x1 + x2 + ... + xn)/n.", explain: "X-bar." },
-      { type: "mc", prompt: "Câu 8: Số đơn vị điều tra là?", choices: ["Số lượng đơn vị được điều tra", "Số lượng giá trị", "Số lượng dấu hiệu", "Số lượng tần số"], correct: 0, hint: "N = tổng số đơn vị.", explain: "Số lượng đơn vị được điều tra." },
-    ],
-  },
-  ...grade7Checks,
-
-{
     id: "g7-b1",
     num: 1,
     chapter: 1,
@@ -1439,12 +916,12 @@ String.raw`
         { type: "num", prompt: "M ở ngoài d. Qua M kẻ được bao nhiêu đường thẳng song song với d?", answer: 1, hint: "Nhớ cả phần tồn tại và phần duy nhất của tiên đề Euclid.", explain: "Có một và chỉ một đường thẳng qua M song song với d." },
         { type: "mc", prompt: "Hai đường a và b cùng đi qua M, cùng song song với d. Theo tiên đề Euclid, a và b phải thế nào?", choices: ["Vuông góc", "Trùng nhau", "Phân biệt và song song", "Tạo góc 45°"], correct: 1, hint: "Nếu a và b khác nhau, có mấy đường qua M song song với d?", explain: "Nếu khác nhau sẽ có hai đường cùng thỏa điều kiện, trái với tính duy nhất." },
         { type: "num", prompt: "a song song với b. Cát tuyến c tạo với a một góc 48°. Góc tù tạo bởi c và b bằng bao nhiêu độ?", answer: 132, hint: "Tìm góc nhọn đồng vị rồi xét góc kề bù.", explain: "Góc nhọn là 48°, góc tù bằng 180° − 48° = 132°." },
-      { type: "mc", prompt: "Cho ba đường thẳng phân biệt a, b, c. Biết a ∥ b và b ∥ c. Kết luận đúng là", choices: ["a cắt c", "a ∥ c", "a vuông góc c", "Không nói được"], correct: 1, hint: "Song song truyền được.", explain: "a ∥ c." },
+      { type: "mc", prompt: "Cho ba đường thẳng phân biệt a, b, c. Biết a ∥ b và b ∥ c. Kết luận nào đúng?", choices: ["a ∥ c", "a cắt c", "a vuông góc c", "a trùng c"], correct: 0, hint: "Nếu a và c cắt nhau ở P, thử đếm số đường qua P song song với b.", explain: "Nếu cắt nhau thì trái tính duy nhất trong tiên đề Euclid. Hai đường phân biệt nên a ∥ c." },
       { type: "mc", prompt: "Hai đường cùng tạo góc nhọn 70° với một đường thứ ba tại hai điểm khác nhau. Chưa biết vị trí hai góc. Có kết luận được hai đường song song không?", choices: ["Có vì cùng 70°", "Chưa, cần biết vị trí hai góc", "Chắc chắn cắt nhau", "Chắc chắn trùng nhau"], correct: 1, hint: "Hãy thử vẽ hai đường nghiêng theo cùng hướng rồi theo hai hướng khác nhau.", explain: "Phải kiểm tra hai góc có phải là một cặp đồng vị hoặc so le trong hay không. Chỉ bằng nhau thì chưa đủ." },
-      { type: "mc", prompt: "Qua M ngoài d có thể kẻ bao nhiêu đường vuông góc với d?", choices: ["0","1","2","Vô số"], correct: 1, hint: "Đúng một chân H, đúng một MH.", explain: "Một đường vuông góc." },
-      { type: "mc", prompt: "a và b phân biệt, cùng vuông góc với c. Hai đường a và b thế nào?", choices: ["Vuông góc","Song song","Cắt 45°","Trùng c"], correct: 1, hint: "Cùng vuông góc một đường.", explain: "Song song." },
-      { type: "mc", prompt: "Hai đường phân biệt cùng song song với đường thứ ba thì", choices: ["Cắt nhau","Song song với nhau","Vuông góc","Trùng đường thứ ba"], correct: 1, hint: "Song song truyền được.", explain: "Song song với nhau." },
-      { type: "mc", prompt: "Qua M ngoài d, kẻ a song song với d. Có bao nhiêu đường thẳng đi qua M và vuông góc với a?", choices: ["0","1","2","Vô số"], correct: 1, hint: "Đúng một đường vuông góc.", explain: "Một." },
+      { type: "num", prompt: "Hai đường thẳng song song bị cắt bởi một đường thẳng. Một góc trong bằng 112°. Góc trong cùng phía với nó bằng bao nhiêu độ?", answer: 68, hint: "Hai góc trong cùng phía có tổng bao nhiêu độ?", explain: "Hai góc bù nhau nên góc còn lại bằng 180° − 112° = 68°." },
+      { type: "mc", prompt: "Trong mặt phẳng, a và b phân biệt, cùng vuông góc với c. Hai đường a và b thế nào?", choices: ["Vuông góc","Cắt nhau tạo góc 45°","Song song","Trùng nhau"], correct: 2, hint: "So sánh một cặp góc đồng vị do c tạo ra.", explain: "Hai góc đồng vị đều vuông nên a ∥ b." },
+      { type: "mc", prompt: "Biết a ∥ b, đường c vuông góc a. Kết luận nào đúng?", choices: ["c ∥ b","c trùng b","c không cắt b","c vuông góc b"], correct: 3, hint: "Xét góc đồng vị với góc vuông đã cho.", explain: "Góc đồng vị tạo bởi b và c cũng bằng 90°, nên c vuông góc b." },
+      { type: "num", prompt: "Một cát tuyến tạo với hai đường thẳng song song một cặp góc so le trong. Một góc bằng 73°. Góc kia bằng bao nhiêu độ?", answer: 73, hint: "Đây là cặp so le trong, không phải cặp trong cùng phía.", explain: "Hai góc so le trong bằng nhau, nên góc còn lại bằng 73°." },
     ],
   },
 {
@@ -2910,11 +2387,11 @@ String.raw`
         <figcaption>Ra mặt 7 là biến cố không thể: không có kết quả nào thuận lợi. Số chẵn gồm 2, 4, 6.</figcaption>
       </figure>
 <div class="definition">
-        <p><strong>Biến cố</strong> là một sự kiện có thể xảy ra hoặc không trong một phép thử. Biến cố <strong>chắc chắn</strong> luôn xảy ra; biến cố <strong>không thể</strong> không bao giờ xảy ra; còn lại là biến cố có thể.</p>
+        <p><strong>Biến cố</strong> là sự kiện ta xét trong một phép thử. Biến cố <strong>chắc chắn</strong> xảy ra với mọi kết quả; biến cố <strong>không thể</strong> không xảy ra với bất kì kết quả nào. Nếu có cả kết quả làm biến cố xảy ra và kết quả làm nó không xảy ra, đó là <strong>biến cố ngẫu nhiên</strong>.</p>
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> Viết \(\Omega\). Biến cố là một tập con. Chắc chắn = cả \(\Omega\). Không thể = rỗng.</p>
+        <p><strong>Thử bằng hai ví dụ.</strong> Để chứng minh một biến cố là ngẫu nhiên, chỉ cần tìm một kết quả thuận lợi và một kết quả không thuận lợi. Nếu muốn khẳng định chắc chắn hoặc không thể, phải xét hết mọi khả năng.</p>
       </div>
 <div class="warn">
         <p><strong>Chắc chắn, không thể, có thể.</strong></p>
@@ -2930,16 +2407,19 @@ String.raw`
         <p>“Ra mặt 7” trên xúc xắc sáu mặt là biến cố gì? <em>— Không thể. Không có kết quả nào thuận lợi, không phải “xác suất nhỏ vẫn có thể”.</em></p>
         <p>Rút một thẻ trong \(\{1,2,3,4,5\}\), biến cố “số nguyên tố” có mấy kết quả? <em>— Ba: \(\{2,3,5\}\). \(1\) và \(4\) không phải số nguyên tố.</em></p>
       </details>
-<div class="memory"><p><strong>Nhìn lại.</strong> Chắc chắn: luôn xảy ra. Không thể: không bao giờ. Còn lại: có thể.</p></div>
+      ${g7Try('Tìm phản ví dụ.', 'Rút một thẻ trong các thẻ ghi 2, 4, 6, 8. Phân loại các biến cố: số chẵn, số chia hết cho 4, số lẻ.',
+        'Viết bốn số thành một hàng. Với mỗi điều kiện, khoanh tất cả số thỏa mãn.',
+        ['Mọi thẻ đều ghi số chẵn nên biến cố thứ nhất chắc chắn.', 'Thẻ 4 và 8 thỏa điều kiện chia hết cho 4 nhưng thẻ 2 và 6 không thỏa. Đây là biến cố ngẫu nhiên.', 'Không có thẻ số lẻ nên biến cố cuối không thể xảy ra.'],
+        'Nếu thêm thẻ số 3, biến cố đầu và cuối đều thành ngẫu nhiên.')}
     `,
     exercises: [
-      { type: "num", prompt: "Xúc xắc sáu mặt. Biến cố “số chẵn” có bao nhiêu kết quả thuận lợi?", answer: 3, hint: "2, 4, 6.", explain: "Ba kết quả." },
-      { type: "mc", prompt: "Tung đồng xu. Biến cố “sấp hoặc ngửa” là", choices: ["Không thể", "Chắc chắn", "Chỉ xảy ra một lần", "Không phải biến cố"], correct: 1, hint: "Luôn ra một trong hai mặt.", explain: "Chắc chắn." },
-      { type: "mc", prompt: "Biến cố “ra mặt 7” trên xúc xắc 1–6 là", choices: ["Chắc chắn", "Không thể", "Có xác suất 1/6", "Có xác suất 1/7"], correct: 1, hint: "Không có mặt 7.", explain: "Không thể." },
-      { type: "num", prompt: "Xúc xắc. Biến cố “lớn hơn 4” có bao nhiêu kết quả?", answer: 2, hint: "5 và 6.", explain: "Hai kết quả." },
-      { type: "mc", prompt: "Biến cố chắc chắn có", choices: ["Không kết quả nào","Mọi kết quả của phép thử","Đúng một kết quả","Xác suất 0"], correct: 1, hint: "Luôn xảy ra.", explain: "Gồm cả Ω." },
-      { type: "num", prompt: "Hộp 4 thẻ. Rút một thẻ. n(Ω) bằng bao nhiêu?", answer: 4, hint: "Bốn thẻ.", explain: "4." },
-      { type: "mc", prompt: "Biến cố không thể", choices: ["Luôn xảy ra","Không xảy ra","P = 1","Có một kết quả"], correct: 1, hint: "Tập rỗng.", explain: "Không xảy ra." },
+      { type: 'num', prompt: 'Gieo xúc xắc đánh số từ 1 đến 6. Có bao nhiêu kết quả thuận lợi cho “số chẵn”?', answer: 3, hint: 'Liệt kê các số chia hết cho 2 trong sáu khả năng.', explain: 'Có 2, 4, 6 nên đếm được 3 kết quả.' },
+      { type: 'mc', prompt: 'Tung xu chỉ có hai kết quả sấp hoặc ngửa. Biến cố nào chắc chắn?', choices: ['Ra sấp','Ra ngửa','Ra sấp hoặc ngửa','Cùng lúc ra cả hai mặt'], correct: 2, hint: 'Xét từng lựa chọn với cả hai khả năng.', explain: 'Dù ra mặt nào, phát biểu “sấp hoặc ngửa” vẫn đúng.' },
+      { type: 'mc', prompt: 'Gieo xúc xắc thông thường một lần. Biến cố nào không thể xảy ra?', choices: ['Có 7 chấm','Có 6 chấm','Có số chấm lẻ','Có dưới 3 chấm'], correct: 0, hint: 'So từng điều kiện với các số từ 1 đến 6.', explain: 'Không có mặt 7 chấm. Ba điều kiện còn lại lần lượt có thể gặp ở 6, 3 và 2.' },
+      { type: 'num', prompt: 'Gieo xúc xắc đánh số từ 1 đến 6. Có bao nhiêu kết quả lớn hơn 4?', answer: 2, hint: 'Có được tính chính số 4 không?', explain: 'Chỉ 5 và 6 lớn hơn 4, nên có 2 kết quả.' },
+      { type: 'mc', prompt: 'Hộp có 99 thẻ xanh và 1 thẻ đỏ. Rút ngẫu nhiên một thẻ. Biến cố “rút được thẻ đỏ” thuộc loại nào?', choices: ['Chắc chắn','Không thể','Chưa đủ dữ kiện để phân loại','Ngẫu nhiên'], correct: 3, hint: 'Một cơ hội rất nhỏ có giống như không có cơ hội không?', explain: 'Thẻ đỏ vẫn có thể được rút, và cũng có thể rút xanh. Đây là biến cố ngẫu nhiên.' },
+      { type: 'num', prompt: 'Chọn một số từ 1 đến 8. Có bao nhiêu kết quả vừa chẵn vừa lớn hơn 5?', answer: 2, hint: 'Lọc các số lớn hơn 5 rồi kiểm tra tính chẵn.', explain: 'Trong 6, 7, 8 chỉ có 6 và 8 thỏa cả hai điều kiện.' },
+      { type: 'mc', prompt: 'Rút một trong các thẻ 1, 2, 3, 4. Cặp ví dụ nào chứng minh “rút được số nguyên tố” là ngẫu nhiên?', choices: ['2 và 3','2 và 4','1 và 4','3 và 3'], correct: 1, hint: 'Cần một kết quả thuận lợi và một kết quả không thuận lợi.', explain: '2 là số nguyên tố, 4 không phải. Hai ví dụ này chứng minh cả hai khả năng.' },
     ],
   },
 {
@@ -3136,7 +2616,7 @@ String.raw`
           <text x="108" y="158" font-size="13">H</text>
           <text x="228" y="158" font-size="13">A</text>
           <text x="8" y="136" font-size="13">d</text>
-          <text x="70" y="90" font-size="12" fill="#58C4DD">vuông góc</text>
+          <text x="48" y="90" font-size="12" fill="#58C4DD">vuông góc</text>
           <text x="180" y="80" font-size="12" fill="#FC6255">xiên</text>
         </svg>
         <figcaption>MH ngắn nhất. MA dài hơn. Khoảng cách từ M đến d là MH.</figcaption>
@@ -3156,10 +2636,10 @@ String.raw`
       </div>
 
 <div class="idea">
-        <p><strong>Kĩ năng sách bài tập.</strong> Khoảng cách là đường vuông góc. Xiên dài hơn. Hai xiên bằng nhau thì hai chân cách đều chân vuông góc.</p>
+        <p><strong>Vì sao MH ngắn nhất?</strong> Trong tam giác MHA vuông tại H, góc H lớn hơn góc A. Cạnh MA đối diện góc H, còn MH đối diện góc A. Theo quan hệ giữa góc và cạnh đối diện, MA dài hơn MH. Lập luận này đúng với mọi A khác H trên d.</p>
       </div>
 <div class="warn">
-        <p><strong>Đừng so xiên với khoảng cách.</strong></p>
+        <p><strong>So sánh từ cùng một điểm đến cùng một đường thẳng.</strong></p>
         <ul>
           <li>Khoảng cách từ điểm đến đường là độ dài đường <em>vuông góc</em>, không phải đường xiên.</li>
           <li>Đường xiên luôn dài hơn đường vuông góc từ cùng một điểm. Xiên càng xa chân vuông góc thì càng dài.</li>
@@ -3173,34 +2653,30 @@ String.raw`
         <p>Hai đường xiên \(MA\), \(MB\) bằng nhau: hai chân \(A\), \(B\) thế nào? <em>— Cách đều chân vuông góc \(H\): \(HA = HB\). Không suy ra chúng trùng nhau.</em></p>
       </details>
 <div class="memory"><p><strong>Nhìn lại.</strong> Vuông góc ngắn nhất. Xiên càng xa chân thì càng dài.</p></div>
-      <figure class="figure" data-animation="g7-b32-perpendicular">
-        <svg viewBox="0 0 360 210" role="img" aria-label="Đường vuông góc và đường xiên">
-          <line x1="50" y1="180" x2="310" y2="180" stroke="#83C167" stroke-width="2"/>
-          <line x1="180" y1="180" x2="180" y2="50" stroke="#58C4DD" stroke-width="2"/>
-          <line x1="250" y1="180" x2="180" y2="50" stroke="#FC6255" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="110" y1="180" x2="180" y2="50" stroke="#FC6255" stroke-width="2" stroke-dasharray="5 3"/>
-          <circle cx="180" cy="180" r="2.5" fill="#9A72AC"/>
-          <circle cx="250" cy="180" r="2.5" fill="#58C4DD"/>
-          <circle cx="110" cy="180" r="2.5" fill="#58C4DD"/>
-          <circle cx="180" cy="50" r="2.5" fill="#58C4DD"/>
-          <text x="170" y="198" font-size="12" fill="#9A72AC">H</text>
-          <text x="262" y="198" font-size="12" fill="#58C4DD">B</text>
-          <text x="95" y="198" font-size="12" fill="#58C4DD">A</text>
-          <text x="192" y="38" font-size="12" fill="#58C4DD">C</text>
-          <text x="175" y="130" font-size="11" fill="#58C4DD">CH (vuông góc)</text>
-          <text x="165" y="110" font-size="11" fill="#FC6255">CA, CB (đường xiên)</text>
-          <text x="180" y="30" font-size="11" fill="#9A72AC">CH < CA, CH < CB</text>
+      <figure class="figure" data-animation="g7-b32">
+        <svg viewBox="0 0 320 198" role="img" font-size="15" text-anchor="middle" aria-label="MH vuông góc d. A và B trên d cách đều H. C ở xa H hơn B.">
+          <g class="g7s1"><path d="M16 148H304 M134 32V148 M134 135H147V148" stroke="#62d5ef" stroke-width="2" fill="none"/>
+            <text x="134" y="22">M</text><text x="134" y="174">H</text><text x="301" y="138">d</text></g>
+          <g class="g7s2"><path d="M54 148L134 32 214 148 M94 142V154 M174 142V154" stroke="#ffca75" stroke-width="2" fill="none"/>
+            <text x="54" y="174">A</text><text x="214" y="174">B</text></g>
+          <g class="g7s3"><path d="M134 32L278 148" stroke="#a4dc8e" stroke-width="2" fill="none"/>
+            <text x="278" y="174">C</text></g>
         </svg>
+        <figcaption>Hai vạch trên d cho biết HA = HB. C nằm ngoài đoạn HB, về phía B.</figcaption>
       </figure>
+      ${g7Try('Đường nào dài hơn?', 'Hãy sắp xếp MH, MA, MB, MC theo độ dài mà không đo trên hình.',
+        'Đặt MH trước vì có dấu vuông. Để so hai đường xiên màu vàng, thử ghép hai tam giác vuông dọc theo MH.',
+        ['MH vuông góc d nên ngắn hơn cả ba đường xiên.', 'Tam giác MHA và MHB có MH chung, hai góc ở H đều vuông và HA = HB. Theo cạnh – góc – cạnh, chúng bằng nhau nên MA = MB.', 'Vì B nằm giữa H và C nên góc MBC tù. Trong tam giác MBC, góc MBC lớn nhất nên cạnh MC dài hơn MB.'],
+        'Kết quả: MH &lt; MA = MB &lt; MC. Nếu chuyển C sang phía kia của H mà không đổi độ dài HC thì MC cũng không đổi.')}
     `,
     exercises: [
-      { type: "mc", prompt: "Khoảng cách từ điểm M đến đường d là", choices: ["Một đường xiên bất kì", "Đường vuông góc MH", "Trung tuyến", "Phân giác"], correct: 1, hint: "Ngắn nhất.", explain: "Độ dài MH." },
-      { type: "mc", prompt: "Đường xiên so với đường vuông góc cùng một điểm thì", choices: ["Ngắn hơn", "Dài hơn", "Luôn bằng", "Không so được"], correct: 1, hint: "Vuông góc ngắn nhất.", explain: "Xiên dài hơn." },
-      { type: "num", prompt: "MH = 5 cm vuông góc với d. Đường xiên MA dài hơn MH. MA có thể bằng 5 cm không? Trả 0 nếu không, 1 nếu có.", answer: 0, hint: "Xiên dài hơn vuông góc.", explain: "Không. MA > 5." },
-      { type: "mc", prompt: "Từ M, đường ngắn nhất tới d là", choices: ["Đường xiên gần nhất cảm tính","Đường vuông góc","Đường song song","Phân giác"], correct: 1, hint: "Khoảng cách.", explain: "Vuông góc." },
-      { type: "mc", prompt: "Hai đường xiên bằng nhau thì hai chân", choices: ["Trùng nhau","Cách đều chân vuông góc","Nằm trên đường cao","Vuông góc với nhau"], correct: 1, hint: "Đối xứng.", explain: "Cách đều H." },
-      { type: "mc", prompt: "Từ M, so MH vuông góc 4 cm và xiên 4 cm. Điều đó", choices: ["Có thể","Không thể, xiên phải dài hơn","Bắt buộc","Chỉ khi M trên d"], correct: 1, hint: "Vuông góc ngắn nhất.", explain: "Xiên > 4 cm." },
-      { type: "mc", prompt: "Khoảng cách từ điểm đến đường là", choices: ["Đường xiên ngắn nhất cảm tính","Đường vuông góc","Trung tuyến","Cạnh huyền"], correct: 1, hint: "Định nghĩa.", explain: "Vuông góc." },
+      { type: 'num', prompt: 'MH vuông góc d tại H, MH = 6 cm. Một đường xiên từ M dài 8 cm. Khoảng cách từ M đến d bằng mấy cm?', answer: 6, hint: 'Xác định đoạn có chân vuông góc trên d.', explain: 'Khoảng cách là độ dài MH = 6 cm, không phải độ dài đường xiên.' },
+      { type: 'mc', prompt: 'MH vuông góc d tại H, A thuộc d và khác H. Vì sao MA dài hơn MH?', choices: ['Vì góc M luôn lớn nhất','Vì A nằm bên phải H','Vì MA đối diện góc vuông trong tam giác MHA','Vì MH song song d'], correct: 2, hint: 'Xét cạnh đối diện góc lớn nhất.', explain: 'Góc H vuông, hai góc còn lại nhọn. Cạnh MA đối diện góc H nên dài nhất.' },
+      { type: 'mc', prompt: 'Điểm M cách d đúng 5 cm. Độ dài nào có thể là độ dài một đường xiên từ M đến d?', choices: ['3 cm','4 cm','5 cm','6 cm'], correct: 3, hint: 'Một đường xiên có thể ngắn bằng đường vuông góc không?', explain: 'Mọi đường xiên đều dài hơn 5 cm. Trong bốn độ dài chỉ 6 cm thỏa mãn.' },
+      { type: 'mc', prompt: 'MH vuông góc d tại H. A, B trên d, HA = 4 cm và HB = 7 cm. So sánh MA với MB.', choices: ['MA ngắn hơn MB','MA dài hơn MB','MA = MB','Phải biết A và B cùng phía hay không'], correct: 0, hint: 'So sánh hai khoảng cách từ H đến hai chân đường xiên.', explain: 'HA nhỏ hơn HB nên MA ngắn hơn MB, bất kể hai điểm nằm cùng phía hay khác phía H.' },
+      { type: 'num', prompt: 'Hai đường xiên MA, MB bằng nhau, A và B khác nhau trên d. MH vuông góc d tại H. Nếu HA = 3,5 cm thì AB dài mấy cm?', answer: 7, hint: 'A và B cách đều H. Chúng có thể cùng nằm trên một tia gốc H không?', explain: 'A và B ở hai phía của H, HA = HB = 3,5 cm. Vậy AB = 7 cm.' },
+      { type: 'num', prompt: 'M nằm ngoài d, MH vuông góc d tại H. Trên d có bao nhiêu điểm A thỏa MA = MH?', answer: 1, hint: 'Xét riêng A trùng H và A khác H.', explain: 'Chỉ H thỏa. Mọi điểm khác trên d đều cho đường xiên dài hơn MH.' },
+      { type: 'mc', prompt: 'Từ trạm M ngoài một con đường thẳng d, muốn nối ống tới một điểm tùy chọn trên d bằng ít vật liệu nhất. Nên chọn điểm nào?', choices: ['Một điểm bất kì','Chân đường vuông góc từ M tới d','Điểm xa chân vuông góc nhất','Một trong hai chân của hai đường xiên bằng nhau'], correct: 1, hint: 'Mô hình hóa đường ống thẳng thành một đoạn nối M với d.', explain: 'Đoạn vuông góc là đoạn ngắn nhất nên cần ít vật liệu nhất.' },
     ],
   },
 {
@@ -3625,67 +3101,9 @@ String.raw`
       { type: "mc", prompt: "Chu vi đáy 10 cm, cao 4 cm. Sxq lăng trụ đứng bằng", choices: ["40 cm²","14 cm²","80 cm²","20 cm²"], correct: 0, hint: "Chu vi × cao.", explain: "40 cm²." },
     ],
   },
-{
-    id: "g7-ch1-quiz",
-    num: 99,
-    chapter: 1,
-    title: "Chương 1: Số hữu tỉ. Số thực - Trắc nghiệm",
-    video: "",
-
-    spoken: "Luyện tập số hữu tỉ, số thực, giá trị tuyệt đối.",
-
-    youtube: "",
-
-    summary: "Luyện tập số hữu tỉ, số thực, giá trị tuyệt đối.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về số hữu tỉ và số thực.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Số nào là số hữu tỉ?", choices: ["√2", "π", "1/3", "e"], correct: 2, hint: "Số hữu tỉ là số viết được dưới dạng a/b.", explain: "1/3 là số hữu tỉ." },
-      { type: "mc", prompt: "Câu 2: |-5| =", choices: ["5", "-5", "0", "1/5"], correct: 0, hint: "Giá trị tuyệt đối luôn ≥ 0.", explain: "|-5| = 5." },
-      { type: "mc", prompt: "Câu 3: Kết quả của (-3)² là?", choices: ["-9", "9", "6", "-6"], correct: 1, hint: "Số âm bình phương thành dương.", explain: "(-3)² = 9." },
-      { type: "mc", prompt: "Câu 4: Số nào là số vô tỉ?", choices: ["0.333...", "√4", "√3", "2/5"], correct: 2, hint: "√3 không biểu diễn được dưới dạng a/b.", explain: "√3 là số vô tỉ." },
-      { type: "mc", prompt: "Câu 5: Làm tròn 3.14159 đến hàng phần trăm là?", choices: ["3.14", "3.15", "3.141", "3.142"], correct: 0, hint: "Hàng phần trăm là chữ số thứ 2 sau dấu phẩy.", explain: "3.14159 ≈ 3.14." },
-      { type: "mc", prompt: "Câu 6: Tỷ lệ thức a/b = c/d thì:", choices: ["ad = bc", "ac = bd", "a+d = b+c", "a-c = b-d"], correct: 0, hint: "Tích ngoại = tích nội.", explain: "ad = bc." },
-      { type: "mc", prompt: "Câu 7: √16 =", choices: ["4", "-4", "±4", "8"], correct: 0, hint: "Căn bậc hai số học ≥ 0.", explain: "√16 = 4." },
-      { type: "mc", prompt: "Câu 8: Số thực bao gồm:", choices: ["Số hữu tỉ và số vô tỉ", "Số nguyên và số thập phân", "Số dương và số âm", "Số chẵn và số lẻ"], correct: 0, hint: "R = Q ∪ I.", explain: "Số hữu tỉ và số vô tỉ." },
-    ],
-  },
-{
-    id: "g7-ch2-quiz",
-    num: 105,
-    chapter: 0,
-    title: "Phép biến hình - Trắc nghiệm",
-    video: "",
-
-    spoken: "Luyện tập phép tịnh tiến, phép quay, phép đối xứng.",
-
-    youtube: "",
-
-    summary: "Luyện tập phép tịnh tiến, phép quay, phép đối xứng.",
-    body: `
-` +
-String.raw`<p><strong>Làm bài.</strong> 8 câu hỏi trắc nghiệm về phép biến hình.</p><div class="memory"><p><strong>Nhìn lại.</strong> Tóm tắt kiến thức chính của bài học.</p></div>
-<details class="check">
-        <summary>Tự kiểm tra</summary>
-      </details>
-`,
-    exercises: [
-      { type: "mc", prompt: "Câu 1: Phép tịnh tiến theo vector v biến điểm M thành M' thì:", choices: ["Vector MM' = vector v", "Vector M'M = vector v", "MM' = |v|", "MM' vuông góc v"], correct: 0, hint: "MM' = v.", explain: "Vector MM' = vector v." },
-      { type: "mc", prompt: "Câu 2: Phép quay tâm O, góc 90° biến điểm M thành M' thì:", choices: ["OM = OM' và góc MOM' = 90°", "OM = OM' và góc MOM' = 180°", "MM' vuông góc OM", "OM = 2·OM'"], correct: 0, hint: "Quay 90°: OM = OM', góc = 90°.", explain: "OM = OM' và góc MOM' = 90°." },
-      { type: "mc", prompt: "Câu 3: Phép đối xứng trục d biến điểm M thành M' thì:", choices: ["d là trung trực của MM'", "d đi qua trung điểm MM'", "MM' song song d", "MM' vuông góc d tại một điểm"], correct: 0, hint: "Đối xứng trục: d là trung trực MM'.", explain: "d là trung trực của MM'." },
-      { type: "mc", prompt: "Câu 4: Phép vị tự tâm O, tỉ số k biến điểm M thành M' thì:", choices: ["Vector OM' = k·vector OM", "Vector OM' = (1/k)·vector OM", "OM' = k + OM", "OM' = |k|·OM"], correct: 0, hint: "OM' = k·OM (cùng phương).", explain: "Vector OM' = k·vector OM." },
-      { type: "mc", prompt: "Câu 5: Phép dời hình bảo toàn:", choices: ["Khoảng cách giữa hai điểm", "Góc giữa hai đường thẳng", "Độ dài đoạn thẳng", "Cả A và C"], correct: 0, hint: "Dời hình bảo toàn khoảng cách và độ dài.", explain: "Cả A và C." },
-      { type: "mc", prompt: "Câu 6: Phép đồng dạng tỉ số k biến đoạn thẳng AB thành A'B' thì:", choices: ["A'B' = |k|·AB", "A'B' = k·AB", "A'B' = AB/k", "A'B' = AB"], correct: 0, hint: "Độ dài nhân với |k|.", explain: "A'B' = |k|·AB." },
-      { type: "mc", prompt: "Câu 7: Phép quay góc âm là phép quay theo chiều:", choices: ["Ngược kim đồng hồ", "Cùng kim đồng hồ", "Ngẫu nhiên", "Không xác định"], correct: 0, hint: "Quy ước: dương = ngược kim, âm = cùng kim.", explain: "Ngược kim đồng hồ." },
-      { type: "mc", prompt: "Câu 8: Hai hình bằng nhau khi:", choices: ["Có phép dời hình biến hình này thành hình kia", "Có phép đồng dạng biến hình này thành hình kia", "Có cùng diện tích", "Có cùng chu vi"], correct: 0, hint: "Bằng nhau ↔ dời hình.", explain: "Có phép dời hình biến hình này thành hình kia." },
-    ],
-  }
-];
+  ...G7_REVIEWS,
+  ...grade7Checks,
+].sort((a,b)=>(a.chapter||Infinity)-(b.chapter||Infinity) || a.num-b.num);
 
 (function attachGrade7() {
   const course = COURSES.find((c) => c.id === "7");

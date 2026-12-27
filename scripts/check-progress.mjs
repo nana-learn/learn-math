@@ -13,6 +13,7 @@ export function checkProgress(site, courses) {
     for (const course of courses) {
       const listed = course.lessons.filter(l => course.chapters.some(ch => ch.id === l.chapter));
       // Removed lessons and direct-only quizzes must not inflate the course total.
+      const directOnly = course.lessons.filter(l => l.chapter === 0);
       const graded = { retired: { score: 1, total: 1 } };
       for (const lesson of course.lessons) {
         if (lesson.exercises.length) graded[lesson.id] = { score: 0, total: lesson.exercises.length };
@@ -27,6 +28,9 @@ export function checkProgress(site, courses) {
         const before = store.get('htoan');
         const html = site.lessonView(course, lesson.id);
         assert.equal(store.get('htoan'), before, `${lesson.id}: opening a lesson must not mark it done`);
+        for (const hidden of directOnly) {
+          assert(!html.includes(`href="#/g/${course.id}/lesson/${hidden.id}"`),`${lesson.id}: linked unlisted ${hidden.id}`);
+        }
         if (lesson.exercises.length) {
           assert(!html.includes('id="paper-done"'), `${lesson.id}: cannot bypass quiz`);
           continue;

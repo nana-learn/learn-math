@@ -5,6 +5,10 @@ export function checkQuizGrading(site, courses) {
   const grade = site.checkQuizAnswer;
   let count = 0;
   for (const course of courses) for (const lesson of course.lessons) {
+    const choices = lesson.exercises.filter(q => q.type === 'mc');
+    if (choices.length >= 4) {
+      assert(new Set(choices.map(q => q.correct)).size > 1, `${lesson.id}: predictable single-position answer key`);
+    }
     for (const [i, ex] of lesson.exercises.entries()) {
       const label = `${course.id}/${lesson.id}, question ${i + 1}`;
       assert.equal(grade(ex, '  '), null, `${label}: blank counted as an attempt`);
