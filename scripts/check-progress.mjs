@@ -41,8 +41,12 @@ export function checkProgress(site, courses) {
       assert(site.courseView(course).includes(`Đã hoàn thành ${full}.`), `${course.id}: reachable total`);
       assert(site.homeView().includes(full), `${course.id}: home total`);
       const rows = site.lessonsView(course);
-      assert.equal((rows.match(/class="done"/g) || []).length, listed.length, `${course.id}: completion labels`);
-      assert.doesNotMatch(rows, /undefined\/undefined|0\/0/);
+      // A legitimate lesson on limits may mention 0/0. Check the actual marks,
+      // not the surrounding titles or summaries, including each denominator.
+      const marks = [...rows.matchAll(/<span class="done">([^<]+)<\/span>/g)].map(m => m[1]);
+      const prefix = course.id === '2' ? 'Xong' : 'Đã làm';
+      const expected = Array.from(listed, l => l.exercises.length ? `${prefix} 0/${l.exercises.length}` : 'Đã làm');
+      assert.deepEqual(marks.sort(), expected.sort(), `${course.id}: completion labels`);
     }
 
     // Legacy Grade 9 scores, another grade and other state must survive marking and undoing a paper.

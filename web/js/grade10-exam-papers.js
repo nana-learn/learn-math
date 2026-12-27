@@ -1,8 +1,6 @@
 // THPT Phùng Khắc Khoan – Thạch Thất. Source and PDF page map: exam-docs/grade-10/semester-1/README.md.
 // A code combines different blocks; taking an entire answer key from another code is incorrect.
 (() => {
-  const course = COURSES.find(c => c.id === '10');
-  const base = 'de/hk1-toan10-2025-2026/phung-khac-khoan';
   const r = String.raw;
   const part = (lesson, topic, hint, answer, explanation) => ({lesson, topic, hint, answer, explanation});
   const firstSix = {
@@ -179,7 +177,6 @@
     { code:'5678', page:7, key:19, first:'implication',last:'difference', sample:'bus',  vector:'weighted',    car:false, angle:'special',  point:'circumcenter', system:'positive', model:'farm' },
     { code:'6789', page:10,key:22, first:'negation',   last:'midpoint',   sample:'eggs', vector:'equilateral', car:true,  angle:'fraction', point:'orthocenter',  system:'negative', model:'factory' },
   ];
-  const lessons = new Map(course.lessons.map(l => [l.num, l]));
   function questionsFor(p) {
     return [
       ['I', 'Trắc nghiệm nhiều lựa chọn', [...firstSix[p.first], ...lastSix[p.last]]],
@@ -188,21 +185,7 @@
       ['IV', 'Tự luận', [region[p.system], optimum[p.model], race]],
     ];
   }
-  function walkthrough(p, groups) {
-    return `<h2>Lời giải tham khảo · Mã ${p.code}</h2>
-      <p>Giữ bài làm bên cạnh. Mở gợi ý nếu em chưa tìm được bước đầu. Đáp số và phép tính nằm trong mục riêng của từng câu.</p>
-      ${groups.map(([roman, title, questions]) => `<section><h3>Phần ${roman} · ${title}</h3>
-        ${questions.map(({ lesson, topic, hint, answer, explanation }, i) => {
-          const label = `${roman}.${i+1}`;
-          const review = lessons.get(lesson);
-          return `<section class="exam-task" data-part="${label}"><h4>${label} · ${topic}</h4>
-            <details class="hint"><summary>Gợi ý bước đầu</summary><p>${hint}</p></details>
-            <details class="check worked-answer"><summary>Xem cách giải · ${label}</summary>
-              <p><strong>${answer}</strong></p>${explanation}
-              <p><a href="#/g/10/lesson/${review.id}">Ôn bài ${lesson}: ${review.title}</a></p>
-            </details></section>`;
-        }).join('')}</section>`).join('')}
-      <section><h3>Tự luyện thêm · không tính điểm</h3>
+  const practice = `<section><h3>Tự luyện thêm · không tính điểm</h3>
         <ol><li>Hai lực cùng độ lớn 8 N, hợp góc 120°. Cần lực thứ ba có độ lớn bao nhiêu để cân bằng?</li>
         <li>Tìm phương sai của mẫu 1, 3, 5, 7.</li>
         <li>Với x, y không âm, x + y ≤ 7 và x + 2y ≤ 10, tìm giá trị lớn nhất của 2x + 3y.</li></ol>
@@ -211,32 +194,8 @@
           <li>Trung bình 4. Phương sai bằng (9 + 1 + 1 + 9) : 4 = 5.</li>
           <li>Cộng hai điều kiện được 2x + 3y ≤ 17. Tại (4; 3) cả hai dấu bằng cùng xảy ra, vậy giá trị lớn nhất là 17.</li></ol>
         </details></section>`;
+  for (const p of editions) {
+    p.keyNote = `Gợi ý đáp án mã ${p.code} bắt đầu ở trang ${p.key} của PDF. Xem lưu ý về tọa độ đỉnh tại IV.1.`;
   }
-  course.examChapterId = 11;
-  course.chapters.push({id:11, label:'Đề thi', title:'Đề cuối học kỳ I Toán 10', intro:'THPT Phùng Khắc Khoan – Thạch Thất, Hà Nội. Chọn đúng mã trên đầu trang đề. Mỗi mã có lời giải và tiến độ riêng.'});
-  for (const [i, p] of editions.entries()) {
-    const id = `g10-hk1-2025-2026-phung-khac-khoan-${p.code}`;
-    const groups = questionsFor(p);
-    // Build the reverse links from the same mapping. A repeated question in a
-    // different code shouldn't send students back to practise it twice.
-    for (const [roman, , questions] of groups) {
-      questions.forEach(({lesson, topic}, j) => {
-        const examples = lessons.get(lesson).examExamples;
-        if (!examples.some(e => e.topic === topic)) {
-          examples.push({id, code: p.code, label: `${roman}.${j+1}`, topic});
-        }
-      });
-    }
-    course.lessons.push({
-      id, num: `Đ${i+1}`, chapter: course.examChapterId,
-      title: `Đề cuối kỳ I – THPT Phùng Khắc Khoan · Mã ${p.code}`,
-      summary: 'Thạch Thất, Hà Nội · 2025–2026 · 90 phút · 3 trang đề',
-      paperNote: `Toán 10 · Mã ${p.code} · 90 phút. Làm cả bốn phần trên giấy. Ảnh đề và PDF gốc được giữ nguyên.`,
-      files: [{label:'Mở PDF gốc', href:`${base}.pdf#page=${p.page}`}],
-      pages: [0,1,2].map(n => `${base}-${p.page+n}.jpg`),
-      solutionPDF: `${base}.pdf#page=${p.key}`,
-      solutionPDFNote: `Gợi ý đáp án mã ${p.code} bắt đầu ở trang ${p.key} của PDF. Xem lưu ý về tọa độ đỉnh tại IV.1.`,
-      body: '', exercises: [], walkthrough: () => walkthrough(p, groups),
-    });
-  }
+  addPhungKhacKhoanFinals(10, editions, 3, questionsFor, practice);
 })();

@@ -16,29 +16,8 @@ const G10_CHAPTERS = [
 const G10_LESSONS = (() => {
   const r = String.raw;
   const items = [];
-  // All fields here are authored HTML. Never interpolate a student's input.
-  function lesson(num, chapter, title, summary, concept, question, hint, steps, check) {
-    items.push({
-      id: `g10-b${num}`, num, chapter, title, summary,
-      exercises: G10_PRACTICE[num], examExamples: [],
-      get body() {
-        return `<p>${summary}</p>
-          <div class="definition">${concept}</div>
-          ${g10LessonFigure(num)}
-          <section class="example worked-example">
-            <h2>Thử giải trên giấy</h2><p>${question}</p>
-            <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>${hint}</p></details>
-            <details class="check"><summary>Xem lời giải từng bước</summary>
-              <ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>
-              <p><strong>Kiểm tra lại.</strong> ${check}</p>
-            </details>
-          </section>
-          ${this.examExamples.length ? `<details class="check exam-examples"><summary>Thử sức với đề cuối kỳ I</summary>
-            <p>THPT Phùng Khắc Khoan · Tìm đúng mã và số câu trong ảnh đề. Hãy thử làm trước khi mở gợi ý.</p>
-            <ul>${this.examExamples.map(e => `<li><a href="#/g/10/lesson/${e.id}">Mã ${e.code} · ${e.label} · ${e.topic}</a></li>`).join('')}</ul>
-          </details>` : ''}`;
-      },
-    });
+  function lesson(num, ...content) {
+    items.push(studyLesson(10, G10_PRACTICE[num], g10LessonFigure, num, ...content));
   }
 
   lesson(1, 1, 'Mệnh đề', 'Phân biệt một câu sai với một câu chưa có giá trị đúng, sai.',

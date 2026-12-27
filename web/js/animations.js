@@ -196,6 +196,12 @@ const AnimationManager = {
   },
 
   getAnimationConfig(id) {
+    if (id?.startsWith('g11-')) {
+      // Reveal the setup, construction and conclusion in mathematical order.
+      return { steps: [1, 2, 3].map(n => ({
+        selector: `.g11s${n}`, initialState: 'opacity:0', animate: 'fade-in', duration: 0.45,
+      })) };
+    }
     const configs = {
       // c4-b11: Tỉ số lượng giác của góc nhọn
       'c4-b11-triangle': {
@@ -1919,34 +1925,6 @@ const AnimationManager = {
       },
 
       
-      // Grade 11: Chèn animation cho từng bài sau khi bài học được thêm
-      // g11-b1: sin, cos, tan, cot - vòng tròn lượng giác
-      // g11-b2: phương trình lượng giác cơ bản
-      // g11-b3: một số phương trình lượng giác thường gặp
-      // g11-b4: quy tắc đếm
-      // g11-b5: hoán vị, chỉnh hợp, tổ hợp
-      // g11-b6: nhị thức Newton
-      // g11-b7: phép thử và biến cố
-      // g11-b8: xác suất của biến cố
-      // g11-b9: dãy số
-      // g11-b10: cấp số cộng
-      // g11-b11: cấp số nhân
-      // g11-b12: giới hạn của dãy số
-      // g11-b13: giới hạn của hàm số
-      // g11-b14: dạng vô định
-      // g11-b15: hàm số liên tục
-      // g11-b16: định nghĩa đạo hàm
-      // g11-b17: quy tắc tính đạo hàm
-      // g11-b18: vi phân
-      // g11-b19: đạo hàm cấp hai
-      // g11-b20: phép dời hình
-      // g11-b21: phép đồng dạng
-      // g11-b22: đại cương về đường thẳng và mặt phẳng
-      // g11-b23: hai đường thẳng song song
-      // g11-b24: đường thẳng song song với mặt phẳng
-      // g11-b25: hai mặt phẳng song song
-      // g11-b26: vectơ trong không gian
-      // g11-b27: quan hệ vuông góc trong không gian
       // g6-b1: Tập hợp
       'g6-b1-sets': {
         steps: [

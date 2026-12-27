@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { checkSchoolFinals } from './check-school-final.mjs';
 
 // The first two columns are physical PDF pages. Parts I–III were transcribed
 // independently of the question blocks, from the four answer sheets. For IV.1
@@ -31,34 +31,10 @@ export function checkGrade10(site, web) {
   const variance = find('g10-b28').exercises.find(q => q.prompt.includes('2, 4, 6'));
   assert.equal(site.checkQuizAnswer(variance, '8 / 3'), true);
   assert.equal(site.checkQuizAnswer(variance, '4'), false, 'Use divisor n, not n − 1');
-  const base = 'de/hk1-toan10-2025-2026/phung-khac-khoan';
-  const archive = new URL('../exam-docs/grade-10/semester-1/2025-2026-phung-khac-khoan-thach-that.pdf', web);
-  assert(readFileSync(new URL(`${base}.pdf`, web)).equals(readFileSync(archive)), 'Grade 10 paper differs from archive');
-  let count = 0;
-  for (const [code, first, key, mc, tf, short, vertices, optimum] of papers) {
-    const paper = find(`g10-hk1-2025-2026-phung-khac-khoan-${code}`);
-    assert.equal(paper.chapter, course.examChapterId, code);
-    assert.equal(paper.exercises.length, 0, `${code}: completion is manual`);
-    assert.deepEqual([...paper.pages], [0, 1, 2].map(n => `${base}-${first + n}.jpg`), code);
-    assert.equal(paper.files[0].href, `${base}.pdf#page=${first}`, code);
-    assert.equal(paper.solutionPDF, `${base}.pdf#page=${key}`, code);
-    const html = site.lessonView(course, paper.id);
-    assert.doesNotMatch(html, /<details\b[^>]*\bopen\b/, `${code}: answer open on arrival`);
-    const parts = [...html.matchAll(/data-part="([IV]+\.\d+)"([\s\S]*?)<\/section>/g)];
-    const labels = [['I',12], ['II',2], ['III',4], ['IV',3]].flatMap(([s,n]) => Array.from({ length:n }, (_,i) => `${s}.${i+1}`));
-    assert.deepEqual(parts.map(m => m[1]), labels, code);
-    const answers = parts.map(([, label, body]) => {
-      assert.match(body, /<details class="hint">/, `${code} ${label} hint`);
-      assert.match(body, /href="#\/g\/10\/lesson\/g10-b\d+"/, `${code} ${label} review`);
-      return body.match(/class="check worked-answer"[\s\S]*?<strong>([^<]+)<\/strong>/)?.[1];
-    });
-    assert.equal(answers.slice(0,12).join(''), mc, `${code} multiple choice`);
-    assert.equal(answers.slice(12,14).join('').replace(/[ ·]/g,''), tf, `${code} true/false`);
-    assert.deepEqual(answers.slice(14,18), short, `${code} short answers`);
-    assert(answers[18].includes(vertices), `${code} region vertices`);
-    assert(answers[19].includes(optimum), `${code} optimum`);
-    assert(answers[20].includes('1,428'), `${code} total time`);
-    count += parts.length;
-  }
-  return count;
+  return checkSchoolFinals(site, web, 10, 3, papers, ({id, answers, expected}) => {
+    const [vertices, optimum] = expected;
+    assert(answers[0].includes(vertices), `${id} region vertices`);
+    assert(answers[1].includes(optimum), `${id} optimum`);
+    assert(answers[2].includes('1,428'), `${id} total time`);
+  });
 }

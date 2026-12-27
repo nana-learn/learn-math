@@ -427,7 +427,7 @@ function lessonLink(course, lesson, progress) {
   const sub = kid ? lesson.title : lesson.summary;
   return `
     <a class="lesson-row" href="#/g/${course.id}/lesson/${lesson.id}">
-      <div class="meta"><span>Bài ${lesson.num}</span>${lessonMark(lesson, progress, kid)}</div>
+      <div class="meta"><span>${escapeHtml(lesson.activityLabel || `Bài ${lesson.num}`)}</span>${lessonMark(lesson, progress, kid)}</div>
       <strong>${escapeHtml(heading)}</strong>
       ${kid ? "" : `<p>${escapeHtml(sub)}</p>`}
     </a>`;
