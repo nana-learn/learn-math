@@ -138,3 +138,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Năm 2025–2026, 90 phút, không có mã. PDF 553.301 byte, SHA-256 `a52ec5f2cb14f4f98a524b1d7197e1c8b4f051c70cdcbb359ecbb3e6a5e90468`. Trang vật lý 1–7: ma trận và đặc tả; **8–9: đề**; **10–12: hướng dẫn chấm**; 13: liên kết danh mục. Liên kết mở đề ở `#page=8`, đối chiếu ở `#page=10`.
 - Dùng nhãn phần.câu để phân biệt hai câu 1. Mỗi câu trắc nghiệm 0,25 điểm; phần 2 có bảy câu, mỗi câu 1 điểm, câu 1 và 3 mỗi ý 0,5 điểm. Câu 1.6 hiểu “luôn xác định” trên miền mà A có nghĩa. Câu 2.6 cho di chuyển C trên cung lớn để kiểm tra hai góc cùng chắn cung AmB.
+
+### #34 · THCS Vĩnh Yên, phường Vĩnh Phúc, Phú Thọ
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-vinh-yen-phu-tho.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-vinh-yen-phu-tho.pdf) · [Mã 868 và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-vinh-yen-868).
+
+- Năm 2025–2026, 90 phút; ba trang ảnh cùng mã 868, không kèm hướng dẫn chấm. 1.015.655 byte, SHA-256 `abbe4b6c8ae713eb1afdb1736629843943d8c9ae703325dde0a56336386da460`. Hình và phương án câu 12 ở trang 2; câu 16b,c tiếp trên trang 3.
+- Dùng **2/3 bể** ở câu 15.2 theo trang 2 của PDF. Đoạn trích trên trang giới thiệu bị mất mẫu số 3. Câu 14b xét riêng P = 0 để giữ x = 7. Câu 15.1a theo hình: góc nâng tại A là 32°, tại B là 40°. Câu 17 cho thử mọi số trận thắng từ 0 đến 20.
