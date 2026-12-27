@@ -1,6 +1,52 @@
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 
+function checkSolids(site,course) {
+  const {g9Cone,g9Slice}=vm.runInContext('({g9Cone,g9Slice})',site);
+  const near=(a,b)=>assert(Math.abs(a-b)<1e-8,`${a} ≠ ${b}`);
+  const [cones,balls]=[31,32].map(n=>course.lessons.find(o=>o.num===n));
+  for(const l of [cones,balls]) {
+    assert(l.body.includes(`data-g9-solid="${l.num}"`));
+    assert.equal(l.body.match(/class="example worked-example"/g)?.length,2);
+    assert.doesNotMatch(l.body,/<details\b[^>]*\bopen\b/);
+  }
+  for(const [year,part] of [[2024,'II.2'],[2025,'IV.1'],[2026,'IV.1']]) {
+    const id=`tv10-hn${year}`;
+    assert(cones.body.includes(`href="#/g/thi10/lesson/${id}">${year} · ${part}`));
+    const exam=site.lessonView(site.courseById('thi10'),id);
+    for (const label of year===2024?[part]:[part+'a',part+'b']) {
+      assert(exam.includes(`<h4>${label} · `),`${id} missing ${label}`);
+    }
+  }
+  let last=360;
+  for(let i=4;i<=24;i++) {
+    const h=i/4,{svg,l,angle}=g9Cone(h);
+    assert(angle<last && angle>0);
+    last=angle;
+    near(l**2,h*h+9);
+    near(l*angle*Math.PI/180,6*Math.PI);
+    const [,radius,large]=svg.match(/A([\d.]+) [\d.]+ 0 ([01]) 1 /);
+    near(radius/12,l);
+    assert.equal(large,angle>180?'1':'0');
+  }
+  near(g9Cone(4).angle,216);
+  for(let i=0;i<=60;i++) for(const surface of [true,false]) {
+    const {svg,r,type,readout}=g9Slice(i/10,surface);
+    assert.doesNotMatch(svg,/NaN|undefined|Infinity/);
+    assert.equal(type,i>50?'Không giao':i===50?'Một điểm':surface?'Đường tròn':'Hình tròn');
+    if(i>50) assert.equal(r,null);
+    else near(r**2+(i/10)**2,25);
+    assert.equal(readout.includes('Diện tích'),i<50&&!surface);
+    assert.equal(svg.includes('fill="#c7ebe6"'),i<50&&!surface);
+  }
+  const litres=(2/3)*(4/3)*Math.PI*10**3/1000;
+  assert(balls.body.includes(`${litres.toFixed(2).replace('.',',')} lít`));
+  assert(!balls.body.includes('932'));
+  assert.equal(balls.exercises[2].choices[balls.exercises[2].correct],'Một đường tròn lớn');
+  assert.equal(balls.exercises[3].answer,Math.sqrt(13**2-5**2));
+  assert.equal(cones.exercises[3].answer,2*3*7+3**2);
+}
+
 function checkSystems(site,course) {
   const lesson=n=>course.lessons.find(o=>o.id===`c1-b${n}`);
   for(const [i,lab] of ['data-systems="fruit"','data-systems="lines"','data-journey="lesson3"'].entries()) {
@@ -59,6 +105,7 @@ function checkSystems(site,course) {
 export function checkGrade9Lessons(site) {
   const course=site.courseById('9');
   checkSystems(site,course);
+  checkSolids(site,course);
   const manager=vm.runInContext('AnimationManager',site);
   const pictures=new Map();
   for (let n=1;n<=32;n++) {

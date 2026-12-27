@@ -3384,9 +3384,9 @@ const LESSONS = [
     num: 31,
     chapter: 10,
     title: "Hình trụ và hình nón",
-    summary: "Trải hình trụ ra thành hình chữ nhật chu vi đáy nhân chiều cao. Nón dùng đường sinh, không dùng chiều cao, cho diện tích xung quanh.",
+    summary: "Trải mặt xung quanh hình trụ thành hình chữ nhật, mặt xung quanh hình nón thành hình quạt. Phân biệt chiều cao và đường sinh.",
     body: String.raw`
-      <p><strong>Tình huống.</strong> Đèn lồng, nón lá, thùng sữa, ống khói — hình trụ và hình nón ở khắp nơi. Cần biết một thùng hình trụ chứa được bao nhiêu lít nước, hay làm một chiếc nón giấy tốn bao nhiêu tôn.</p>
+      <p><strong>Cần bao nhiêu giấy để làm một chiếc mũ sinh nhật?</strong> Phần giấy tạo mặt xung quanh của hình nón, không có đáy. Nếu hỏi chiếc cốc hình trụ chứa được bao nhiêu nước, ta lại cần thể tích. Một đại lượng tính bằng cm², đại lượng kia tính bằng cm³.</p>
       <div class="definition">
         <p><strong>Hình trụ</strong> tạo thành khi quay hình chữ nhật \(O'ABO\) một vòng quanh cạnh \(OO'\) cố định:</p>
         <ul>
@@ -3398,8 +3398,8 @@ const LESSONS = [
       <div class="definition">
         <p><strong>Hình nón</strong> tạo thành khi quay tam giác vuông \(SOA\) (vuông tại \(O\)) một vòng quanh cạnh \(SO\):</p>
         <ul>
-          <li>Đỉnh \(S\); đáy là hình tròn \((O;\ OA)\), \(R = OA\) là <em>bán kính đáy</em>;</li>
-          <li>Mỗi <em>đường sinh</em> là một vị trí của \(SA\) khi quay; \(l = SA = SB\);</li>
+          <li>Đỉnh \(S\); đáy là hình tròn tâm O, bán kính \(r = OA\);</li>
+          <li>Mỗi <em>đường sinh</em> là một vị trí của \(SA\) khi quay; độ dài \(l = SA\);</li>
           <li>Chiều cao \(h = SO\) (đường cao của hình nón).</li>
         </ul>
       </div>
@@ -3410,9 +3410,23 @@ const LESSONS = [
         <p>Trong đó \(R\) (hoặc \(r\)) là bán kính đáy, \(h\) là chiều cao, \(l\) là độ dài đường sinh của hình nón. Vì \(SOA\) vuông tại \(O\): \(l^2 = r^2 + h^2\).</p>
       </div>
       <div class="idea">
-        <p><strong>Hiểu nhanh.</strong> Cắt rời hình trụ dọc theo một đường sinh rồi trải phẳng: được hình chữ nhật rộng bằng chu vi đáy \(2\pi R\), cao \(h\) — nhân lại là \(S_{xq}\). Hình nón trải ra được hình quạt tròn bán kính \(l\): diện tích quạt \(\tfrac{l \cdot 2\pi r}{2} = \pi r l\). Thể tích nón bằng đúng một phần ba hình trụ cùng đáy cùng cao.</p>
+        <p><strong>Trải mặt xung quanh.</strong> Cắt dọc một đường sinh của hình trụ rồi trải phẳng: hình chữ nhật có chiều dài bằng chu vi đáy \(2\pi R\), chiều rộng h. Tích hai kích thước là diện tích xung quanh.</p>
+        <p>Với hình nón, ta được hình quạt bán kính l. Mép cong quấn vừa một vòng đáy nên dài \(2\pi r\). Cả đường tròn bán kính l dài \(2\pi l\), vì vậy quạt chiếm \(r/l\) vòng. Diện tích quạt bằng \((r/l)\pi l^2=\pi rl\).</p>
       </div>
-<div class="warn">
+      <h2>Cùng một vòng đáy, nón cao hơn cần quạt rộng hơn không?</h2>
+      <p>Giữ bán kính đáy 3 cm. Đoạn màu nâu bên trái là đường sinh, bên phải là bán kính quạt. Kéo tăng chiều cao và quan sát góc ở tâm của quạt.</p>
+      ${g9SolidLab(31)}
+      <p>Chiều cao tăng làm l tăng, nhưng độ dài cung vẫn bằng 6π cm. Vì thế góc quạt \(360^\circ\cdot3/l\) <strong>giảm</strong>, còn diện tích giấy \(3\pi l\) <strong>tăng</strong>. Góc nhỏ hơn không có nghĩa là tốn ít giấy hơn.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: cắt mũ sinh nhật</h2>
+        <p>Muốn làm mũ hình nón cao 4 cm, bán kính đáy 3 cm, cần cắt hình quạt có bán kính và góc ở tâm bao nhiêu? Bỏ qua phần giấy dùng để dán.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Tìm cạnh huyền của tam giác vuông có hai cạnh góc vuông 3 và 4. So sánh chu vi đáy với chu vi đường tròn dùng để cắt quạt.</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Đường sinh \(l=\sqrt{3^2+4^2}=5\) cm. Quạt có bán kính 5 cm. Cung dài 6π cm chiếm 6π/(10π) = 3/5 vòng nên cần góc \(360^\circ\cdot3/5=216^\circ\), lớn hơn nửa vòng.</p>
+          <p>Kiểm tra: 3/5 diện tích hình tròn bán kính 5 cm là 15π cm². Công thức πrl cũng cho 15π cm².</p>
+        </details>
+      </div>
+      <div class="warn">
         <p><strong>Sai lầm thường gặp.</strong></p>
         <ul>
           <li>Quên hệ số \(\tfrac{1}{3}\) trong thể tích hình nón.</li>
@@ -3434,14 +3448,14 @@ const LESSONS = [
         <p><strong>Ví dụ làm chậm.</strong> Hình trụ bán kính đáy \(R = 3\) cm, chiều cao \(h = 5\) cm. Diện tích xung quanh \(S_{xq} = 2\pi \cdot 3 \cdot 5 = 30\pi\) cm²: trải phẳng được hình chữ nhật dài bằng chu vi đáy \(6\pi\), rộng 5. Thể tích \(V = \pi \cdot 9 \cdot 5 = 45\pi\) cm³.</p>
         <p>Hình nón bán kính đáy \(r = 3\) cm, chiều cao 4 cm. Đường sinh \(l = \sqrt{3^2 + 4^2} = 5\) cm. Không lấy chiều cao 4 cm làm đường sinh. \(S_{xq} = \pi \cdot 3 \cdot 5 = 15\pi\) cm². Thể tích bằng một phần ba hình trụ cùng đáy cùng cao: \(V = \dfrac{1}{3}\pi \cdot 9 \cdot 4 = 12\pi\) cm³.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Hình trụ bán kính 4 cm, cao 10 cm. Diện tích xung quanh \(S_{xq} = 2\pi \cdot 4 \cdot 10 = 80\pi\) cm². Thể tích \(V = \pi \cdot 16 \cdot 10 = 160\pi\) cm³. Trải ra được hình chữ nhật dài \(8\pi\), rộng 10.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Hình nón bán kính đáy 6 cm, cao 8 cm. Đường sinh \(l = \sqrt{6^2 + 8^2} = 10\) cm. Diện tích xung quanh dùng \(l\): \(\pi \cdot 6 \cdot 10 = 60\pi\) cm². Thể tích dùng \(h\), và có \(\dfrac{1}{3}\): \(\dfrac{1}{3}\pi \cdot 36 \cdot 8 = 96\pi\) cm³. Dùng nhầm \(h\) cho diện tích xung quanh sẽ ra \(48\pi\), sai.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ có bẫy.</strong> Nón bán kính 3 cm, cao 4 cm, đường sinh 5 cm. Diện tích xung quanh là \(\pi \cdot 3 \cdot 5 = 15\pi\) cm². Dùng chiều cao sẽ ra \(12\pi\), sai. Thể tích là \(\dfrac{1}{3}\pi \cdot 9 \cdot 4 = 12\pi\) cm³. Quên \(\dfrac{1}{3}\) sẽ ra thể tích hình trụ.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: dán nhãn hay làm cả hộp?</h2>
+        <p>Một hộp hình trụ bán kính đáy 4 cm, cao 10 cm. So sánh diện tích nhãn vừa kín thành hộp với diện tích vật liệu làm hộp kín hai đáy. Không tính phần ghép nối.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Vẽ hình chữ nhật làm nhãn. Muốn thành hộp kín cần ghép thêm những hình nào?</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Nhãn dài 8π cm và cao 10 cm, diện tích 80π cm². Mỗi đáy có diện tích \(\pi\cdot4^2=16\pi\) cm².</p>
+          <p>Hộp kín cần 80π + 2 × 16π = 112π cm², nhiều hơn nhãn 32π cm². Nếu bỏ nắp, chỉ cần 96π cm².</p>
+        </details>
       </div>
       <div class="memory"><p><strong>Nhìn lại.</strong> Trụ: \(S_{xq} = 2\pi Rh\), \(V = \pi R^2 h\). Nón: \(S_{xq} = \pi r l\), \(V = \dfrac{1}{3}\pi r^2 h\), \(l^2 = r^2 + h^2\).</p></div>
       <div class="idea">
@@ -3450,9 +3464,13 @@ const LESSONS = [
       <div class="example">
         <p><strong>Luyện dạng sách bài tập.</strong> Nón \(r=5\), \(h=12\). \(l=13\). \(S_{xq}=65\pi\). \(V=100\pi\). Dùng nhầm \(h\) cho diện tích xung quanh sẽ ra \(60\pi\), sai.</p>
       </div>
-<div class="examq">
-        <p><strong>Trong đề vào 10 Hà Nội, câu IV.1.</strong> Ba năm liền đều là hình trụ, chưa hỏi hình nón. Năm 2026: xô cao 25 cm, bán kính đáy 12 cm, \(\pi\approx 3{,}14\). Tính diện tích xung quanh. Rồi múc 80% thể tích xô vào bể 150 lít, hỏi ít nhất bao nhiêu xô. Nhớ \(1\) lít \(= 1000\) cm³.</p>
-        <p>Năm 2025: thùng bán kính 50 cm, cao 150 cm. Tính diện tích xung quanh, rồi thể tích nước khi mực hạ 40 cm. Năm 2024: bình bán kính 4 cm, cao 25 cm, chỉ hỏi diện tích xung quanh.</p>
+      <div class="examq">
+        <p><strong>Hình trụ trong đề vào 10 Hà Nội.</strong> Tìm đúng số câu trên ảnh và thử làm trước khi mở hướng dẫn.</p>
+        <ul>
+          <li><a href="#/g/thi10/lesson/tv10-hn2024">2024 · II.2</a>: bình bán kính 4 cm, cao 25 cm. Chỉ tính diện tích xung quanh.</li>
+          <li><a href="#/g/thi10/lesson/tv10-hn2025">2025 · IV.1</a>: thùng cao 150 cm nhưng mực nước hạ 40 cm. Cần dùng chiều cao nào để tính lượng nước đã dùng?</li>
+          <li><a href="#/g/thi10/lesson/tv10-hn2026">2026 · IV.1</a>: mỗi lần múc được 80% dung tích xô. Đổi cm³ sang lít trước khi tính số lần múc tối thiểu cho bể 150 lít.</li>
+        </ul>
       </div>
       
     `,
@@ -3484,8 +3502,8 @@ const LESSONS = [
         hint: "Hình nón sinh ra khi quay tam giác vuông — cạnh huyền quét thành gì?",
         explain: "Đường sinh là vị trí của cạnh huyền khi quay: đoạn nối đỉnh với một điểm bất kì trên đường tròn đáy.",
       },
-      { type: "num", prompt: "Trụ R = 3, h = 7. Sxq = kπ. k bằng bao nhiêu?", answer: 42, hint: "2πRh.", explain: "42." },
-      { type: "num", prompt: "Nón r = 6, h = 8. Đường sinh l bằng bao nhiêu?", answer: 10, hint: "√(36+64).", explain: "10." },
+      { type: "num", prompt: "Hộp trụ không nắp có bán kính đáy 3 cm, cao 7 cm. Diện tích thành và đáy bằng kπ cm². Tìm k.", answer: 51, hint: "Cộng diện tích xung quanh với đúng một đáy.", explain: "Thành hộp có diện tích 2π × 3 × 7 = 42π cm², đáy có diện tích 9π cm². Tổng là 51π cm²." },
+      { type: "num", prompt: "Trải mặt xung quanh nón có bán kính đáy 6 cm, cao 8 cm. Hình quạt thu được có bán kính bao nhiêu cm?", answer: 10, hint: "Bán kính quạt bằng đường sinh, không phải bán kính đáy.", explain: "Đường sinh là cạnh huyền: l² = 6² + 8² = 100. Chọn độ dài dương l = 10 cm." },
     ],
   },
   {
@@ -3493,9 +3511,9 @@ const LESSONS = [
     num: 32,
     chapter: 10,
     title: "Hình cầu",
-    summary: "Mặt cầu bằng bốn hình tròn lớn. Cắt lệch tâm, bán kính mặt cắt là căn của R² − d².",
+    summary: "Phân biệt mặt cầu với hình cầu. So sánh các mặt cắt qua tâm, lệch tâm và trường hợp chỉ tiếp xúc.",
     body: String.raw`
-      <p><strong>Tình huống.</strong> Quả bóng đá chuẩn FIFA có dạng hình cầu đường kính khoảng 22 cm. Khi bơm căng, quả bóng chứa được bao nhiêu không khí?</p>
+      <p><strong>Vỏ và ruột.</strong> Cần bao nhiêu vật liệu để bọc một quả bóng, và quả bóng đó chứa được bao nhiêu lít không khí? Mô hình hóa quả bóng bằng hình cầu đường kính 22 cm, bỏ qua độ dày vỏ.</p>
       <div class="definition">
         <p>Khi quay <em>nửa đường tròn</em> quanh đường kính \(AB\) cố định của nó, ta được một <strong>mặt cầu</strong>. Khi quay <em>nửa hình tròn</em> quanh đường kính \(AB\), ta được một <strong>hình cầu</strong>. Tâm và bán kính của nửa đường tròn (nửa hình tròn) cũng là tâm và bán kính của mặt cầu (hình cầu).</p>
       </div>
@@ -3508,6 +3526,10 @@ const LESSONS = [
         <p>Gọi \(d\) là khoảng cách từ tâm đến mặt phẳng cắt, \(d < R\). Tam giác từ tâm tới chân đường vuông góc rồi tới một điểm trên mép mặt cắt là tam giác vuông. Bán kính mặt cắt bằng \(\sqrt{R^2 - d^2}\). \(d = 0\) thì ra \(R\). \(d\) càng gần \(R\), mặt cắt càng nhỏ.</p>
       </div>
       ${g9LessonFigure(32)}
+      <h2>Dịch mặt phẳng cắt</h2>
+      <p>Giữ R = 5 cm. Bên trái là hình nhìn ngang, nét đứt chỉ mặt phẳng cắt. Bên phải là phần chung nhìn vuông góc với mặt phẳng. Bật “Chỉ xét mặt cầu” để bỏ phần bên trong.</p>
+      ${g9SolidLab(32)}
+      <p>Thử d = 0, 3, 5 rồi 6 cm. Khi d = 5 cm, phần chung chỉ còn một điểm. Khi d lớn hơn 5 cm, hai hình không còn điểm chung; không lấy căn của một số âm để tìm bán kính.</p>
       <div class="definition">
         <p><strong>Công thức (SGK)</strong> — diện tích mặt cầu và thể tích hình cầu bán kính \(R\):</p>
         \[
@@ -3528,7 +3550,17 @@ const LESSONS = [
       </div>
       <div class="example">
         <p><strong>Ví dụ.</strong> Hình cầu bán kính \(R = 10\) cm: \(S = 4\pi \cdot 100 = 400\pi\) cm²; \(V = \tfrac{4}{3}\pi \cdot 1000 = \tfrac{4000\pi}{3}\) cm³.</p>
-        <p>Bể cá dạng một phần hình cầu đường kính 20 cm, đổ nước bằng \(\tfrac{2}{3}\) thể tích hình cầu: \(V_{nước} = \tfrac{2}{3} \cdot \tfrac{4}{3}\pi \cdot 10^3 \approx 932\) cm³.</p>
+      </div>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: bể cá</h2>
+        <p>Bể cá có dạng một phần hình cầu đường kính 20 cm. Lượng nước bằng 2/3 thể tích <em>cả hình cầu</em>. Tính số lít nước, làm tròn đến hàng phần trăm.</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Chia đường kính cho 2 trước. Tính thể tích cả hình cầu rồi mới nhân với 2/3. Một lít bằng bao nhiêu cm³?</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Bán kính bằng 10 cm. Thể tích cả hình cầu bằng \(4000\pi/3\) cm³. Phần nước có thể tích</p>
+          \[\begin{aligned}V&=\frac23\cdot\frac{4000\pi}3\\&=\frac{8000\pi}{9}\ \text{cm}^3.\end{aligned}\]
+          <p>Khoảng 2 793 cm³, tức <strong>2,79 lít</strong> sau khi làm tròn. Kiểm tra: cả hình cầu chứa khoảng 4,19 lít, nên 2/3 thể tích phải nhiều hơn 2 lít.</p>
+          <p>Đề cho 2/3 <em>thể tích</em>, không phải mực nước cao bằng 2/3 đường kính. Các lát cắt ngang có diện tích thay đổi theo độ cao.</p>
+        </details>
       </div>
       
       <details class="check">
@@ -3539,13 +3571,16 @@ const LESSONS = [
 <div class="example">
         <p><strong>Ví dụ làm chậm.</strong> Hình cầu bán kính \(R = 3\) cm. Diện tích mặt cầu \(S = 4\pi R^2 = 36\pi\) cm², bằng bốn lần diện tích hình tròn lớn. Không dùng \(\pi R^2\): đó chỉ là diện tích một mặt cắt qua tâm.</p>
         <p>Thể tích \(V = \dfrac{4}{3}\pi R^3 = \dfrac{4}{3}\pi \cdot 27 = 36\pi\) cm³.</p>
-        <p>Cắt qua tâm, mặt cắt là đường tròn bán kính 3 cm. Cắt lệch khỏi tâm, mặt cắt vẫn là đường tròn, nhưng bán kính nhỏ hơn 3 cm.</p>
+        <p>Qua tâm, phần chung với hình cầu là hình tròn bán kính 3 cm; phần chung với mặt cầu là đường tròn bao quanh nó. Nếu dịch mặt phẳng ra xa tâm nhưng vẫn cắt qua phần trong, cả hai bán kính cùng giảm.</p>
       </div>
-      <div class="example">
-        <p><strong>Ví dụ dễ.</strong> Bán kính \(R = 5\) cm. Diện tích mặt cầu \(S = 4\pi \cdot 25 = 100\pi\) cm², không phải \(\pi \cdot 25\). Đó chỉ là một mặt cắt qua tâm. Thể tích \(V = \dfrac{4}{3}\pi \cdot 125 = \dfrac{500\pi}{3}\) cm³.</p>
-      </div>
-      <div class="example">
-        <p><strong>Ví dụ thêm một bước.</strong> Đề ghi đường kính 10 cm thì \(R = 5\), không thế 10 vào công thức. Cắt bởi mặt phẳng cách tâm \(d = 3\) cm: bán kính mặt cắt \(\sqrt{5^2 - 3^2} = 4\) cm. Cách tâm 0 cm thì bán kính mặt cắt là 5 cm. Cách tâm 5 cm thì mặt phẳng chỉ chạm một điểm.</p>
+      <div class="example worked-example">
+        <h2>Thử giải trên giấy: tìm vị trí lát cắt</h2>
+        <p>Hình cầu có bán kính 5 cm. Mặt cắt là hình tròn diện tích 9π cm². Mặt phẳng cách tâm bao nhiêu xăng-ti-mét?</p>
+        <details class="hint"><summary>Bắt đầu từ đâu?</summary><p>Dùng diện tích hình tròn để tìm bán kính r của mặt cắt. Trong tam giác vuông, cạnh huyền là R hay r?</p></details>
+        <details class="check"><summary>Xem lời giải từng bước</summary>
+          <p>Vì πr² = 9π nên r = 3 cm. Bán kính hình cầu R là cạnh huyền nên d² = 5² − 3² = 16. Khoảng cách không âm, vậy <strong>d = 4 cm</strong>.</p>
+          <p>Kéo đến 4 cm để kiểm tra. Nếu chỉ xét mặt cầu, giao tuyến là đường tròn chu vi 6π cm, không phải một miền có diện tích 9π cm².</p>
+        </details>
       </div>
       <div class="example">
         <p><strong>Ví dụ có bẫy.</strong> Đường kính 14 cm thì \(R = 7\) cm. Diện tích mặt cầu \(S = 4\pi \cdot 49 = 196\pi\) cm². Thế 14 vào chỗ \(R\) thì \(R^2\) lớn gấp 4, diện tích sai gấp 4. Một mặt cắt qua tâm chỉ có diện tích \(49\pi\) cm², bằng một phần tư mặt cầu.</p>
@@ -3576,14 +3611,14 @@ const LESSONS = [
       },
       {
         type: "mc",
-        prompt: "Cắt mặt cầu bởi một mặt phẳng, mặt cắt là:",
-        choices: ["Một hình tròn", "Một elip", "Một hình cầu nhỏ hơn", "Một parabol"],
-        correct: 0,
-        hint: "Cắt quả cam, miếng cắt có dạng gì?",
-        explain: "Mặt cắt của mặt cầu bởi một mặt phẳng là một hình tròn (đường tròn lớn nếu mặt phẳng đi qua tâm).",
+        prompt: "Một mặt phẳng đi qua tâm quả cầu. Nếu chỉ xét mặt cầu (lớp vỏ), phần chung là gì?",
+        choices: ["Một hình tròn", "Một điểm", "Một đường tròn lớn", "Một hình cầu nhỏ hơn"],
+        correct: 2,
+        hint: "Trên mặt phẳng đó, các điểm thuộc lớp vỏ cách tâm đúng bằng R, hay không vượt quá R?",
+        explain: "Các điểm của mặt cầu cách tâm đúng R, nên giao tuyến là một đường tròn lớn. Nếu tính cả phần bên trong của hình cầu, ta mới được hình tròn.",
       },
-      { type: "num", prompt: "R = 3. S mặt cầu = kπ. k bằng bao nhiêu?", answer: 36, hint: "4πR².", explain: "36." },
-      { type: "num", prompt: "Đường kính 6. R bằng bao nhiêu?", answer: 3, hint: "Chia đôi.", explain: "3. Đừng thế 6 vào R." },
+      { type: "num", prompt: "Cắt hình cầu bán kính 13 cm bởi mặt phẳng cách tâm 5 cm. Bán kính mặt cắt bằng bao nhiêu cm?", answer: 12, hint: "Bán kính hình cầu là cạnh huyền. Tìm cạnh góc vuông còn lại.", explain: "r² = 13² − 5² = 169 − 25 = 144, nên bán kính r = 12 cm." },
+      { type: "mc", prompt: "Bán kính hình cầu tăng gấp đôi. Thể tích mới gấp mấy lần thể tích ban đầu?", choices: ["2 lần", "4 lần", "6 lần", "8 lần"], correct: 3, hint: "Giữ nguyên hệ số 4π/3 và xét phần R³ khi thay R bằng 2R.", explain: "Vì (2R)³ = 8R³ nên thể tích gấp 8 lần. Đại lượng gấp 4 lần là diện tích mặt cầu." },
     ],
   },
 
