@@ -185,35 +185,3 @@ const G8_STARTS = (() => {
     ],
   };
 })();
-
-// The original modules use literal, non-nested <section> boundaries. Preserve
-// each fragment verbatim, including lists, figures and any nested practice.
-// A heading or template change fails the deployment check rather than silently
-// attaching the following question's hint to the wrong proof.
-function g8GuidedPaper(slug,code,source) {
-  const plan=G8_STARTS[slug];
-  const groups=source.split('<section>');
-  const [title,notes]=groups.shift().split('</h2>');
-  const practice=groups.pop();
-  if (!notes || !practice?.includes('Che lời giải rồi thử lại') || plan?.length!==groups.length) {
-    throw new Error(`Unexpected Grade 8 sections: ${slug} ${code??''}`);
-  }
-  const tasks=groups.map((group,i)=>{
-    const [label,firstStep]=plan[i];
-    const hint=typeof firstStep==='string'?firstStep:firstStep[code];
-    const heading=group.trimStart().split('</h3>')[0];
-    const prefix=`<h3>${label}`;
-    if (!hint || !(heading===prefix || heading.startsWith(prefix+' ·') || heading.startsWith(prefix+':'))) {
-      throw new Error(`Missing or misplaced hint: ${slug} ${code??''} ${label}`);
-    }
-    return `<section class="exam-task guided-group"><h4>${label}</h4>
-      <details class="hint"><summary>Gợi ý bước đầu · ${label}</summary><p>${hint}</p></details>
-      <details class="worked-answer"><summary>Xem cách giải · ${label}</summary>
-        <section>${group}
-      </details></section>`;
-  });
-  return `${title}</h2><p>Chọn gợi ý cho câu đang làm. Mở cách giải khi muốn đối chiếu; các câu khác vẫn được che.</p>
-    ${tasks.join('')}
-    <details class="check marking-note"><summary>Lưu ý khi đối chiếu đề</summary>${notes}</details>
-    <section>${practice}`;
-}

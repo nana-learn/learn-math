@@ -156,8 +156,7 @@
       lesson.examExamples.push({id, school, code, label, topic, session:'giữa kỳ I'});
       return `<li>${label} · ${topic}: <a href="#/g/8/lesson/${lesson.id}">Bài ${n} · ${lesson.title}</a></li>`;
     });
-    return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary>
-      <p>Chọn một bài để xem lại cách làm mà chưa cần mở đáp án của đề này.</p><ul>${links.join('')}</ul></details>`;
+    return schoolReviewMenu(links);
   }
 
   let number = 0;
@@ -181,7 +180,7 @@
           solutionPDFNote: "Lời giải tham khảo do AI và TOANMATH biên soạn, không phải hướng dẫn chấm của trường.",
         } : {}),
         // Tây Hồ already has a separate scored disclosure for each part.
-        walkthrough: slug==='tay-ho' ? walkthrough : () => g8GuidedPaper(slug,code,walkthrough()),
+        walkthrough: slug==='tay-ho' ? walkthrough : () => guidedSchoolPaper(G8_STARTS[slug],walkthrough(),slug,code),
         body: review,
         exercises: [],
       });

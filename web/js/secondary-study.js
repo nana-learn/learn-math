@@ -32,11 +32,46 @@ function studyExamLinks(grade, examples) {
   const intro = sharedSchool ? `${first.school} · Tìm đúng mã và số câu trong ảnh đề.` : 'Tìm đúng trường và số câu trong ảnh đề.';
   const links = examples.map(e => {
     const source = [!sharedSchool && e.school, e.code && `Mã ${e.code}`].filter(Boolean).join(' · ');
-    return `<li><a href="#/g/${grade}/lesson/${e.id}">${source} · ${e.label} · ${e.topic}</a></li>`;
+    return `<li><a href="#/g/${grade}/lesson/${e.id}">${source} · ${e.label}${e.topic ? ` · ${e.topic}` : ''}</a></li>`;
   });
   return `<details class="check exam-examples"><summary>Thử sức với đề ${first.session || 'cuối kỳ I'}</summary>
     <p>${intro} Hãy thử làm trước khi mở gợi ý.</p><ul>${links.join('')}</ul>
   </details>`;
+}
+
+// The original Grade 7 and 8 walkthroughs use literal, non-nested <section>
+// boundaries. Keep each fragment intact, including all diagrams and marking
+// notes. Refuse mismatched headings instead of silently shifting the hints.
+function guidedSchoolPaper(plan,source,slug,code) {
+  const groups=source.split('<section>');
+  const [title,notes]=groups.shift().split('</h2>');
+  const practice=groups.pop();
+  if (!notes || !practice?.includes('Che lời giải rồi thử lại') || plan?.length!==groups.length) {
+    throw new Error(`Unexpected walkthrough sections: ${slug} ${code??''}`);
+  }
+  const tasks=groups.map((group,i)=>{
+    const [label,firstStep]=plan[i];
+    const hint=typeof firstStep==='string'?firstStep:firstStep[code];
+    const heading=group.trimStart().split('</h3>')[0];
+    const prefix=`<h3>${label}`;
+    if (!hint || !(heading===prefix || heading.startsWith(prefix+' ·') || heading.startsWith(prefix+':'))) {
+      throw new Error(`Missing or misplaced hint: ${slug} ${code??''} ${label}`);
+    }
+    return `<section class="exam-task guided-group"><h4>${label}</h4>
+      <details class="hint"><summary>Gợi ý bước đầu · ${label}</summary><p>${hint}</p></details>
+      <details class="worked-answer"><summary>Xem cách giải · ${label}</summary>
+        <section>${group}
+      </details></section>`;
+  });
+  return `${title}</h2><p>Chọn gợi ý cho câu đang làm. Mở cách giải khi muốn đối chiếu; các câu khác vẫn được che.</p>
+    ${tasks.join('')}
+    <details class="check marking-note"><summary>Lưu ý khi đối chiếu đề</summary>${notes}</details>
+    <section>${practice}`;
+}
+
+function schoolReviewMenu(links) {
+  return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary>
+    <p>Chọn một bài để xem lại cách làm mà chưa cần mở đáp án của đề này.</p><ul>${links.join('')}</ul></details>`;
 }
 
 function addPhungKhacKhoanFinals(grade, editions, pageCount, questionsFor, practice) {

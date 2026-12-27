@@ -34,11 +34,21 @@
     { slug: "thanh-cong", school: "THCS Thành Công", pages: [1, 2], walkthrough: g7ThanhCongWalkthrough },
   ];
 
+  const lessons = new Map(course.lessons.filter(l => !l.activityLabel).map(l => [l.num,l]));
+  const examples = new Map();
   for (const [i, { slug, school, code, pages, key, walkthrough }] of papers.entries()) {
     const prefix = `de/hk1-toan7-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
+    const id = `g7-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`;
+    const plan = grade7Guide(slug,code);
+    const review = plan.map(([label,,n]) => {
+      const lesson = lessons.get(n);
+      if (!examples.has(lesson)) examples.set(lesson,[]);
+      examples.get(lesson).push({id, school, code, label});
+      return `<li>${label}: <a href="#/g/7/lesson/${lesson.id}">Bài ${n} · ${lesson.title}</a></li>`;
+    });
     course.lessons.push({
-      id: `g7-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
+      id,
       num: `Đ${i + 1}`, chapter,
       title: `Đề cuối kỳ I – ${school}${code ? " · Mã " + code : ""}`,
       summary: `2025–2026 · 90 phút · ${pages.length} trang đề${walkthrough ? " · Có lời giải từng bước" : ""}`,
@@ -46,9 +56,10 @@
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
       solutionPDF: key ? `${pdf}#page=${key}` : null,
-      walkthrough,
-      body: "",
+      walkthrough: () => guidedSchoolPaper(plan,walkthrough(),slug,code),
+      body: schoolReviewMenu(review),
       exercises: [],
     });
   }
+  for (const [lesson,refs] of examples) lesson.body += studyExamLinks(7,refs);
 }
