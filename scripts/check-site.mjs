@@ -52,7 +52,40 @@ for (const course of courses) {
     if (lesson.chapter !== 0) {
       assert(routes.has(`${base}/ch/${lesson.chapter}`), `${path}: unknown chapter ${lesson.chapter}`);
     }
+    // A placeholder like ["page1"] used to evade the de/ asset check and
+    // render a broken scan above an ordinary four-question chapter quiz.
+    for (const page of lesson.pages ?? []) {
+      assert.match(page, /^de\//, `${path}: expected a local scan, got ${page}`);
+    }
     add(path, () => site.lessonView(course, lesson.id));
+  }
+}
+
+// School papers are separate from these authored, automatically scored quizzes.
+for (const [grade, chapters] of [['7', 2], ['8', 10]]) {
+  const course = site.courseById(grade);
+  for (let chapter = 1; chapter <= chapters; chapter++) {
+    const id = `g${grade}-exam-ch${chapter}`;
+    const review = course.lessons.find(l => l.id === id);
+    assert.equal(review?.chapter, chapter, id);
+    assert.equal(review.num, 100 + chapter, id);
+    assert.equal(review.exercises.length, 4, id);
+    assert.equal(site.paperView(review), '', `${id}: not a scanned paper`);
+    const refs = [...review.body.matchAll(/href="#\/g\/(\d+)\/lesson\/([^"]+)"/g)];
+    assert(refs.length >= 2, `${id}: missing study links`);
+    for (const [, g, lesson] of refs) {
+      assert.equal(g, grade, id);
+      assert.equal(course.lessons.find(l => l.id === lesson)?.chapter, chapter, `${id}: off-topic ${lesson}`);
+    }
+    const positions = new Set();
+    for (const q of review.exercises) {
+      assert(q.hint && q.explain && q.hint !== q.explain, id);
+      if (q.type === 'mc') {
+        positions.add(q.correct);
+        assert.equal(new Set(q.choices).size, q.choices.length, `${id}: repeated choice`);
+      }
+    }
+    assert(positions.size > 1, `${id}: all multiple choice keys in the same position`);
   }
 }
 
