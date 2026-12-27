@@ -2,13 +2,8 @@
 // a value or a choice, not a particular order or spelling of equivalent terms.
 const G8_ALGEBRA = (() => {
   const r=String.raw;
-  const mc=(prompt,choices,correct,hint,explain)=>({type:'mc',prompt,choices,correct,hint,explain});
-  const num=(prompt,answer,hint,explain)=>({type:'num',prompt,answer,hint,explain});
-  function unit(n,title,summary,concept,question,hint,steps,check,extra,exercises) {
-    const lesson=studyLesson(8,exercises,g8Figure,n,n<=5?1:2,title,summary,concept,question,hint,steps,check);
-    lesson.extra=extra;
-    return lesson;
-  }
+  const {num,mc}=G8;
+  const unit=G8.chapter(1), identity=G8.chapter(2);
   return [
     unit(1,'Đơn thức',
       'Hai mảnh ghép của một đơn thức là hệ số và phần biến. Thu gọn trước khi tìm hệ số, phần biến và bậc.',
@@ -95,7 +90,7 @@ const G8_ALGEBRA = (() => {
         num('Sau khi chia 15x⁴y³ cho 5x²y, số mũ của y là bao nhiêu?',2,'Khi chia hai lũy thừa cùng cơ số, trừ các số mũ.', 'y³ : y = y² nên số mũ là 2.'),
         mc('Giá trị nào không được thay vào phép chia (9x² − 6x) : (3x)?',['−1','0','1','2'],1,'Xét số chia của biểu thức ban đầu.', '3x bằng 0 tại x = 0. Đa thức thương 3x − 2 vẫn tính được ở 0 nhưng phép chia ban đầu thì không.'),
       ]),
-    unit(6,'Bình phương của tổng, hiệu và hiệu hai bình phương',
+    identity(6,'Bình phương của tổng, hiệu và hiệu hai bình phương',
       'Vì sao (a + b)² có thêm 2ab? Cắt một hình vuông thành bốn phần để thấy hai hình chữ nhật thường bị bỏ quên.',
       r`<p>Hằng đẳng thức là đẳng thức đúng với mọi giá trị của biến mà hai vế xác định. Ba công thức sau đúng với mọi biểu thức A, B nhận giá trị thực:</p>
         \[(A+B)^2=A^2+2AB+B^2,\]
@@ -115,7 +110,7 @@ const G8_ALGEBRA = (() => {
         mc('Biểu thức nào bằng 4x² − 9?', ['(2x − 3)²','(4x − 3)(x + 3)','(2x + 3)²','(2x − 3)(2x + 3)'],3,'Viết 4x² thành bình phương một đơn thức.', '(2x)² − 3² là hiệu hai bình phương.'),
         num('Tính nhanh 101² − 1.',10200,'Viết 1 = 1² rồi dùng hiệu hai bình phương.', '(101 − 1)(101 + 1) = 100 × 102 = 10 200.'),
       ]),
-    unit(7,'Lập phương của tổng, hiệu và tổng, hiệu hai lập phương',
+    identity(7,'Lập phương của tổng, hiệu và tổng, hiệu hai lập phương',
       'Nhìn vị trí số mũ 3: nó đặt ngoài cả ngoặc hay đặt riêng trên từng số hạng?',
       r`<p>Nhân bình phương của tổng với thêm một ngoặc A + B. Hệ số ở giữa là 3 vì có ba cách chọn B từ một trong ba ngoặc và ba cách chọn hai lần B.</p>
         \[\begin{aligned}(A+B)^3&=A^3+3A^2B\\&\quad+3AB^2+B^3,\\ (A-B)^3&=A^3-3A^2B\\&\quad+3AB^2-B^3.\end{aligned}\]
@@ -136,7 +131,7 @@ const G8_ALGEBRA = (() => {
         mc('Biểu thức nào bằng 8x³ − 1?', ['(2x − 1)³','(2x + 1)(4x² − 2x + 1)','(2x − 1)(4x² − 2x + 1)','(2x − 1)(4x² + 2x + 1)'],3,'Đặt A = 2x, B = 1 trong hiệu hai lập phương.', 'Dấu trừ ở ngoặc thứ nhất đi cùng dấu cộng trước 2x ở ngoặc thứ hai.'),
         num('Tính nhanh 1001³ − 1.',1003003000,'Dùng hiệu hai lập phương để tách thừa số 1 000.', '1 000 × (1 002 001 + 1 001 + 1) = 1 003 003 000.'),
       ]),
-    unit(8,'Phân tích đa thức thành nhân tử',
+    identity(8,'Phân tích đa thức thành nhân tử',
       'Đi ngược phép phân phối: biến một tổng thành tích. Hãy tìm nhân tử chung trước, rồi mới thử nhóm hoặc dùng hằng đẳng thức.',
       r`<p>Phân tích thành nhân tử là viết đa thức dưới dạng tích. Ví dụ \(ax+ay=a(x+y)\). Nếu không có nhân tử chung cho mọi hạng tử, hãy nhóm để tạo một ngoặc lặp lại. Khi đặt dấu trừ trước một nhóm, đổi dấu tất cả hạng tử trong nhóm.</p>
         <p>Nhìn hai hạng tử, thử hiệu hai bình phương hoặc tổng, hiệu hai lập phương. Nhìn ba hạng tử, kiểm tra hạng tử giữa có đúng bằng hai lần tích có dấu không. Cuối cùng nhân ngược để soát từng hệ số.</p>`,

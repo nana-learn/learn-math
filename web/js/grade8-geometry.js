@@ -1,15 +1,9 @@
 // Existing numbers are site IDs, not textbook page numbers. New topics follow
 // the prerequisites inside the chapter without moving any previously saved quiz.
 const G8_GEOMETRY = (() => {
-  const mc=(prompt,choices,correct,hint,explain)=>({type:'mc',prompt,choices,correct,hint,explain});
-  const num=(prompt,answer,hint,explain)=>({type:'num',prompt,answer,hint,explain});
+  const {num,mc}=G8;
   const r=String.raw;
-  const chapter=ch=>(n,title,summary,concept,question,hint,steps,check,practice,exercises) => {
-    const lesson=studyLesson(8,exercises,g8Figure,n,ch,title,summary,concept,question,hint,steps,check);
-    lesson.extra=practice;
-    return lesson;
-  };
-  const unit=chapter(3), thales=chapter(4);
+  const unit=G8.chapter(3), thales=G8.chapter(4);
   return [
     unit(9,'Tứ giác và tổng các góc',
       'Vì sao chỉ cần biết ba góc của một tứ giác lồi là tìm được góc còn lại?',

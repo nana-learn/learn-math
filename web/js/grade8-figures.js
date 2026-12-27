@@ -1,6 +1,6 @@
 // Three layers per diagram. The same calculation supplies both the still
 // image and the live version when a student moves a slider.
-const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square} = (() => {
+const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars} = (() => {
   const blue='#62d5ef', green='#a4dc8e', gold='#ffca75', ink='#eee';
   const path=(d,c=ink,fill='none',dashed=false)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" fill-opacity=".19"${dashed?' stroke-dasharray="6 4"':''}/>`;
   const text=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${s}</text>`;
@@ -139,6 +139,48 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square} = (() => {
     path(`M${apex}L136 174`,gold)+labels([136,196,'D',gold],[84,196,'?'],[208,196,'?']),
     perpendicular(40)+perpendicular(280)+text(160,220,'BC = 10 cm',green),
   ]);
+  const repeat=(count,draw)=>Array.from({length:count},(_,i)=>draw(i)).join('');
+  const paper=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="${green}"/>`;
+  figures[14]=figure(14,206,'Khối lượng giấy thu gom. Các tổ 1, 2, 3 có lần lượt 4, 5, 3 hình tròn. Mỗi hình tròn ứng với 2 kg.',[
+    labels([160,24,'Giấy thu gom'],[54,65,'Tổ 1'],[54,105,'Tổ 2'],[54,145,'Tổ 3']),
+    [4,5,3].map((n,row)=>repeat(n,i=>paper(104+40*i,60+40*row))).join(''),
+    paper(123,181)+text(177,187,'= 2 kg',green),
+  ]);
+  figures[18]=figure(18,190,'Ba lớp 8A, 8B, 8C có 40, 30, 30 học sinh. Mỗi hàng được chia làm năm phần bằng nhau. Chọn ngẫu nhiên một phần năm số bạn trong từng lớp.',[
+    labels([38,44,'8A'],[38,90,'8B'],[38,136,'8C'],[268,44,'40 bạn'],[268,90,'30 bạn'],[268,136,'30 bạn']),
+    [32,24,24].map((size,j)=>repeat(5,i=>path(`M${69+size*i} ${24+46*j}h${size}v28h${-size}Z`,blue,blue))).join(''),
+    [32,24,24].map((size,j)=>path(`M69 ${24+46*j}h${size}v28h${-size}Z`,gold,gold)).join('')+text(160,173,'Tỉ lệ chọn: 1/5 mỗi lớp',gold),
+  ]);
+  function bar(x,y,w,height,c) {
+    return `<rect x="${x}" y="${y-height}" width="${w}" height="${height}" fill="${c}" fill-opacity=".7"/>`;
+  }
+  // Keep the grid visible without drawing it through a number above a bar.
+  const barLabel=(...args)=>`<g stroke="#333" stroke-width="3" paint-order="stroke">${text(...args)}</g>`;
+  function group(values,x,c) {
+    return values.map((v,i)=>bar(x+79*i,192,25,6*v,c)+barLabel(x+12+79*i,185-6*v,v,c)).join('');
+  }
+  figures[19]=figure(19,240,'Số sách mượn theo tuần. Trong mỗi cặp, cột trái là lớp 8A, cột phải là lớp 8B. Số liệu ghi trong bảng trên.',[
+    path('M39 42V192H301')+labels([45,25,'Cuốn'],[23,197,'0'],[23,137,'10'],[23,77,'20'],[89,219,'Tuần 1'],[168,219,'Tuần 2'],[247,219,'Tuần 3'])+path('M39 132H301 M39 72H301','#777','none',true),
+    group([12,16,20],61,blue)+text(139,25,'Trái: 8A',blue),
+    group([8,20,12],92,gold)+text(246,25,'Phải: 8B',gold),
+  ]);
+  // The top tick stays at 60. Use one scale for both columns, even when
+  // the student deliberately changes the baseline to a misleading value.
+  function bars(base) {
+    const scale=144/(60-base);
+    const parts=[
+      path('M44 40V184H298')+labels([160,20,'Số lượt mượn'],[115,207,'Tuần trước'],[232,207,'Tuần sau'],[25,46,'60']),
+      text(25,118,(60+base)/2)+path('M44 112H298','#777','none',true)+text(25,190,base,base?gold:ink)
+        +[48,52].map((value,i)=>bar(82+117*i,184,66,(value-base)*scale,i?gold:blue)+barLabel(115+117*i,177-(value-base)*scale,value)).join(''),
+      text(160,236,base?`Trục bị cắt tại ${base}`:'Trục bắt đầu từ 0',base?gold:green),
+    ];
+    const readout=`Mốc ${base}. Hai phần cột nhìn thấy ứng với ${48-base} và ${52-base} đơn vị. Số liệu vẫn là 48 và 52 lượt, chênh nhau 4 lượt.`;
+    return {parts,readout};
+  }
+  const chart=bars(0);
+  figures[20]=figure(20,250,'Dữ liệu mô phỏng: tuần trước 48 lượt mượn, tuần sau 52 lượt. Kéo mốc dưới của trục đến 46 rồi trở về 0 để so sánh.',chart.parts)
+    +`<div class="study-lab" data-g8-bars><label>Mốc dưới của trục đứng<input type="range" min="0" max="46" step="2" value="0"></label>
+      <output aria-live="polite">${chart.readout}</output></div>`;
   // The common midpoint O is fixed. B and D are opposite for every setting.
   function diagonals(length,angle) {
     const radians=angle*Math.PI/180;
@@ -169,12 +211,13 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square} = (() => {
       <output aria-live="polite">${state.readout}</output></div>`;
   }
   document.addEventListener('input',event=>{
-    const lab=event.target.closest?.('[data-g8-diagonals],[data-g8-section],[data-g8-algebra]');
+    const lab=event.target.closest?.('[data-g8-diagonals],[data-g8-section],[data-g8-algebra],[data-g8-bars]');
     if (!lab) return;
     const {g8Section:n,g8Algebra:a}=lab.dataset;
     const value=event.target.valueAsNumber;
     let state;
-    if (a) state=algebra[a](value);
+    if (lab.hasAttribute('data-g8-bars')) state=bars(value);
+    else if (a) state=algebra[a](value);
     else if (n) state=section(n==='12'?value:6,value);
     else state=diagonals(lab.querySelector('[name=length]')?.valueAsNumber ?? 12,
       lab.querySelector('[name=angle]')?.valueAsNumber ?? 90);
@@ -185,5 +228,5 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square} = (() => {
     diagram.querySelector('.g8s3').innerHTML=state.parts[2];
     lab.querySelector('output').textContent=state.readout;
   });
-  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square};
+  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars};
 })();

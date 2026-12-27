@@ -82,6 +82,32 @@ function checkAlgebra(site,find) {
   }
 }
 
+function checkData(site,find) {
+  const prompts=new Set();
+  for (const n of [14,18,19,20]) for (const q of find(`g8-b${n}`).exercises) {
+    assert(!prompts.has(q.prompt),q.prompt);
+    assert.doesNotMatch(q.prompt,/<em>|— Ứng với/);
+    prompts.add(q.prompt);
+  }
+  const percent=find('g8-b20').exercises[4];
+  assert.equal(percent.answer,Math.round(1000*(4+2)/(3+5+4+2))/10);
+  assert(site.checkQuizAnswer(percent,'42,9') && !site.checkQuizAnswer(percent,'60'));
+  const chart=find('g8-b19').body;
+  const rows=[...chart.matchAll(/<td>(\d+)<\/td><td>(\d+)<\/td>/g)].map(([,a,b])=>[+a,+b]);
+  const columns=[...chart.matchAll(/<rect [^>]+height="(\d+)"/g)].map(m=>Number(m[1])/6);
+  assert.deepEqual(rows,[[12,8],[16,20],[20,12]]);
+  assert.deepEqual(columns,[...rows.map(r=>r[0]),...rows.map(r=>r[1])]);
+  const bars=vm.runInContext('g8Bars',site);
+  for (let base=0;base<=46;base+=2) {
+    const {parts,readout}=bars(base);
+    const heights=[...parts[1].matchAll(/height="([\d.]+)"/g)].map(m=>Number(m[1]));
+    assert.equal(heights.length,2);
+    for (const [i,v] of [48,52].entries()) assert(Math.abs(base+heights[i]*(60-base)/144-v)<1e-8);
+    assert(readout.includes('chênh nhau 4 lượt'));
+    if (base===46) assert(Math.abs(heights[1]/heights[0]-3)<1e-8);
+  }
+}
+
 function checkTayHo(site,find) {
   const paper=find('g8-gk1-2026-2027-tay-ho');
   assert.equal(paper.solutionPDF,'de/gk1-toan8-2026-2027/tay-ho.pdf#page=2');
@@ -133,7 +159,7 @@ export function checkGrade8(site) {
   assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
   assert.equal(c.lessons.filter(l=>l.chapter===3).at(-1).id,'g8-exam-ch3');
   const refs=new Set();
-  for (const lesson of c.lessons.filter(l=>[1,2,3,4].includes(l.chapter) && !l.activityLabel)) {
+  for (const lesson of c.lessons.filter(l=>[1,2,3,4,5].includes(l.chapter) && !l.activityLabel)) {
     const {id,body,examExamples}=lesson;
     assert(body.includes(`data-animation="${id}"`) && body.includes('class="example worked-example"'),id);
     for (let n=1;n<=3;n++) assert(body.includes(`class="g8s${n}"`),`${id}: diagram layer ${n}`);
@@ -152,6 +178,7 @@ export function checkGrade8(site) {
   for (const code of ['826','827']) assert(refs.has(`g8-gk1-2026-2027-lam-son-${code} II.3`));
   assert.equal(refs.size,65);
   checkAlgebra(site,find);
+  checkData(site,find);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
   checkThales(site,find);
   checkTayHo(site,find);
