@@ -1,6 +1,6 @@
 // Three layers per diagram. The same calculation supplies both the still
 // image and the live version when a student moves a slider.
-const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars} = (() => {
+const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws} = (() => {
   const blue='#62d5ef', green='#a4dc8e', gold='#ffca75', ink='#eee';
   const path=(d,c=ink,fill='none',dashed=false)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" fill-opacity=".19"${dashed?' stroke-dasharray="6 4"':''}/>`;
   const text=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${s}</text>`;
@@ -181,6 +181,60 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars} = (() => {
   figures[20]=figure(20,250,'Dữ liệu mô phỏng: tuần trước 48 lượt mượn, tuần sau 52 lượt. Kéo mốc dưới của trục đến 46 rồi trở về 0 để so sánh.',chart.parts)
     +`<div class="study-lab" data-g8-bars><label>Mốc dưới của trục đứng<input type="range" min="0" max="46" step="2" value="0"></label>
       <output aria-live="polite">${chart.readout}</output></div>`;
+  figures[30]=figure(30,214,'Tung hai lần. Lần đầu sấp cho SS, SN. Lần đầu ngửa cho NS, NN. Mỗi đường từ trái sang phải là một kết quả.',[
+    labels([45,22,'Bắt đầu'],[132,22,'Lần 1'],[254,22,'Hai lần'])+centre(44,118),
+    path('M44 118L114 68 M44 118L114 168',blue)+labels([131,74,'S',blue],[131,174,'N',blue]),
+    path('M148 68L222 43 M148 68L222 93 M148 168L222 143 M148 168L222 193',gold)
+      +labels([250,49,'SS'],[250,99,'SN'],[250,149,'NS'],[250,199,'NN']),
+  ]);
+  function marble(i) {
+    const x=47+45*i;
+    return `<circle cx="${x}" cy="65" r="18" fill="${i<2?'#ff907d':blue}"/>`+text(x,70,i+1,'#222');
+  }
+  figures[31]=figure(31,157,'Sáu viên đồng khả năng. Viên 1 và 2 màu đỏ, bốn viên còn lại màu xanh.',[
+    text(160,27,'Rút ngẫu nhiên 1 viên'),repeat(6,marble),
+    path('M28 94V104H111V94 M118 94V104H291V94')+labels([69,130,'Đỏ: 2','#ff907d'],[204,130,'Xanh: 4',blue]),
+  ]);
+  // One bounded list per visible lab, discarded with the page. Store the
+  // cumulative count at every draw so each plotted point is reproducible.
+  const experiments=new WeakMap();
+  function draws(previous,count,random=Math.random) {
+    const series=count?previous.slice():[];
+    for (let i=0;i<count && series.length<1000;i++) {
+      const red=Math.floor(random()*6)<2;
+      series.push((series.at(-1)??0)+(red?1:0));
+    }
+    const n=series.length, hits=series.at(-1)??0;
+    const x=i=>48+244*i/Math.max(10,n);
+    const y=i=>179-144*series[i-1]/i;
+    const trace=n?path('M'+series.map((_,j)=>`${x(j+1)} ${y(j+1)}`).join('L'),gold)
+      +`<circle cx="${x(n)}" cy="${y(n)}" r="4" fill="${gold}"/>`:text(170,93,'Chưa rút viên nào',gold);
+    const readout=n ? `Lần cuối: ${hits>(series[n-2]??0)?'đỏ':'xanh'}. Số lần đỏ: ${hits}/${n}. Tỉ lệ: ${(100*hits/n).toFixed(1).replace('.',',')}%.${n===1000?' Đã đủ 1 000 lần. Chọn “Làm lại” để thử tiếp.':''}`
+      : 'Chưa có xác suất thực nghiệm. Chọn số lần rút để bắt đầu.';
+    return {series,readout,parts:[
+      path('M48 35V179H292')+labels([168,21,'Tỉ lệ đỏ'],[23,40,'1'],[23,184,'0'],[52,201,'0'],[172,222,'Số lần rút']),
+      path('M48 131H292',blue,'none',true)+text(23,136,'1/3',blue),
+      trace+text(285,201,Math.max(10,n)),
+    ]};
+  }
+  const initial=draws([],0);
+  figures[32]=figure(32,236,'Nét đứt xanh: xác suất đỏ theo mô hình là 1/3. Đường vàng: tỉ lệ đỏ thực nghiệm. Mỗi lần rút xong đều trả lại viên bi.',initial.parts)
+    +`<div class="study-lab" data-g8-experiment><strong>Rút bi có hoàn lại</strong>
+      <div class="actions">${[1,10,100].map(n=>`<button type="button" class="btn" data-g8-draw="${n}">Rút ${n} lần</button>`).join('')}
+        <button type="button" class="btn ghost" data-g8-draw="0">Làm lại</button></div>
+      <output aria-live="polite">${initial.readout}</output></div>`;
+  document.addEventListener('click',event=>{
+    const button=event.target.closest?.('[data-g8-draw]');
+    if (!button) return;
+    const lab=button.closest('[data-g8-experiment]');
+    const state=draws(experiments.get(lab)??[],Number(button.dataset.g8Draw));
+    experiments.set(lab,state.series);
+    for (const b of lab.querySelectorAll('button[data-g8-draw]')) {
+      const count=Number(b.dataset.g8Draw);
+      b.disabled=count>1000-state.series.length;
+    }
+    update(lab,state);
+  });
   // The common midpoint O is fixed. B and D are opposite for every setting.
   function diagonals(length,angle) {
     const radians=angle*Math.PI/180;
@@ -221,12 +275,15 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars} = (() => {
     else if (n) state=section(n==='12'?value:6,value);
     else state=diagonals(lab.querySelector('[name=length]')?.valueAsNumber ?? 12,
       lab.querySelector('[name=angle]')?.valueAsNumber ?? 90);
+    update(lab,state);
+  });
+  function update(lab,state) {
     const diagram=lab.previousElementSibling;
     const animation=AnimationManager.animations[diagram.dataset.animation];
     if (animation && animation.currentStep<animation.steps.length) animation.goToStep(animation.steps.length);
     diagram.querySelector('.g8s2').innerHTML=state.parts[1];
     diagram.querySelector('.g8s3').innerHTML=state.parts[2];
     lab.querySelector('output').textContent=state.readout;
-  });
-  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars};
+  }
+  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars,g8Draws:draws};
 })();

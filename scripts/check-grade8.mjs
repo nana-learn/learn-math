@@ -108,6 +108,28 @@ function checkData(site,find) {
   }
 }
 
+function checkProbability(site,find) {
+  const exact=find('g8-b31').exercises[0];
+  const observed=find('g8-b32').exercises[2];
+  for (const [q,correct,rounded] of [[exact,'1/3','0.333'],[observed,'2/15','0.133']]) {
+    assert(site.checkQuizAnswer(q,correct));
+    assert.equal(site.checkQuizAnswer(q,rounded),false);
+  }
+  const draws=vm.runInContext('g8Draws',site);
+  const values=[0,1/3,.99]; // first red, first blue, last blue
+  const first=draws([],3,()=>values.shift());
+  const next=draws(first.series,1,()=>0);
+  assert.deepEqual([...first.series],[1,1,1]);
+  assert.deepEqual([...next.series],[1,1,1,2]);
+  assert.match(first.readout,/1\/3.*33,3%/);
+  assert.match(next.readout,/2\/4.*50,0%/);
+  const coords=next.parts[2].match(/d="M([\d. L]+)"/)[1].split('L').map(p=>p.split(' ').map(Number));
+  assert.deepEqual(coords.map(([,y])=>y),[35,107,131,107]);
+  assert.equal(draws([],1001,()=>.9).series.length,1000);
+  assert.equal(draws(next.series,0).series.length,0);
+  assert.doesNotMatch(draws([],0).readout,/NaN|0\/0/);
+}
+
 function checkTayHo(site,find) {
   const paper=find('g8-gk1-2026-2027-tay-ho');
   assert.equal(paper.solutionPDF,'de/gk1-toan8-2026-2027/tay-ho.pdf#page=2');
@@ -159,7 +181,7 @@ export function checkGrade8(site) {
   assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
   assert.equal(c.lessons.filter(l=>l.chapter===3).at(-1).id,'g8-exam-ch3');
   const refs=new Set();
-  for (const lesson of c.lessons.filter(l=>[1,2,3,4,5].includes(l.chapter) && !l.activityLabel)) {
+  for (const lesson of c.lessons.filter(l=>[1,2,3,4,5,8].includes(l.chapter) && !l.activityLabel)) {
     const {id,body,examExamples}=lesson;
     assert(body.includes(`data-animation="${id}"`) && body.includes('class="example worked-example"'),id);
     for (let n=1;n<=3;n++) assert(body.includes(`class="g8s${n}"`),`${id}: diagram layer ${n}`);
@@ -179,6 +201,7 @@ export function checkGrade8(site) {
   assert.equal(refs.size,65);
   checkAlgebra(site,find);
   checkData(site,find);
+  checkProbability(site,find);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
   checkThales(site,find);
   checkTayHo(site,find);
