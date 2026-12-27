@@ -61,6 +61,7 @@
   const studies = {
     'tay-ho': [
       ['4.1',10,'Hai góc kề một đáy'], ['4.2a',40,'Ba góc vuông'], ['4.2b',11,'Hai cạnh đối song song và bằng nhau'],
+      ['4.2c',16,'Tìm hai trung điểm để dựng trung tuyến'],
     ],
     'doi-ngo': [
       ['I.13',9,'Góc còn thiếu'], ['I.14–15',10,'Nhận biết hình thang cân'], ['I.16',11,'Tìm mệnh đề sai'],
@@ -68,6 +69,9 @@
       ['II.3b',40,'Nhận biết hình chữ nhật'], ['II.3c',42,'Chứng minh cả hai chiều'],
     ],
     'lam-son': [['II.2',11,'Hai góc kề'], ['II.3',41,'Chứng minh hai góc bằng nhau']],
+    'tien-duong': [['5a',40,'Hai đường chéo bằng nhau'], ['5b',16,'Từ song song đến trung điểm'], ['5c',10,'Nhận biết hình thang cân']],
+    'thien-loc': [['4.1',40,'Trung tuyến ứng với cạnh huyền'], ['4.2a',40,'Chứng minh ba góc vuông'], ['4.2b',16,'Cách khác để tìm trung điểm'], ['4.2c',11,'Giao điểm hai đường chéo']],
+    'phu-dien': [['4a',40,'Nhận ra hình chữ nhật'], ['4b',11,'Ghép một cặp cạnh đối'], ['4c',40,'Liên hệ trung tuyến và đường chéo']],
     'tan-binh': [['5.1',9,'Tách góc trong tứ giác'], ['5.2a',40,'Ba góc vuông'], ['5.2b',41,'Hai đường chéo vuông góc và chia đôi nhau']],
   };
   const lessons = new Map(course.lessons.map(l => [l.num,l]));

@@ -20,6 +20,40 @@ function checkDiagonals(diagram) {
   }
 }
 
+function checkThales(site,find) {
+  const section=vm.runInContext('g8Section',site);
+  for (let k=2; k<=8; k++) for (const left of [k,6]) {
+    const {parts,readout}=section(left,k);
+    const [,dx,dy,ex,ey]=parts[2].match(/M(\d+),(\d+)L(\d+),(\d+)/).map(Number);
+    assert.equal((150-dx)/110,left/10);
+    assert.equal((dy-31)/150,left/10);
+    assert.equal((ex-150)/120,k/10);
+    assert.equal((ey-31)/150,k/10);
+    assert.equal(readout.includes('DE song song BC'),dy===ey);
+    if (dy===ey) assert.equal((ex-dx)/230,k/10);
+  }
+  const prompts=new Set();
+  for (const n of [12,13,15,16,17]) for (const q of find(`g8-b${n}`).exercises) {
+    assert(!prompts.has(q.prompt),`g8-b${n}: duplicate question`);
+    prompts.add(q.prompt);
+  }
+  // Read the three lengths from the printed problem. Reject degenerate
+  // triangles as well as impossible ones before checking the answer key.
+  const bisectors=find('g8-b17').exercises;
+  const answers=[12*6/15,15*8/20,'BD = 8',4*7/5,'4/5',10*9/15];
+  bisectors.forEach((q,i)=>{
+    const sides={};
+    for (const [,first,second,value] of q.prompt.matchAll(/([A-Z]{2}) = (?:([A-Z]{2}) = )?(\d+)/g)) {
+      sides[first]=Number(value);
+      if (second) sides[second]=Number(value); // AB = AC = 10
+    }
+    const a=sides.AB??sides.MN, b=sides.AC??sides.MP;
+    const base=sides.BC??sides.NP??(sides.BD+sides.BD*b/a);
+    assert(Math.abs(a-b)<base && base<a+b,q.prompt);
+    assert.equal(q.choices?.[q.correct]??q.answer,answers[i],q.prompt);
+  });
+}
+
 export function checkGrade8(site) {
   const c=site.courseById('8');
   const find=id=>c.lessons.find(l=>l.id===id);
@@ -34,12 +68,12 @@ export function checkGrade8(site) {
   assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
   assert.equal(c.lessons.filter(l=>l.chapter===3).at(-1).id,'g8-exam-ch3');
   const refs=new Set();
-  for (const lesson of c.lessons.filter(l=>l.chapter===3 && !l.activityLabel)) {
+  for (const lesson of c.lessons.filter(l=>[3,4].includes(l.chapter) && !l.activityLabel)) {
     const {id,body,examExamples}=lesson;
     assert(body.includes(`data-animation="${id}"`) && body.includes('class="example worked-example"'),id);
     for (let n=1;n<=3;n++) assert(body.includes(`class="g8s${n}"`),`${id}: diagram layer ${n}`);
     assert.doesNotMatch(body,/<details\b[^>]*\bopen\b|đề cuối kỳ/i,id);
-    assert(examExamples.length && body.includes('đề giữa kỳ I'),`${id}: missing practice`);
+    if (lesson.chapter===3 || lesson.num===16) assert(examExamples.length && body.includes('đề giữa kỳ I'),`${id}: missing practice`);
     for (const e of examExamples) {
       const paper=find(e.id);
       assert.equal(paper.chapter,c.examChapterId,id);
@@ -51,6 +85,7 @@ export function checkGrade8(site) {
     }
   }
   for (const code of ['826','827']) assert(refs.has(`g8-gk1-2026-2027-lam-son-${code} II.3`));
-  assert.equal(refs.size,21);
+  assert.equal(refs.size,32);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
+  checkThales(site,find);
 }

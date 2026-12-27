@@ -1,6 +1,6 @@
 // The common midpoint O is fixed. Endpoints B and D are always opposite,
 // so moving a slider cannot break the parallelogram hypothesis.
-const {g8Figure, g8Diagonals} = (() => {
+const {g8Figure, g8Diagonals, g8Section} = (() => {
   const blue='#62d5ef', green='#a4dc8e', gold='#ffca75', ink='#eee';
   const path=(d,c=ink,fill='none',dashed=false)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" fill-opacity=".19"${dashed?' stroke-dasharray="6 4"':''}/>`;
   const text=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${s}</text>`;
@@ -29,6 +29,53 @@ const {g8Figure, g8Diagonals} = (() => {
       path('M281 35L39 147 M216 59l5 11 M221 57l5 11 M94 115l5 11 M99 113l5 11',gold)+centre(160,91)+labels([159,74,'O'],[232,186,'OB = OD',gold]),
     ]),
   };
+  // Fractions of AB and AC measured from A in tenths. In the converse
+  // activity the student moves only E, so an almost-parallel line can fail.
+  const triangle=path('M150 31L40 181H270Z')+labels([150,21,'A'],[28,194,'B'],[282,194,'C']);
+  function section(left,right) {
+    const D=[150-11*left,31+15*left], E=[150+12*right,31+15*right];
+    const parallel=left===right;
+    return {
+      parts:[triangle,
+        path(`M${D}L150 31 ${E}`,blue)+centre(...D)+centre(...E)+labels([D[0]-15,D[1]+4,'D'],[E[0]+15,E[1]+4,'E']),
+        path(`M${D}L${E}`,gold)+text(160,218,`AD/AB = ${left}/10    ·    AE/AC = ${right}/10`,blue)+text(160,244,parallel?'DE ∥ BC':'DE không song song BC',gold)],
+      readout:`AD/AB = ${left}/10, AE/AC = ${right}/10. `+(parallel?`DE song song BC, DE/BC = ${left}/10.`:'Hai tỉ số khác nhau nên DE không song song BC.'),
+    };
+  }
+  for (const n of [12,15]) {
+    const same=n===12, value=same?5:3;
+    const caption=same?'D và E di chuyển cùng tỉ lệ từ A. Hãy xem độ dài DE thay đổi thế nào.':'Giữ D cố định. Di chuyển E đến khi DE song song BC.';
+    const state=section(same?value:6,value);
+    figures[n]=figure(n,260,caption,state.parts)+`<div class="study-lab" data-g8-section="${n}">
+      <label>${same?'Vị trí D và E':'Vị trí E'} · số phần mười tính từ A<input type="range" min="2" max="8" value="${value}"></label>
+      <output aria-live="polite">${state.readout}</output></div>`;
+  }
+  figures[13]=figure(13,231,'Đường chéo AC chia EF thành hai đoạn. EK ứng với đáy CD, còn KF ứng với đáy AB.',[
+    path('M96 36H224L288 180H32Z')+labels([85,29,'A'],[235,29,'B'],[300,192,'C'],[20,192,'D'],[160,26,'8'],[160,204,'16']),
+    path('M96 36L288 180',ink,'none',true)+centre(168,90)+text(177,79,'K'),
+    path('M72 90H168',blue)+path('M168 90H248',gold)+labels([57,96,'E'],[262,96,'F'],[117,110,'EK',blue],[213,110,'KF',gold]),
+  ]);
+  figures[16]=figure(16,229,'M, N là hai trung điểm. Đáy BC dài gấp đôi MN.',[
+    triangle,
+    path('M95 106H210',gold)+centre(95,106)+centre(210,106)+labels([79,111,'M'],[226,111,'N'],[153,97,'18 m',gold]),
+    path('M126 72l-8 -6 M71 147l-8 -6 M173 72l9 -7 M177 77l9 -7 M233 147l9 -7 M237 152l9 -7',blue)+text(155,205,'BC = ? m',green),
+  ]);
+  // AB = 6, AC = 9 and BC = 10 at 24 units/cm. The two feet are
+  // orthogonal projections of D onto AB and AC, not visual estimates.
+  const apex=[106,174-24*Math.sqrt(36-2.75**2)];
+  function perpendicular(x) {
+    const u=x-apex[0], v=174-apex[1];
+    const t=((136-apex[0])*u+v*v)/(u*u+v*v);
+    const a=apex[0]+t*u, b=apex[1]+t*v;
+    const scale=8/Math.hypot(u,v), sign=x===40?-1:1;
+    const dx=u*scale,dy=v*scale;
+    return path(`M136 174L${a} ${b}l${dx} ${dy} ${-sign*dy} ${sign*dx} ${-dx} ${-dy}`,green);
+  }
+  figures[17]=figure(17,231,'AD là phân giác. Hai nét xanh lá là hai chiều cao bằng nhau kẻ từ D xuống AB và AC.',[
+    path(`M40 174L${apex} 280 174Z`)+labels([106,32,'A'],[26,184,'B'],[294,184,'C'],[54,106,'6'],[211,105,'9']),
+    path(`M${apex}L136 174`,gold)+labels([136,196,'D',gold],[84,196,'?'],[208,196,'?']),
+    perpendicular(40)+perpendicular(280)+text(160,220,'BC = 10 cm',green),
+  ]);
   function diagonals(length,angle) {
     const radians=angle*Math.PI/180;
     // 12 SVG units per cm. Leave room for vertex labels at both extremes.
@@ -58,11 +105,13 @@ const {g8Figure, g8Diagonals} = (() => {
       <output aria-live="polite">${state.readout}</output></div>`;
   }
   document.addEventListener('input',event=>{
-    const lab=event.target.closest?.('[data-g8-diagonals]');
+    const lab=event.target.closest?.('[data-g8-diagonals],[data-g8-section]');
     if (!lab) return;
-    const length=lab.querySelector('[name=length]')?.valueAsNumber ?? 12;
-    const angle=lab.querySelector('[name=angle]')?.valueAsNumber ?? 90;
-    const state=diagonals(length,angle);
+    const n=lab.dataset.g8Section;
+    const value=event.target.valueAsNumber;
+    const state=n ? section(n==='12'?value:6,value) : diagonals(
+      lab.querySelector('[name=length]')?.valueAsNumber ?? 12,
+      lab.querySelector('[name=angle]')?.valueAsNumber ?? 90);
     const diagram=lab.previousElementSibling;
     const animation=AnimationManager.animations[diagram.dataset.animation];
     if (animation && animation.currentStep<animation.steps.length) animation.goToStep(animation.steps.length);
@@ -70,5 +119,5 @@ const {g8Figure, g8Diagonals} = (() => {
     diagram.querySelector('.g8s3').innerHTML=state.parts[2];
     lab.querySelector('output').textContent=state.readout;
   });
-  return {g8Figure:n=>figures[n],g8Diagonals:diagonals};
+  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section};
 })();

@@ -85,6 +85,9 @@ function g8ThienLocWalkthrough() {
       <p>\(AB\perp AC\) nên \(\angle EAF=90^\circ\). Vì \(IE\perp AC\) và \(IF\perp AB\), hai góc \(\angle AEI\) và \(\angle AFI\) cũng vuông. <strong>AEIF là hình chữ nhật</strong> vì có ba góc vuông.</p>
       <h4>b) Chứng minh F là trung điểm rồi xét cặp cạnh đối</h4>
       <p>Dùng lại tính chất ở Bài 4.1: AI là trung tuyến ứng với cạnh huyền BC nên \(AI=BC/2=IB\). Tam giác IAB cân tại I; đường cao IF xuống đáy AB cũng là trung tuyến. Vậy <strong>F là trung điểm AB</strong>.</p>
+      <details class="check"><summary>Cách khác: dùng đường song song qua trung điểm</summary>
+        <p>IF và AC cùng vuông góc AB, nên \(IF\parallel AC\). Trong tam giác BAC, I là trung điểm BC. Đường qua I song song AC cắt BA tại trung điểm F. Cũng có thể viết \(BF/BA=BI/BC=1/2\).</p>
+      </details>
       <p>Trong hình chữ nhật AEIF, \(IE\parallel AF\) và \(IE=AF\). Mà AF, BF cùng nằm trên AB và \(AF=BF\) do F là trung điểm. Suy ra \(IE\parallel BF\) và \(IE=BF\). Đó là một cặp cạnh đối vừa song song vừa bằng nhau, nên <strong>BIEF là hình bình hành</strong>.</p>
       <h4>c) Tìm một hình bình hành có TC làm đường chéo</h4>
       <div class="idea"><p><strong>Bắt đầu từ đâu?</strong> O đã là trung điểm AI vì AI và EF là hai đường chéo của hình chữ nhật AEIF. Nếu chứng minh ATIC là hình bình hành thì TC cũng phải đi qua trung điểm ấy.</p></div>

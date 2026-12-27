@@ -1,14 +1,15 @@
 // Existing numbers are site IDs, not textbook page numbers. New topics follow
 // the prerequisites inside the chapter without moving any previously saved quiz.
-const G8_QUADS = (() => {
+const G8_GEOMETRY = (() => {
   const mc=(prompt,choices,correct,hint,explain)=>({type:'mc',prompt,choices,correct,hint,explain});
   const num=(prompt,answer,hint,explain)=>({type:'num',prompt,answer,hint,explain});
   const r=String.raw;
-  function unit(n,title,summary,concept,question,hint,steps,check,practice,exercises) {
-    const lesson=studyLesson(8,exercises,g8Figure,n,3,title,summary,concept,question,hint,steps,check);
+  const chapter=ch=>(n,title,summary,concept,question,hint,steps,check,practice,exercises) => {
+    const lesson=studyLesson(8,exercises,g8Figure,n,ch,title,summary,concept,question,hint,steps,check);
     lesson.extra=practice;
     return lesson;
-  }
+  };
+  const unit=chapter(3), thales=chapter(4);
   return [
     unit(9,'Tứ giác và tổng các góc',
       'Vì sao chỉ cần biết ba góc của một tứ giác lồi là tìm được góc còn lại?',
@@ -104,6 +105,92 @@ const G8_QUADS = (() => {
         num('Đường chéo AC của hình vuông ABCD cắt BD tại O. Nếu AO = 4,5 cm, BD dài mấy cm?',9,'Tìm AC trước.', 'AC = 2 × 4,5 = 9 cm, BD = AC.'),
         num('Hình vuông ABCD có góc ABD bằng bao nhiêu độ?',45,'BD chia đôi góc ABC.', 'Một nửa góc vuông bằng 45°.'),
         mc('Trong mô hình ở trên, điều chỉnh thế nào để ABCD là hình vuông?', ['BD = 12 cm, góc BOC = 90°','BD = 6 cm, góc BOC = 90°','BD = 12 cm, góc BOC = 70°','BD = 8 cm, góc BOC = 65°'],0,'AC cố định dài 12 cm, O luôn là trung điểm hai đường chéo.', 'Hai đường chéo vừa bằng nhau vừa vuông góc, lại chia đôi nhau nên tạo hình vuông.'),
+      ]),
+    thales(12,'Định lí Thalès: từ song song đến tỉ số',
+      'Muốn đo đoạn nằm ngoài tầm với, ta có thể đo một đoạn ngắn hơn song song với nó. Tỉ lệ thu nhỏ được xác định từ một cạnh khác.',
+      r`<p>Trong tam giác ABC, D nằm giữa A và B, E nằm giữa A và C. Nếu \(DE\parallel BC\) thì:</p>
+        \[\frac{AD}{AB}=\frac{AE}{AC}=\frac{DE}{BC}.\]
+        <p>Đó là ba tỉ số <strong>phần nhỏ trên cả cạnh</strong>. Nếu so phần đầu với phần còn lại, ta được \(\frac{AD}{DB}=\frac{AE}{EC}\). Không ghép AD/AB với AE/EC.</p>
+        <p><strong>Vì sao?</strong> Hai tam giác BDE, CDE có chung đáy DE, cùng chiều cao vì BC song song DE, nên có diện tích bằng nhau. Chia diện tích ADE lần lượt cho hai diện tích đó. Khi chọn đáy trên AB, chiều cao từ E triệt tiêu; khi chọn đáy trên AC, chiều cao từ D triệt tiêu. Kết quả là AD/DB = AE/EC. Cộng phần còn lại vào phần đầu để chuyển sang tỉ số với cả cạnh.</p>
+        <p>Để thấy tỉ số DE/BC, qua E kẻ đường song song AB cắt BC tại F. Tứ giác DEFB là hình bình hành, nên DE = BF. Trong tam giác CAB, áp dụng tỉ lệ vừa chứng minh cho EF ta có CF/CB = CE/CA. Lấy 1 trừ hai vế được BF/BC = AE/AC.</p>`,
+      'Một đoạn bờ thẳng BC bị chắn. Từ A nhìn thấy cả B và C, chọn D trên AB và E trên AC sao cho DE ∥ BC. Đo được AD = 6 m, DB = 4 m, DE = 9 m. BC dài bao nhiêu?',
+      'BC phải dài hơn DE. Hãy xem AD chiếm bao nhiêu phần của AB, không phải của DB.',
+      ['AB = 6 + 4 = 10 m.','Vì DE ∥ BC nên DE/BC = AD/AB = 6/10.','9 m ứng với 6 phần. Một phần dài 1,5 m, vậy BC = 1,5 × 10 = 15 m.'],
+      '9/15 = 6/10. Nếu dùng 6/4, tỉ số thu nhỏ lại lớn hơn 1, trái với hình.',
+      [['D thuộc AB, E thuộc AC, DE ∥ BC. Nếu AD = 3, DB = 5, AE = 4 thì EC bằng bao nhiêu?', '3/5 = 4/EC, do đó EC = 20/3. Chỉ làm tròn thành 6,67 khi đề yêu cầu.']],[
+        num('D, E nằm trên AB, AC của tam giác ABC, DE ∥ BC. AD = 3, DB = 5, AC = 16. Tính AE.',6,'Tính AB rồi dùng tỉ số phần đầu trên cả cạnh.','AE = 16 × 3/(3 + 5) = 6.'),
+        num('Q thuộc MN, R thuộc MP của tam giác MNP, QR ∥ NP. MQ = 4, QN = 6, RP = 9. Tính MR.',6,'MQ và QN thuộc cùng một cạnh. Trên cạnh kia, đoạn nào tương ứng với QN?', 'MQ/QN = MR/RP nên MR = 9 × 4/6 = 6.'),
+        mc('Trong tam giác ABC, D và E lần lượt nằm giữa hai đầu mút AB và AC, DE ∥ BC. Tỉ số nào bằng AD/DB?', ['AE/AC','DE/BC','AE/EC','EC/AE'],2,'Cả tử và mẫu đều là một phần cạnh, không phải cả cạnh.', 'D chia AB thành AD và DB. E chia AC theo cùng thứ tự thành AE và EC.'),
+        num('Trong tam giác ABC, D thuộc AB, E thuộc AC, DE ∥ BC, AD = 4, AB = 12, BC = 9. Tính DE.',3,'DE nhỏ hơn BC theo cùng tỉ lệ như AD so với AB.', 'DE = 9 × 4/12 = 3.'),
+        num('Một thanh ngang song song với đáy khung tam giác dài 30 cm, bằng 3/5 độ dài đáy. Đáy dài bao nhiêu cm?',50,'Chia độ dài thanh ngang cho tỉ số thu nhỏ.', '30 : (3/5) = 50 cm.'),
+        mc('Đường song song đáy cắt hai cạnh bên của tam giác tại một phần tư độ dài tính từ đỉnh chung. Đáy dài 28 cm. Đoạn song song dài bao nhiêu?', ['7 cm','21 cm','4 cm','112 cm'],0,'So sánh đoạn nhỏ với đáy.', 'Độ dài bằng 28 × 1/4 = 7 cm.'),
+      ]),
+    thales(13,'Mở rộng: đường song song hai đáy hình thang',
+      'Cắt hình thang ở một độ cao bất kì. Vì sao không phải lúc nào cũng lấy trung bình cộng hai đáy?',
+      r`<p>Hình thang ABCD có \(AB\parallel CD\). Lấy E nằm giữa A và D, F nằm giữa B và C, \(EF\parallel AB\). Đặt \(k=AE/AD\). Kẻ đường chéo AC cắt EF tại K.</p>
+        <p>Trong tam giác ADC, EK song song DC nên \(EK=k\cdot DC\) và AK/AC = k. Trong tam giác CAB, KF song song AB, nên \(KF=(1-k)\cdot AB\) vì CK/CA = 1 − k. Cộng hai đoạn:</p>
+        \[EF=AB+k(CD-AB).\]
+        <p>Nói cách khác, đi từ AB về CD được bao nhiêu phần thì độ dài đoạn cắt cũng thay đổi bấy nhiêu phần của hiệu hai đáy.</p>`,
+      'Hai đáy AB = 8 cm, CD = 16 cm. E chia AD với AE = 3 cm, ED = 5 cm. Tính EF song song với hai đáy.',
+      'Tìm k từ AE và toàn bộ AD, không lấy AE chia cho ED.',
+      ['AD = 3 + 5 = 8 cm, nên k = 3/8.','Độ dài tăng thêm bằng 3/8 của hiệu hai đáy: (3/8) × (16 − 8) = 3 cm.','EF = 8 + 3 = 11 cm.'],
+      'K nằm giữa E và F. Ta cũng có EK = (3/8) × 16 = 6 cm, KF = (5/8) × 8 = 5 cm, tổng 11 cm.',
+      [['Nếu đáy trên dài hơn, chẳng hạn AB = 18, CD = 10, k = 1/4, công thức có còn dùng được?', 'Có. EF = 18 + (10 − 18)/4 = 16. Hiệu mang dấu âm cho biết độ dài giảm dần.']],[
+        num('Hình thang có đáy trên 8 cm, đáy dưới 16 cm. Đoạn cắt song song ở 1/4 quãng đường từ trên xuống dài bao nhiêu cm?',10,'Lấy một phần tư hiệu hai đáy cộng vào đáy trên.', '8 + (16 − 8)/4 = 10 cm.'),
+        num('Đoạn nối trung điểm hai cạnh bên của hình thang có hai đáy 6 cm và 14 cm dài mấy cm?',10,'Ở trung điểm, k bằng một nửa.', '(6 + 14) : 2 = 10 cm.'),
+        mc('AB ∥ EF ∥ CD, E và F lần lượt nằm trong các cạnh AD và BC của hình thang ABCD. AE : ED = 1 : 2. BF : FC bằng bao nhiêu?', ['2 : 1','1 : 3','3 : 1','1 : 2'],3,'Ba đường song song chia hai cạnh bên theo cùng tỉ lệ.', 'BF/BC = AE/AD = 1/3 nên BF/FC = 1/2.'),
+        num('Hình thang có AB ∥ EF ∥ CD, E thuộc AD, F thuộc BC. AB = 12, CD = 20, AE : ED = 3 : 5. Tính EF.',15,'Đổi tỉ số hai phần thành tỉ số phần đầu trên cả cạnh.', 'k = 3/(3 + 5), EF = 12 + (3/8) × 8 = 15.'),
+        mc('AB ∥ EF ∥ CD, E trên AD, F trên BC. Với AB = a, CD = b và k = AE/AD, công thức nào đúng với mọi hình thang?', ['ka + (1 − k)b','(1 − k)a + kb','a + kb','(a + b)/2'],1,'Nếu k gần 0 thì EF phải gần AB.', 'a + k(b − a) = (1 − k)a + kb. Trung bình cộng chỉ luôn đúng khi k = 1/2.'),
+        num('AB ∥ EF ∥ CD, E thuộc AD, F thuộc BC. AB = 10, CD = 18, EF = 13. Tính AE/AD dưới dạng thập phân.',0.375,'EF đã tăng thêm bao nhiêu so với tổng mức tăng?', 'k = (13 − 10)/(18 − 10) = 3/8 = 0,375.'),
+      ]),
+    thales(15,'Thalès đảo: chứng minh hai đường thẳng song song',
+      'Nếu đề cho độ dài mà không cho song song, hãy tính hai tỉ số rồi so sánh chúng.',
+      r`<p>Trong tam giác ABC, D nằm giữa A và B, E nằm giữa A và C. Nếu \(\frac{AD}{AB}=\frac{AE}{AC}\) thì \(DE\parallel BC\). Có thể thay bằng điều kiện tương đương \(\frac{AD}{DB}=\frac{AE}{EC}\).</p>
+        <p><strong>Vì sao đủ?</strong> Qua D kẻ đường song song BC cắt AC tại E′. Theo định lí thuận, AE′/AC = AD/AB. Theo giả thiết, AE/AC cũng bằng tỉ số ấy. Vậy AE = AE′. Trên cùng tia AC chỉ có một điểm cách A một khoảng như vậy nên E trùng E′.</p>
+        <p>Đừng chỉ nhìn hình: hai tỉ số gần bằng nhau chưa chứng minh được hai đường thẳng song song.</p>`,
+      'Tam giác ABC có AB = 12, AC = 18. D nằm trên AB với AD = 8, E nằm trên AC với EC = 6. DE có song song BC không?',
+      'Dữ kiện bên trái đo từ A, bên phải đo từ C. Hãy đổi về cùng đỉnh xuất phát.',
+      ['AE = AC − EC = 12.','AD/AB = 8/12 = 2/3 và AE/AC = 12/18 = 2/3.','Hai tỉ số bằng nhau, D và E ở trên hai cạnh tương ứng. Theo Thalès đảo, DE ∥ BC.'],
+      'Cũng có AD/DB = 8/4 = 2 và AE/EC = 12/6 = 2.',
+      [['Giữ nguyên D, đổi EC thành 5,9. Lúc này DE có còn song song BC không?', 'Không. Nếu song song, định lí thuận buộc EC phải bằng 6.']],[
+        mc('Cho D, E nằm giữa hai đầu mút các cạnh AB, AC của tam giác ABC. Dữ kiện nào đủ để suy ra DE ∥ BC?', ['AD = AE','AD/AB = AE/AC','AD/DB = AE/AC','AD = DB'],1,'Các mẫu số phải cùng chỉ cả cạnh hoặc cùng chỉ phần còn lại.', 'Hai tỉ số cùng tính từ A và so với cả cạnh nên dùng được Thalès đảo.'),
+        num('Trong tam giác ABC, AB = 15, AC = 20, D thuộc AB với AD = 6. Muốn DE ∥ BC, E trên AC phải cách A bao nhiêu?',8,'Tìm cùng tỉ lệ trên AC.', 'AE = 20 × 6/15 = 8. Kiểm tra 6/15 = 8/20.'),
+        mc('D thuộc AB và E thuộc AC của tam giác ABC. AD = 3, DB = 6, AE = 4, EC = 7. DE có song song BC không?', ['Có vì 3 < 6 và 4 < 7','Có vì cả hai cạnh đều bị chia','Không vì 3/6 khác 4/7','Không thể biết'],2,'So sánh hai tích chéo.', '3 × 7 = 21 khác 6 × 4 = 24. Nếu song song thì theo định lí thuận các tích phải bằng nhau.'),
+        num('Trong tam giác ABC, D trên AB, E trên AC, AD = 4, DB = 6, AE = 10. Cần EC bằng bao nhiêu để DE ∥ BC?',15,'Dùng phần đầu trên phần còn lại.', '4/6 = 10/EC, nên EC = 10 × 6 : 4 = 15.'),
+        num('M nằm trên AB, N nằm trên AC của tam giác ABC. AM/AB = 0,4; AC = 25. Muốn MN ∥ BC, NC phải bằng bao nhiêu?',15,'Câu hỏi cần phần tính từ C, không phải từ A.', 'AN = 0,4 × 25 = 10 nên NC = 25 − 10 = 15.'),
+        mc('Đã có AD/DB = AE/EC với D, E nằm giữa hai đầu các cạnh AB, AC. Để kết luận DE ∥ BC, dùng định lí nào?', ['Thalès thuận','Pythagore','Tổng ba góc','Thalès đảo'],3,'Ta biết tỉ số và muốn tìm quan hệ giữa hai đường thẳng.', 'Định lí đảo đi từ tỉ lệ đến song song; định lí thuận đi theo chiều ngược lại.'),
+      ]),
+    thales(16,'Đường trung bình của tam giác',
+      'Một đoạn nối hai trung điểm làm được hai việc: cho một cặp đường thẳng song song và cho một độ dài bằng nửa cạnh.',
+      r`<p>Trong tam giác ABC, M và N là trung điểm của AB và AC. Đoạn MN là <strong>đường trung bình</strong>. Vì \(AM/AB=AN/AC=1/2\), Thalès đảo cho \(MN\parallel BC\). Dùng định lí thuận được \(MN=BC/2\).</p>
+        <p><strong>Chiều hay dùng khi chứng minh:</strong> qua trung điểm M của AB, kẻ đường song song BC cắt AC tại N. Khi đó AN/AC = AM/AB = 1/2 nên N là trung điểm của AC. Một trung điểm và một cặp đường song song đủ để tìm trung điểm thứ hai.</p>`,
+      'Muốn đo bề rộng BC của một hồ, người ta chọn A trên bờ, đo được các trung điểm M, N của AB, AC và MN = 18 m. BC dài bao nhiêu? Vì sao không cần biết AB và AC?',
+      'Đánh dấu AM = MB, AN = NC. Đoạn đã đo được ứng với phần nào của BC?',
+      ['MN nối hai trung điểm nên song song BC.','Tỉ số MN/BC bằng 1/2 bất kể hai cạnh còn lại dài bao nhiêu.','BC = 2 × 18 = 36 m.'],
+      'Nếu thay M và N bằng điểm cách A một phần ba mỗi cạnh, đoạn đo được sẽ chỉ còn 36 : 3 = 12 m.',
+      [['Nối ba trung điểm của tam giác chu vi 42 cm. Tam giác ở giữa có chu vi bao nhiêu?', 'Mỗi cạnh ở giữa bằng một nửa một cạnh ban đầu. Chu vi mới là 42 : 2 = 21 cm.']],[
+        num('M và N là trung điểm AB, AC của tam giác ABC. BC = 14 cm. MN dài mấy cm?',7,'Xét đoạn nối hai trung điểm.', 'MN = BC/2 = 7 cm.'),
+        num('Tam giác MNP có A, B là trung điểm MN, MP. Nếu AB = 8 cm thì NP dài mấy cm?',16,'Đoạn cần tìm là cạnh lớn tương ứng.', 'NP = 2AB = 16 cm.'),
+        mc('Đường đi qua trung điểm M của AB và song song BC cắt AC tại N. Kết luận nào luôn đúng trong tam giác ABC?', ['AN = NC','AM = AN','MN = BC','MN vuông góc BC'],0,'Dùng AM/AB = AN/AC.', 'AN/AC = 1/2 nên AN = NC.'),
+        num('Nối ba trung điểm của tam giác đều cạnh 12 cm. Chu vi tam giác ở giữa bằng mấy cm?',18,'Mỗi cạnh ở giữa là một đường trung bình.', 'Ba cạnh cùng dài 6 cm, chu vi là 18 cm.'),
+        mc('Trong tam giác ABC, M là trung điểm AB, N nằm giữa A và C. Chỉ biết vậy có thể khẳng định MN là đường trung bình không?', ['Có vì M là trung điểm','Có vì N thuộc AC','Không, chưa biết N là trung điểm','Có vì MN ngắn hơn AB'],2,'Định nghĩa đòi hỏi mấy trung điểm?', 'N có thể ở bất cứ vị trí nào giữa A và C. Cần thêm AN = NC hoặc MN ∥ BC.'),
+        num('Một tam giác có các cạnh 6, 8, 10 cm. Đường trung bình dài nhất dài mấy cm?',5,'Chọn cạnh dài nhất làm cạnh tương ứng.', 'Các đường trung bình dài 3, 4 và 5 cm.'),
+      ]),
+    thales(17,'Đường phân giác trong của tam giác',
+      'Đường phân giác chia đôi góc, không nhất thiết chia đôi cạnh. Cạnh kề dài hơn ứng với phần dài hơn trên cạnh đối diện.',
+      r`<p>Trong tam giác ABC, phân giác trong góc A cắt BC tại D. Khi đó \(\frac{BD}{DC}=\frac{AB}{AC}\). Đặt B ở tử của cả hai tỉ số để không đảo nhầm.</p>
+        <p><strong>Vì sao?</strong> Hạ các đường vuông góc từ D tới hai cạnh AB, AC. Hai khoảng cách bằng nhau vì D nằm trên phân giác. Lấy tỉ số diện tích hai tam giác ABD và ACD: nếu chọn đáy AB và AC thì tỉ số bằng AB/AC; nếu chọn đáy BD và DC thì hai tam giác có chung chiều cao từ A nên tỉ số bằng BD/DC.</p>`,
+      'Tam giác ABC có AB = 6 cm, AC = 9 cm, BC = 10 cm. AD là phân giác trong của góc A. Tính BD và DC.',
+      'Rút gọn AB : AC. BC gồm bao nhiêu phần như nhau?',
+      ['Kiểm tra hình tồn tại: cạnh lớn nhất 10 nhỏ hơn 6 + 9.','BD : DC = 6 : 9 = 2 : 3. Tổng cộng có 5 phần, mỗi phần dài 10 : 5 = 2 cm.','BD = 2 × 2 = 4 cm, DC = 3 × 2 = 6 cm.'],
+      '4 + 6 = 10 và 4/6 = 6/9. Nếu đặt BC = 15 cm thì ba đỉnh thẳng hàng: không còn tam giác.',
+      [['Khi nào phân giác trong tại A cũng là trung tuyến?', 'Khi và chỉ khi AB = AC, vì BD/DC = 1 tương đương AB/AC = 1.']],[
+        num('Tam giác ABC có AB = 6, AC = 9, BC = 12. Phân giác trong AD cắt BC tại D. Tính BD.',4.8,'BD ứng với hai trong năm phần.', 'BD = 12 × 2/5 = 4,8.'),
+        num('Tam giác MNP có MN = 8, MP = 12, NP = 15. MQ là phân giác trong tại M. Tính NQ.',6,'Lập NQ : QP theo MN : MP.', 'NQ : QP = 2 : 3 nên NQ = 15 × 2/5 = 6.'),
+        mc('Tam giác ABC có AB = AC = 10, BC = 16. Phân giác trong AD chia BC thế nào?', ['BD = 10','BD = 8','BD = 6','BD = 5'],1,'Tỉ số của hai cạnh bên bằng bao nhiêu?', 'Vì AB = AC nên BD = DC = 16/2 = 8.'),
+        num('Tam giác ABC có AB = 5, AC = 7. Phân giác trong AD cắt BC tại D, BD = 4. Tính DC.',5.6,'Viết 4/DC = 5/7.', 'DC = 4 × 7/5 = 5,6. Kiểm tra BC = 9,6 nhỏ hơn 5 + 7.'),
+        mc('Tam giác ABC có AB = 8, AC = 10, BC = 12. Phân giác trong AD cho tỉ số BD/DC bằng bao nhiêu?', ['5/4','4/9','5/9','4/5'],3,'BD cùng phía B với AB.', 'BD/DC = AB/AC = 8/10 = 4/5.'),
+        num('Tam giác MNP có MN = 6, MP = 9, NP = 10. MQ là phân giác trong tại M. Tính QP.',6,'QP ứng với cạnh nào trong hai cạnh MN, MP?', 'QP ứng với MP, chiếm 9/(6 + 9) = 3/5 của NP. Kết quả là 6.'),
       ]),
   ];
 })();

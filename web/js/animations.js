@@ -789,58 +789,6 @@ const AnimationManager = {
         ]
       },
       
-      // g8-b12: Định lí Thalès trong tam giác
-      'g8-b12-thales': {
-        steps: [
-          { selector: 'polygon', initialState: 'hidden', animate: 'draw', duration: 0.5 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b13: Định lí Thalès trong hình thang
-      'g8-b13-thales-trapezoid': {
-        steps: [
-          { selector: 'polygon', initialState: 'hidden', animate: 'draw', duration: 0.5 },
-          { selector: 'line[stroke-dasharray]', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'line:not([stroke-dasharray])', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b15: Định lí Thalès trong tam giác
-      'g8-b15-thales-triangle': {
-        steps: [
-          { selector: 'polygon', initialState: 'hidden', animate: 'draw', duration: 0.5 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b16: Đường trung bình của tam giác
-      'g8-b16-midsegment': {
-        steps: [
-          { selector: 'polygon', initialState: 'hidden', animate: 'draw', duration: 0.5 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b17: Tính chất đường phân giác của tam giác
-      'g8-b17-angle-bisector': {
-        steps: [
-          { selector: 'polygon', initialState: 'hidden', animate: 'draw', duration: 0.5 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'path', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
       // g8-b29: Hệ số góc của đường thẳng
       'g8-b29-slope': {
         steps: [
