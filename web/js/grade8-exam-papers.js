@@ -180,7 +180,8 @@
           solutionPDFHeading: "Xem lời giải tham khảo",
           solutionPDFNote: "Lời giải tham khảo do AI và TOANMATH biên soạn, không phải hướng dẫn chấm của trường.",
         } : {}),
-        walkthrough,
+        // Tây Hồ already has a separate scored disclosure for each part.
+        walkthrough: slug==='tay-ho' ? walkthrough : () => g8GuidedPaper(slug,code,walkthrough()),
         body: review,
         exercises: [],
       });

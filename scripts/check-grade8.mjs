@@ -246,6 +246,7 @@ export function checkGrade8(site) {
   }
   const papers=c.lessons.filter(l=>l.chapter===c.examChapterId);
   assert.equal(papers.length,27);
+  let guided=0;
   for (const paper of papers) {
     const html=site.lessonView(c,paper.id);
     const scan=html.indexOf('class="paper-pages"');
@@ -256,7 +257,21 @@ export function checkGrade8(site) {
     const links=[...paper.body.matchAll(/href="#\/g\/8\/lesson\/(g8-b\d+)"/g)];
     assert(links.length>=2,`${paper.id}: missing study topics`);
     for (const [,id] of links) assert(find(id)?.examExamples.some(e=>e.id===paper.id),`${paper.id}: missing link from ${id}`);
+    assert.doesNotMatch(html,/<details\b[^>]*\bopen\b/,paper.id);
+    if (paper.id.endsWith('-tay-ho')) continue; // individual marks tested below
+    const parts=paper.walkthrough().split('<section class="exam-task guided-group">').slice(1);
+    assert(parts.length>=5,`${paper.id}: hints missing`);
+    for (const part of parts) {
+      const label=part.match(/^<h4>([^<]+)<\/h4>/)?.[1];
+      assert(label && !/Đúng –|Sai –|=|<strong>/.test(label),paper.id);
+      assert(part.includes(`<summary>Gợi ý bước đầu · ${label}</summary>`),label);
+      const [before,answer]=part.split(`<details class="worked-answer"><summary>Xem cách giải · ${label}</summary>`);
+      assert.doesNotMatch(before,/<figure|<strong>|<ol|\\boxed|undefined/,label);
+      assert(answer?.includes(`<h3>${label}`),`${paper.id}: mismatched solution ${label}`);
+      guided++;
+    }
   }
+  assert.equal(guided,204);
   const lessons=c.lessons.filter(l=>l.chapter!==c.examChapterId && !l.activityLabel);
   assert.equal(lessons.length,42);
   assert.equal(c.lessons.reduce((sum,l)=>sum+l.exercises.length,0),291);
