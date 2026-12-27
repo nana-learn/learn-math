@@ -17,4 +17,12 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 [Sổ nguồn TSV](sources.tsv) ghi đường dẫn, năm học, số trang PDF, dung lượng, SHA-256, trang danh sách, tiêu đề bài đăng và URL tải gốc. Tên tệp và nội dung giữ nguyên theo nguồn; các tệp Word/RAR là bản đính kèm. Địa danh trong tiêu đề là cách gọi của nguồn tại thời điểm ra đề.
 
-Đây là kho tải về, chưa bổ sung vào danh mục trên web. Không thay đổi các PDF đã có, mã đề hoặc URL của danh mục hiện tại.
+Đây là kho nguồn, không phải toàn bộ danh mục đã đăng trên web. Số thứ tự dưới đây đếm từng bài đăng có PDF một lần, theo thứ tự xuất hiện của URL bài gốc trong `sources.tsv`. Một bài đăng có thể có nhiều mã đề. Các bản quét và PDF gốc không bị sửa để khớp lời giải.
+
+### #17 · THCS Hoàng Hoa Thám, phường Tân Bình, TP. Hồ Chí Minh
+
+[Trang nguồn](https://thcs.toanmath.com/2026/01/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-hoang-hoa-tham-tp-hcm.html) · [PDF lưu trữ](2025-2026/de-cuoi-hoc-ky-1-toan-9-nam-2025-2026-truong-thcs-hoang-hoa-tham-tp-hcm.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-hoang-hoa-tham).
+
+- Năm 2025–2026, 90 phút, một đề không ghi mã. Trang 1: Bài 1–5; trang 2: Bài 6–7. Không có đáp án hay hướng dẫn chấm trong PDF.
+- 803.720 byte, SHA-256 `918801ec42aaf9c85c46e87f00df542cf58b72a2aa2821cec1e23d78c612a1df`. Hai ảnh hiển thị là bản kết xuất nguyên trang từ PDF.
+- 13 mục lời giải tham khảo; chỉ ghi điểm theo 7 bài như đề in, không tự chia điểm các ý. Bài 6c dùng độ dài chính xác của BH, không dùng số đã làm tròn ở 6a. Bài 7 hiểu phần nhà là hình chữ nhật theo cách chia vuông vức trong hình.

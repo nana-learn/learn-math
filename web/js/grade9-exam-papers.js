@@ -56,23 +56,57 @@
     { slug: "phuoc-buu", school: "THCS Phước Bửu", place: "TP. Hồ Chí Minh", code: "1", edition: "Đề 1", pages: [1, 2], key: 5, walkthrough: g9PhuocBuu1Walkthrough },
     { slug: "phuoc-buu", school: "THCS Phước Bửu", place: "TP. Hồ Chí Minh", code: "2", edition: "Đề 2", pages: [3, 4], key: 7, walkthrough: g9PhuocBuu2Walkthrough },
     { slug: "kien-thiet", school: "THCS Kiến Thiết", place: "TP. Hồ Chí Minh", pages: [1, 2], walkthrough: g9KienThietWalkthrough },
+    { slug: "hoang-hoa-tham", school: "THCS Hoàng Hoa Thám", place: "Tân Bình, TP. Hồ Chí Minh", pages: [1, 2], guide: G9_HOANG_HOA_THAM },
   ];
+
+  // Structured papers retain the printed marks at problem level. Only
+  // authored explanations are shown when the source has no marking guide.
+  const lessons = new Map(course.lessons.filter(l => Number.isInteger(l.num)).map(l => [l.num,l]));
+  const examples = new Map();
+  function studyPaper(paper,id) {
+    const {school,code,guide:{groups,drills}} = paper;
+    const links = [];
+    const sections = groups.map(([number,points,parts]) => {
+      const tasks = parts.map(({label,lesson,topic,hint,answer}) => {
+        const target = lessons.get(lesson);
+        const href = `#/g/9/lesson/${target.id}`;
+        links.push(`<li>${label} · ${topic}: <a href="${href}">Bài ${lesson} · ${target.title}</a></li>`);
+        if (!examples.has(target)) examples.set(target,[]);
+        examples.get(target).push({id, school, code, label, topic});
+        return `<section class="exam-task" data-part="${label}"><h4>${label} · ${topic}</h4>
+          <details class="hint"><summary>Gợi ý bước đầu · ${label}</summary><p>${hint}</p></details>
+          <details class="worked-answer"><summary>Xem cách giải · ${label}</summary>${answer}
+            <p><a href="${href}">Ôn bài ${lesson}: ${target.title}</a></p>
+          </details></section>`;
+      }).join('');
+      return `<section class="exam-group" data-total="${points}"><h3>Bài ${number} · ${String(points).replace('.',',')} điểm</h3>${tasks}</section>`;
+    }).join('');
+    const practice = drills.map(([prompt,answer],i)=>`<li>${prompt}
+      <details class="check exam-drill"><summary>Đối chiếu câu ${i+1}</summary><p>${answer}</p></details></li>`).join('');
+    return {
+      body: schoolReviewMenu(links),
+      walkthrough: () => `<h2>Chữa đề từng bước · ${school}</h2>
+        <p>Điểm ghi theo từng bài trong ảnh đề. ${paper.key?'':'PDF không kèm hướng dẫn chấm. '}Lời giải dưới đây do Học Toán biên soạn để tham khảo.</p>
+        ${sections}<section><h3>Che lời giải rồi thử lại</h3><ol>${practice}</ol></section>`,
+    };
+  }
   for (const [i, paper] of papers.entries()) {
     const { slug, school, place, code, edition = code ? `Mã ${code}` : "", year = "2025-2026", minutes = 90, pages, key } = paper;
     const prefix = `de/hk1-toan9-${year}/${slug}`;
     const pdf = `${prefix}.pdf`;
+    const id = `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`;
     course.lessons.push({
-      id: `g9-hk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
+      id,
       num: `Đ${i + 1}`, chapter,
       title: `Đề cuối kỳ I – ${school}${edition ? " · " + edition : ""}`,
       summary: `${place ? place + " · " : ""}${year.replace("-", "–")} · ${minutes} phút · ${pages.length} trang đề`,
       paperNote: `Toán 9 · ${place ? place + " · " : ""}Năm học ${year.replace("-", "–")} · ${minutes} phút. Bấm vào ảnh để xem lớn.`,
       pages: pages.map(n => `${prefix}-${n}.jpg`),
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
-      walkthrough: paper.walkthrough,
+      ...(paper.guide ? studyPaper(paper,id) : { walkthrough: paper.walkthrough, body: '' }),
       solutionPDF: key ? `${pdf}#page=${key}` : null,
-      body: "",
       exercises: [],
     });
   }
+  for (const [lesson,refs] of examples) lesson.body += studyExamLinks(9,refs);
 }
