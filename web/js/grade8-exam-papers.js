@@ -56,13 +56,40 @@
     { slug: "long-xuyen", school: "THCS Long Xuyên", place: "Hải Phòng", variants: [{ code: "1", pages: [1], key: 2, walkthrough: g8LongXuyenWalkthrough }] },
   ];
 
+  // Use the labels printed on each paper, not the physical PDF page numbers.
+  // Each mapping feeds both the review list and the example on the lesson.
+  const studies = {
+    'tay-ho': [
+      ['4.1',10,'Hai góc kề một đáy'], ['4.2a',40,'Ba góc vuông'], ['4.2b',11,'Hai cạnh đối song song và bằng nhau'],
+    ],
+    'doi-ngo': [
+      ['I.13',9,'Góc còn thiếu'], ['I.14–15',10,'Nhận biết hình thang cân'], ['I.16',11,'Tìm mệnh đề sai'],
+      ['I.17–18',40,'Tính nửa đường chéo'], ['I.19',42,'Tính chất hai đường chéo'], ['I.20',41,'Phân giác góc ở B'],
+      ['II.3b',40,'Nhận biết hình chữ nhật'], ['II.3c',42,'Chứng minh cả hai chiều'],
+    ],
+    'lam-son': [['II.2',11,'Hai góc kề'], ['II.3',41,'Chứng minh hai góc bằng nhau']],
+    'tan-binh': [['5.1',9,'Tách góc trong tứ giác'], ['5.2a',40,'Ba góc vuông'], ['5.2b',41,'Hai đường chéo vuông góc và chia đôi nhau']],
+  };
+  const lessons = new Map(course.lessons.map(l => [l.num,l]));
+  function reviewLinks(slug, id, school, code) {
+    if (!studies[slug]) return '';
+    const links = studies[slug].map(([label,n,topic]) => {
+      const lesson = lessons.get(n);
+      lesson.examExamples.push({id, school, code, label, topic, session:'giữa kỳ I'});
+      return `<li>${label} · ${topic}: <a href="#/g/8/lesson/${lesson.id}">Bài ${n} · ${lesson.title}</a></li>`;
+    });
+    return `<details class="check exam-review"><summary>Ôn theo câu trong đề</summary><ul>${links.join('')}</ul></details>`;
+  }
+
   let number = 0;
   for (const { slug, school, place, minutes = 90, reference, variants } of papers) {
     const prefix = `de/gk1-toan8-${year}/${slug}`;
     for (const { code, pages, key, walkthrough } of variants) {
       const answerNote = walkthrough ? "Có lời giải từng bước" : reference ? "Có lời giải tham khảo" : "Có hướng dẫn chấm";
+      const id = `g8-gk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`;
+      const review = reviewLinks(slug, id, school, code);
       course.lessons.push({
-        id: `g8-gk1-${year}-${slug}${code ? "-" + code.toLowerCase() : ""}`,
+        id,
         num: `Đ${++number}`, chapter,
         title: `Đề giữa kỳ I – ${school}${code ? " · Mã " + code : ""}`,
         summary: `${place} · ${minutes} phút · ${pages.length} trang đề · ${answerNote}`,
@@ -74,7 +101,7 @@
           solutionPDFHeading: "Xem lời giải tham khảo",
           solutionPDFNote: "Lời giải tham khảo do AI và TOANMATH biên soạn, không phải hướng dẫn chấm của trường.",
         } : {}),
-        walkthrough,
+        walkthrough: review ? () => review + walkthrough() : walkthrough,
         body: "",
         exercises: [],
       });

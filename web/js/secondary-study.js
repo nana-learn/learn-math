@@ -20,12 +20,23 @@ function studyLesson(grade, exercises, figure, num, chapter, title, summary, con
           <details class="check"><summary>Đối chiếu câu tự luyện</summary>
             <ol>${this.extra.map(([,answer])=>`<li>${answer}</li>`).join('')}</ol>
           </details></section>` : ''}
-        ${this.examExamples.length ? `<details class="check exam-examples"><summary>Thử sức với đề cuối kỳ I</summary>
-          <p>${this.examExamples[0].school} · Tìm đúng mã và số câu trong ảnh đề. Hãy thử làm trước khi mở gợi ý.</p>
-          <ul>${this.examExamples.map(e => `<li><a href="#/g/${grade}/lesson/${e.id}">Mã ${e.code} · ${e.label} · ${e.topic}</a></li>`).join('')}</ul>
-        </details>` : ''}`;
+        ${studyExamLinks(grade, this.examExamples)}`;
     },
   };
+}
+
+function studyExamLinks(grade, examples) {
+  if (!examples.length) return '';
+  const first = examples[0];
+  const sharedSchool = examples.every(e => e.school === first.school && e.code);
+  const intro = sharedSchool ? `${first.school} · Tìm đúng mã và số câu trong ảnh đề.` : 'Tìm đúng trường và số câu trong ảnh đề.';
+  const links = examples.map(e => {
+    const source = [!sharedSchool && e.school, e.code && `Mã ${e.code}`].filter(Boolean).join(' · ');
+    return `<li><a href="#/g/${grade}/lesson/${e.id}">${source} · ${e.label} · ${e.topic}</a></li>`;
+  });
+  return `<details class="check exam-examples"><summary>Thử sức với đề ${first.session || 'cuối kỳ I'}</summary>
+    <p>${intro} Hãy thử làm trước khi mở gợi ý.</p><ul>${links.join('')}</ul>
+  </details>`;
 }
 
 function addPhungKhacKhoanFinals(grade, editions, pageCount, questionsFor, practice) {
