@@ -73,6 +73,8 @@
     { slug: "dong-giang", school: "TH&THCS Đông Giang", place: "Bắc Đông Quan, Hưng Yên", code: "000", pages: [1, 2, 3, 4], guide: G9_DONG_GIANG },
     { slug: "ly-thuong-kiet", school: "THCS Lý Thường Kiệt", place: "Hòa Cường, Đà Nẵng", pages: [1, 2], guide: G9_LY_THUONG_KIET },
     { slug: "tay-son", school: "THCS Tây Sơn", place: "Hòa Cường, Đà Nẵng", pages: [1, 2], guide: G9_TAY_SON },
+    { slug: "nguyen-van-troi", school: "THCS Nguyễn Văn Trỗi", place: "Bình Minh, Tây Ninh", pages: [8, 9], key: 10, guide: G9_NGUYEN_VAN_TROI,
+      keyNote: "PDF: trang 1–7 là ma trận và bản đặc tả; trang 8–9 là đề. Hướng dẫn chấm ở trang 10–12, gồm điểm từng ý." },
   ];
 
   // Structured papers retain the printed marks at problem level. Only
@@ -83,13 +85,14 @@
     const {school,code,edition=code ? `Mã ${code}` : '',guide:{groups,drills,questionWord='Bài'}} = paper;
     const links = [];
     const sections = groups.map(([number,points,parts,heading]) => {
-      const tasks = parts.map(({label,lesson,topic,hint,answer}) => {
+      const tasks = parts.map(({label,lesson,topic,hint,answer,points:partPoints}) => {
         const target = lessons.get(lesson);
         const href = `#/g/9/lesson/${target.id}`;
         links.push(`<li>${label} · ${topic}: <a href="${href}">Bài ${lesson} · ${target.title}</a></li>`);
         if (!examples.has(target)) examples.set(target,[]);
         examples.get(target).push({id, school, code, edition, label, topic});
-        return `<section class="exam-task" data-part="${label}"><h4>${label} · ${topic}</h4>
+        const score = partPoints == null ? '' : ` · <small data-points="${partPoints}">${String(partPoints).replace('.',',')} điểm</small>`;
+        return `<section class="exam-task" data-part="${label}"><h4>${label} · ${topic}${score}</h4>
           <details class="hint"><summary>Gợi ý bước đầu · ${label}</summary><p>${hint}</p></details>
           <details class="worked-answer"><summary>Xem cách giải · ${label}</summary>${answer}
             <p><a href="${href}">Ôn bài ${lesson}: ${target.title}</a></p>
@@ -125,6 +128,7 @@
       files: [{ label: "Mở PDF gốc", href: `${pdf}#page=${pages[0]}` }],
       ...(paper.guide ? studyPaper(paper,id) : { walkthrough: paper.walkthrough, body: '' }),
       solutionPDF: key ? `${pdf}#page=${key}` : null,
+      ...(paper.keyNote ? { solutionPDFNote: paper.keyNote } : {}),
       ...(paper.reference ? { solutionPDFNote: paper.reference, solutionPDFLabel: `Xem lời giải tham khảo · trang ${key}` } : {}),
       exercises: [],
     });

@@ -131,3 +131,10 @@ Kho bổ sung từ [Đề Thi HK1 Toán 9 trên TOANMATH](https://thcs.toanmath.
 
 - Đề chính thức năm 2025–2026, 90 phút; hai trang ảnh, không ghi mã, không kèm đáp án. 837.311 byte, SHA-256 `7052d79472bd0276e3d26e2db489f4f73f276697ac4720fb4de3b756f81e600a`. Phần I ghi chung 3 điểm, không tự chia điểm theo câu. Phần II giữ cách đánh số 2.1 và 2.2a/b của đề.
 - II.2.2b có bất đẳng thức nghiêm nên không lấy x = 144. II.4b dùng chênh lệch chiều cao 3,5 m. II.5b giữ BC = 12 cm, góc A = 40° cho diện tích 10π cm². Các góc khác trên thanh trượt là hoạt động mở rộng. Đối chiếu được với III.5 mã 000 của Đông Giang (#30).
+
+### #33 · THCS Nguyễn Văn Trỗi, phường Bình Minh, Tây Ninh
+
+[Trang nguồn](https://thcs.toanmath.com/2025/12/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-nguyen-van-troi-tay-ninh.html) · [PDF lưu trữ](2025-2026/de-cuoi-ki-1-toan-9-nam-2025-2026-truong-thcs-nguyen-van-troi-tay-ninh.pdf) · [Đề và lời giải](https://nana-learn.github.io/learn-math/#/g/9/lesson/g9-hk1-2025-2026-nguyen-van-troi).
+
+- Năm 2025–2026, 90 phút, không có mã. PDF 553.301 byte, SHA-256 `a52ec5f2cb14f4f98a524b1d7197e1c8b4f051c70cdcbb359ecbb3e6a5e90468`. Trang vật lý 1–7: ma trận và đặc tả; **8–9: đề**; **10–12: hướng dẫn chấm**; 13: liên kết danh mục. Liên kết mở đề ở `#page=8`, đối chiếu ở `#page=10`.
+- Dùng nhãn phần.câu để phân biệt hai câu 1. Mỗi câu trắc nghiệm 0,25 điểm; phần 2 có bảy câu, mỗi câu 1 điểm, câu 1 và 3 mỗi ý 0,5 điểm. Câu 1.6 hiểu “luôn xác định” trên miền mà A có nghĩa. Câu 2.6 cho di chuyển C trên cung lớn để kiểm tra hai góc cùng chắn cung AmB.
