@@ -1,6 +1,6 @@
 // Three layers per diagram. The same calculation supplies both the still
 // image and the live version when a student moves a slider.
-const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws} = (() => {
+const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws, g8Hole, g8Lines} = (() => {
   const blue='#62d5ef', green='#a4dc8e', gold='#ffca75', ink='#eee';
   const path=(d,c=ink,fill='none',dashed=false)=>`<path d="${d}" stroke="${c}" stroke-width="2" fill="${fill}" fill-opacity=".19"${dashed?' stroke-dasharray="6 4"':''}/>`;
   const text=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="middle">${s}</text>`;
@@ -181,6 +181,72 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws} =
   figures[20]=figure(20,250,'Dữ liệu mô phỏng: tuần trước 48 lượt mượn, tuần sau 52 lượt. Kéo mốc dưới của trục đến 46 rồi trở về 0 để so sánh.',chart.parts)
     +`<div class="study-lab" data-g8-bars><label>Mốc dưới của trục đứng<input type="range" min="0" max="46" step="2" value="0"></label>
       <output aria-live="polite">${chart.readout}</output></div>`;
+  figures[21]=figure(21,147,'Mẫu x² − 4 bằng 0 ở hai điểm trống trên trục số. Phải loại cả hai.',[
+    text(160,27,'x² − 4 = (x − 2)(x + 2)',blue),
+    path('M17 74H303l-8 -5m8 5-8 5')+repeat(7,i=>path(`M${40+40*i} 70v8`)+text(40+40*i,102,signed(i-3))),
+    [80,240].map(x=>`<circle cx="${x}" cy="74" r="6" fill="#333" stroke="${gold}" stroke-width="3"/>`).join('')+text(160,134,'x ≠ −2 và x ≠ 2',gold),
+  ]);
+  figures[23]=rows(23,'Đưa về cùng mẫu x(x + 1). Nhân cả tử và mẫu với nhân tử còn thiếu, x khác 0 và −1.',
+    '1/x + 1/(x + 1)','Tử mới: (x + 1) + x','(2x + 1) / [x(x + 1)]');
+  figures[24]=rows(24,'Đảo phân thức làm số chia, không đảo phân thức đầu. B, C và D đều phải khác 0.',
+    'A/B : C/D','A/B × D/C','AD / BC');
+  figures[25]=figure(25,184,'Ở mỗi dòng, làm cùng một phép tính ở hai vế để giữ nguyên tập nghiệm.',[
+    labels([79,30,'3x + 4'],[160,30,'='],[240,30,'19']),
+    labels([79,62,'− 4',gold],[240,62,'− 4',gold],[79,98,'3x'],[160,98,'='],[240,98,'15']),
+    labels([79,128,': 3',blue],[240,128,': 3',blue],[79,162,'x',green],[160,162,'=',green],[240,162,'5',green]),
+  ]);
+  figures[26]=figure(26,202,'Phần tăng gồm hai dải rộng 2 m và một ô vuông cạnh 2 m. Hình minh họa không theo tỉ lệ.',[
+    path('M36 37H231V136H36Z',blue,blue)+labels([134,24,'x + 10'],[18,92,'x'],[134,92,'Diện tích cũ',blue]),
+    path('M231 37H276V136H231Z M36 136H231V181H36Z',gold,gold)+labels([254,92,'2x',gold],[134,163,'2(x + 10)',gold]),
+    path('M231 136H276V181H231Z',green,green)+labels([254,163,'4',green],[296,162,'2'],[254,24,'2']),
+  ]);
+  // One grid unit = 20 SVG units on both axes. Clip analytically to the
+  // visible window so steep lines never run through the caption or legend.
+  const xy=(x,y)=>[160+20*x,120-20*y];
+  const grid=`<g stroke="#555" stroke-width="1">${repeat(13,i=>`<path d="M${40+20*i} 20V220"/>`)}${repeat(11,i=>`<path d="M40 ${20+20*i}H280"/>`)}</g>`
+    +path('M29 120H293l-7 -4m7 4-7 4 M160 226V10l-4 7m4-7 4 7')
+    +labels([306,125,'x'],[177,18,'y'])
+    +[[-4,0],[4,0],[0,-4],[0,4]].map(([x,y])=>barLabel(160+20*x-(x?0:15),120-20*y+(x?17:5),signed(x||y))).join('');
+  function line(a,b,c,dash=false) {
+    const limits=a===0?[-6,6]:[(-5-b)/a,(5-b)/a].sort((u,v)=>u-v);
+    const x=Math.max(-6,limits[0]), y=Math.min(6,limits[1]);
+    return path(`M${xy(x,a*x+b)}L${xy(y,a*y+b)}`,c,'none',dash);
+  }
+  function point(x,y,c,open=false) {
+    const [u,v]=xy(x,y);
+    return `<circle cx="${u}" cy="${v}" r="5" fill="${open?'#333':c}" stroke="${c}" stroke-width="2.5"/>`;
+  }
+  function hole(x) {
+    const missing=x===2;
+    const readout=missing?'x = 2: mẫu bằng 0 nên phân thức không xác định. Điểm (2; 4) bị loại.':`x = ${signed(x)}: mẫu bằng ${signed(x-2)}. Giá trị phân thức là ${signed(x+2)}.`;
+    return {readout,parts:[grid,line(1,2,blue)+point(2,4,gold,true),
+      (missing?'':point(x,x+2,green))+text(160,251,missing?'(2; 4) không thuộc đồ thị':`(${signed(x)}; ${signed(x+2)})`,missing?gold:green)]};
+  }
+  const probe=hole(1);
+  figures[22]=figure(22,267,'Mỗi ô là một đơn vị. Trên đường y = x + 2, bỏ điểm (2; 4) để biểu diễn phân thức (x² − 4)/(x − 2).',probe.parts)
+    +`<div class="study-lab" data-g8-hole><label>Thử giá trị x<input type="range" min="-4" max="3" value="1"></label><output aria-live="polite">${probe.readout}</output></div>`;
+  figures[27]=figure(27,267,'Với x chỉ nhận −2, −1, 0, 1, 2, đồ thị y = x² − 1 gồm năm điểm rời nhau. Hai đầu vào có thể cho cùng một đầu ra.',[
+    grid,
+    [-2,-1,0,1,2].map(x=>point(x,x*x-1,blue)).join(''),
+    point(-2,3,gold)+point(2,3,gold)+text(160,251,'f(−2) = f(2) = 3',gold),
+  ]);
+  figures[28]=figure(28,267,'A(0; 4) và B(2; 0) là hai giao điểm với trục. Điểm (1; 2) dùng để kiểm tra.',[
+    grid,
+    point(0,4,gold)+point(2,0,gold)+labels([177,37,'A',gold],[213,110,'B',gold]),
+    line(-2,4,blue)+point(1,2,green)+text(160,251,'y = −2x + 4',blue),
+  ]);
+  function lines(a,b) {
+    const relation=a!==1?'cắt nhau':b===1?'trùng nhau':'song song';
+    const x=a!==1?(1-b)/(a-1):null;
+    const formula=a===0?signed(b):`${a===1?'':a===-1?'−':signed(a)}x${term(b)}`;
+    const readout=`a = ${signed(a)}, b = ${signed(b)}. Hai đường ${relation}. `+(a===0?'Đường vàng nằm ngang, hàm số là hằng số.':a!==1?'Hai hệ số góc khác nhau.':b===1?'Cả hệ số góc và tung độ gốc đều bằng nhau.':'Cùng hệ số góc, khác tung độ gốc.');
+    return {readout,parts:[grid,line(1,1,blue)+text(78,251,'y = x + 1',blue),
+      line(a,b,gold,true)+text(231,251,`y = ${formula}`,gold)+(x===null?'':point(x,x+1,green))]};
+  }
+  const pair=lines(-1,1);
+  figures[29]=figure(29,267,'Đường xanh liền y = x + 1 cố định. Đổi a và b của đường vàng nét đứt y = ax + b. Chấm xanh lá chỉ giao điểm duy nhất nếu có.',pair.parts)
+    +`<div class="study-lab" data-g8-lines><label>Hệ số góc a<input type="range" name="slope" min="-3" max="3" value="-1"></label>
+      <label>Tung độ gốc b<input type="range" name="intercept" min="-2" max="2" value="1"></label><output aria-live="polite">${pair.readout}</output></div>`;
   figures[30]=figure(30,214,'Tung hai lần. Lần đầu sấp cho SS, SN. Lần đầu ngửa cho NS, NN. Mỗi đường từ trái sang phải là một kết quả.',[
     labels([45,22,'Bắt đầu'],[132,22,'Lần 1'],[254,22,'Hai lần'])+centre(44,118),
     path('M44 118L114 68 M44 118L114 168',blue)+labels([131,74,'S',blue],[131,174,'N',blue]),
@@ -265,16 +331,19 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws} =
       <output aria-live="polite">${state.readout}</output></div>`;
   }
   document.addEventListener('input',event=>{
-    const lab=event.target.closest?.('[data-g8-diagonals],[data-g8-section],[data-g8-algebra],[data-g8-bars]');
+    const lab=event.target.closest?.('.study-lab');
     if (!lab) return;
     const {g8Section:n,g8Algebra:a}=lab.dataset;
     const value=event.target.valueAsNumber;
+    const param=name=>lab.querySelector(`[name="${name}"]`)?.valueAsNumber;
     let state;
     if (lab.hasAttribute('data-g8-bars')) state=bars(value);
+    else if (lab.hasAttribute('data-g8-hole')) state=hole(value);
+    else if (lab.hasAttribute('data-g8-lines')) state=lines(param('slope'),param('intercept'));
     else if (a) state=algebra[a](value);
     else if (n) state=section(n==='12'?value:6,value);
-    else state=diagonals(lab.querySelector('[name=length]')?.valueAsNumber ?? 12,
-      lab.querySelector('[name=angle]')?.valueAsNumber ?? 90);
+    else if (lab.hasAttribute('data-g8-diagonals')) state=diagonals(param('length')??12,param('angle')??90);
+    else return;
     update(lab,state);
   });
   function update(lab,state) {
@@ -285,5 +354,5 @@ const {g8Figure, g8Diagonals, g8Section, g8Product, g8Square, g8Bars, g8Draws} =
     diagram.querySelector('.g8s3').innerHTML=state.parts[2];
     lab.querySelector('output').textContent=state.readout;
   }
-  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars,g8Draws:draws};
+  return {g8Figure:n=>figures[n],g8Diagonals:diagonals,g8Section:section,g8Product:product,g8Square:square,g8Bars:bars,g8Draws:draws,g8Hole:hole,g8Lines:lines};
 })();

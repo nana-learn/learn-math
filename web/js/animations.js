@@ -629,16 +629,6 @@ const AnimationManager = {
         ]
       },
       
-      // g8-b29: Hệ số góc của đường thẳng
-      'g8-b29-slope': {
-        steps: [
-          { selector: 'line[stroke-dasharray]', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'line:not([stroke-dasharray])', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="3"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
       // g8-b33: Hai tam giác đồng dạng
       'g8-b33-similar-triangles': {
         steps: [
@@ -705,80 +695,6 @@ const AnimationManager = {
           { selector: 'polygon', initialState: 'hidden', animate: 'draw', duration: 0.4 },
           { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
           { selector: 'circle[r="2"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b25: Phương trình bậc nhất một ẩn
-      'g8-b25-linear-equation': {
-        steps: [
-          { selector: 'line[stroke-dasharray]', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'line:not([stroke-dasharray])', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="2.5"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b26: Giải bài toán bằng cách lập phương trình
-      'g8-b26-equation-word-problem': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'line[stroke-dasharray]', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b27: Khái niệm hàm số và đồ thị
-      'g8-b27-function-graph': {
-        steps: [
-          { selector: 'circle[r="2.5"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b28: Hàm số bậc nhất và đồ thị
-      'g8-b28-linear-function-graph': {
-        steps: [
-          { selector: 'line[stroke-dasharray]', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'line:not([stroke-dasharray])', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="2.5"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b21: Phân thức đại số
-      'g8-b21-algebraic-fraction': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'circle[r="2"]', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b22: Tính chất cơ bản của phân thức đại số
-      'g8-b22-fraction-properties': {
-        steps: [
-          { selector: 'rect:nth-child(1), rect:nth-child(2)', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b23: Phép cộng và phép trừ phân thức đại số
-      'g8-b23-fraction-addition': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
-          { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-        ]
-      },
-      
-      // g8-b24: Phép nhân và phép chia phân thức đại số
-      'g8-b24-fraction-multiplication': {
-        steps: [
-          { selector: 'rect', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
-          { selector: 'line', initialState: 'hidden', animate: 'draw', duration: 0.3 },
           { selector: 'text', initialState: 'hidden', animate: 'fade-in', duration: 0.3 },
         ]
       },

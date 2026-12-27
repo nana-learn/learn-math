@@ -108,6 +108,42 @@ function checkData(site,find) {
   }
 }
 
+function checkModels(site,find) {
+  const {g8Hole,g8Lines}=vm.runInContext('({g8Hole,g8Lines})',site);
+  for (let x=-4;x<=3;x++) {
+    const {parts,readout}=g8Hole(x);
+    assert.equal(readout.includes('không xác định'),x===2);
+    assert(parts[1].includes('cx="200" cy="40" r="5" fill="#333"'));
+    if (x===2) assert(!parts[2].includes('<circle'));
+    else {
+      const y=(x*x-4)/(x-2);
+      assert(parts[2].includes(`cx="${160+20*x}" cy="${120-20*y}"`));
+    }
+  }
+  for (let a=-3;a<=3;a++) for (let b=-2;b<=2;b++) {
+    const {parts,readout}=g8Lines(a,b);
+    const key=`a=${a}, b=${b}`;
+    const near=(u,v)=>Math.abs(u-v)<1e-8;
+    const [,u,v,w,z]=parts[2].match(/d="M([\d.]+),([\d.]+)L([\d.]+),([\d.]+)"/).map(Number);
+    for (const [px,py] of [[u,v],[w,z]]) assert(near((120-py)/20,a*(px-160)/20+b),key);
+    const point=parts[2].match(/cx="([\d.]+)" cy="([\d.]+)"/);
+    if (a===1) {
+      assert(!point && readout.includes(b===1?'trùng nhau':'song song'),key);
+    } else {
+      assert(point && readout.includes('cắt nhau'),key);
+      const x=(+point[1]-160)/20,y=(120-point[2])/20;
+      assert(near(y,x+1) && near(y,a*x+b),key);
+    }
+  }
+  const q=find('g8-b26').exercises;
+  const [child,mother]=q[1].choices[q[1].correct].match(/\d+/g).map(Number);
+  assert.equal(mother-child,24);
+  assert.equal((child+2)+(mother+2),56);
+  const [length,width]=q[4].choices[q[4].correct].match(/\d+/g).map(Number);
+  assert.equal(length-width,10);
+  assert.equal((length+2)*(width+2)-length*width,44);
+}
+
 function checkProbability(site,find) {
   const exact=find('g8-b31').exercises[0];
   const observed=find('g8-b32').exercises[2];
@@ -181,7 +217,7 @@ export function checkGrade8(site) {
   assert.equal(c.lessons.filter(l=>l.chapter===c.examChapterId).length,27);
   assert.equal(c.lessons.filter(l=>l.chapter===3).at(-1).id,'g8-exam-ch3');
   const refs=new Set();
-  for (const lesson of c.lessons.filter(l=>[1,2,3,4,5,8].includes(l.chapter) && !l.activityLabel)) {
+  for (const lesson of c.lessons.filter(l=>l.chapter<=8 && !l.activityLabel)) {
     const {id,body,examExamples}=lesson;
     assert(body.includes(`data-animation="${id}"`) && body.includes('class="example worked-example"'),id);
     for (let n=1;n<=3;n++) assert(body.includes(`class="g8s${n}"`),`${id}: diagram layer ${n}`);
@@ -201,6 +237,7 @@ export function checkGrade8(site) {
   assert.equal(refs.size,65);
   checkAlgebra(site,find);
   checkData(site,find);
+  checkModels(site,find);
   checkProbability(site,find);
   checkDiagonals(vm.runInContext('g8Diagonals',site));
   checkThales(site,find);
